@@ -16,6 +16,24 @@ export const routes = {
   'menus.mine': ['GET', '/menus/mine'],
   'codes.groups': ['GET', '/codes/groups'],
   'codes.list': ['GET', '/codes'],
+  'codes.saveGroup': ['POST', '/codes/groups/save'], // administrator
+  'codes.deleteGroup': ['POST', '/codes/groups/delete'], // administrator
+  'codes.saveCode': ['POST', '/codes/save'], // administrator
+  'codes.deleteCode': ['POST', '/codes/delete'], // administrator
+  'roles.list': ['GET', '/roles'],
+  'roles.save': ['POST', '/roles/save'], // administrator
+  'roles.delete': ['POST', '/roles/delete'], // administrator
+  'rolemenus.get': ['GET', '/rolemenus'],
+  'rolemenus.save': ['POST', '/rolemenus/save'], // administrator
+  'users.search': ['GET', '/users'], // administrator
+  'users.save': ['POST', '/users/save'], // administrator
+  'users.delete': ['POST', '/users/delete'], // administrator
+  'users.setStatus': ['POST', '/users/status'], // administrator
+  'users.unlock': ['POST', '/users/unlock'], // administrator
+  'menus.all': ['GET', '/menus'], // administrator
+  'menus.save': ['POST', '/menus/save'], // administrator
+  'menus.delete': ['POST', '/menus/delete'], // administrator
+  'menus.move': ['POST', '/menus/move'], // administrator
   'config.all': ['GET', '/config'],
   'config.public': ['GET', '/config/public'], // public
   'dictionary.byLang': ['GET', '/dictionary'], // public

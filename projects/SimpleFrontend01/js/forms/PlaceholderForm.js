@@ -7,7 +7,6 @@ import { label } from '../i18n.js';
 
 /** The step of the sample that builds each screen. */
 const STEPS = {
-  UserManageForm: 'S2', RoleManageForm: 'S2', RoleMenuMapForm: 'S2', MenuManageForm: 'S2', CodeManageForm: 'S2',
   NoticeForm: 'S3', BoardForm: 'S3', FaqForm: 'S3', QnaForm: 'S3',
   SettingsForm: 'S4', SysMessageForm: 'S4', DictionaryForm: 'S4', LicenseManageForm: 'S4',
   ApiManageForm: 'S4', BatchManageForm: 'S4', DbMigrationForm: 'S4', AccessLogForm: 'S4', MenuLogForm: 'S4'

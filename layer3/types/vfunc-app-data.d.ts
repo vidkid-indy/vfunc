@@ -133,6 +133,8 @@ export interface VChartPoint { series: string | null; index: number; label: stri
 export interface VSearchGridFormProps extends VLayoutFormProps {
   /** Rows per page of the grid. Default 10. */
   pageSize?: number;
+  /** Rows can be selected (check boxes or radios): `form.grid.getSelection()` gives them. Default none. */
+  selectable?: 'none' | 'single' | 'multiple';
 }
 
 /** A search form whose body is a grid. */
@@ -184,6 +186,10 @@ export interface VSearchMasterDetailFormProps extends VMultiBodyFormProps {
   detailChartType?: VChartType;
   /** A title on the detail frame. */
   detailTitle?: string;
+  /** Rows of the (master) grid can be selected. Default none. */
+  selectable?: 'none' | 'single' | 'multiple';
+  /** The same for the detail grid. */
+  detailSelectable?: 'none' | 'single' | 'multiple';
 }
 
 /** A master grid and a detail grid. */

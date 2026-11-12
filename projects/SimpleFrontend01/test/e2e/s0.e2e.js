@@ -120,13 +120,13 @@ test('the dictionary of a language is a flat list of texts; an unknown call is r
     out.ko = ko['menu.home'];
     out.size = Object.keys(ko).length;
     try { await call('no.such'); out.unknown = 'no error'; } catch (e) { out.unknown = e.code; }
-    out.groups = (await call('codes.groups')).length;
+    try { await call('codes.groups'); out.groups = 'no error'; } catch (e) { out.groups = e.code; }
     return out;
   });
   assert.equal(result.ko, '홈');
   assert.equal(result.size, 39);
   assert.equal(result.unknown, 'UNKNOWN_CALL');
-  assert.equal(result.groups, 3);
+  assert.equal(result.groups, 'UNAUTHENTICATED', 'the codes are for a signed-in user');
   assert.deepEqual(problems, []);
 });
 

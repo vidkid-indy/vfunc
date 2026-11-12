@@ -4555,6 +4555,11 @@
             "type": "number",
             "editor": "number",
             "default": 10
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
           }
         },
         "hooks": [
@@ -4908,6 +4913,16 @@
             "type": "number",
             "editor": "number",
             "default": 10
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
+          },
+          "detailSelectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
           }
         },
         "hooks": [
@@ -5093,6 +5108,11 @@
             "editor": "select",
             "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
             "default": "bar"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
           }
         },
         "hooks": [
@@ -5274,6 +5294,11 @@
             "editor": "select",
             "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
             "default": "bar"
+          },
+          "detailSelectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
           }
         },
         "hooks": [
@@ -5631,6 +5656,11 @@
           "detailTitle": {
             "type": "string",
             "editor": "text"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
           }
         },
         "hooks": [

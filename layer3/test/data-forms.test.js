@@ -226,3 +226,19 @@ test('the classes are registered with their parents and the forms keep the hooks
   }
   assert.equal(typeof data.VSearchGridForm.prototype.getSearchFields, 'function');
 });
+
+test('selectable: the grids of a form can take check boxes or radios, the detail grid by detailSelectable', async () => {
+  const Form = data.VSearchGridGridForm.extend({
+    getMasterGridColumns() { return COLUMNS; },
+    getMasterGridData() { return ROWS; },
+    getDetailGridColumns() { return COLUMNS; },
+    getDetailGridData() { return ROWS; }
+  }, { meta: { name: 'PgSelectable', extends: 'VSearchGridGridForm' } });
+  const form = await mounted(new Form({ selectable: 'multiple', detailSelectable: 'single' }));
+  assert.equal(form.masterGrid.$node.querySelectorAll('input[type="checkbox"][data-action="select-row"]').length, 2);
+  assert.equal(form.detailGrid.$node.querySelectorAll('input[type="radio"][data-action="select-row"]').length, 2);
+  form.destroy();
+  const plain = await mounted(new Form());
+  assert.equal(plain.masterGrid.$node.querySelectorAll('[data-action="select-row"]').length, 0);
+  plain.destroy();
+});

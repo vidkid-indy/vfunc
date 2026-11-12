@@ -22,8 +22,12 @@ function nest(flat) {
   return tree;
 }
 
+/** The dictionary of the language in use, as the server gave it: { 'menu.home': 'Home' }. */
+let dictionary = {};
+
 async function loadDictionary(lang) {
-  vf.i18n.add(lang, { dict: nest(await call('dictionary.byLang', { lang })) });
+  dictionary = await call('dictionary.byLang', { lang });
+  vf.i18n.add(lang, { dict: nest(dictionary) });
 }
 
 /** Starts the language (the saved one, else the browser's, else English) and reads its dictionary. */
@@ -38,6 +42,11 @@ export async function setupI18n() {
   return locale;
 }
 
+/** Reads the dictionary again (an administrator changed a name). */
+export async function refreshDictionary() {
+  await loadDictionary(vf.i18n.locale());
+}
+
 /** Changes the language: its texts and its dictionary are ready when this resolves. */
 export async function changeLocale(locale) {
   const now = await vf.i18n.set(locale);
@@ -45,8 +54,10 @@ export async function changeLocale(locale) {
   return now;
 }
 
-/** The text of a dictionary key (a menu name, a code name), in the language in use. */
+/**
+ * The text of a dictionary key (a menu name, a code name) in the language in use. A name an administrator
+ * typed as plain text is not a key: it comes back as it is.
+ */
 export function label(key) {
-  const text = vf.t('dict.' + key);
-  return text === 'dict.' + key ? key : text;
+  return Object.prototype.hasOwnProperty.call(dictionary, key) ? dictionary[key] : key;
 }

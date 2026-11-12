@@ -117,9 +117,9 @@ test('the administrator has more: every menu group, more cards, the codes screen
   await page.locator('.v-app nav').getByText('Common codes', { exact: true }).click();
   await page.waitForSelector('main h2:has-text("Common codes")');
   await page.waitForSelector('main [data-action="row"]');
-  assert.equal(await page.locator('main [data-action="row"]').count(), 6);
-  await page.locator('.v-app nav').getByText('Roles', { exact: true }).click();
-  await page.waitForSelector('main >> text=This screen is built in step S2 of the sample.');
+  assert.equal(await page.locator('main [data-action="row"]').count(), 3, 'the three groups of codes');
+  await page.locator('.v-app nav').getByText('Notices', { exact: true }).click();
+  await page.waitForSelector('main >> text=This screen is built in step S3 of the sample.');
   assert.deepEqual(problems, []);
 });
 

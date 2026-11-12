@@ -28,16 +28,6 @@ export const content = {
     return roots.filter((root) => root.program || root.children.length);
   },
 
-  async 'codes.groups'(db) {
-    return db.query('SELECT group_id, group_name, description FROM tb_common_code_groups WHERE is_deleted = 0 ORDER BY group_id');
-  },
-
-  /** The codes of a group (all groups when none is given). */
-  async 'codes.list'(db, { groupId }) {
-    const where = groupId ? ' AND group_id = ?' : '';
-    return db.query('SELECT group_id, code_id, code_name, sort_order, is_active FROM tb_common_codes WHERE is_deleted = 0' + where + ' ORDER BY group_id, sort_order, code_id', groupId ? [String(groupId)] : []);
-  },
-
   async 'config.all'(db, params, session) {
     requireUser(session);
     return db.query('SELECT config_key, config_value, description FROM tb_config ORDER BY config_key');

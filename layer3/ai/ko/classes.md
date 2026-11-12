@@ -204,7 +204,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 본문이 데이터 그리드인 검색 폼: getGridColumns()와 getGridData()가 채우고, 검색하면 데이터를 다시 읽습니다.
 
 - 상속: `VSearchBodyForm` · 파일: `vfunc-app-data.js`
-- Props: `title` (string), `pageSize` (number, 기본값 `10`)
+- Props: `title` (string), `pageSize` (number, 기본값 `10`), `selectable` ('none' | 'single' | 'multiple')
 - 메서드: `search(): Promise<void>`, `refreshGrid(): Promise<void>`
 - 훅: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `getGridColumns` (data), `getGridData` (data), `onGridRowClick` (event)
 - 자리: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `globalButtons`, `footer`
@@ -234,7 +234,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 검색줄 아래 마스터 그리드와 디테일 그리드; 마스터 행을 고르면 디테일 그리드를 읽습니다.
 
 - 상속: `VMultiBodyForm` · 파일: `vfunc-app-data.js`
-- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`)
+- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `selectable` ('none' | 'single' | 'multiple'), `detailSelectable` ('none' | 'single' | 'multiple')
 - 메서드: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailGrid(): Promise<void>`
 - 훅: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailGridColumns` (data), `getDetailGridData` (data), `onMasterRowClick` (event), `onDetailRowClick` (event)
 - 자리: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
@@ -244,7 +244,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 검색줄 아래 마스터 그리드와 디테일 차트; 마스터 행을 고르면 차트를 그립니다.
 
 - 상속: `VMultiBodyForm` · 파일: `vfunc-app-data.js`
-- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`)
+- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`), `selectable` ('none' | 'single' | 'multiple')
 - 메서드: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailChart(): Promise<void>`
 - 훅: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailChartData` (data), `onMasterRowClick` (event), `onDetailChartClick` (event)
 - 자리: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
@@ -254,7 +254,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 검색줄 아래 마스터 차트와 디테일 그리드; 막대나 점을 고르면 그리드를 읽습니다.
 
 - 상속: `VMultiBodyForm` · 파일: `vfunc-app-data.js`
-- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`)
+- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`), `detailSelectable` ('none' | 'single' | 'multiple')
 - 메서드: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterChart(): Promise<void>`, `refreshDetailGrid(): Promise<void>`
 - 훅: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterChartData` (data), `getDetailGridColumns` (data), `getDetailGridData` (data), `onMasterChartClick` (event), `onDetailRowClick` (event)
 - 자리: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
@@ -274,7 +274,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 검색줄 아래 마스터 그리드와 디테일 프레임; getDetailFrameLayout()이 프레임에 보일 것을 돌려줍니다.
 
 - 상속: `VMultiBodyForm` · 파일: `vfunc-app-data.js`
-- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `detailTitle` (string)
+- Props: `title` (string), `split` ('horizontal' | 'vertical', 기본값 `"horizontal"`), `pageSize` (number, 기본값 `10`), `detailTitle` (string), `selectable` ('none' | 'single' | 'multiple')
 - 메서드: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailFrame(): void`
 - 훅: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailFrameLayout` (render), `onMasterRowClick` (event)
 - 자리: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`

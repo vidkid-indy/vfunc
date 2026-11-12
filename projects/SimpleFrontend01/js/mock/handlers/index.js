@@ -8,5 +8,6 @@ import { auth } from './auth.js';
 import { otp } from './otp.js';
 import { content } from './content.js';
 import { dashboard } from './dashboard.js';
+import { admin } from './admin.js';
 
-export const handlers = Object.assign({}, auth, otp, content, dashboard);
+export const handlers = Object.assign({}, auth, otp, content, dashboard, admin);

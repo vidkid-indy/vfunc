@@ -8,11 +8,15 @@
 import { changeLocale, LOCALES, label } from '../i18n.js';
 import { call } from '../api/client.js';
 import { DashboardForm } from '../forms/DashboardForm.js';
-import { CodesForm } from '../forms/CodesForm.js';
+import { CodeManageForm } from '../forms/CodeManageForm.js';
+import { UserManageForm } from '../forms/UserManageForm.js';
+import { RoleManageForm } from '../forms/RoleManageForm.js';
+import { RoleMenuMapForm } from '../forms/RoleMenuMapForm.js';
+import { MenuManageForm } from '../forms/MenuManageForm.js';
 import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderForm.js';
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
-const BUILT = { DashboardForm, CodeManageForm: CodesForm };
+const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm };
 
 /** The menu of the server as the shell takes it, with the routes of its screens. */
 function build(tree) {

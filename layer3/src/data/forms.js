@@ -64,7 +64,8 @@ function makePane(form, role) {
   const state = form.state;
   let pane;
   if (spec.kind === 'grid') {
-    pane = new (form.constructor.Grid || VGrid)({ columns: form[spec.cols]() || [], pageSize: state.pageSize });
+    const selectable = role === 'detailGrid' ? state.detailSelectable : state.selectable;
+    pane = new (form.constructor.Grid || VGrid)({ columns: form[spec.cols]() || [], pageSize: state.pageSize, selectable: selectable });
     pane.on('rowClick', function (e) { form[spec.click](e.data.row, e.data.index, e.event); });
   } else if (spec.kind === 'chart') {
     const type = (role === 'detailChart' && state.detailChartType) || state.chartType;
