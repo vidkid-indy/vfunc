@@ -6110,6 +6110,499 @@
           }
         ]
       }
+    },
+    {
+      "id": "grid-ag",
+      "name": "VGridAg",
+      "kind": "control",
+      "category": "data",
+      "file": "thirdparty",
+      "summary": {
+        "en": "A data grid on AG Grid (not bundled): the props, methods and events of VGrid, plus options for AG Grid.",
+        "ko": "AG Grid(번들하지 않음) 위의 데이터 그리드: VGrid와 같은 props·메서드·이벤트, AG Grid용 options."
+      },
+      "meta": {
+        "name": "VGridAg",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfGridAg",
+        "value": true,
+        "props": {
+          "columns": {
+            "type": "array",
+            "editor": "json"
+          },
+          "data": {
+            "type": "array",
+            "editor": "json"
+          },
+          "pageSize": {
+            "type": "number",
+            "editor": "number"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
+          },
+          "height": {
+            "type": "string",
+            "editor": "text"
+          },
+          "rowKey": {
+            "type": "string",
+            "editor": "text",
+            "default": "id"
+          },
+          "mode": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["client", "server"],
+            "default": "client"
+          },
+          "total": {
+            "type": "number",
+            "editor": "number"
+          },
+          "query": {
+            "type": "string",
+            "editor": "text"
+          },
+          "sort": {
+            "type": "object",
+            "editor": "json"
+          },
+          "loading": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "caption": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          },
+          "options": {
+            "type": "object",
+            "editor": "json"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: unknown[]): void"
+          },
+          {
+            "name": "getData",
+            "signature": "getData(): unknown[]"
+          },
+          {
+            "name": "setColumns",
+            "signature": "setColumns(columns: unknown[]): void"
+          },
+          {
+            "name": "getSelection",
+            "signature": "getSelection(): unknown[]"
+          },
+          {
+            "name": "clearSelection",
+            "signature": "clearSelection(): void"
+          },
+          {
+            "name": "setPage",
+            "signature": "setPage(page: number): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "rowClick",
+            "data": "{ row: unknown; key: string; index: number }"
+          },
+          {
+            "name": "select",
+            "data": "{ keys: string[]; rows: unknown[] }"
+          },
+          {
+            "name": "sort",
+            "data": "{ key: string; dir: \"asc\" | \"desc\" }"
+          },
+          {
+            "name": "page",
+            "data": "{ page: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "grid-tabulator",
+      "name": "VGridTabulator",
+      "kind": "control",
+      "category": "data",
+      "file": "thirdparty",
+      "summary": {
+        "en": "A data grid on Tabulator (not bundled): the props, methods and events of VGrid, plus options for Tabulator.",
+        "ko": "Tabulator(번들하지 않음) 위의 데이터 그리드: VGrid와 같은 props·메서드·이벤트, Tabulator용 options."
+      },
+      "meta": {
+        "name": "VGridTabulator",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfGridTabulator",
+        "value": true,
+        "props": {
+          "columns": {
+            "type": "array",
+            "editor": "json"
+          },
+          "data": {
+            "type": "array",
+            "editor": "json"
+          },
+          "pageSize": {
+            "type": "number",
+            "editor": "number"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
+          },
+          "height": {
+            "type": "string",
+            "editor": "text"
+          },
+          "rowKey": {
+            "type": "string",
+            "editor": "text",
+            "default": "id"
+          },
+          "mode": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["client", "server"],
+            "default": "client"
+          },
+          "total": {
+            "type": "number",
+            "editor": "number"
+          },
+          "query": {
+            "type": "string",
+            "editor": "text"
+          },
+          "sort": {
+            "type": "object",
+            "editor": "json"
+          },
+          "loading": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "caption": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          },
+          "options": {
+            "type": "object",
+            "editor": "json"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: unknown[]): void"
+          },
+          {
+            "name": "getData",
+            "signature": "getData(): unknown[]"
+          },
+          {
+            "name": "setColumns",
+            "signature": "setColumns(columns: unknown[]): void"
+          },
+          {
+            "name": "getSelection",
+            "signature": "getSelection(): unknown[]"
+          },
+          {
+            "name": "clearSelection",
+            "signature": "clearSelection(): void"
+          },
+          {
+            "name": "setPage",
+            "signature": "setPage(page: number): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "rowClick",
+            "data": "{ row: unknown; key: string; index: number }"
+          },
+          {
+            "name": "select",
+            "data": "{ keys: string[]; rows: unknown[] }"
+          },
+          {
+            "name": "sort",
+            "data": "{ key: string; dir: \"asc\" | \"desc\" }"
+          },
+          {
+            "name": "page",
+            "data": "{ page: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chart-echarts",
+      "name": "VChartEcharts",
+      "kind": "control",
+      "category": "data",
+      "file": "thirdparty",
+      "summary": {
+        "en": "A chart on ECharts (not bundled): the props, methods and events of VChart, plus options for ECharts.",
+        "ko": "ECharts(번들하지 않음) 위의 차트: VChart와 같은 props·메서드·이벤트, ECharts용 options."
+      },
+      "meta": {
+        "name": "VChartEcharts",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfChartEcharts",
+        "value": true,
+        "props": {
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
+            "default": "bar"
+          },
+          "data": {
+            "type": "object",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "height": {
+            "type": "number",
+            "editor": "number"
+          },
+          "width": {
+            "type": "number",
+            "editor": "number"
+          },
+          "valueFormat": {
+            "type": "object",
+            "editor": "json"
+          },
+          "legend": {
+            "type": "boolean",
+            "editor": "boolean"
+          },
+          "dataTable": {
+            "type": "boolean",
+            "editor": "boolean"
+          },
+          "options": {
+            "type": "object",
+            "editor": "json"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: object): void"
+          },
+          {
+            "name": "setType",
+            "signature": "setType(type: string): void"
+          },
+          {
+            "name": "resize",
+            "signature": "resize(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "click",
+            "data": "{ series: string | null; index: number; label: string | number; value: number | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chart-chartjs",
+      "name": "VChartChartjs",
+      "kind": "control",
+      "category": "data",
+      "file": "thirdparty",
+      "summary": {
+        "en": "A chart on Chart.js (not bundled): the props, methods and events of VChart, plus options for Chart.js.",
+        "ko": "Chart.js(번들하지 않음) 위의 차트: VChart와 같은 props·메서드·이벤트, Chart.js용 options."
+      },
+      "meta": {
+        "name": "VChartChartjs",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfChartChartjs",
+        "value": true,
+        "props": {
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
+            "default": "bar"
+          },
+          "data": {
+            "type": "object",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "height": {
+            "type": "number",
+            "editor": "number"
+          },
+          "width": {
+            "type": "number",
+            "editor": "number"
+          },
+          "valueFormat": {
+            "type": "object",
+            "editor": "json"
+          },
+          "legend": {
+            "type": "boolean",
+            "editor": "boolean"
+          },
+          "dataTable": {
+            "type": "boolean",
+            "editor": "boolean"
+          },
+          "options": {
+            "type": "object",
+            "editor": "json"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: object): void"
+          },
+          {
+            "name": "setType",
+            "signature": "setType(type: string): void"
+          },
+          {
+            "name": "resize",
+            "signature": "resize(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "click",
+            "data": "{ series: string | null; index: number; label: string | number; value: number | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "editor-sun",
+      "name": "VEditorSun",
+      "kind": "control",
+      "category": "input",
+      "file": "thirdparty",
+      "summary": {
+        "en": "An HTML editor on SunEditor (not bundled): the value is HTML typed by the user; clean it on the server.",
+        "ko": "SunEditor(번들하지 않음) 위의 HTML 에디터: 값은 사용자가 쓴 HTML이므로 서버에서 걸러야 합니다."
+      },
+      "meta": {
+        "name": "VEditorSun",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfEditorSun",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "height": {
+            "type": "string",
+            "editor": "text"
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "buttons": {
+            "type": "array",
+            "editor": "json"
+          },
+          "options": {
+            "type": "object",
+            "editor": "json"
+          }
+        },
+        "methods": [
+          {
+            "name": "focus",
+            "signature": "focus(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "excel-sheetjs",
+      "name": "VExcelSheetjs",
+      "kind": "base",
+      "category": "data",
+      "file": "thirdparty",
+      "summary": {
+        "en": "Export rows to an .xlsx file and read rows from one, on SheetJS (not bundled); nothing is drawn.",
+        "ko": "SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵니다. 화면에는 그리지 않습니다."
+      },
+      "meta": {
+        "name": "VExcelSheetjs",
+        "extends": null,
+        "category": "data",
+        "methods": [
+          {
+            "name": "exportRows",
+            "signature": "exportRows(options: { rows: object[]; columns?: { key: string; label?: string }[]; fileName?: string; sheetName?: string; safe?: boolean; lib?: unknown }): Promise<void>"
+          },
+          {
+            "name": "importRows",
+            "signature": "importRows(file: Blob, options?: { headerMap?: Record<string, string>; sheet?: number | string; lib?: unknown }): Promise<object[]>"
+          }
+        ]
+      }
     }
   ]
 }

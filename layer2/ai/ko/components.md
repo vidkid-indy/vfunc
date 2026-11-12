@@ -1507,6 +1507,37 @@ interface VfChartEchartsProps extends VfChartProps {
 function vfChartEcharts(props: VfChartEchartsProps): VfuncInstance & VfChartMethods;
 ```
 
+### `vfEditorSun`
+
+파일: `vfunc-editor-sun.js`
+
+```ts
+interface VfEditorProps {
+  value?: string;
+  height?: number | string;
+  readonly?: boolean;
+  placeholder?: string;
+  label?: string;
+  onChange?: (e: VfUiEvent<{ value: string }>) => void;
+  lib?: unknown;
+  options?: Record<string, unknown>;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+interface VfEditorMethods {
+  getValue(): string;
+  setValue(html: string): void;
+  focus(): void;
+  setReadonly(readonly: boolean): void;
+  readonly instance: unknown;
+}
+interface VfEditorSunProps extends VfEditorProps {
+  buttons?: string[][];
+}
+function vfEditorSun(props?: VfEditorSunProps): VfuncInstance & VfEditorMethods;
+```
+
 ### `vfGridAg`
 
 파일: `vfunc-grid-ag.js`

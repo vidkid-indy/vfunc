@@ -49,6 +49,9 @@ var en_default = {
     start: "Start date",
     end: "End date"
   },
+  editor: {
+    label: "Editor"
+  },
   emptyState: {
     title: "No data"
   },

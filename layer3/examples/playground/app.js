@@ -281,9 +281,16 @@ async function show(name) {
   const kind = kindOf(meta);
   const callable = (meta.methods || []).map((m) => split(m.signature)).filter(Boolean);
   methods.setState({ list: kind === 'base' ? [] : callable });
-  if (kind === 'base') {
+  // What cannot be drawn here: a base class, a helper without a screen, a wrapper whose adapter is not loaded.
+  const missing = meta.layer2 && typeof vf[meta.layer2] !== 'function';
+  if (kind === 'base' || missing) {
     outputs.setState({ code: '', json: '', log: [] });
-    document.getElementById('stage').textContent = name + ' is a base class: extend it (class X extends vf.' + name + '), it is not drawn by itself.';
+    methods.setState({ list: [] });
+    document.getElementById('stage').textContent = missing
+      ? name + ' needs ' + meta.layer2 + ': load the vendor library and the layer 2 adapter file (vfunc-*.js) before vfunc-app-thirdparty.js. The playground loads neither.'
+      : name === 'VClass' || name === 'VControl'
+        ? name + ' is a base class: extend it (class X extends vf.' + name + '), it is not drawn by itself.'
+        : name + ' draws nothing: it is a helper, see its methods in the list of classes.';
     return;
   }
   document.getElementById('stage').textContent = '';

@@ -127,7 +127,7 @@ Optional components without classes. Load `vfunc.js` → `dist/vfunc-ui.js` (+ `
 - Navigation: vsBreadcrumb, vsPagination/vfPagination, vsTabs/vfTabs, vsAccordion/vfAccordion, vsStepper/vfStepper, vsSplitButton/vfSplitButton.
 - Overlay: vfModal, vfDrawer, vfConfirm (`const c = vf.vfConfirm({ title }); const ok = await c.open(); c.destroy();` — or create one and reuse it), vfToast (create one region, then `toast.show({ message, variant })`), vfDropdown, vfPopover. They add themselves to document.body, trap focus and return it on close.
 - Data: vsTable, vsSparkline (core file); vfGrid (sorting, paging, selection, `mode: 'server'` with `total`, onSort, onPage), vsChart/vfChart (bar, line, area, pie, donut, sparkline; colors from `--vf-chart-*`), vsTree/vfTree (WAI-ARIA tree: select, open and close, arrow keys) and vsTransfer/vfTransfer (two lists of checkboxes, the second one is the value) in vfunc-ui-data.js.
-- Adapters (vendor not bundled; load the vendor, then `dist/vfunc-<kind>-<vendor>.js`): vfGridAg (AG Grid), vfGridTabulator, vfChartChartjs, vfChartEcharts — the same props and methods as vfGrid / vfChart plus `lib` and `options`; `.instance` is the vendor object. Your own wrapper for another library: ai/en/prompt-integrate-third-party.md.
+- Adapters (vendor not bundled; load the vendor, then `dist/vfunc-<kind>-<vendor>.js`): vfGridAg (AG Grid), vfGridTabulator, vfChartChartjs, vfChartEcharts — the same props and methods as vfGrid / vfChart plus `lib` and `options`; `.instance` is the vendor object — and vfEditorSun (SunEditor: an HTML editor with `value`, `onChange`, `setValue`, `focus`, `setReadonly`; the value is HTML typed by the user, clean it on the server). Your own wrapper for another library: ai/en/prompt-integrate-third-party.md.
 - Text comes from message keys (`emptyState.title`, `confirm.ok`, …): override with props or `vf.i18n.add(locale, { … })`. No IE11 for the adapters; the core and data files have `.legacy.min.js` builds.
 
 ## Classes (layer 3: vfunc-app)
@@ -137,7 +137,7 @@ Optional classes on top of the engine and layer 2. Load `vfunc.js` → `dist/vfu
 - `vf.VClass` is a thin class on `vf.vfunc`. Subclass with `class X extends vf.VClass` or `vf.VClass.extend({ … }, { meta })`. Hooks: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`; `onMount`, `onUpdate`, `onDestroy`, `onError`.
 - Children: `this.add(child, place)` owns the child (destroyed with the parent); `{ keep: true }` borrows it. `this.slot('name')` in `template()` makes a place. `delegates()` maps `'click save'` to a method for `[data-action="save"]`.
 - Every `V*` control (one per layer 2 component, e.g. VInput, VTabs, VModal; VGrid, VChart, VTree and VTransfer in the data file) has `getProp` / `setProp` / `setProps`, `on` / `off` (handler gets `{ sender, event, data }`), `getValue` / `setValue` (no event) and the component's methods.
-- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm; in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
+- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm; in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). Third-party wrappers are in `vfunc-app-thirdparty.js` (load it after the vendor library and the layer 2 adapter file; the vendor goes in as `lib` or its global): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs (the same props, methods and events as VGrid / VChart, so `static Grid` / `Chart` of a form can take them), VEditorSun (HTML editor; clean its value on the server) and VExcelSheetjs (`exportRows` / `importRows` of .xlsx files; text that starts like a formula is written as text). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
 - App shell: `vf.VApplication` with `menu` and `routes` (form classes or registered names) uses `vf.router`; `canEnter(ctx)` runs before a form is loaded. The sidebar menu is VNavTree (native links, arrow keys). It is a screen convenience: authorize on the server, never keep a login in the shell or in localStorage.
 - Registry for editors: `vf.VClass.register / get / list / create`; `instance.toJSON()` is `{ name, props, regions }`. Your own wrapper of a layer 2 function: `vf.VControl.define({ meta, tier })`.
 - Prompt: ai/en/prompt-build-app.md.
@@ -596,11 +596,16 @@ Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You 
 <!-- when you need VGrid, VChart, VTree, VTransfer or the forms with a grid, chart or tree -->
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
+<!-- third-party wrappers (VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …): the vendor library, its layer 2 adapter, then this file -->
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js" integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+<script src="dist/vfunc-editor-sun.min.js"></script>
+<script src="dist/vfunc-app-thirdparty.min.js"></script>
 <!-- built-in Korean texts -->
 <script src="dist/vfunc-app.locale.ko.js"></script>
 ```
 
-- For the three layers in one file use `dist/vfunc-full.min.js` (the data files stay separate). With ES modules, `import 'vfunc/app'` (and `'vfunc/app/data'`).
+- For the three layers in one file use `dist/vfunc-full.min.js` (the data files stay separate). With ES modules, `import 'vfunc/app'` (and `'vfunc/app/data'`, `'vfunc/app/thirdparty'`).
+- The third-party file has no vendor library in it (rule 23): load the library (a CDN `<script>` with an exact version, SRI and `crossorigin`) and the layer 2 adapter file (`vfunc-grid-ag.js`, `vfunc-grid-tabulator.js`, `vfunc-chart-echarts.js`, `vfunc-chart-chartjs.js`, `vfunc-editor-sun.js`), or pass the library to the control as `lib`. SheetJS (`VExcelSheetjs`) needs no adapter. The wrappers take the place of `VGrid` / `VChart` with the same props, methods and events (a form's `static Grid` / `Chart`).
 - IE11 uses `vfunc-app.legacy.min.js` and `vfunc-app.legacy.css`, or `vfunc-full.legacy.min.js`. The source has no `class` keyword, so you can subclass in ES5 too (`VClass.extend`).
 - A missing file before it gives an error that says which one.
 
@@ -761,6 +766,9 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 | `vf.vfGridTabulator` | `vfunc-grid-tabulator.js` | Tabulator 6.5.3 | MIT | no |
 | `vf.vfChartChartjs` | `vfunc-chart-chartjs.js` | Chart.js 4.5.1 | MIT | no |
 | `vf.vfChartEcharts` | `vfunc-chart-echarts.js` | Apache ECharts 6.1.0 | Apache-2.0 | no |
+| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.5 | MIT | no |
+
+`vfEditorSun` is an HTML editor (the editor contract G-3: `value`, `onChange`, `setValue` without an event, `getValue`, `focus`, `setReadonly`). Its value is HTML typed by the user: clean it on the server before you show it to anyone. Layer 3 has wrappers for these adapters in `vfunc-app-thirdparty.js` (`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`; see [class apps](app.md)).
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"
@@ -3200,6 +3208,37 @@ interface VfChartEchartsProps extends VfChartProps {
 function vfChartEcharts(props: VfChartEchartsProps): VfuncInstance & VfChartMethods;
 ```
 
+#### `vfEditorSun`
+
+File: `vfunc-editor-sun.js`
+
+```ts
+interface VfEditorProps {
+  value?: string;
+  height?: number | string;
+  readonly?: boolean;
+  placeholder?: string;
+  label?: string;
+  onChange?: (e: VfUiEvent<{ value: string }>) => void;
+  lib?: unknown;
+  options?: Record<string, unknown>;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+interface VfEditorMethods {
+  getValue(): string;
+  setValue(html: string): void;
+  focus(): void;
+  setReadonly(readonly: boolean): void;
+  readonly instance: unknown;
+}
+interface VfEditorSunProps extends VfEditorProps {
+  buttons?: string[][];
+}
+function vfEditorSun(props?: VfEditorSunProps): VfuncInstance & VfEditorMethods;
+```
+
 #### `vfGridAg`
 
 File: `vfunc-grid-ag.js`
@@ -3230,7 +3269,7 @@ function vfGridTabulator<T = any>(props: VfGridTabulatorProps<T>): VfuncInstance
 
 Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClass` is a thin class on `vf.vfunc`; a `V*` control wraps each layer 2 component with one shape; containers, tabs, layout templates and the app shell build screens from them.
 
-- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-app.js` (→ `vfunc-app-data.js` for `VGrid` and `VChart`) (→ `vfunc-app.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc/app'`.
+- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-app.js` (→ `vfunc-app-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-app-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-app.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc/app'`.
 - **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).
 - **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot('name')` in `template()` makes a place.
 - **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { 'click save': 'onSave' }; }` matches `[data-action="save"]`.
@@ -3255,6 +3294,13 @@ A VClass with props you can read and change, events (on/off) and the disabled an
 - Props: `disabled` (boolean, default `false`), `readonly` (boolean, default `false`)
 - Methods: `getProp(name): any`, `setProp(name, value): void`, `setProps(patch): void`, `on(event, fn): this`, `off(event, fn?): this`, `isDisabled(): boolean`, `setDisabled(disabled): void`, `isReadonly(): boolean`, `setReadonly(readonly): void`
 - Hooks: `applyProps` (lifecycle)
+
+#### `VExcelSheetjs`
+
+Export rows to an .xlsx file and read rows from one, on SheetJS (not bundled); nothing is drawn.
+
+- Extends: none · File: `vfunc-app-thirdparty.js`
+- Methods: `exportRows(options: { rows: object[]; columns?: { key: string; label?: string }[]; fileName?: string; sheetName?: string; safe?: boolean; lib?: unknown }): Promise<void>`, `importRows(file: Blob, options?: { headerMap?: Record<string, string>; sheet?: number | string; lib?: unknown }): Promise<object[]>`
 
 ### Containers
 
@@ -3724,6 +3770,16 @@ Two lists with checkboxes and move buttons (data file): assign roles or rights; 
 - Methods: `getChecked(): string[]`, `setItems(items: unknown[]): void`
 - Events: `change` → `{ value: string[]; moved: string[]; to: "target" | "source" }`
 
+#### `VEditorSun`
+
+An HTML editor on SunEditor (not bundled): the value is HTML typed by the user; clean it on the server.
+
+- Extends: `VControl` · Wraps: `vfEditorSun` · File: `vfunc-app-thirdparty.js`
+- Props: `value` (string), `height` (string), `readonly` (boolean, default `false`), `placeholder` (string), `label` (string), `buttons` (array), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `focus(): void`
+- Events: `change` → `{ value: string }`
+
 ### Controls: display
 
 #### `VButton`
@@ -4006,3 +4062,43 @@ A tree (data file): WAI-ARIA tree with open and close, selection, roving tabinde
 - Value: `getValue()` / `setValue(v)`
 - Methods: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`
 - Events: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`
+
+#### `VGridAg`
+
+A data grid on AG Grid (not bundled): the props, methods and events of VGrid, plus options for AG Grid.
+
+- Extends: `VControl` · Wraps: `vfGridAg` · File: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, default `"id"`), `mode` ('client' | 'server', default `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, default `false`), `caption` (string), `emptyText` (string), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- Events: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+#### `VGridTabulator`
+
+A data grid on Tabulator (not bundled): the props, methods and events of VGrid, plus options for Tabulator.
+
+- Extends: `VControl` · Wraps: `vfGridTabulator` · File: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, default `"id"`), `mode` ('client' | 'server', default `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, default `false`), `caption` (string), `emptyText` (string), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- Events: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+#### `VChartEcharts`
+
+A chart on ECharts (not bundled): the props, methods and events of VChart, plus options for ECharts.
+
+- Extends: `VControl` · Wraps: `vfChartEcharts` · File: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- Events: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`
+
+#### `VChartChartjs`
+
+A chart on Chart.js (not bundled): the props, methods and events of VChart, plus options for Chart.js.
+
+- Extends: `VControl` · Wraps: `vfChartChartjs` · File: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- Events: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`

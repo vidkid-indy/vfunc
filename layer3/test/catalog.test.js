@@ -9,6 +9,7 @@ import { captureWarnings } from '../../layer1/test/setup-dom.js';
 import vf from '../../layer1/src/vfunc.js';
 import app, * as coreNamed from '../src/index.js';
 import data, * as dataNamed from '../src/data.js';
+import thirdparty, * as thirdNamed from '../src/thirdparty.js';
 import { VClass } from '../src/index.js';
 import { checkMeta } from '../src/_internal/meta-check.js';
 
@@ -16,11 +17,15 @@ const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.u
 const layer2 = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
 const dts = readFileSync(new URL('../types/vfunc-app.d.ts', import.meta.url), 'utf8');
 const dataDts = readFileSync(new URL('../types/vfunc-app-data.d.ts', import.meta.url), 'utf8');
+const thirdDts = readFileSync(new URL('../types/vfunc-app-thirdparty.d.ts', import.meta.url), 'utf8');
+const adapterDts = ['grid-ag', 'grid-tabulator', 'chart-chartjs', 'chart-echarts', 'editor-sun']
+  .map((name) => readFileSync(new URL('../../layer2/types/adapters/' + name + '.d.ts', import.meta.url), 'utf8')).join('\n');
+const dtsOf = (c) => (c.file === 'data' ? dataDts : c.file === 'thirdparty' ? thirdDts : dts);
 
 const layer2Names = layer2.components.reduce((all, c) => all.concat(c.names), []);
 const names = catalog.components.map((c) => c.name);
 const namesOf = (file) => catalog.components.filter((c) => (c.file || 'core') === file).map((c) => c.name);
-const named = Object.assign({}, coreNamed, dataNamed);
+const named = Object.assign({}, coreNamed, dataNamed, thirdNamed);
 
 test('the categories are unique names and the list of classes is an array', () => {
   assert.ok(Array.isArray(catalog.categories) && catalog.categories.length > 0);
@@ -42,10 +47,11 @@ test('every entry has a unique id and name, a known kind and category, and metad
   assert.equal(new Set(names).size, names.length, 'names');
 });
 
-test('a class that wraps layer 2 names a function of the layer 2 catalog, and V* is that name without vs/vf', () => {
+test('a class that wraps layer 2 names a function of the layer 2 catalog (or an official adapter), and V* is that name without vs/vf', () => {
   for (const c of catalog.components) {
     if (!c.meta.layer2) continue;
-    assert.ok(layer2Names.indexOf(c.meta.layer2) >= 0, c.id + ' wraps ' + c.meta.layer2);
+    if (c.file === 'thirdparty') assert.match(adapterDts, new RegExp('export declare function ' + c.meta.layer2 + '\\b'), c.id + ' wraps an official adapter');
+    else assert.ok(layer2Names.indexOf(c.meta.layer2) >= 0, c.id + ' wraps ' + c.meta.layer2);
     // The tab bars also wrap vfTabs, but they are tab classes with their own names.
     if (c.kind === 'control') assert.equal(c.name, 'V' + c.meta.layer2.slice(2), c.id + ' is named after what it wraps');
   }
@@ -54,6 +60,8 @@ test('a class that wraps layer 2 names a function of the layer 2 catalog, and V*
 test('every class of the catalog is exported, on vf, registered, and has the catalog entry as its meta', () => {
   assert.deepEqual(Object.keys(coreNamed).filter((key) => key !== 'default').sort(), namesOf('core').sort());
   assert.deepEqual(Object.keys(dataNamed).filter((key) => key !== 'default').sort(), namesOf('data').sort());
+  assert.deepEqual(Object.keys(thirdNamed).filter((key) => key !== 'default').sort(), namesOf('thirdparty').sort());
+  assert.deepEqual(Object.keys(thirdparty).sort(), namesOf('thirdparty').sort());
   assert.deepEqual(Object.keys(app).sort(), namesOf('core').sort());
   assert.deepEqual(Object.keys(data).sort(), namesOf('data').sort());
   assert.deepEqual(VClass.list().map((m) => m.name).sort(), names.slice().sort(), 'nothing else is registered');
@@ -126,7 +134,7 @@ test('the props of the metadata are accepted by the class without a warning, and
 
 test('the declaration files declare each class and list it on the package object and on Vf', () => {
   for (const name of names) {
-    const text = namesOf('data').indexOf(name) >= 0 ? dataDts : dts;
+    const text = dtsOf(catalog.components.find((c) => c.name === name));
     assert.match(text, new RegExp('export declare class ' + name + '\\b'), name + ' is declared');
     assert.equal((text.match(new RegExp('readonly ' + name + ': typeof ' + name + ';', 'g')) || []).length, 2, name + ' on the package object and on Vf');
   }
@@ -135,7 +143,7 @@ test('the declaration files declare each class and list it on the package object
 test('the declaration files have every prop, event and method of the metadata', () => {
   for (const c of catalog.components) {
     if (c.kind !== 'control') continue;
-    const text = c.file === 'data' ? dataDts : dts;
+    const text = dtsOf(c);
     const props = new RegExp('export interface ' + c.name + 'Props \\{([\\s\\S]*?)\\n\\}').exec(text);
     assert.ok(props, c.name + 'Props');
     for (const key of Object.keys(c.meta.props)) assert.match(props[1], new RegExp('\\n  ' + key + '\\?: '), c.name + '.' + key);

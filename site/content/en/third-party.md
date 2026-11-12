@@ -22,6 +22,9 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 | `vf.vfGridTabulator` | `vfunc-grid-tabulator.js` | Tabulator 6.5.3 | MIT | no |
 | `vf.vfChartChartjs` | `vfunc-chart-chartjs.js` | Chart.js 4.5.1 | MIT | no |
 | `vf.vfChartEcharts` | `vfunc-chart-echarts.js` | Apache ECharts 6.1.0 | Apache-2.0 | no |
+| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.5 | MIT | no |
+
+`vfEditorSun` is an HTML editor (the editor contract G-3: `value`, `onChange`, `setValue` without an event, `getValue`, `focus`, `setReadonly`). Its value is HTML typed by the user: clean it on the server before you show it to anyone. Layer 3 has wrappers for these adapters in `vfunc-app-thirdparty.js` (`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`; see [class apps](app.md)).
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"

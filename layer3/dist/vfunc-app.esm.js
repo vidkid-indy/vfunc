@@ -733,6 +733,7 @@ function defineControl(spec) {
     proto11.makeControls = function() {
       const self = this;
       const props = layer2Props(meta, this.state, functionProps(this, meta), spec.force);
+      if (spec.lib && this.props.lib != null) props.lib = this.props.lib;
       const callbacks = spec.callbacks || {};
       Object.keys(callbacks).forEach(function(event) {
         props[callbacks[event]] = function(e) {

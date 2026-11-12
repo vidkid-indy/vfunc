@@ -4,7 +4,7 @@
 
 vfunc.js의 3단계: 엔진과 layer2 위의 PascalCase 클래스입니다. `VClass`는 `vf.vfunc` 위의 얇은 클래스이고, `V*` 컨트롤은 layer2 컴포넌트마다 하나씩 같은 모양으로 감쌉니다. 컨테이너, 탭, 레이아웃 템플릿, 앱 쉘이 이를 모아 화면을 만듭니다.
 
-- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-app.js`(`VGrid`·`VChart`는 `vfunc-app-data.js`) (→ `vfunc-app.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import 'vfunc/app'`.
+- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-app.js`(`VGrid`·`VChart`·`VTree`·`VTransfer`와 그리드·차트·트리 폼은 `vfunc-app-data.js`) (→ 벤더 라이브러리, 그 layer2 어댑터 파일, `VGridAg`·`VChartEcharts`·`VEditorSun`·`VExcelSheetjs` 등은 `vfunc-app-thirdparty.js`) (→ `vfunc-app.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import 'vfunc/app'`.
 - **상속:** `class Orders extends vf.VSearchBodyForm { … }`, class 키워드 없이는 `vf.VSearchBodyForm.extend({ … }, { meta })`. 훅 순서: `onInit` → 첫 그리기(`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. 훅은 Promise를 돌려줄 수 있습니다(템플릿의 자리 훅은 제외).
 - **자식:** `this.add(child, 자리)`는 소유(부모와 함께 destroy), `this.add(child, 자리, { keep: true })`는 빌림(화면에서만 뺌). `template()` 안의 `this.slot('이름')`이 자리를 만듭니다.
 - **이벤트와 props:** 컨트롤에는 `on(event, fn)`(핸들러는 `{ sender, event, data }`를 받음), `setProps`, `getProp`, `getValue` / `setValue`(`setValue`는 이벤트를 내지 않음)가 있습니다. 위임: `delegates() { return { 'click save': 'onSave' }; }`는 `[data-action="save"]`에 걸립니다.
@@ -29,6 +29,13 @@ layer3의 바탕: vf.vfunc 위의 얇은 클래스. 생명주기 훅, `ready`, �
 - Props: `disabled` (boolean, 기본값 `false`), `readonly` (boolean, 기본값 `false`)
 - 메서드: `getProp(name): any`, `setProp(name, value): void`, `setProps(patch): void`, `on(event, fn): this`, `off(event, fn?): this`, `isDisabled(): boolean`, `setDisabled(disabled): void`, `isReadonly(): boolean`, `setReadonly(readonly): void`
 - 훅: `applyProps` (lifecycle)
+
+### `VExcelSheetjs`
+
+SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵니다. 화면에는 그리지 않습니다.
+
+- 상속: 없음 · 파일: `vfunc-app-thirdparty.js`
+- 메서드: `exportRows(options: { rows: object[]; columns?: { key: string; label?: string }[]; fileName?: string; sheetName?: string; safe?: boolean; lib?: unknown }): Promise<void>`, `importRows(file: Blob, options?: { headerMap?: Record<string, string>; sheet?: number | string; lib?: unknown }): Promise<object[]>`
 
 ## 컨테이너
 
@@ -498,6 +505,16 @@ aria-pressed 토글 버튼으로 고르는 옵션. 하나 또는 multiple로 여
 - 메서드: `getChecked(): string[]`, `setItems(items: unknown[]): void`
 - 이벤트: `change` → `{ value: string[]; moved: string[]; to: "target" | "source" }`
 
+### `VEditorSun`
+
+SunEditor(번들하지 않음) 위의 HTML 에디터: 값은 사용자가 쓴 HTML이므로 서버에서 걸러야 합니다.
+
+- 상속: `VControl` · 감싸는 함수: `vfEditorSun` · 파일: `vfunc-app-thirdparty.js`
+- Props: `value` (string), `height` (string), `readonly` (boolean, 기본값 `false`), `placeholder` (string), `label` (string), `buttons` (array), `options` (object)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `focus(): void`
+- 이벤트: `change` → `{ value: string }`
+
 ## 컨트롤: 표시
 
 ### `VButton`
@@ -780,3 +797,43 @@ SVG 차트(데이터 파일): 막대·선·영역·원·도넛·스파크라인,
 - 값: `getValue()` / `setValue(v)`
 - 메서드: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`
 - 이벤트: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`
+
+### `VGridAg`
+
+AG Grid(번들하지 않음) 위의 데이터 그리드: VGrid와 같은 props·메서드·이벤트, AG Grid용 options.
+
+- 상속: `VControl` · 감싸는 함수: `vfGridAg` · 파일: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, 기본값 `"id"`), `mode` ('client' | 'server', 기본값 `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, 기본값 `false`), `caption` (string), `emptyText` (string), `options` (object)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- 이벤트: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+### `VGridTabulator`
+
+Tabulator(번들하지 않음) 위의 데이터 그리드: VGrid와 같은 props·메서드·이벤트, Tabulator용 options.
+
+- 상속: `VControl` · 감싸는 함수: `vfGridTabulator` · 파일: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, 기본값 `"id"`), `mode` ('client' | 'server', 기본값 `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, 기본값 `false`), `caption` (string), `emptyText` (string), `options` (object)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- 이벤트: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+### `VChartEcharts`
+
+ECharts(번들하지 않음) 위의 차트: VChart와 같은 props·메서드·이벤트, ECharts용 options.
+
+- 상속: `VControl` · 감싸는 함수: `vfChartEcharts` · 파일: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- 이벤트: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`
+
+### `VChartChartjs`
+
+Chart.js(번들하지 않음) 위의 차트: VChart와 같은 props·메서드·이벤트, Chart.js용 options.
+
+- 상속: `VControl` · 감싸는 함수: `vfChartChartjs` · 파일: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', 기본값 `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- 이벤트: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`

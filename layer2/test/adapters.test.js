@@ -12,6 +12,8 @@ import { vfGridAg } from '../adapters/grid-ag/index.js';
 import { vfGridTabulator } from '../adapters/grid-tabulator/index.js';
 import { vfChartChartjs } from '../adapters/chart-chartjs/index.js';
 import { vfChartEcharts } from '../adapters/chart-echarts/index.js';
+import { vfEditorSun } from '../adapters/editor-sun/index.js';
+import { editorContract } from '../adapters/_contract/editor.contract.js';
 import { gridContract } from '../adapters/_contract/grid.contract.js';
 import { chartContract } from '../adapters/_contract/chart.contract.js';
 
@@ -190,7 +192,54 @@ test('vfChartEcharts: one chart for every type, aria on, the label as descriptio
   assert.equal(chart.disposed, true);
 });
 
+// --- mock SunEditor ----------------------------------------------------------------------------
+
+const mockSun = {
+  created: [],
+  create(area, o) {
+    const shell = document.createElement('div');
+    shell.setAttribute('data-sun', '');
+    area.parentNode.insertBefore(shell, area);
+    const editor = {
+      o, shell, area, value: o.value || '', readonly: false, onChange: null, destroyed: false,
+      getContents() { return this.value; },
+      setContents(html) { this.value = html; if (this.onChange) this.onChange(html); }, // the real one reports it too
+      readOnly(on) { this.readonly = !!on; },
+      core: { focus: () => { editor.focused = true; } },
+      destroy() { this.destroyed = true; shell.remove(); }
+    };
+    mockSun.created.push(editor);
+    return editor;
+  }
+};
+
+editorContract({
+  name: 'vfEditorSun (mock SunEditor)',
+  factory: (props) => vfEditorSun(Object.assign({}, props, { lib: mockSun })),
+  vf, test, assert, window,
+  isReadonly: (inst) => inst.instance.readonly,
+  actions: { type: (inst, html) => { inst.instance.value = html; inst.instance.onChange(html); } }
+});
+
+test('vfEditorSun: height, placeholder, buttons and options reach SunEditor; focus asks the vendor; the vendor DOM stays in the keep host', async () => {
+  const inst = vfEditorSun({ lib: mockSun, value: '<p>x</p>', height: 240, placeholder: 'Write', buttons: [['bold']], options: { width: '50%' } });
+  await inst.mount(document.body);
+  const ed = inst.instance;
+  assert.equal(ed.o.height, '240px');
+  assert.equal(ed.o.placeholder, 'Write');
+  assert.deepEqual(ed.o.buttonList, [['bold']]);
+  assert.equal(ed.o.width, '50%', 'options win over the adapter');
+  assert.ok(inst.$node.querySelector('[data-vf-keep="host"] [data-sun]'));
+  inst.focus();
+  assert.equal(ed.focused, true);
+  inst.refresh();
+  assert.ok(inst.$node.querySelector('[data-sun]'), 'a refresh keeps the vendor DOM');
+  inst.destroy();
+  assert.equal(ed.destroyed, true);
+});
+
 test('adapters join vf and say clearly when their library is missing', async () => {
+  assert.equal(vf.vfEditorSun, vfEditorSun);
   assert.equal(vf.vfGridAg, vfGridAg);
   assert.equal(vf.vfGridTabulator, vfGridTabulator);
   assert.equal(vf.vfChartChartjs, vfChartChartjs);
@@ -228,7 +277,7 @@ test('adapter declaration files parse and declare their function; dist files joi
   const { transformSync } = await import('esbuild');
   const { runInNewContext } = await import('node:vm');
   const { Window } = await import('happy-dom');
-  for (const [file, name] of [['grid-ag', 'vfGridAg'], ['grid-tabulator', 'vfGridTabulator'], ['chart-chartjs', 'vfChartChartjs'], ['chart-echarts', 'vfChartEcharts']]) {
+  for (const [file, name] of [['grid-ag', 'vfGridAg'], ['grid-tabulator', 'vfGridTabulator'], ['chart-chartjs', 'vfChartChartjs'], ['chart-echarts', 'vfChartEcharts'], ['editor-sun', 'vfEditorSun']]) {
     const dts = readFileSync(new URL('../types/adapters/' + file + '.d.ts', import.meta.url), 'utf8');
     assert.doesNotThrow(() => transformSync(dts, { loader: 'ts', sourcefile: file + '.d.ts' }), file);
     assert.match(dts, new RegExp('export declare function ' + name + '\\b'));

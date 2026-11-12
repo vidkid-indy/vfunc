@@ -15,11 +15,16 @@ Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You 
 <!-- when you need VGrid, VChart, VTree, VTransfer or the forms with a grid, chart or tree -->
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
+<!-- third-party wrappers (VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …): the vendor library, its layer 2 adapter, then this file -->
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js" integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+<script src="dist/vfunc-editor-sun.min.js"></script>
+<script src="dist/vfunc-app-thirdparty.min.js"></script>
 <!-- built-in Korean texts -->
 <script src="dist/vfunc-app.locale.ko.js"></script>
 ```
 
-- For the three layers in one file use `dist/vfunc-full.min.js` (the data files stay separate). With ES modules, `import 'vfunc/app'` (and `'vfunc/app/data'`).
+- For the three layers in one file use `dist/vfunc-full.min.js` (the data files stay separate). With ES modules, `import 'vfunc/app'` (and `'vfunc/app/data'`, `'vfunc/app/thirdparty'`).
+- The third-party file has no vendor library in it (rule 23): load the library (a CDN `<script>` with an exact version, SRI and `crossorigin`) and the layer 2 adapter file (`vfunc-grid-ag.js`, `vfunc-grid-tabulator.js`, `vfunc-chart-echarts.js`, `vfunc-chart-chartjs.js`, `vfunc-editor-sun.js`), or pass the library to the control as `lib`. SheetJS (`VExcelSheetjs`) needs no adapter. The wrappers take the place of `VGrid` / `VChart` with the same props, methods and events (a form's `static Grid` / `Chart`).
 - IE11 uses `vfunc-app.legacy.min.js` and `vfunc-app.legacy.css`, or `vfunc-full.legacy.min.js`. The source has no `class` keyword, so you can subclass in ES5 too (`VClass.extend`).
 - A missing file before it gives an error that says which one.
 

@@ -236,7 +236,7 @@ export function classesBlock(lang) {
     rows.push('<tr><th colspan="3" scope="colgroup">' + esc(groups[kind]) + '</th></tr>');
     for (const c of items) {
       rows.push('<tr><td><code>' + esc(c.name) + '</code></td><td>' + (c.meta.extends ? '<code>' + esc(c.meta.extends) + '</code>' : '') + '</td><td>' +
-        esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-app-data.js)</span>' : '') + '</td></tr>');
+        esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-app-data.js)</span>' : c.file === 'thirdparty' ? '<span class="muted"> (vfunc-app-thirdparty.js)</span>' : '') + '</td></tr>');
     }
   }
   return '<div class="table"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +

@@ -4,7 +4,7 @@
 
 Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClass` is a thin class on `vf.vfunc`; a `V*` control wraps each layer 2 component with one shape; containers, tabs, layout templates and the app shell build screens from them.
 
-- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-app.js` (→ `vfunc-app-data.js` for `VGrid` and `VChart`) (→ `vfunc-app.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc/app'`.
+- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-app.js` (→ `vfunc-app-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-app-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-app.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-app.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc/app'`.
 - **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).
 - **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot('name')` in `template()` makes a place.
 - **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { 'click save': 'onSave' }; }` matches `[data-action="save"]`.
@@ -29,6 +29,13 @@ A VClass with props you can read and change, events (on/off) and the disabled an
 - Props: `disabled` (boolean, default `false`), `readonly` (boolean, default `false`)
 - Methods: `getProp(name): any`, `setProp(name, value): void`, `setProps(patch): void`, `on(event, fn): this`, `off(event, fn?): this`, `isDisabled(): boolean`, `setDisabled(disabled): void`, `isReadonly(): boolean`, `setReadonly(readonly): void`
 - Hooks: `applyProps` (lifecycle)
+
+### `VExcelSheetjs`
+
+Export rows to an .xlsx file and read rows from one, on SheetJS (not bundled); nothing is drawn.
+
+- Extends: none · File: `vfunc-app-thirdparty.js`
+- Methods: `exportRows(options: { rows: object[]; columns?: { key: string; label?: string }[]; fileName?: string; sheetName?: string; safe?: boolean; lib?: unknown }): Promise<void>`, `importRows(file: Blob, options?: { headerMap?: Record<string, string>; sheet?: number | string; lib?: unknown }): Promise<object[]>`
 
 ## Containers
 
@@ -498,6 +505,16 @@ Two lists with checkboxes and move buttons (data file): assign roles or rights; 
 - Methods: `getChecked(): string[]`, `setItems(items: unknown[]): void`
 - Events: `change` → `{ value: string[]; moved: string[]; to: "target" | "source" }`
 
+### `VEditorSun`
+
+An HTML editor on SunEditor (not bundled): the value is HTML typed by the user; clean it on the server.
+
+- Extends: `VControl` · Wraps: `vfEditorSun` · File: `vfunc-app-thirdparty.js`
+- Props: `value` (string), `height` (string), `readonly` (boolean, default `false`), `placeholder` (string), `label` (string), `buttons` (array), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `focus(): void`
+- Events: `change` → `{ value: string }`
+
 ## Controls: display
 
 ### `VButton`
@@ -780,3 +797,43 @@ A tree (data file): WAI-ARIA tree with open and close, selection, roving tabinde
 - Value: `getValue()` / `setValue(v)`
 - Methods: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`
 - Events: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`
+
+### `VGridAg`
+
+A data grid on AG Grid (not bundled): the props, methods and events of VGrid, plus options for AG Grid.
+
+- Extends: `VControl` · Wraps: `vfGridAg` · File: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, default `"id"`), `mode` ('client' | 'server', default `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, default `false`), `caption` (string), `emptyText` (string), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- Events: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+### `VGridTabulator`
+
+A data grid on Tabulator (not bundled): the props, methods and events of VGrid, plus options for Tabulator.
+
+- Extends: `VControl` · Wraps: `vfGridTabulator` · File: `vfunc-app-thirdparty.js`
+- Props: `columns` (array), `data` (array), `pageSize` (number), `selectable` ('none' | 'single' | 'multiple'), `height` (string), `rowKey` (string, default `"id"`), `mode` ('client' | 'server', default `"client"`), `total` (number), `query` (string), `sort` (object), `loading` (boolean, default `false`), `caption` (string), `emptyText` (string), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: unknown[]): void`, `getData(): unknown[]`, `setColumns(columns: unknown[]): void`, `getSelection(): unknown[]`, `clearSelection(): void`, `setPage(page: number): void`
+- Events: `rowClick` → `{ row: unknown; key: string; index: number }`, `select` → `{ keys: string[]; rows: unknown[] }`, `sort` → `{ key: string; dir: "asc" | "desc" }`, `page` → `{ page: number }`
+
+### `VChartEcharts`
+
+A chart on ECharts (not bundled): the props, methods and events of VChart, plus options for ECharts.
+
+- Extends: `VControl` · Wraps: `vfChartEcharts` · File: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- Events: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`
+
+### `VChartChartjs`
+
+A chart on Chart.js (not bundled): the props, methods and events of VChart, plus options for Chart.js.
+
+- Extends: `VControl` · Wraps: `vfChartChartjs` · File: `vfunc-app-thirdparty.js`
+- Props: `type` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `data` (object), `label` (string), `height` (number), `width` (number), `valueFormat` (object), `legend` (boolean), `dataTable` (boolean), `options` (object)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `setData(data: object): void`, `setType(type: string): void`, `resize(): void`
+- Events: `click` → `{ series: string | null; index: number; label: string | number; value: number | null }`

@@ -12,8 +12,9 @@ import { launchBrowser } from '../../../layer1/test/e2e/browser.mjs';
 import { startServer } from '../../../layer1/test/e2e/serve.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../../catalog.json', import.meta.url), 'utf8'));
-// The gallery lists what wraps a layer 2 function: the controls and the three tab bars.
-const CONTROLS = catalog.components.filter((c) => c.meta.layer2).map((c) => c.name);
+// The gallery lists what wraps a layer 2 function: the controls and the three tab bars. The wrappers
+// of third-party adapters need a vendor library: the playground names them, the gallery does not load them.
+const CONTROLS = catalog.components.filter((c) => c.meta.layer2 && c.file !== 'thirdparty').map((c) => c.name);
 
 let browser;
 let server;

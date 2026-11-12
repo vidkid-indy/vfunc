@@ -56,6 +56,7 @@ function layer2Props(meta, state, fns, force) {
  * @param {Array} [spec.events] - tier S: { event, dom, action?, read?(e) → data | null, sync?: [state keys] }
  * @param {Object<string, string>} [spec.callbacks] - tier P: control event → callback prop of the layer 2 function
  * @param {Object<string, string>} [spec.alias] - tier P: a method of the control → the method of the layer 2 instance it calls, when the names differ
+ * @param {boolean} [spec.lib] - tier P: the layer 2 function takes a vendor library as `lib` (a third-party wrapper): the control passes on the `lib` it was given
  * @param {boolean} [spec.detached] - tier P: the instance puts itself in document.body when it opens (modal, drawer, confirm, toast); the control owns it but does not put it in its element
  * @param {string} [spec.valueProp] - the state key of getValue/setValue, default 'value'
  * @returns {Function} the registered class
@@ -102,6 +103,9 @@ export function defineControl(spec) {
     proto.makeControls = function () {
       const self = this;
       const props = layer2Props(meta, this.state, functionProps(this, meta), spec.force);
+      // The vendor library of a third-party wrapper is code, not data: it is passed on from the props
+      // it was given (it never becomes state, so toJSON() and the editors do not see it).
+      if (spec.lib && this.props.lib != null) props.lib = this.props.lib;
       const callbacks = spec.callbacks || {};
       Object.keys(callbacks).forEach(function (event) {
         props[callbacks[event]] = function (e) { self.emit(event, e.event, e.data); };

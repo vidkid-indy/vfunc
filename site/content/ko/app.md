@@ -15,11 +15,16 @@ layer3(`vfunc-app`)는 엔진과 layer2 위에 얹는 클래스입니다. 화면
 <!-- VGrid, VChart, VTree, VTransfer나 그리드·차트·트리 폼이 필요하면 -->
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
+<!-- 써드파티 래퍼(VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …): 벤더 라이브러리, 그 layer2 어댑터, 이 파일 순서 -->
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js" integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+<script src="dist/vfunc-editor-sun.min.js"></script>
+<script src="dist/vfunc-app-thirdparty.min.js"></script>
 <!-- 한국어 문구 -->
 <script src="dist/vfunc-app.locale.ko.js"></script>
 ```
 
-- 세 레이어를 한 파일로 쓰려면 `dist/vfunc-full.min.js`(데이터 파일은 별도)입니다. ES 모듈은 `import 'vfunc/app'`(`'vfunc/app/data'`)입니다.
+- 세 레이어를 한 파일로 쓰려면 `dist/vfunc-full.min.js`(데이터 파일은 별도)입니다. ES 모듈은 `import 'vfunc/app'`(`'vfunc/app/data'`, `'vfunc/app/thirdparty'`)입니다.
+- 써드파티 파일에는 벤더 라이브러리가 들어 있지 않습니다(규칙 23). 라이브러리(정확한 버전, SRI, `crossorigin`을 붙인 CDN `<script>`)와 layer2 어댑터 파일(`vfunc-grid-ag.js`, `vfunc-grid-tabulator.js`, `vfunc-chart-echarts.js`, `vfunc-chart-chartjs.js`, `vfunc-editor-sun.js`)을 불러오거나, 라이브러리를 컨트롤에 `lib`로 줍니다. SheetJS(`VExcelSheetjs`)는 어댑터가 필요 없습니다. 이 래퍼들은 `VGrid` / `VChart`와 같은 props·메서드·이벤트라서 자리에 대신 넣을 수 있습니다(폼의 `static Grid` / `Chart`).
 - IE11은 `vfunc-app.legacy.min.js`와 `vfunc-app.legacy.css`, 또는 `vfunc-full.legacy.min.js`입니다. 소스에 `class` 키워드를 쓰지 않아 ES5로도 상속할 수 있습니다(`VClass.extend`).
 - 앞 파일이 빠지면 무엇이 빠졌는지 알려 주는 오류가 납니다.
 

@@ -1,6 +1,13 @@
 {
   "$comment": "Single source of truth for third-party software (CLAUDE.md rule 23, D-010). THIRD_PARTY_LICENSES.txt, the NOTICE third-party section and the site /licenses page are generated from this file. Entry fields: name, version, license, copyright, url, usedIn, bundled (true = redistributed in our dist files), licenseFile.",
-  "allowedLicenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "OFL-1.1"],
+  "allowedLicenses": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "OFL-1.1"
+  ],
   "entries": [
     {
       "name": "esbuild",
@@ -159,6 +166,30 @@
       "url": "https://github.com/Leaflet/Leaflet",
       "usedIn": [
         "layer2/examples/third-party-custom (loaded from jsDelivr)"
+      ],
+      "bundled": false,
+      "licenseFile": ""
+    },
+    {
+      "name": "suneditor",
+      "version": "2.47.5",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2017 JiHong Lee",
+      "url": "https://github.com/JiHong88/SunEditor",
+      "usedIn": [
+        "layer2 adapter vfEditorSun and layer3 VEditorSun (loaded by the app; not bundled)"
+      ],
+      "bundled": false,
+      "licenseFile": ""
+    },
+    {
+      "name": "xlsx",
+      "version": "0.18.5",
+      "license": "Apache-2.0",
+      "copyright": "Copyright (C) 2012-present SheetJS LLC",
+      "url": "https://github.com/SheetJS/sheetjs",
+      "usedIn": [
+        "layer3 VExcelSheetjs (loaded by the app; not bundled)"
       ],
       "bundled": false,
       "licenseFile": ""

@@ -12,7 +12,8 @@ import * as dataControls from '../src/data.js';
 import { makeSamples } from '../examples/gallery/samples.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
-const controls = catalog.components.filter((c) => c.kind === 'control');
+// The controls on third-party adapters need a vendor library: thirdparty.test.js tries them with mocks.
+const controls = catalog.components.filter((c) => c.kind === 'control' && c.file !== 'thirdparty');
 const classes = Object.assign({}, core, dataControls);
 const samples = makeSamples(vf);
 const DETACHED = ['VModal', 'VDrawer', 'VConfirm', 'VToast'];
@@ -30,7 +31,7 @@ test('there is a control for every entry of the layer 2 catalog, named after it'
 });
 
 test('every control and every tab bar has sample props in the gallery', () => {
-  for (const c of catalog.components.filter((x) => x.meta.layer2)) assert.ok(samples[c.name], c.name);
+  for (const c of catalog.components.filter((x) => x.meta.layer2 && x.file !== 'thirdparty')) assert.ok(samples[c.name], c.name);
 });
 
 for (const c of controls) {

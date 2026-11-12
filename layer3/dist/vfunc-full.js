@@ -1664,6 +1664,9 @@
       start: "Start date",
       end: "End date"
     },
+    editor: {
+      label: "Editor"
+    },
     emptyState: {
       title: "No data"
     },
@@ -6099,6 +6102,7 @@
       proto12.makeControls = function() {
         const self2 = this;
         const props = layer2Props(meta, this.state, functionProps(this, meta), spec.force);
+        if (spec.lib && this.props.lib != null) props.lib = this.props.lib;
         const callbacks = spec.callbacks || {};
         Object.keys(callbacks).forEach(function(event) {
           props[callbacks[event]] = function(e) {

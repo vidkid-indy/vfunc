@@ -1,6 +1,6 @@
-﻿# playground — class playground / 클래스 플레이그라운드
+# playground — class playground / 클래스 플레이그라운드
 
-All 84 classes of layer 3 (controls, containers, tabs, templates, the shell), one at a time: change the props, call the methods, read the events, the code that makes the instance and `toJSON()`. / layer3의 84개 클래스(컨트롤, 컨테이너, 탭, 템플릿, 쉘)를 하나씩 보여 주고, props를 바꾸고 메서드를 부르고 이벤트·만드는 코드·`toJSON()`을 봅니다.
+All 90 classes of layer 3 (controls, containers, tabs, templates, the shell), one at a time: change the props, call the methods, read the events, the code that makes the instance and `toJSON()`. / layer3의 90개 클래스(컨트롤, 컨테이너, 탭, 템플릿, 쉘)를 하나씩 보여 주고, props를 바꾸고 메서드를 부르고 이벤트·만드는 코드·`toJSON()`을 봅니다.
 
 - The list and the summaries come from `dist/vfunc-app.meta.json`; the property panel, the methods, the hooks, the places and the events come from `VClass.get(name).meta`. A form editor needs the same data, so the page shows where the metadata is not enough. / 목록과 요약은 `dist/vfunc-app.meta.json`, 속성 패널·메서드·훅·자리·이벤트는 `VClass.get(name).meta`에서 옵니다. 폼 편집기가 필요로 하는 정보와 같아서, 메타데이터가 모자란 곳이 보입니다.
 - `fixtures.js` decides what goes into the places (placeholder cards, two cards in the `items` of a box, a form in `VContainer`, routes in `VApplication`); the starting props of the controls are the gallery's `samples.js`. / `fixtures.js`는 자리에 무엇을 넣을지(자리 표시 카드, 상자 `items`에 카드 2개, `VContainer`에 폼, `VApplication`에 경로) 정하고, 컨트롤의 시작 props는 갤러리의 `samples.js`입니다.

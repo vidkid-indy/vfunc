@@ -1,4 +1,4 @@
-﻿// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0
 //
 // The layer 3 class playground (layer3/examples/playground) in a real browser (VF_BROWSER, default
 // Chromium), run by `npm run test:examples`: every one of the registered classes can be picked and
@@ -50,8 +50,8 @@ async function choose(name) {
   }, name);
 }
 
-test('the list has all 84 classes in six groups', async () => {
-  assert.equal(await page.locator('[data-action="pick"]').count(), 84);
+test('the list has all 90 classes in six groups', async () => {
+  assert.equal(await page.locator('[data-action="pick"]').count(), 90);
   assert.equal(await page.locator('h3.playground__group').count(), 6);
   assert.deepEqual(problems, []);
 });
@@ -63,6 +63,11 @@ test('every class can be picked: it is drawn (or explained) and nothing fails', 
     await page.waitForFunction((n) => document.getElementById('stage-title').textContent === n, name);
     if (name === 'VClass' || name === 'VControl') {
       await page.waitForFunction(() => document.getElementById('stage').textContent.indexOf('base class') >= 0);
+    } else if (['VGridAg', 'VGridTabulator', 'VChartEcharts', 'VChartChartjs', 'VEditorSun'].indexOf(name) >= 0) {
+      // The playground loads no vendor library: it says what is missing instead of failing.
+      await page.waitForFunction((n) => document.getElementById('stage').textContent.indexOf(n + ' needs vf') === 0, name);
+    } else if (name === 'VExcelSheetjs') {
+      await page.waitForFunction(() => document.getElementById('stage').textContent.indexOf('draws nothing') >= 0);
     } else {
       await page.waitForFunction((n) => {
         const line = document.querySelector('[data-ref="log"] li:last-child');
@@ -145,7 +150,7 @@ test('the finder narrows the list and the summary shows English with the Korean 
   await page.fill('#find', 'splitter');
   await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 1);
   await page.fill('#find', '');
-  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 84);
+  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 90);
   await choose('VButton');
   const summary = await page.locator('.playground__summary').innerText();
   assert.match(summary, /^A button/);

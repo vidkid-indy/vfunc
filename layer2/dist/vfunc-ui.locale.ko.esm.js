@@ -40,6 +40,9 @@ var ko_default = {
     start: "시작일",
     end: "종료일"
   },
+  editor: {
+    label: "에디터"
+  },
   emptyState: {
     title: "데이터가 없습니다"
   },

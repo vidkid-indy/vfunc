@@ -9,7 +9,7 @@ import { Window } from 'happy-dom';
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const file = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-const NAMES = catalog.components.filter((c) => c.file !== 'data').map((c) => c.name);
+const NAMES = catalog.components.filter((c) => (c.file || 'core') === 'core').map((c) => c.name);
 const DATA_NAMES = catalog.components.filter((c) => c.file === 'data').map((c) => c.name);
 
 /** Runs <script> files in a fresh page; returns its window and the console calls. */
@@ -36,6 +36,7 @@ const SCRIPTS = [
 test('layer 3 files carry the package version in their banner', () => {
   for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js',
     'vfunc-app-data.js', 'vfunc-app-data.min.js', 'vfunc-app-data.esm.js', 'vfunc-app-data.esm.min.js', 'vfunc-app-data.legacy.min.js',
+    'vfunc-app-thirdparty.js', 'vfunc-app-thirdparty.min.js', 'vfunc-app-thirdparty.esm.js', 'vfunc-app-thirdparty.esm.min.js',
     'vfunc-app.locale.ko.js', 'vfunc-app.locale.ko.esm.js', 'vfunc-app.locale.ko.esm.min.js',
     'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-app.css', 'vfunc-app.legacy.css']) {
     assert.ok(file(L3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
@@ -106,6 +107,31 @@ test('vfunc-app-data.js adds VGrid and VChart after the files before it, and say
     assert.throws(() => loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + appData]), /\[vfunc-app-data\] load vfunc-app\.js before this file/, appData);
     assert.throws(() => loadScripts([L3 + appData]), /\[vfunc-app-data\] load vfunc\.js before this file/, appData);
   }
+});
+
+const THIRD_NAMES = catalog.components.filter((c) => c.file === 'thirdparty').map((c) => c.name);
+const THIRD_SCRIPTS = [
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-app.js', 'vfunc-app-thirdparty.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-app.min.js', 'vfunc-app-thirdparty.min.js']
+];
+
+test('vfunc-app-thirdparty.js adds its classes after vfunc-app.js, needs no data file and says what is missing', async () => {
+  for (const [engine, ui, app, third] of THIRD_SCRIPTS) {
+    const { vf, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + third]);
+    for (const name of THIRD_NAMES) assert.equal(typeof vf[name], 'function', third + ' ' + name);
+    assert.equal(vf.VClass.get('VEditorSun'), vf.VEditorSun, third);
+    assert.deepEqual(logs.warn.concat(logs.error), [], third);
+    // The adapter of layer 2 is not loaded: making the control says what to load.
+    const editor = new vf.VEditorSun({ value: '<p>x</p>' });
+    await assert.rejects(editor.ready, /\[vfunc-app-thirdparty\] VEditorSun needs vfEditorSun/, third);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + third]), /\[vfunc-app-thirdparty\] load vfunc-app\.js before this file/, third);
+    assert.throws(() => loadScripts([L3 + third]), /\[vfunc-app-thirdparty\] load vfunc\.js before this file/, third);
+  }
+});
+
+test('the core and data files do not carry the third-party classes', () => {
+  for (const name of ['vfunc-app.min.js', 'vfunc-app-data.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /VGridAg|VEditorSun|VExcelSheetjs/, name);
+  assert.doesNotMatch(file(L3 + 'vfunc-app-thirdparty.min.js'), /VInput|VButton"|"VTabs"|VGrid"/);
 });
 
 test('the core files do not carry the data classes and the data files not the core', () => {

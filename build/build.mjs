@@ -50,6 +50,7 @@ const UI_DATA_SOURCE = 'layer2/src/data.js';
 const UI_DIST = 'layer2/dist';
 const APP_SOURCE = 'layer3/src/index.js';
 const APP_DATA_SOURCE = 'layer3/src/data.js';
+const APP_THIRDPARTY_SOURCE = 'layer3/src/thirdparty.js';
 const APP_DIST = 'layer3/dist';
 const NPM_OUT = 'build/out/npm';
 const TMP = 'build/out/tmp';
@@ -219,7 +220,9 @@ const APP_DATA_ESM = {
   'esm.min': { core: './vfunc-app.esm.min.js', ui: '../../layer2/dist/vfunc-ui-data.esm.min.js' }
 };
 
-function appCore(mode) {
+function appCore(mode, kind) {
+  const thirdparty = kind === 'thirdparty';
+  const label = thirdparty ? 'vfunc-app-thirdparty' : 'vfunc-app-data';
   return {
     name: 'vfunc-app-core',
     setup(build) {
@@ -228,13 +231,13 @@ function appCore(mode) {
           return {
             loader: 'js',
             contents: 'var vf = typeof window !== "undefined" ? window.vf : undefined;\n' +
-              'if (!vf || typeof vf.vfunc !== "function") throw new Error("[vfunc-app-data] load vfunc.js before this file.");\n' +
-              'if (typeof vf.vfGrid !== "function") throw new Error("[vfunc-app-data] load vfunc-ui-data.js before this file.");\n' +
-              'if (typeof vf.VControl !== "function") throw new Error("[vfunc-app-data] load vfunc-app.js before this file.");\n' +
+              'if (!vf || typeof vf.vfunc !== "function") throw new Error("[' + label + '] load vfunc.js before this file.");\n' +
+              (thirdparty ? '' : 'if (typeof vf.vfGrid !== "function") throw new Error("[vfunc-app-data] load vfunc-ui-data.js before this file.");\n') +
+              'if (typeof vf.VControl !== "function") throw new Error("[' + label + '] load vfunc-app.js before this file.");\n' +
               'export default vf;\n'
           };
         }
-        return { loader: 'js', contents: 'import "vfunc-app-ui-data";\nimport "vfunc-app-main";\nexport { default } from "vfunc-engine";\n' };
+        return { loader: 'js', contents: (thirdparty ? '' : 'import "vfunc-app-ui-data";\n') + 'import "vfunc-app-main";\nexport { default } from "vfunc-engine";\n' };
       });
       build.onResolve({ filter: /^vfunc-app-ui-data$/ }, () => ({ path: APP_DATA_ESM[mode].ui, external: true }));
       build.onResolve({ filter: /^vfunc-app-main$/ }, () => ({ path: APP_DATA_ESM[mode].core, external: true }));
@@ -324,6 +327,9 @@ const TARGETS = [
   { dist: UI_DIST, file: 'vfunc-chart-echarts.js', entry: 'layer2/adapters/chart-echarts/index.js', format: 'iife', minify: false, ui: 'global' },
   { dist: UI_DIST, file: 'vfunc-chart-echarts.min.js', entry: 'layer2/adapters/chart-echarts/index.js', format: 'iife', minify: true, ui: 'global' },
   { dist: UI_DIST, file: 'vfunc-chart-echarts.esm.js', entry: 'layer2/adapters/chart-echarts/index.js', format: 'esm', minify: false, ui: 'esm' },
+{ dist: UI_DIST, file: 'vfunc-editor-sun.js', entry: 'layer2/adapters/editor-sun/index.js', format: 'iife', minify: false, ui: 'global' },
+{ dist: UI_DIST, file: 'vfunc-editor-sun.min.js', entry: 'layer2/adapters/editor-sun/index.js', format: 'iife', minify: true, ui: 'global' },
+{ dist: UI_DIST, file: 'vfunc-editor-sun.esm.js', entry: 'layer2/adapters/editor-sun/index.js', format: 'esm', minify: false, ui: 'esm' },
   { dist: UI_DIST, file: 'vfunc-ui.locale.ko.js', entry: UI_KO_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global' },
   { dist: UI_DIST, file: 'vfunc-ui.locale.ko.esm.js', entry: UI_KO_SOURCE, format: 'esm', minify: false, ui: 'esm' },
   { dist: UI_DIST, file: 'vfunc-ui.locale.ko.esm.min.js', entry: UI_KO_SOURCE, format: 'esm', minify: true, ui: 'esm.min' },
@@ -346,6 +352,11 @@ const TARGETS = [
   { dist: APP_DIST, file: 'vfunc-app-data.esm.js', entry: APP_DATA_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appData: true },
   { dist: APP_DIST, file: 'vfunc-app-data.esm.min.js', entry: APP_DATA_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appData: true },
   { dist: APP_DIST, file: 'vfunc-app-data.legacy.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, appData: true, budget: 7 * 1024 },
+  // Layer 3 on the official third-party adapters (VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …; D-051): load after vfunc-app.js, the vendor library and the adapter file. No IE build: the vendors have none.
+  { dist: APP_DIST, file: 'vfunc-app-thirdparty.js', entry: APP_THIRDPARTY_SOURCE, format: 'iife', minify: false, ui: 'global', app: true, appThirdparty: true },
+  { dist: APP_DIST, file: 'vfunc-app-thirdparty.min.js', entry: APP_THIRDPARTY_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appThirdparty: true, budget: 6 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-app-thirdparty.esm.js', entry: APP_THIRDPARTY_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appThirdparty: true },
+  { dist: APP_DIST, file: 'vfunc-app-thirdparty.esm.min.js', entry: APP_THIRDPARTY_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appThirdparty: true },
   // Layers 1 + 2 + 3 in one <script> file (the data files are separate: they are for the grid and the charts only).
   { dist: APP_DIST, file: 'vfunc-full.js', entry: 'build/full-entry.js', format: 'iife', minify: false, ui: 'bundle', app: true },
   { dist: APP_DIST, file: 'vfunc-full.min.js', entry: 'build/full-entry.js', format: 'iife', minify: true, ui: 'bundle', app: true },
@@ -358,9 +369,11 @@ const distOf = (target) => target.dist || DIST;
 function pluginsOf(target) {
   if (target.ui === undefined) return [stripSourceHeader];
   if (target.app) {
-    const plugins = target.appData
-      ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-app-data'), appCore(target.ui), appCatalog('data')]
-      : [stripSourceHeader, uiEngine(target.ui, 'vfunc-app'), appUi(target.ui), appCatalog('core')];
+    const plugins = target.appThirdparty
+      ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-app-thirdparty'), appCore(target.ui, 'thirdparty'), appCatalog('thirdparty')]
+      : target.appData
+        ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-app-data'), appCore(target.ui), appCatalog('data')]
+        : [stripSourceHeader, uiEngine(target.ui, 'vfunc-app'), appUi(target.ui), appCatalog('core')];
     return target.minify ? plugins.concat(appNoDev) : plugins;
   }
   return target.data ? [stripSourceHeader, uiEngine(target.ui), uiCore(target.ui)] : [stripSourceHeader, uiEngine(target.ui)];
@@ -614,7 +627,7 @@ function assembleNpmPackage() {
     }
   }
   for (const file of ['vfunc-ui.d.ts', 'vfunc-ui-data.d.ts']) copyFlat(join(ROOT, 'layer2/types', file), join(out, 'types', file));
-  for (const file of ['vfunc-app.d.ts', 'vfunc-app-data.d.ts']) copyFlat(join(ROOT, 'layer3/types', file), join(out, 'types', file));
+  for (const file of ['vfunc-app.d.ts', 'vfunc-app-data.d.ts', 'vfunc-app-thirdparty.d.ts']) copyFlat(join(ROOT, 'layer3/types', file), join(out, 'types', file));
   for (const file of readdirSync(join(ROOT, 'layer2/types/adapters'))) copyFlat(join(ROOT, 'layer2/types/adapters', file), join(out, 'types/adapters', file));
   for (const file of ['vfunc-ui.css', 'vfunc-ui.legacy.css']) copy(join(ROOT, UI_DIST, file), join(out, 'css', file));
   for (const file of ['vfunc-app.css', 'vfunc-app.legacy.css']) copy(join(ROOT, APP_DIST, file), join(out, 'css', file));
@@ -687,6 +700,11 @@ function assembleNpmPackage() {
         types: './types/vfunc-app-data.d.ts',
         production: './dist/vfunc-app-data.esm.min.js',
         default: './dist/vfunc-app-data.esm.js'
+      },
+      './app/thirdparty': {
+        types: './types/vfunc-app-thirdparty.d.ts',
+        production: './dist/vfunc-app-thirdparty.esm.min.js',
+        default: './dist/vfunc-app-thirdparty.esm.js'
       },
       './adapters/*': {
         types: './types/adapters/*.d.ts',
