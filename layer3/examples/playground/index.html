@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Class playground — vfunc-app</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../../layer1/css/vfunc.tokens.css">
+  <link rel="stylesheet" href="../../../layer2/dist/vfunc-ui.css">
+  <link rel="stylesheet" href="../../dist/vfunc-app.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="playground">
+    <header class="playground__header">
+      <h1 class="playground__title">vfunc-app class playground <span class="playground__ko">(클래스 플레이그라운드)</span></h1>
+      <p class="playground__lead">All 72 classes in one place: pick one, change its props, call its methods and read the events, the code and <code>toJSON()</code>. Everything besides the class itself is drawn from <code>VClass.get(name).meta</code>, the way a form editor would.
+        <span class="playground__ko">(72개 클래스를 한곳에서: 고르고, props를 바꾸고, 메서드를 부르고, 이벤트·코드·<code>toJSON()</code>을 봅니다. 클래스 외의 모든 것은 <code>VClass.get(name).meta</code>에서 그립니다. 폼 편집기가 쓰는 방식입니다.)</span></p>
+    </header>
+
+    <div class="playground__body">
+      <nav class="playground__nav" aria-label="Classes">
+        <div id="finder"></div>
+        <div id="nav"></div>
+      </nav>
+
+      <section class="playground__main" aria-labelledby="stage-title">
+        <div id="info"></div>
+        <h2 class="playground__heading" id="stage-title">Select a class</h2>
+        <div class="playground__canvas" id="stage" data-ref="stage"></div>
+        <div id="methods"></div>
+        <div id="outputs"></div>
+      </section>
+
+      <aside class="playground__panel" id="panel" aria-label="Properties"></aside>
+    </div>
+  </main>
+
+  <script src="../../../layer1/dist/vfunc.js"></script>
+  <script src="../../../layer2/dist/vfunc-ui.js"></script>
+  <script src="../../../layer2/dist/vfunc-ui-data.js"></script>
+  <script src="../../dist/vfunc-app.js"></script>
+  <script src="../../dist/vfunc-app-data.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -70,7 +70,7 @@ test('the website page "app" exists in both languages with the class list block 
 
 test('the kit files are in the npm package list and the example READMEs have both languages', () => {
   for (const path of ['layer3/ai/en/classes.md', 'layer3/ai/ko/classes.md', 'layer3/ai/en/prompt-build-app.md', 'layer3/ai/ko/prompt-build-app.md']) assert.ok(existsSync(ROOT + path), path);
-  for (const name of ['admin-app', 'gallery']) {
+  for (const name of ['admin-app', 'gallery', 'playground']) {
     const readme = read('layer3/examples/' + name + '/README.md');
     const lead = (readme.split('\n').find((line, i) => i > 0 && line.trim() && !/^[#|`-]/.test(line)) || '');
     assert.ok(lead.indexOf(' / ') > 0, name + ' README lead: "English / 한국어"');
