@@ -31,15 +31,25 @@ proto.setProp = function (name, value) {
   this.setProps(patch);
 };
 
-/** Changes several props at once. A subclass that wraps another instance overrides applyProps. */
+/**
+ * Changes several props at once. Functions (render, control …) are kept apart from the state, which
+ * has none; a subclass that wraps another instance overrides applyProps.
+ */
 proto.setProps = function (patch) {
   const known = this.constructor.meta && this.constructor.meta.props;
-  if (known) {
-    for (const key in patch) {
-      if (hasOwn.call(patch, key) && !hasOwn.call(known, key)) unknownProp(this, key);
+  const data = {};
+  let fns = null;
+  for (const key in patch) {
+    if (!hasOwn.call(patch, key)) continue;
+    if (known && !hasOwn.call(known, key)) unknownProp(this, key);
+    if (typeof patch[key] === 'function') {
+      (this._fn || (this._fn = {}))[key] = patch[key];
+      (fns || (fns = {}))[key] = patch[key];
+    } else {
+      data[key] = patch[key];
     }
   }
-  this.applyProps(patch);
+  this.applyProps(data, fns);
 };
 
 /** Puts changed props to work. The default sets the state; a wrapper also tells the instance inside. */
@@ -47,7 +57,9 @@ proto.applyProps = function (patch) { this.setState(patch); };
 
 /** Calls `fn({ sender, event, data })` when the control fires the event (a name from meta.events). */
 proto.on = function (name, fn) {
-  const events = this.constructor.meta && this.constructor.meta.events;
+  // A wrapper of a layer 2 function (meta.layer2) lists all its events; a plain subclass need not.
+  const meta = this.constructor.meta;
+  const events = meta && (meta.events || (meta.layer2 ? [] : null));
   if (events && !hasEvent(events, name)) unknownEvent(this, name);
   const handlers = this._handlers || (this._handlers = {});
   (handlers[name] = handlers[name] || []).push(fn);

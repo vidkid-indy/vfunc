@@ -3,19 +3,44 @@
 // vfunc-app — layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2 (rule 17).
 // Importing this module adds every class to the engine's `vf` object, read-only and without
 // replacing existing members, so `vf.VClass` works in <script> pages and in ES modules alike
-// (D-049). The list follows layer3/catalog.json.
+// (D-049). The list follows layer3/catalog.json; VGrid and VChart are in the data file (data.js).
 
 import vf from './_internal/ui.js';
 import { VClass } from './VClass.js';
 import { VControl } from './VControl.js';
+import { defineControl } from './defineControl.js';
 import { VBox, VVBox, VHBox } from './containers/VBox.js';
 import { VFrame } from './containers/VFrame.js';
 import { VSplitter } from './containers/VSplitter.js';
 import { VContainer } from './containers/VContainer.js';
 import { VButton } from './controls/VButton.js';
 import { VRating } from './controls/VRating.js';
+import {
+  VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
+  VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
+  VDatePicker, VTimePicker, VDateRangePicker
+} from './controls/input.js';
+import {
+  VButtonGroup, VBadge, VTag, VAvatar, VAlert, VCard, VDescriptions, VStatCard, VTimeline,
+  VEmptyState, VSkeleton, VSpinner, VTooltip, VListView, VCarousel, VTable, VSparkline
+} from './controls/display.js';
+import { VBreadcrumb, VPagination, VTabs, VAccordion, VStepper, VSplitButton } from './controls/navigation.js';
+import { VModal, VDrawer, VConfirm, VToast, VDropdown, VPopover } from './controls/overlay.js';
 
-const members = { VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer, VButton, VRating };
+// VControl.define: a wrapper of your own around a layer 2 function (data files use it too).
+VControl.define = defineControl;
+
+const members = {
+  VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
+  VButton, VRating,
+  VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
+  VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
+  VDatePicker, VTimePicker, VDateRangePicker,
+  VButtonGroup, VBadge, VTag, VAvatar, VAlert, VCard, VDescriptions, VStatCard, VTimeline,
+  VEmptyState, VSkeleton, VSpinner, VTooltip, VListView, VCarousel, VTable, VSparkline,
+  VBreadcrumb, VPagination, VTabs, VAccordion, VStepper, VSplitButton,
+  VModal, VDrawer, VConfirm, VToast, VDropdown, VPopover
+};
 
 const hasOwn = Object.prototype.hasOwnProperty;
 for (const key in members) {
@@ -23,5 +48,15 @@ for (const key in members) {
   Object.defineProperty(vf, key, { value: members[key], enumerable: true, writable: false, configurable: false });
 }
 
-export { VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer, VButton, VRating };
+export {
+  VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
+  VButton, VRating,
+  VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
+  VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
+  VDatePicker, VTimePicker, VDateRangePicker,
+  VButtonGroup, VBadge, VTag, VAvatar, VAlert, VCard, VDescriptions, VStatCard, VTimeline,
+  VEmptyState, VSkeleton, VSpinner, VTooltip, VListView, VCarousel, VTable, VSparkline,
+  VBreadcrumb, VPagination, VTabs, VAccordion, VStepper, VSplitButton,
+  VModal, VDrawer, VConfirm, VToast, VDropdown, VPopover
+};
 export default members;

@@ -84,9 +84,11 @@ test('each rule finds its problem, and the ignore comments work', () => {
   }
 });
 
-test('the starter and the layer 2 examples pass', () => {
+test('the starter and the layer 2 and 3 examples pass', () => {
   const starter = designCheck(join(ROOT, 'layer1/starter'));
   assert.deepEqual(rules(starter), []);
   const examples = designCheck(join(ROOT, 'layer2/examples'), { tokens: '../../layer1/css/vfunc.tokens.css' });
   assert.deepEqual(rules(examples), []);
+  const layer3 = designCheck(join(ROOT, 'layer3/examples'), { tokens: '../../layer1/css/vfunc.tokens.css' });
+  assert.deepEqual(rules(layer3), []);
 });

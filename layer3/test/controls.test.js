@@ -175,5 +175,6 @@ test('the registry creates controls by name, the way an editor would', async () 
   assert.ok(b instanceof VButton);
   assert.equal(b.$node.textContent, 'From a name');
   const names = VClass.list({ category: 'input' }).map((m) => m.name);
-  assert.deepEqual(names, ['VRating']);
+  assert.ok(names.indexOf('VRating') >= 0 && names.indexOf('VInput') >= 0);
+  assert.ok(names.indexOf('VButton') < 0, 'the button is in another category');
 });

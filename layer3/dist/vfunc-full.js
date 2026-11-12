@@ -1,7 +1,7 @@
 /*! vfunc-app (vfunc.js layer 3) v1.2.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
-  var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+  var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
   var VERSION = false ? "0.0.0-dev" : "1.2.0";
@@ -42,18 +42,18 @@
     }
   }
   __name(safeCall, "safeCall");
-  function safeMerge(target, source, deep) {
+  function safeMerge(target2, source, deep) {
     for (const key in source) {
       if (!hasOwn.call(source, key) || isDangerousKey(key)) continue;
       const value = source[key];
       if (deep && isPlainObject(value)) {
-        const current = hasOwn.call(target, key) && isPlainObject(target[key]) ? target[key] : {};
-        target[key] = safeMerge(current, value, true);
+        const current = hasOwn.call(target2, key) && isPlainObject(target2[key]) ? target2[key] : {};
+        target2[key] = safeMerge(current, value, true);
       } else {
-        target[key] = value;
+        target2[key] = value;
       }
     }
-    return target;
+    return target2;
   }
   __name(safeMerge, "safeMerge");
   function isPlainObject(value) {
@@ -65,13 +65,13 @@
   var nextTick = /* @__PURE__ */ __name(function(fn) {
     Promise.resolve().then(fn);
   }, "nextTick");
-  function protect(target, members3) {
+  function protect(target2, members3) {
     for (const key in members3) {
       if (hasOwn.call(members3, key)) {
-        Object.defineProperty(target, key, { value: members3[key], enumerable: true, writable: false, configurable: false });
+        Object.defineProperty(target2, key, { value: members3[key], enumerable: true, writable: false, configurable: false });
       }
     }
-    return target;
+    return target2;
   }
   __name(protect, "protect");
   var settings = {
@@ -462,8 +462,8 @@
     return null;
   }
   __name(closest, "closest");
-  function resolveElement(target) {
-    return typeof target === "string" ? document.querySelector(target) : target;
+  function resolveElement(target2) {
+    return typeof target2 === "string" ? document.querySelector(target2) : target2;
   }
   __name(resolveElement, "resolveElement");
   function $(selector, root2) {
@@ -499,10 +499,10 @@
   function mapByAttribute(root2, attribute) {
     const map = {};
     if (!root2 || !root2.querySelectorAll) return map;
-    const list3 = root2.querySelectorAll("[" + attribute + "]");
-    for (let i = 0; i < list3.length; i++) {
-      const key = attribute === "id" ? list3[i].id : list3[i].getAttribute(attribute);
-      if (key && !isDangerousKey(key)) map[key] = list3[i];
+    const list4 = root2.querySelectorAll("[" + attribute + "]");
+    for (let i = 0; i < list4.length; i++) {
+      const key = attribute === "id" ? list4[i].id : list4[i].getAttribute(attribute);
+      if (key && !isDangerousKey(key)) map[key] = list4[i];
     }
     return map;
   }
@@ -513,17 +513,17 @@
   __name(idMap, "idMap");
   var FORM_TAGS = { INPUT: 1, SELECT: 1, TEXTAREA: 1 };
   var NON_VALUE_INPUTS = { button: 1, submit: 1, reset: 1, image: 1 };
-  function toControlMap(target) {
-    if (!target) return {};
-    if (target.nodeType === 1 || target.nodeType === 9 || target.nodeType === 11) {
-      const all = idMap(target);
+  function toControlMap(target2) {
+    if (!target2) return {};
+    if (target2.nodeType === 1 || target2.nodeType === 9 || target2.nodeType === 11) {
+      const all = idMap(target2);
       const controls = {};
       for (const id in all) {
         if (hasOwn.call(all, id) && hasOwn.call(FORM_TAGS, all[id].tagName)) controls[id] = all[id];
       }
       return controls;
     }
-    return target;
+    return target2;
   }
   __name(toControlMap, "toControlMap");
   function readControl(control2) {
@@ -543,8 +543,8 @@
     return control2.value;
   }
   __name(readControl, "readControl");
-  function formValues(target, options) {
-    const controls = toControlMap(target);
+  function formValues(target2, options) {
+    const controls = toControlMap(target2);
     const skipPassword = !!(options && options.skipPassword);
     const data = {};
     for (const id in controls) {
@@ -557,8 +557,8 @@
     return data;
   }
   __name(formValues, "formValues");
-  function formReset(target) {
-    const controls = toControlMap(target);
+  function formReset(target2) {
+    const controls = toControlMap(target2);
     for (const id in controls) {
       if (!hasOwn.call(controls, id)) continue;
       const control2 = controls[id];
@@ -668,8 +668,8 @@
     this._appendChilds();
   }
   __name(vfunc, "vfunc");
-  function hide(target, key, value) {
-    Object.defineProperty(target, key, { value, configurable: true, writable: true, enumerable: false });
+  function hide(target2, key, value) {
+    Object.defineProperty(target2, key, { value, configurable: true, writable: true, enumerable: false });
   }
   __name(hide, "hide");
   var proto = vfunc.prototype;
@@ -704,9 +704,9 @@
   };
   function collectKept(root2) {
     const kept = {};
-    const list3 = root2.querySelectorAll("[data-vf-keep]");
-    for (let i = 0; i < list3.length; i++) {
-      const element = list3[i];
+    const list4 = root2.querySelectorAll("[data-vf-keep]");
+    for (let i = 0; i < list4.length; i++) {
+      const element = list4[i];
       const key = element.getAttribute("data-vf-keep");
       if (!key || isDangerousKey(key)) continue;
       const outer = element.parentNode && element.parentNode.nodeType === 1 ? closest(element.parentNode, "[data-vf-keep]") : null;
@@ -723,10 +723,10 @@
   function restoreKept(holder, kept) {
     for (const key in kept) {
       if (!hasOwn.call(kept, key)) continue;
-      const list3 = holder.querySelectorAll("[data-vf-keep]");
-      for (let i = 0; i < list3.length; i++) {
-        if (list3[i].getAttribute("data-vf-keep") === key) {
-          list3[i].parentNode.replaceChild(kept[key], list3[i]);
+      const list4 = holder.querySelectorAll("[data-vf-keep]");
+      for (let i = 0; i < list4.length; i++) {
+        if (list4[i].getAttribute("data-vf-keep") === key) {
+          list4[i].parentNode.replaceChild(kept[key], list4[i]);
           break;
         }
       }
@@ -735,9 +735,9 @@
   __name(restoreKept, "restoreKept");
   function sameAction(root2, action) {
     const out = [];
-    const list3 = root2.querySelectorAll("[data-action]");
-    for (let i = 0; i < list3.length; i++) {
-      if (list3[i].getAttribute("data-action") === action) out.push(list3[i]);
+    const list4 = root2.querySelectorAll("[data-action]");
+    for (let i = 0; i < list4.length; i++) {
+      if (list4[i].getAttribute("data-action") === action) out.push(list4[i]);
     }
     return out;
   }
@@ -766,23 +766,23 @@
   };
   proto._restoreFocus = function(snapshot) {
     if (!snapshot) return;
-    let target = null;
-    if (this.$node.contains(snapshot.element)) target = snapshot.element;
-    else if (snapshot.id) target = ownValue(this.ids, snapshot.id);
-    else if (snapshot.ref) target = ownValue(this.refs, snapshot.ref);
+    let target2 = null;
+    if (this.$node.contains(snapshot.element)) target2 = snapshot.element;
+    else if (snapshot.id) target2 = ownValue(this.ids, snapshot.id);
+    else if (snapshot.ref) target2 = ownValue(this.refs, snapshot.ref);
     else if (snapshot.name) {
       const named = this.$node.querySelectorAll("[name]");
-      for (let i = 0; i < named.length && !target; i++) {
-        if (named[i].getAttribute("name") === snapshot.name) target = named[i];
+      for (let i = 0; i < named.length && !target2; i++) {
+        if (named[i].getAttribute("name") === snapshot.name) target2 = named[i];
       }
     } else if (snapshot.action) {
-      target = sameAction(this.$node, snapshot.action)[snapshot.index] || null;
+      target2 = sameAction(this.$node, snapshot.action)[snapshot.index] || null;
     }
-    if (!target || typeof target.focus !== "function") return;
-    target.focus();
-    if (snapshot.start != null && typeof target.setSelectionRange === "function") {
+    if (!target2 || typeof target2.focus !== "function") return;
+    target2.focus();
+    if (snapshot.start != null && typeof target2.setSelectionRange === "function") {
       try {
-        target.setSelectionRange(snapshot.start, snapshot.end);
+        target2.setSelectionRange(snapshot.start, snapshot.end);
       } catch (e) {
       }
     }
@@ -951,21 +951,21 @@
     const events = this._cfg.events;
     for (let i = 0; i < events.length; i++) {
       const spec = events[i];
-      const target = spec.id ? ownValue(this.ids, spec.id) : this.$node;
-      if (!target) continue;
-      if (isRefresh && !rootReplaced && target === this.$node) continue;
-      (function(spec2, target2) {
-        self2._listen(target2, spec2.eventType, function(event) {
+      const target2 = spec.id ? ownValue(this.ids, spec.id) : this.$node;
+      if (!target2) continue;
+      if (isRefresh && !rootReplaced && target2 === this.$node) continue;
+      (function(spec2, target3) {
+        self2._listen(target3, spec2.eventType, function(event) {
           self2._dispatch(spec2.onEvent, {
             sender: self2,
             event,
             eventType: event.type,
-            id: spec2.id || target2.id || "",
-            target: target2,
+            id: spec2.id || target3.id || "",
+            target: target3,
             data: {}
           });
         });
-      })(spec, target);
+      })(spec, target2);
     }
   };
   proto._bindDelegates = function(isRefresh, rootReplaced) {
@@ -997,14 +997,14 @@
     for (let i = 0; i < childs.length; i++) {
       const child = childs[i];
       if (!child) continue;
-      let target = this.$node;
+      let target2 = this.$node;
       let component = child;
       if (child.targetId && child.component) {
-        target = ownValue(this.ids, child.targetId) || this.$node;
+        target2 = ownValue(this.ids, child.targetId) || this.$node;
         component = child.component;
       }
-      if (component.$node) target.appendChild(component.$node);
-      else if (component.nodeType) target.appendChild(component);
+      if (component.$node) target2.appendChild(component.$node);
+      else if (component.nodeType) target2.appendChild(component);
     }
   };
   proto._childInstances = function() {
@@ -1025,11 +1025,11 @@
     this._hook("onMount");
   };
   proto.mount = function(parent) {
-    const target = resolveElement(parent);
-    if (!target) {
+    const target2 = resolveElement(parent);
+    if (!target2) {
       if (DEV) warn("mount: parent element not found.");
-    } else if (this.$node && this.$node.parentNode !== target) {
-      target.appendChild(this.$node);
+    } else if (this.$node && this.$node.parentNode !== target2) {
+      target2.appendChild(this.$node);
       this._mountHook(true);
     }
     return Promise.resolve(this);
@@ -1055,8 +1055,8 @@
   proto.toString = function() {
     return this.$node ? this.$node.outerHTML : "";
   };
-  function attach(target, options) {
-    const element = resolveElement(target);
+  function attach(target2, options) {
+    const element = resolveElement(target2);
     if (!element) {
       if (DEV) warn("attach: target element not found.");
       return null;
@@ -1204,10 +1204,10 @@
       if (handler) safeCall(handler, null, ctx, null);
       if (o.onChange) safeCall(o.onChange, null, ctx, null);
       if (focusAfter && o.focus) {
-        const target = document.querySelector(o.focus);
-        if (target) {
-          if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-          target.focus();
+        const target2 = document.querySelector(o.focus);
+        if (target2) {
+          if (!target2.hasAttribute("tabindex")) target2.setAttribute("tabindex", "-1");
+          target2.focus();
         }
       }
     }
@@ -1399,10 +1399,10 @@
   __name(t, "t");
   function applyI18n(root2) {
     const scope = root2 || document;
-    const list3 = Array.prototype.slice.call(scope.querySelectorAll("[data-i18n],[data-i18n-attr]"));
-    if (scope.nodeType === 1 && (scope.hasAttribute("data-i18n") || scope.hasAttribute("data-i18n-attr"))) list3.unshift(scope);
-    for (let i = 0; i < list3.length; i++) {
-      const element = list3[i];
+    const list4 = Array.prototype.slice.call(scope.querySelectorAll("[data-i18n],[data-i18n-attr]"));
+    if (scope.nodeType === 1 && (scope.hasAttribute("data-i18n") || scope.hasAttribute("data-i18n-attr"))) list4.unshift(scope);
+    for (let i = 0; i < list4.length; i++) {
+      const element = list4[i];
       const textKey = element.getAttribute("data-i18n");
       if (textKey) element.textContent = t(textKey);
       const attrSpec = element.getAttribute("data-i18n-attr");
@@ -1806,15 +1806,15 @@
     return value != null && value !== "" && value !== false;
   }
   __name(present, "present");
-  function extend(target) {
+  function extend(target2) {
     for (let i = 1; i < arguments.length; i++) {
       const source = arguments[i];
       if (!source) continue;
       for (const key in source) {
-        if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+        if (Object.prototype.hasOwnProperty.call(source, key)) target2[key] = source[key];
       }
     }
-    return target;
+    return target2;
   }
   __name(extend, "extend");
   function cls(block, className) {
@@ -1823,9 +1823,9 @@
   __name(cls, "cls");
   function normalizeOptions(options) {
     const out = [];
-    const list3 = options || [];
-    for (let i = 0; i < list3.length; i++) {
-      const o = list3[i];
+    const list4 = options || [];
+    for (let i = 0; i < list4.length; i++) {
+      const o = list4[i];
       if (o != null && typeof o === "object") {
         if (o.options) out.push({ label: o.label, options: normalizeOptions(o.options), disabled: !!o.disabled });
         else out.push({ value: o.value == null ? "" : String(o.value), label: o.label == null ? o.value : o.label, disabled: !!o.disabled });
@@ -2101,9 +2101,9 @@
   function vsButtonGroup(props) {
     const p = props || {};
     const size = oneOf("vsButtonGroup size", p.size, SIZES3);
-    const list3 = p.buttons || [];
+    const list4 = p.buttons || [];
     const buttons = [];
-    for (let i = 0; i < list3.length; i++) buttons.push(vsButton(extend({ size }, list3[i])));
+    for (let i = 0; i < list4.length; i++) buttons.push(vsButton(extend({ size }, list4[i])));
     return html11`<div ${attrs({
       class: cls("vf-button-group", p.className),
       role: "group",
@@ -2225,10 +2225,10 @@
   function vsDescriptions(props) {
     const p = props || {};
     const columns = Math.max(1, Math.min(4, Math.floor(Number(p.columns) || 1)));
-    const list3 = p.items || [];
+    const list4 = p.items || [];
     const items = [];
-    for (let i = 0; i < list3.length; i++) {
-      items.push(html17`<div class="vf-descriptions__item"><dt class="vf-descriptions__label">${list3[i].label}</dt><dd class="vf-descriptions__value">${list3[i].value}</dd></div>`);
+    for (let i = 0; i < list4.length; i++) {
+      items.push(html17`<div class="vf-descriptions__item"><dt class="vf-descriptions__label">${list4[i].label}</dt><dd class="vf-descriptions__value">${list4[i].value}</dd></div>`);
     }
     const title = present(p.title) ? html17`<p class="vf-descriptions__title">${p.title}</p>` : "";
     return html17`<div ${attrs({ class: cls("vf-descriptions", p.className), id: p.id, "data-ref": p.ref, "data-columns": columns })}>${title}<dl class="vf-descriptions__list">${items}</dl></div>`;
@@ -2267,10 +2267,10 @@
   __name(timeOf, "timeOf");
   function vsTimeline(props) {
     const p = props || {};
-    const list3 = p.items || [];
+    const list4 = p.items || [];
     const items = [];
-    for (let i = 0; i < list3.length; i++) {
-      const item = list3[i] || {};
+    for (let i = 0; i < list4.length; i++) {
+      const item = list4[i] || {};
       items.push(html19`<li ${attrs({ class: "vf-timeline__item", "data-variant": oneOf("vsTimeline variant", item.variant, TONES) })}><span class="vf-timeline__marker" aria-hidden="true"></span><div class="vf-timeline__content"><p class="vf-timeline__title">${item.title}</p>${timeOf(item.time, p.timeFormat)}${present(item.description) ? html19`<p class="vf-timeline__description">${item.description}</p>` : ""}</div></li>`);
     }
     return html19`<ol ${attrs({ class: cls("vf-timeline", p.className), id: p.id, "data-ref": p.ref })}>${items}</ol>`;
@@ -3283,10 +3283,10 @@
   }
   __name(increasing, "increasing");
   function install(vf2) {
-    function create(target, options) {
-      var container = typeof target === "string" ? vf2.$(target) : target;
+    function create(target2, options) {
+      var container = typeof target2 === "string" ? vf2.$(target2) : target2;
       if (!container || container.nodeType !== 1) {
-        warn3("container not found: " + target);
+        warn3("container not found: " + target2);
         return null;
       }
       if (!options || typeof options.key !== "function" || typeof options.render !== "function") {
@@ -3297,11 +3297,11 @@
       var entries = [];
       var byKey = /* @__PURE__ */ Object.create(null);
       var destroyed = false;
-      function draw(list3) {
-        if (!list3.length) return list3;
+      function draw(list4) {
+        if (!list4.length) return list4;
         var parts = [];
-        for (var i = 0; i < list3.length; i++) {
-          var markup = render6(list3[i].item);
+        for (var i = 0; i < list4.length; i++) {
+          var markup = render6(list4[i].item);
           parts.push(markup instanceof vf2.SafeHtml ? String(markup) : vf2.esc(markup));
         }
         var holder = document.createElement(container.tagName);
@@ -3313,7 +3313,7 @@
         for (var node2 = holder.firstChild; ; node2 = holder.firstChild) {
           if (node2) holder.removeChild(node2);
           if (!node2 || node2.nodeType === 8 && node2.nodeValue === MARK) {
-            var entry = list3[n++];
+            var entry = list4[n++];
             if (count === 1) {
               found.setAttribute("data-vf-key", entry.key);
               entry.el = found;
@@ -3337,10 +3337,10 @@
         var action = active && oldEl.contains(active) ? active.getAttribute("data-action") : null;
         oldEl.parentNode.replaceChild(newEl, oldEl);
         if (action) {
-          var list3 = newEl.querySelectorAll("[data-action]");
-          for (var i = 0; i < list3.length; i++) {
-            if (list3[i].getAttribute("data-action") === action) {
-              list3[i].focus();
+          var list4 = newEl.querySelectorAll("[data-action]");
+          for (var i = 0; i < list4.length; i++) {
+            if (list4[i].getAttribute("data-action") === action) {
+              list4[i].focus();
               break;
             }
           }
@@ -3445,8 +3445,8 @@
       __name(destroy, "destroy");
       if (options.items) update(options.items, null);
       return {
-        set: /* @__PURE__ */ __name(function(list3) {
-          update(list3, null);
+        set: /* @__PURE__ */ __name(function(list4) {
+          update(list4, null);
         }, "set"),
         refresh,
         items,
@@ -3551,21 +3551,21 @@
     __name(entries, "entries");
     function sync(sender, focusKey) {
       const s = sender.state;
-      const list3 = sender.$node.querySelectorAll('[data-action="select"]');
-      let target = null;
-      for (let i = 0; i < list3.length; i++) {
-        const key = list3[i].getAttribute("data-value");
+      const list4 = sender.$node.querySelectorAll('[data-action="select"]');
+      let target2 = null;
+      for (let i = 0; i < list4.length; i++) {
+        const key = list4[i].getAttribute("data-value");
         const on = hasValue(s.selected, key);
-        if (list3[i].getAttribute("aria-selected") !== String(on)) list3[i].setAttribute("aria-selected", String(on));
-        if (!target && (focusKey != null ? key === focusKey : on)) target = list3[i];
+        if (list4[i].getAttribute("aria-selected") !== String(on)) list4[i].setAttribute("aria-selected", String(on));
+        if (!target2 && (focusKey != null ? key === focusKey : on)) target2 = list4[i];
       }
-      if (!target) target = list3[0] || null;
+      if (!target2) target2 = list4[0] || null;
       const current = sender.$node.querySelector('[data-action="select"][tabindex="0"]');
-      if (current !== target) {
+      if (current !== target2) {
         if (current) current.setAttribute("tabindex", "-1");
-        if (target) target.setAttribute("tabindex", "0");
+        if (target2) target2.setAttribute("tabindex", "0");
       }
-      return target;
+      return target2;
     }
     __name(sync, "sync");
     function build(sender) {
@@ -3641,18 +3641,18 @@
               choose(e.sender, e.event, e.target.getAttribute("data-value"));
               return;
             }
-            const list3 = e.sender.$node.querySelectorAll('[data-action="select"]');
-            const from = Array.prototype.indexOf.call(list3, e.target);
+            const list4 = e.sender.$node.querySelectorAll('[data-action="select"]');
+            const from = Array.prototype.indexOf.call(list4, e.target);
             let to = null;
-            if (key === "ArrowDown" || key === "Down") to = Math.min(list3.length - 1, from + 1);
+            if (key === "ArrowDown" || key === "Down") to = Math.min(list4.length - 1, from + 1);
             else if (key === "ArrowUp" || key === "Up") to = Math.max(0, from - 1);
             else if (key === "Home") to = 0;
-            else if (key === "End") to = list3.length - 1;
+            else if (key === "End") to = list4.length - 1;
             if (to == null || to < 0) return;
             e.event.preventDefault();
             e.target.setAttribute("tabindex", "-1");
-            list3[to].setAttribute("tabindex", "0");
-            list3[to].focus();
+            list4[to].setAttribute("tabindex", "0");
+            list4[to].focus();
           }, "onEvent")
         }
       ],
@@ -3907,11 +3907,11 @@
   var html34 = vfunc_default.html;
   function vsBreadcrumb(props) {
     const p = props || {};
-    const list3 = p.items || [];
+    const list4 = p.items || [];
     const items = [];
-    for (let i = 0; i < list3.length; i++) {
-      const item = list3[i] || {};
-      const last = i === list3.length - 1;
+    for (let i = 0; i < list4.length; i++) {
+      const item = list4[i] || {};
+      const last = i === list4.length - 1;
       const inner = last || !present(item.href) ? html34`<span ${attrs({ class: "vf-breadcrumb__current", "aria-current": last ? "page" : null })}>${item.label}</span>` : html34`<a ${attrs({ class: "vf-breadcrumb__link", href: item.href })}>${item.label}</a>`;
       items.push(html34`<li class="vf-breadcrumb__item">${inner}</li>`);
     }
@@ -3947,22 +3947,22 @@
     const pages = pageCount(p.total, p.pageSize);
     const page = clampPage(p.page, pages);
     const siblings = p.siblings == null ? 1 : Math.max(0, Math.floor(Number(p.siblings) || 0));
-    function button(target, text, label, current) {
+    function button(target2, text, label, current) {
       return html35`<li><button ${attrs({
         type: "button",
         class: "vf-pagination__button",
         "data-action": "page",
-        "data-page": target,
+        "data-page": target2,
         "aria-label": label,
         "aria-current": current ? "page" : null,
-        disabled: target < 1 || target > pages
+        disabled: target2 < 1 || target2 > pages
       })}>${text}</button></li>`;
     }
     __name(button, "button");
     const items = [button(page - 1, html35`<span aria-hidden="true">&lsaquo;</span>`, msg("pagination.previous"))];
-    const list3 = pageList(page, pages, siblings);
-    for (let i = 0; i < list3.length; i++) {
-      const n = list3[i];
+    const list4 = pageList(page, pages, siblings);
+    for (let i = 0; i < list4.length; i++) {
+      const n = list4[i];
       items.push(n === 0 ? html35`<li><span class="vf-pagination__gap" aria-hidden="true">&hellip;</span></li>` : button(n, n, msg("pagination.page", null, { page: n }), n === page));
     }
     items.push(button(page + 1, html35`<span aria-hidden="true">&rsaquo;</span>`, msg("pagination.next")));
@@ -4140,10 +4140,10 @@
     const p = props || {};
     const base = present(p.id) ? String(p.id) : uid("accordion");
     const h = heading(p.headingLevel);
-    const list3 = p.items || [];
+    const list4 = p.items || [];
     const items = [];
-    for (let i = 0; i < list3.length; i++) {
-      const item = list3[i];
+    for (let i = 0; i < list4.length; i++) {
+      const item = list4[i];
       const open = !!item.open || hasValue(p.open, String(item.id));
       items.push(html37`<div ${attrs({ class: "vf-accordion__item", "data-state": open ? "open" : "closed" })}><${h} class="vf-accordion__heading"><button ${attrs({
         type: "button",
@@ -4345,9 +4345,9 @@
   __name(unlockScroll, "unlockScroll");
   function focusables(root2) {
     const out = [];
-    const list3 = root2.querySelectorAll(FOCUSABLE);
-    for (let i = 0; i < list3.length; i++) {
-      const el2 = list3[i];
+    const list4 = root2.querySelectorAll(FOCUSABLE);
+    for (let i = 0; i < list4.length; i++) {
+      const el2 = list4[i];
       if (el2.disabled || el2.getAttribute("tabindex") === "-1") continue;
       if (el2.tagName === "INPUT" && el2.type === "hidden") continue;
       if (el2.tagName === "A" && !el2.getAttribute("href")) continue;
@@ -4365,14 +4365,14 @@
   __name(focusables, "focusables");
   function trapTab(event, root2) {
     if (event.key !== "Tab") return;
-    const list3 = focusables(root2);
-    if (!list3.length) {
+    const list4 = focusables(root2);
+    if (!list4.length) {
       event.preventDefault();
       root2.focus();
       return;
     }
-    const first = list3[0];
-    const last = list3[list3.length - 1];
+    const first = list4[0];
+    const last = list4[list4.length - 1];
     const active = document.activeElement;
     if (event.shiftKey && (active === first || active === root2)) {
       event.preventDefault();
@@ -4432,9 +4432,9 @@
       if (!d) return;
       const wanted = present(sender.state.initialFocus) ? sender.refs[sender.state.initialFocus] : null;
       if (wanted) return wanted.focus();
-      const list3 = focusables(d);
-      for (let i = 0; i < list3.length; i++) {
-        if (list3[i].getAttribute("data-action") !== "close") return list3[i].focus();
+      const list4 = focusables(d);
+      for (let i = 0; i < list4.length; i++) {
+        if (list4[i].getAttribute("data-action") !== "close") return list4[i].focus();
       }
       d.focus();
     }
@@ -4842,10 +4842,10 @@
   var html42 = vfunc_default.html;
   function menuMarkup(base, items, open, label) {
     const out = [];
-    const list3 = items || [];
+    const list4 = items || [];
     let index = 0;
-    for (let i = 0; i < list3.length; i++) {
-      const item = list3[i] || {};
+    for (let i = 0; i < list4.length; i++) {
+      const item = list4[i] || {};
       if (item.separator) {
         out.push(html42`<div class="vf-menu__separator" role="separator"></div>`);
         continue;
@@ -4890,10 +4890,10 @@
     }
     __name(items, "items");
     function focusAt(sender, index) {
-      const list3 = items(sender);
-      if (!list3.length) return;
-      const i = (index % list3.length + list3.length) % list3.length;
-      list3[i].focus();
+      const list4 = items(sender);
+      if (!list4.length) return;
+      const i = (index % list4.length + list4.length) % list4.length;
+      list4[i].focus();
     }
     __name(focusAt, "focusAt");
     function openAt(sender, index) {
@@ -4909,10 +4909,10 @@
     }
     __name(choose, "choose");
     function typeahead(sender, from, letter) {
-      const list3 = items(sender);
-      for (let n = 1; n <= list3.length; n++) {
-        const i = (from + n) % list3.length;
-        if ((list3[i].textContent || "").replace(/^\s+/, "").charAt(0).toLowerCase() === letter) return focusAt(sender, i);
+      const list4 = items(sender);
+      for (let n = 1; n <= list4.length; n++) {
+        const i = (from + n) % list4.length;
+        if ((list4[i].textContent || "").replace(/^\s+/, "").charAt(0).toLowerCase() === letter) return focusAt(sender, i);
       }
     }
     __name(typeahead, "typeahead");
@@ -5062,8 +5062,8 @@
       ctrl.open(sender);
       const panel = sender.ids[sender.state.id + "-panel"];
       if (panel) {
-        const list3 = focusables(panel);
-        (list3.length > 1 ? list3[1] : panel).focus();
+        const list4 = focusables(panel);
+        (list4.length > 1 ? list4[1] : panel).focus();
       }
       emit(p.onOpen, sender, event, {});
     }
@@ -5225,9 +5225,9 @@
   var H = 24;
   function numbers(data) {
     const out = [];
-    const list3 = data || [];
-    for (let i = 0; i < list3.length; i++) {
-      const n = Number(list3[i]);
+    const list4 = data || [];
+    for (let i = 0; i < list4.length; i++) {
+      const n = Number(list4[i]);
       if (!isNaN(n)) out.push(n);
     }
     return out;
@@ -5452,14 +5452,14 @@
     });
   }
   __name(checkProps, "checkProps");
-  function checkList(list3, label, problems, check) {
-    if (list3 === void 0) return;
-    if (!Array.isArray(list3)) {
+  function checkList(list4, label, problems, check) {
+    if (list4 === void 0) return;
+    if (!Array.isArray(list4)) {
       problems.push(label + " must be a list");
       return;
     }
     const names = [];
-    list3.forEach((item, i) => {
+    list4.forEach((item, i) => {
       const at = label + "[" + i + "]";
       if (!isObject(item) || typeof item.name !== "string") {
         problems.push(at + " needs a name");
@@ -5530,29 +5530,29 @@
       return Object.prototype.hasOwnProperty.call(classes, name) ? classes[name] : void 0;
     }
     __name(get, "get");
-    function list3(filter) {
+    function list4(filter) {
       const category = filter && filter.category;
       return order.map(metaOf2).filter((meta) => category === void 0 || meta.category === category);
     }
-    __name(list3, "list");
+    __name(list4, "list");
     function create(name, props) {
       const Class = get(name);
       if (!Class) throw new Error('No class is registered as "' + name + '".');
       return new Class(props);
     }
     __name(create, "create");
-    return { register, get, list: list3, create };
+    return { register, get, list: list4, create };
   }
   __name(createRegistry, "createRegistry");
   var registry = createRegistry();
 
   // layer3/src/_internal/subclass.js
   var hasOwn4 = Object.prototype.hasOwnProperty;
-  function copy(target, source, skip) {
+  function copy(target2, source, skip) {
     for (const key in source) {
-      if (hasOwn4.call(source, key) && (!skip || skip.indexOf(key) < 0)) target[key] = source[key];
+      if (hasOwn4.call(source, key) && (!skip || skip.indexOf(key) < 0)) target2[key] = source[key];
     }
-    return target;
+    return target2;
   }
   __name(copy, "copy");
   function inherit(Child, Parent) {
@@ -5575,257 +5575,11 @@
   }
   __name(extendClass, "extendClass");
 
-  // layer3/catalog.json
-  var catalog_default = {
-    $comment: "Single source for the layer 3 class list and the metadata an editor reads (D-049 9). The classes take their static `meta` from here (src/_internal/catalog.js), so file and class cannot disagree; layer3/test/catalog.test.js also checks that each class does what its meta says. An entry is { id, name, kind, category, meta } with kind: base | control | container | tab | template | shell. Descriptions are messages (rule 22), not stored here.",
-    categories: [
-      "base",
-      "input",
-      "display",
-      "navigation",
-      "overlay",
-      "data",
-      "layout",
-      "template",
-      "shell"
-    ],
-    components: [
-      {
-        id: "class",
-        name: "VClass",
-        kind: "base",
-        category: "base",
-        meta: {
-          name: "VClass",
-          extends: null,
-          category: "base",
-          methods: [
-            { name: "add", signature: "add(child, ref?, options?: { keep?: boolean }): child" },
-            { name: "remove", signature: "remove(child): boolean" },
-            { name: "children", signature: "children(): child[]" },
-            { name: "setState", signature: "setState(patch): void" },
-            { name: "refresh", signature: "refresh(): void" },
-            { name: "listen", signature: "listen(target, type, fn, options?): () => void" },
-            { name: "mount", signature: "mount(parent): Promise<this>" },
-            { name: "destroy", signature: "destroy(): void" },
-            { name: "toJSON", signature: "toJSON(): { name, props, regions }" }
-          ],
-          hooks: [
-            { name: "onInit", kind: "lifecycle" },
-            { name: "template", kind: "render" },
-            { name: "delegates", kind: "data" },
-            { name: "rootTag", kind: "render" },
-            { name: "rootAttrs", kind: "render" },
-            { name: "place", kind: "render" },
-            { name: "makeControls", kind: "lifecycle" },
-            { name: "makeLayout", kind: "lifecycle" },
-            { name: "refreshControls", kind: "data" },
-            { name: "onMount", kind: "lifecycle" },
-            { name: "onUpdate", kind: "lifecycle" },
-            { name: "onDestroy", kind: "lifecycle" },
-            { name: "onError", kind: "lifecycle" }
-          ]
-        }
-      },
-      {
-        id: "control",
-        name: "VControl",
-        kind: "base",
-        category: "base",
-        meta: {
-          name: "VControl",
-          extends: "VClass",
-          category: "base",
-          props: {
-            disabled: { type: "boolean", editor: "boolean", default: false },
-            readonly: { type: "boolean", editor: "boolean", default: false }
-          },
-          methods: [
-            { name: "getProp", signature: "getProp(name): any" },
-            { name: "setProp", signature: "setProp(name, value): void" },
-            { name: "setProps", signature: "setProps(patch): void" },
-            { name: "on", signature: "on(event, fn): this" },
-            { name: "off", signature: "off(event, fn?): this" },
-            { name: "isDisabled", signature: "isDisabled(): boolean" },
-            { name: "setDisabled", signature: "setDisabled(disabled): void" },
-            { name: "isReadonly", signature: "isReadonly(): boolean" },
-            { name: "setReadonly", signature: "setReadonly(readonly): void" }
-          ],
-          hooks: [
-            { name: "applyProps", kind: "lifecycle" }
-          ]
-        }
-      },
-      {
-        id: "box",
-        name: "VBox",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VBox",
-          extends: "VClass",
-          category: "layout",
-          props: {
-            gap: { type: "enum", editor: "select", options: ["none", "sm", "md", "lg"], default: "md" },
-            align: { type: "enum", editor: "select", options: ["stretch", "start", "center", "end"], default: "stretch" },
-            justify: { type: "enum", editor: "select", options: ["start", "center", "end", "between"], default: "start" },
-            wrap: { type: "boolean", editor: "boolean", default: false },
-            fill: { type: "boolean", editor: "boolean", default: false }
-          },
-          regions: [{ name: "items" }]
-        }
-      },
-      {
-        id: "vbox",
-        name: "VVBox",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VVBox",
-          extends: "VBox",
-          category: "layout",
-          props: {
-            gap: { type: "enum", editor: "select", options: ["none", "sm", "md", "lg"], default: "md" },
-            align: { type: "enum", editor: "select", options: ["stretch", "start", "center", "end"], default: "stretch" },
-            justify: { type: "enum", editor: "select", options: ["start", "center", "end", "between"], default: "start" },
-            wrap: { type: "boolean", editor: "boolean", default: false },
-            fill: { type: "boolean", editor: "boolean", default: false }
-          },
-          regions: [{ name: "items" }]
-        }
-      },
-      {
-        id: "hbox",
-        name: "VHBox",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VHBox",
-          extends: "VBox",
-          category: "layout",
-          props: {
-            gap: { type: "enum", editor: "select", options: ["none", "sm", "md", "lg"], default: "md" },
-            align: { type: "enum", editor: "select", options: ["stretch", "start", "center", "end"], default: "stretch" },
-            justify: { type: "enum", editor: "select", options: ["start", "center", "end", "between"], default: "start" },
-            wrap: { type: "boolean", editor: "boolean", default: false },
-            fill: { type: "boolean", editor: "boolean", default: false }
-          },
-          regions: [{ name: "items" }]
-        }
-      },
-      {
-        id: "frame",
-        name: "VFrame",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VFrame",
-          extends: "VClass",
-          category: "layout",
-          props: {
-            title: { type: "string", editor: "text", default: "" },
-            scroll: { type: "boolean", editor: "boolean", default: true }
-          },
-          regions: [{ name: "body" }]
-        }
-      },
-      {
-        id: "splitter",
-        name: "VSplitter",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VSplitter",
-          extends: "VClass",
-          category: "layout",
-          props: {
-            orientation: { type: "enum", editor: "select", options: ["horizontal", "vertical"], default: "horizontal" },
-            ratio: { type: "number", editor: "number", default: 0.5 },
-            min: { type: "number", editor: "number", default: 0.1 },
-            label: { type: "string", editor: "text", default: "" }
-          },
-          methods: [
-            { name: "setRatio", signature: "setRatio(ratio: number): void" }
-          ],
-          regions: [{ name: "first" }, { name: "second" }]
-        }
-      },
-      {
-        id: "container",
-        name: "VContainer",
-        kind: "container",
-        category: "layout",
-        meta: {
-          name: "VContainer",
-          extends: "VClass",
-          category: "layout",
-          methods: [
-            { name: "load", signature: "load(FormClass | name, props?): Promise<instance>" },
-            { name: "current", signature: "current(): instance | null" },
-            { name: "clear", signature: "clear(): void" }
-          ],
-          regions: [{ name: "main" }]
-        }
-      },
-      {
-        id: "button",
-        name: "VButton",
-        kind: "control",
-        category: "display",
-        meta: {
-          name: "VButton",
-          extends: "VControl",
-          category: "display",
-          layer2: "vsButton",
-          props: {
-            label: { type: "string", editor: "text", default: "" },
-            variant: { type: "enum", editor: "select", options: ["secondary", "primary", "danger", "ghost"], default: "secondary" },
-            size: { type: "enum", editor: "select", options: ["md", "sm", "lg"], default: "md" },
-            type: { type: "enum", editor: "select", options: ["button", "submit", "reset"], default: "button" },
-            action: { type: "string", editor: "text" },
-            disabled: { type: "boolean", editor: "boolean", default: false },
-            loading: { type: "boolean", editor: "boolean", default: false },
-            loadingText: { type: "string", editor: "text" },
-            ariaLabel: { type: "string", editor: "text" }
-          },
-          events: [{ name: "click", data: "{}" }]
-        }
-      },
-      {
-        id: "rating",
-        name: "VRating",
-        kind: "control",
-        category: "input",
-        meta: {
-          name: "VRating",
-          extends: "VControl",
-          category: "input",
-          layer2: "vfRating",
-          value: true,
-          props: {
-            value: { type: "number", editor: "number", default: 0 },
-            max: { type: "number", editor: "number", default: 5 },
-            readonly: { type: "boolean", editor: "boolean", default: false },
-            label: { type: "string", editor: "text" },
-            name: { type: "string", editor: "text" },
-            disabled: { type: "boolean", editor: "boolean", default: false },
-            required: { type: "boolean", editor: "boolean", default: false },
-            hint: { type: "string", editor: "text" },
-            error: { type: "string", editor: "text" }
-          },
-          events: [{ name: "change", data: "{ value: number }" }]
-        }
-      }
-    ]
-  };
-
   // layer3/src/_internal/catalog.js
+  var list3 = [{ "name": "VClass", "meta": { "name": "VClass", "extends": null, "category": "base", "methods": [{ "name": "add", "signature": "add(child, ref?, options?: { keep?: boolean }): child" }, { "name": "remove", "signature": "remove(child): boolean" }, { "name": "children", "signature": "children(): child[]" }, { "name": "setState", "signature": "setState(patch): void" }, { "name": "refresh", "signature": "refresh(): void" }, { "name": "listen", "signature": "listen(target, type, fn, options?): () => void" }, { "name": "mount", "signature": "mount(parent): Promise<this>" }, { "name": "destroy", "signature": "destroy(): void" }, { "name": "toJSON", "signature": "toJSON(): { name, props, regions }" }], "hooks": [{ "name": "onInit", "kind": "lifecycle" }, { "name": "template", "kind": "render" }, { "name": "delegates", "kind": "data" }, { "name": "rootTag", "kind": "render" }, { "name": "rootAttrs", "kind": "render" }, { "name": "place", "kind": "render" }, { "name": "makeControls", "kind": "lifecycle" }, { "name": "makeLayout", "kind": "lifecycle" }, { "name": "refreshControls", "kind": "data" }, { "name": "onMount", "kind": "lifecycle" }, { "name": "onUpdate", "kind": "lifecycle" }, { "name": "onDestroy", "kind": "lifecycle" }, { "name": "onError", "kind": "lifecycle" }] } }, { "name": "VControl", "meta": { "name": "VControl", "extends": "VClass", "category": "base", "props": { "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getProp", "signature": "getProp(name): any" }, { "name": "setProp", "signature": "setProp(name, value): void" }, { "name": "setProps", "signature": "setProps(patch): void" }, { "name": "on", "signature": "on(event, fn): this" }, { "name": "off", "signature": "off(event, fn?): this" }, { "name": "isDisabled", "signature": "isDisabled(): boolean" }, { "name": "setDisabled", "signature": "setDisabled(disabled): void" }, { "name": "isReadonly", "signature": "isReadonly(): boolean" }, { "name": "setReadonly", "signature": "setReadonly(readonly): void" }], "hooks": [{ "name": "applyProps", "kind": "lifecycle" }] } }, { "name": "VBox", "meta": { "name": "VBox", "extends": "VClass", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VVBox", "meta": { "name": "VVBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VHBox", "meta": { "name": "VHBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VFrame", "meta": { "name": "VFrame", "extends": "VClass", "category": "layout", "props": { "title": { "type": "string", "editor": "text", "default": "" }, "scroll": { "type": "boolean", "editor": "boolean", "default": true } }, "regions": [{ "name": "body" }] } }, { "name": "VSplitter", "meta": { "name": "VSplitter", "extends": "VClass", "category": "layout", "props": { "orientation": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" }, "ratio": { "type": "number", "editor": "number", "default": 0.5 }, "min": { "type": "number", "editor": "number", "default": 0.1 }, "label": { "type": "string", "editor": "text", "default": "" } }, "methods": [{ "name": "setRatio", "signature": "setRatio(ratio: number): void" }], "regions": [{ "name": "first" }, { "name": "second" }] } }, { "name": "VContainer", "meta": { "name": "VContainer", "extends": "VClass", "category": "layout", "methods": [{ "name": "load", "signature": "load(FormClass | name, props?): Promise<instance>" }, { "name": "current", "signature": "current(): instance | null" }, { "name": "clear", "signature": "clear(): void" }], "regions": [{ "name": "main" }] } }, { "name": "VButton", "meta": { "name": "VButton", "extends": "VControl", "category": "display", "layer2": "vsButton", "props": { "label": { "type": "string", "editor": "text", "default": "" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "type": { "type": "enum", "editor": "select", "options": ["button", "submit", "reset"], "default": "button" }, "action": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "loadingText": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "click", "data": "{}" }] } }, { "name": "VField", "meta": { "name": "VField", "extends": "VControl", "category": "input", "layer2": "vsField", "props": { "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "control": { "type": "function", "editor": "code" } } } }, { "name": "VInput", "meta": { "name": "VInput", "extends": "VControl", "category": "input", "layer2": "vsInput", "value": true, "props": { "type": { "type": "enum", "editor": "select", "options": ["text", "email", "tel", "url", "number", "search", "password", "date", "time", "datetime-local", "month", "week"], "default": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "inputmode": { "type": "string", "editor": "text" }, "pattern": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VTextarea", "meta": { "name": "VTextarea", "extends": "VControl", "category": "input", "layer2": "vsTextarea", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "rows": { "type": "number", "editor": "number", "default": 3 }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VSelect", "meta": { "name": "VSelect", "extends": "VControl", "category": "input", "layer2": "vsSelect", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VCheckbox", "meta": { "name": "VCheckbox", "extends": "VControl", "category": "input", "layer2": "vsCheckbox", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VRadioGroup", "meta": { "name": "VRadioGroup", "extends": "VControl", "category": "input", "layer2": "vsRadioGroup", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "direction": { "type": "enum", "editor": "select", "options": ["vertical", "horizontal"], "default": "vertical" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VSwitch", "meta": { "name": "VSwitch", "extends": "VControl", "category": "input", "layer2": "vsSwitch", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VSlider", "meta": { "name": "VSlider", "extends": "VControl", "category": "input", "layer2": "vsSlider", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 100 }, "step": { "type": "number", "editor": "number", "default": 1 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: number }" }, { "name": "change", "data": "{ value: number }" }] } }, { "name": "VProgress", "meta": { "name": "VProgress", "extends": "VControl", "category": "input", "layer2": "vsProgress", "props": { "value": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number", "default": 100 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "showValue": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VButtonGroup", "meta": { "name": "VButtonGroup", "extends": "VControl", "category": "display", "layer2": "vsButtonGroup", "props": { "buttons": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "attached": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "click", "data": "{ action: string }" }] } }, { "name": "VBadge", "meta": { "name": "VBadge", "extends": "VControl", "category": "display", "layer2": "vsBadge", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "dot": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VTag", "meta": { "name": "VTag", "extends": "VControl", "category": "display", "layer2": "vsTag", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "value": { "type": "string", "editor": "text" }, "removable": { "type": "boolean", "editor": "boolean", "default": false }, "removeLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "remove", "data": "{ value: string }" }] } }, { "name": "VAvatar", "meta": { "name": "VAvatar", "extends": "VControl", "category": "display", "layer2": "vsAvatar", "props": { "name": { "type": "string", "editor": "text" }, "src": { "type": "string", "editor": "text" }, "alt": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VAlert", "meta": { "name": "VAlert", "extends": "VControl", "category": "display", "layer2": "vsAlert", "props": { "message": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["info", "success", "warning", "danger"] }, "dismissible": { "type": "boolean", "editor": "boolean", "default": false }, "dismissLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "dismiss", "data": "{}" }] } }, { "name": "VCard", "meta": { "name": "VCard", "extends": "VControl", "category": "display", "layer2": "vsCard", "props": { "title": { "type": "string", "editor": "text" }, "subtitle": { "type": "string", "editor": "text" }, "actions": { "type": "string", "editor": "text" }, "body": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6] } } } }, { "name": "VDescriptions", "meta": { "name": "VDescriptions", "extends": "VControl", "category": "display", "layer2": "vsDescriptions", "props": { "items": { "type": "array", "editor": "json" }, "columns": { "type": "enum", "editor": "select", "options": [1, 2, 3, 4] }, "title": { "type": "string", "editor": "text" } } } }, { "name": "VStatCard", "meta": { "name": "VStatCard", "extends": "VControl", "category": "display", "layer2": "vsStatCard", "props": { "label": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" }, "delta": { "type": "number", "editor": "number" }, "deltaLabel": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" } } } }, { "name": "VTimeline", "meta": { "name": "VTimeline", "extends": "VControl", "category": "display", "layer2": "vsTimeline", "props": { "items": { "type": "array", "editor": "json" }, "timeFormat": { "type": "object", "editor": "json" } } } }, { "name": "VEmptyState", "meta": { "name": "VEmptyState", "extends": "VControl", "category": "display", "layer2": "vsEmptyState", "props": { "title": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" } } } }, { "name": "VSkeleton", "meta": { "name": "VSkeleton", "extends": "VControl", "category": "display", "layer2": "vsSkeleton", "props": { "variant": { "type": "enum", "editor": "select", "options": ["text", "rect", "circle"] }, "lines": { "type": "number", "editor": "number" } } } }, { "name": "VSpinner", "meta": { "name": "VSpinner", "extends": "VControl", "category": "display", "layer2": "vsSpinner", "props": { "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VTooltip", "meta": { "name": "VTooltip", "extends": "VControl", "category": "display", "layer2": "vsTooltip", "props": { "text": { "type": "string", "editor": "text" }, "trigger": { "type": "function", "editor": "code" }, "placement": { "type": "enum", "editor": "select", "options": ["top", "bottom", "start", "end"] } } } }, { "name": "VNumberInput", "meta": { "name": "VNumberInput", "extends": "VControl", "category": "input", "layer2": "vfNumberInput", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "decrementLabel": { "type": "string", "editor": "text" }, "incrementLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: number | null }" }] } }, { "name": "VSearchInput", "meta": { "name": "VSearchInput", "extends": "VControl", "category": "input", "layer2": "vfSearchInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "clearLabel": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "debounce": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "clear", "signature": "clear(): void" }, { "name": "focus", "signature": "focus(): void" }], "events": [{ "name": "search", "data": "{ value: string }" }, { "name": "clear", "data": "{}" }] } }, { "name": "VPasswordInput", "meta": { "name": "VPasswordInput", "extends": "VControl", "category": "input", "layer2": "vfPasswordInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "visible": { "type": "boolean", "editor": "boolean", "default": false }, "autocomplete": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "showLabel": { "type": "string", "editor": "text" }, "hideLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "toggle", "signature": "toggle(visible?: boolean): void" }], "events": [{ "name": "change", "data": "{ value: string }" }, { "name": "toggle", "data": "{ visible: boolean }" }] } }, { "name": "VChipsInput", "meta": { "name": "VChipsInput", "extends": "VControl", "category": "input", "layer2": "vfChipsInput", "value": true, "props": { "value": { "type": "array", "editor": "json" }, "placeholder": { "type": "string", "editor": "text" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "addChip", "signature": "addChip(text: string): boolean" }, { "name": "removeChip", "signature": "removeChip(text: string): void" }], "events": [{ "name": "change", "data": "{ value: string[] }" }] } }, { "name": "VRating", "meta": { "name": "VRating", "extends": "VControl", "category": "input", "layer2": "vfRating", "value": true, "props": { "value": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 5 }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ value: number }" }] } }, { "name": "VSelectButton", "meta": { "name": "VSelectButton", "extends": "VControl", "category": "input", "layer2": "vfSelectButton", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VMaskedInput", "meta": { "name": "VMaskedInput", "extends": "VControl", "category": "input", "layer2": "vfMaskedInput", "value": true, "props": { "mask": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getRawValue", "signature": "getRawValue(): string" }], "events": [{ "name": "input", "data": "{ value: string; raw: string }" }, { "name": "change", "data": "{ value: string; raw: string }" }] } }, { "name": "VDatePicker", "meta": { "name": "VDatePicker", "extends": "VControl", "category": "input", "layer2": "vfDatePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getDate", "signature": "getDate(): Date | null" }], "events": [{ "name": "change", "data": "{ value: string; date: Date | null }" }] } }, { "name": "VTimePicker", "meta": { "name": "VTimePicker", "extends": "VControl", "category": "input", "layer2": "vfTimePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VDateRangePicker", "meta": { "name": "VDateRangePicker", "extends": "VControl", "category": "input", "layer2": "vfDateRangePicker", "value": true, "props": { "start": { "type": "string", "editor": "text" }, "end": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "names": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "startLabel": { "type": "string", "editor": "text" }, "endLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ start: string; end: string; startDate: Date | null; endDate: Date | null }" }] } }, { "name": "VListView", "meta": { "name": "VListView", "extends": "VControl", "category": "display", "layer2": "vfListView", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "render": { "type": "function", "editor": "code" }, "itemKey": { "type": "string", "editor": "text" }, "selectable": { "type": "enum", "editor": "select", "options": ["none", "single", "multiple"] }, "selected": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setItems", "signature": "setItems(items: unknown[]): void" }], "events": [{ "name": "select", "data": "{ value: string | string[]; items: unknown[] }" }] } }, { "name": "VCarousel", "meta": { "name": "VCarousel", "extends": "VControl", "category": "display", "layer2": "vfCarousel", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "index": { "type": "number", "editor": "number", "default": 0 }, "loop": { "type": "boolean", "editor": "boolean", "default": false }, "autoplay": { "type": "number", "editor": "number" }, "showDots": { "type": "boolean", "editor": "boolean", "default": true } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }, { "name": "play", "signature": "play(): void" }, { "name": "pause", "signature": "pause(): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VBreadcrumb", "meta": { "name": "VBreadcrumb", "extends": "VControl", "category": "navigation", "layer2": "vsBreadcrumb", "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" } } } }, { "name": "VPagination", "meta": { "name": "VPagination", "extends": "VControl", "category": "navigation", "layer2": "vfPagination", "value": true, "props": { "total": { "type": "number", "editor": "number" }, "page": { "type": "number", "editor": "number", "default": 1 }, "pageSize": { "type": "number", "editor": "number" }, "siblings": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setTotal", "signature": "setTotal(total: number): void" }], "events": [{ "name": "change", "data": "{ page: number }" }] } }, { "name": "VTabs", "meta": { "name": "VTabs", "extends": "VControl", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VAccordion", "meta": { "name": "VAccordion", "extends": "VControl", "category": "navigation", "layer2": "vfAccordion", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "open": { "type": "array", "editor": "json" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6], "default": 3 }, "multiple": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "open", "signature": "open(id: string): void" }, { "name": "close", "signature": "close(id: string): void" }, { "name": "toggle", "signature": "toggle(id: string): void" }], "events": [{ "name": "toggle", "data": "{ id: string; open: boolean; openIds: string[] }" }] } }, { "name": "VStepper", "meta": { "name": "VStepper", "extends": "VControl", "category": "navigation", "layer2": "vfStepper", "value": true, "props": { "steps": { "type": "array", "editor": "json" }, "active": { "type": "number", "editor": "number", "default": 0 }, "clickable": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VModal", "meta": { "name": "VModal", "extends": "VControl", "category": "overlay", "layer2": "vfModal", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VDrawer", "meta": { "name": "VDrawer", "extends": "VControl", "category": "overlay", "layer2": "vfDrawer", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" }, "side": { "type": "enum", "editor": "select", "options": ["end", "start", "bottom"], "default": "end" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VConfirm", "meta": { "name": "VConfirm", "extends": "VControl", "category": "overlay", "layer2": "vfConfirm", "props": { "title": { "type": "string", "editor": "text" }, "message": { "type": "string", "editor": "text" }, "confirmLabel": { "type": "string", "editor": "text" }, "cancelLabel": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["primary", "danger"], "default": "primary" } }, "methods": [{ "name": "open", "signature": "open(): Promise<boolean>" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }] } }, { "name": "VToast", "meta": { "name": "VToast", "extends": "VControl", "category": "overlay", "layer2": "vfToast", "props": { "position": { "type": "enum", "editor": "select", "options": ["bottom-end", "bottom-start", "bottom-center", "top-end", "top-start", "top-center"] }, "duration": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "show", "signature": "show(options: object): string" }, { "name": "dismiss", "signature": "dismiss(id: string): void" }, { "name": "clear", "signature": "clear(): void" }] } }, { "name": "VDropdown", "meta": { "name": "VDropdown", "extends": "VControl", "category": "overlay", "layer2": "vfDropdown", "props": { "trigger": { "type": "object", "editor": "json" }, "items": { "type": "array", "editor": "json" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VPopover", "meta": { "name": "VPopover", "extends": "VControl", "category": "overlay", "layer2": "vfPopover", "props": { "trigger": { "type": "object", "editor": "json" }, "content": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }] } }, { "name": "VSplitButton", "meta": { "name": "VSplitButton", "extends": "VControl", "category": "navigation", "layer2": "vfSplitButton", "props": { "label": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" }, "items": { "type": "array", "editor": "json" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "menuLabel": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "click", "data": "{ action: string | undefined }" }, { "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VTable", "meta": { "name": "VTable", "extends": "VControl", "category": "data", "layer2": "vsTable", "props": { "columns": { "type": "array", "editor": "json" }, "data": { "type": "array", "editor": "json" }, "sort": { "type": "object", "editor": "json" }, "rowKey": { "type": "string", "editor": "text", "default": "id" }, "selected": { "type": "array", "editor": "json" }, "caption": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "indexBase": { "type": "number", "editor": "number" } }, "events": [{ "name": "sort", "data": "{ key: string }" }, { "name": "rowClick", "data": "{ key: string }" }] } }, { "name": "VSparkline", "meta": { "name": "VSparkline", "extends": "VControl", "category": "data", "layer2": "vsSparkline", "props": { "data": { "type": "array", "editor": "json" }, "type": { "type": "enum", "editor": "select", "options": ["line", "bar"], "default": "line" }, "label": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" } } } }];
   function metaOf(name) {
-    const list3 = catalog_default.components;
-    for (let i = 0; i < list3.length; i++) {
-      if (list3[i].name === name) return list3[i].meta;
-    }
-    throw new Error('layer3/catalog.json has no class "' + name + '".');
+    for (var i = 0; i < list3.length; i++) if (list3[i].name === name) return list3[i].meta;
+    throw new Error("layer3/catalog.json has no class " + name + ".");
   }
   __name(metaOf, "metaOf");
 
@@ -6107,16 +5861,16 @@
     for (let i = 0; i < this._kids.length; i++) out.push(this._kids[i].child);
     return out;
   };
-  proto2.listen = function(target, type, fn, options) {
-    const entry = { target, type, fn, options };
-    target.addEventListener(type, fn, options);
+  proto2.listen = function(target2, type, fn, options) {
+    const entry = { target: target2, type, fn, options };
+    target2.addEventListener(type, fn, options);
     this._outside.push(entry);
     const self2 = this;
     return function() {
       const at = self2._outside.indexOf(entry);
       if (at >= 0) {
         self2._outside.splice(at, 1);
-        target.removeEventListener(type, fn, options);
+        target2.removeEventListener(type, fn, options);
       }
     };
   };
@@ -6165,38 +5919,46 @@
   };
   proto3.setProps = function(patch) {
     const known = this.constructor.meta && this.constructor.meta.props;
-    if (known) {
-      for (const key in patch) {
-        if (hasOwn6.call(patch, key) && !hasOwn6.call(known, key)) unknownProp(this, key);
+    const data = {};
+    let fns = null;
+    for (const key in patch) {
+      if (!hasOwn6.call(patch, key)) continue;
+      if (known && !hasOwn6.call(known, key)) unknownProp(this, key);
+      if (typeof patch[key] === "function") {
+        (this._fn || (this._fn = {}))[key] = patch[key];
+        (fns || (fns = {}))[key] = patch[key];
+      } else {
+        data[key] = patch[key];
       }
     }
-    this.applyProps(patch);
+    this.applyProps(data, fns);
   };
   proto3.applyProps = function(patch) {
     this.setState(patch);
   };
   proto3.on = function(name, fn) {
-    const events = this.constructor.meta && this.constructor.meta.events;
+    const meta = this.constructor.meta;
+    const events = meta && (meta.events || (meta.layer2 ? [] : null));
     if (events && !hasEvent(events, name)) unknownEvent(this, name);
     const handlers = this._handlers || (this._handlers = {});
     (handlers[name] = handlers[name] || []).push(fn);
     return this;
   };
   proto3.off = function(name, fn) {
-    const list3 = this._handlers && this._handlers[name];
-    if (!list3) return this;
+    const list4 = this._handlers && this._handlers[name];
+    if (!list4) return this;
     if (fn === void 0) {
       this._handlers[name] = [];
     } else {
-      const at = list3.indexOf(fn);
-      if (at >= 0) list3.splice(at, 1);
+      const at = list4.indexOf(fn);
+      if (at >= 0) list4.splice(at, 1);
     }
     return this;
   };
   proto3.emit = function(name, event, data) {
-    const list3 = this._handlers && this._handlers[name];
-    if (!list3 || !list3.length) return;
-    const copy2 = list3.slice();
+    const list4 = this._handlers && this._handlers[name];
+    if (!list4 || !list4.length) return;
+    const copy2 = list4.slice();
     for (let i = 0; i < copy2.length; i++) {
       try {
         copy2[i]({ sender: this, event: event || null, data: data || {} });
@@ -6230,6 +5992,133 @@
   __name(hasEvent, "hasEvent");
   VControl.meta = metaOf("VControl");
   registry.register(VControl);
+
+  // layer3/src/defineControl.js
+  var hasOwn7 = Object.prototype.hasOwnProperty;
+  function functionProps(self2, meta) {
+    const out = {};
+    for (const key in meta.props) {
+      if (!hasOwn7.call(meta.props, key) || meta.props[key].type !== "function") continue;
+      const v = self2._fn && hasOwn7.call(self2._fn, key) ? self2._fn[key] : self2.props[key];
+      if (typeof v === "function") out[key] = v;
+    }
+    return out;
+  }
+  __name(functionProps, "functionProps");
+  function layer2Props(meta, state, fns, force) {
+    const out = {};
+    for (const key in meta.props) {
+      if (hasOwn7.call(meta.props, key) && state[key] !== void 0) out[key] = state[key];
+    }
+    for (const key in fns) if (hasOwn7.call(fns, key)) out[key] = fns[key];
+    for (const key in force) if (hasOwn7.call(force, key)) out[key] = force[key];
+    return out;
+  }
+  __name(layer2Props, "layer2Props");
+  function defineControl(spec) {
+    const meta = spec.meta || metaOf(spec.name);
+    const layer2 = meta.layer2;
+    const valueProp = spec.valueProp || "value";
+    function Control(props) {
+      VControl.call(this, props);
+    }
+    __name(Control, "Control");
+    inherit(Control, VControl);
+    const proto6 = Control.prototype;
+    proto6.rootTag = function() {
+      return "span";
+    };
+    proto6.rootAttrs = function() {
+      return { class: "v-control" };
+    };
+    if (spec.tier === "S") {
+      const events = spec.events || [];
+      proto6.template = function(state) {
+        return ui_default[layer2](layer2Props(meta, state, functionProps(this, meta), spec.force));
+      };
+      proto6.delegates = function() {
+        const map = {};
+        events.forEach(function(item, i) {
+          map[item.action ? item.dom + " " + item.action : item.dom] = "_ev" + i;
+        });
+        return map;
+      };
+      events.forEach(function(item, i) {
+        proto6["_ev" + i] = function(e) {
+          const data = item.read ? item.read.call(this, e) : {};
+          if (data === null) return;
+          if (item.sync) for (let k = 0; k < item.sync.length; k++) this.state[item.sync[k]] = data[item.sync[k]];
+          this.emit(item.event, e.event, data);
+        };
+      });
+    } else {
+      if (!spec.detached) proto6.template = function() {
+        return this.slot("inner");
+      };
+      proto6.makeControls = function() {
+        const self2 = this;
+        const props = layer2Props(meta, this.state, functionProps(this, meta), spec.force);
+        const callbacks = spec.callbacks || {};
+        Object.keys(callbacks).forEach(function(event) {
+          props[callbacks[event]] = function(e) {
+            self2.emit(event, e.event, e.data);
+          };
+        });
+        const inner = ui_default[layer2](props);
+        this._inner = spec.detached ? inner : this.add(inner, "inner");
+      };
+      if (spec.detached) {
+        proto6.onDestroy = function() {
+          if (this._inner) this._inner.destroy();
+        };
+      }
+      proto6.applyProps = function(patch, fns) {
+        this.setState(patch);
+        if (this._inner) this._inner.setState(layer2Props(meta, patch, fns || {}, spec.force));
+      };
+      proto6.toJSON = function() {
+        const json = VClass.prototype.toJSON.call(this);
+        if (meta.value && this._inner && hasOwn7.call(meta.props, valueProp)) json.props[valueProp] = this._inner.getValue();
+        return json;
+      };
+      const alias = spec.alias || {};
+      (meta.methods || []).forEach(function(method) {
+        const target2 = hasOwn7.call(alias, method.name) ? alias[method.name] : method.name;
+        proto6[method.name] = function() {
+          const args = arguments;
+          const self2 = this;
+          if (!this._inner) return this.ready.then(function() {
+            return self2._inner[target2].apply(self2._inner, args);
+          });
+          return this._inner[target2].apply(this._inner, args);
+        };
+      });
+    }
+    if (meta.value) {
+      if (spec.tier === "S") {
+        proto6.getValue = function() {
+          return this.state[valueProp];
+        };
+        proto6.setValue = function(value) {
+          const patch = {};
+          patch[valueProp] = value;
+          this.setProps(patch);
+        };
+      } else {
+        proto6.getValue = function() {
+          return this._inner ? this._inner.getValue() : this.state[valueProp];
+        };
+        proto6.setValue = function(value) {
+          this.state[valueProp] = value;
+          if (this._inner) this._inner.setValue(value);
+        };
+      }
+    }
+    Control.meta = meta;
+    registry.register(Control);
+    return Control;
+  }
+  __name(defineControl, "defineControl");
 
   // layer3/src/containers/VBox.js
   var GAPS = ["none", "sm", "md", "lg"];
@@ -6431,88 +6320,6 @@
   VContainer.meta = metaOf("VContainer");
   registry.register(VContainer);
 
-  // layer3/src/defineControl.js
-  var hasOwn7 = Object.prototype.hasOwnProperty;
-  function layer2Props(meta, state) {
-    const out = {};
-    for (const key in meta.props) {
-      if (hasOwn7.call(meta.props, key) && state[key] !== void 0) out[key] = state[key];
-    }
-    return out;
-  }
-  __name(layer2Props, "layer2Props");
-  function defineControl(spec) {
-    const meta = metaOf(spec.name);
-    const layer2 = meta.layer2;
-    function Control(props) {
-      VControl.call(this, props);
-    }
-    __name(Control, "Control");
-    inherit(Control, VControl);
-    const proto6 = Control.prototype;
-    proto6.rootTag = function() {
-      return "span";
-    };
-    proto6.rootAttrs = function() {
-      return { class: "v-control" };
-    };
-    if (spec.tier === "S") {
-      proto6.template = function(state) {
-        return ui_default[layer2](layer2Props(meta, state));
-      };
-      proto6.delegates = function() {
-        const map = {};
-        const events = spec.events || [];
-        for (let i = 0; i < events.length; i++) map[events[i].dom] = "_dom_" + events[i].event;
-        return map;
-      };
-      (spec.events || []).forEach(function(item) {
-        proto6["_dom_" + item.event] = function(e) {
-          this.emit(item.event, e.event, {});
-        };
-      });
-    } else {
-      proto6.template = function() {
-        return this.slot("inner");
-      };
-      proto6.makeControls = function() {
-        const self2 = this;
-        const props = layer2Props(meta, this.state);
-        const callbacks = spec.callbacks || {};
-        Object.keys(callbacks).forEach(function(event) {
-          props[callbacks[event]] = function(e) {
-            self2.emit(event, e.event, e.data);
-          };
-        });
-        this._inner = this.add(ui_default[layer2](props), "inner");
-      };
-      proto6.applyProps = function(patch) {
-        this.setState(patch);
-        if (this._inner) this._inner.setState(layer2Props(meta, patch));
-      };
-      if (meta.value) {
-        proto6.getValue = function() {
-          return this._inner ? this._inner.getValue() : this.state.value;
-        };
-        proto6.setValue = function(value) {
-          this.state.value = value;
-          if (this._inner) this._inner.setValue(value);
-          else this.setState({ value });
-        };
-      }
-      (meta.methods || []).forEach(function(method) {
-        proto6[method.name] = function() {
-          const inner = this._inner;
-          return inner[method.name].apply(inner, arguments);
-        };
-      });
-    }
-    Control.meta = meta;
-    registry.register(Control);
-    return Control;
-  }
-  __name(defineControl, "defineControl");
-
   // layer3/src/controls/VButton.js
   var VButton = defineControl({
     name: "VButton",
@@ -6527,8 +6334,198 @@
     callbacks: { change: "onChange" }
   });
 
+  // layer3/src/controls/input.js
+  var target = /* @__PURE__ */ __name((e) => e.event.target, "target");
+  var textValue2 = /* @__PURE__ */ __name((e) => ({ value: target(e).value }), "textValue");
+  var checkedValue = /* @__PURE__ */ __name((e) => ({ checked: !!target(e).checked, value: target(e).value }), "checkedValue");
+  var NATIVE_TEXT = [
+    { event: "input", dom: "input", read: textValue2, sync: ["value"] },
+    { event: "change", dom: "change", read: textValue2, sync: ["value"] }
+  ];
+  var VField = defineControl({ name: "VField", tier: "S" });
+  var VInput = defineControl({ name: "VInput", tier: "S", events: NATIVE_TEXT });
+  var VTextarea = defineControl({ name: "VTextarea", tier: "S", events: NATIVE_TEXT });
+  var VSelect = defineControl({
+    name: "VSelect",
+    tier: "S",
+    events: [{
+      event: "change",
+      dom: "change",
+      sync: ["value"],
+      read(e) {
+        const select = target(e);
+        if (!select.multiple) return { value: select.value };
+        return { value: Array.prototype.filter.call(select.options, (o) => o.selected).map((o) => o.value) };
+      }
+    }]
+  });
+  var VCheckbox = defineControl({
+    name: "VCheckbox",
+    tier: "S",
+    valueProp: "checked",
+    events: [{ event: "change", dom: "change", read: checkedValue, sync: ["checked"] }]
+  });
+  var VRadioGroup = defineControl({
+    name: "VRadioGroup",
+    tier: "S",
+    events: [{ event: "change", dom: "change", read: /* @__PURE__ */ __name((e) => target(e).type === "radio" ? { value: target(e).value } : null, "read"), sync: ["value"] }]
+  });
+  var VSwitch = defineControl({
+    name: "VSwitch",
+    tier: "S",
+    valueProp: "checked",
+    events: [{ event: "change", dom: "change", read: checkedValue, sync: ["checked"] }]
+  });
+  var VSlider = defineControl({
+    name: "VSlider",
+    tier: "S",
+    events: [
+      { event: "input", dom: "input", read: /* @__PURE__ */ __name((e) => ({ value: Number(target(e).value) }), "read"), sync: ["value"] },
+      { event: "change", dom: "change", read: /* @__PURE__ */ __name((e) => ({ value: Number(target(e).value) }), "read"), sync: ["value"] }
+    ]
+  });
+  var VProgress = defineControl({ name: "VProgress", tier: "S" });
+  var VNumberInput = defineControl({ name: "VNumberInput", tier: "P", callbacks: { change: "onChange" } });
+  var VSearchInput = defineControl({ name: "VSearchInput", tier: "P", callbacks: { search: "onSearch", clear: "onClear" } });
+  var VPasswordInput = defineControl({ name: "VPasswordInput", tier: "P", callbacks: { change: "onChange", toggle: "onToggle" } });
+  var VChipsInput = defineControl({ name: "VChipsInput", tier: "P", callbacks: { change: "onChange" }, alias: { addChip: "add", removeChip: "remove" } });
+  var VSelectButton = defineControl({ name: "VSelectButton", tier: "P", callbacks: { change: "onChange" } });
+  var VMaskedInput = defineControl({ name: "VMaskedInput", tier: "P", callbacks: { input: "onInput", change: "onChange" } });
+  var VDatePicker = defineControl({ name: "VDatePicker", tier: "P", callbacks: { change: "onChange" } });
+  var VTimePicker = defineControl({ name: "VTimePicker", tier: "P", callbacks: { change: "onChange" } });
+  var VDateRangePicker = defineControl({ name: "VDateRangePicker", tier: "P", callbacks: { change: "onChange" } });
+
+  // layer3/src/controls/display.js
+  var none = /* @__PURE__ */ __name(() => ({}), "none");
+  function actionOf(e) {
+    const origin = e.event.target;
+    const el2 = origin && origin.closest ? origin.closest("[data-action]") : null;
+    return el2 && e.sender.$node.contains(el2) ? el2 : null;
+  }
+  __name(actionOf, "actionOf");
+  var VButtonGroup = defineControl({
+    name: "VButtonGroup",
+    tier: "S",
+    events: [{
+      event: "click",
+      dom: "click",
+      read(e) {
+        const el2 = actionOf(e);
+        return el2 ? { action: el2.getAttribute("data-action") } : null;
+      }
+    }]
+  });
+  var VBadge = defineControl({ name: "VBadge", tier: "S" });
+  var VTag = defineControl({
+    name: "VTag",
+    tier: "S",
+    events: [{ event: "remove", dom: "click", action: "remove", read: /* @__PURE__ */ __name((e) => ({ value: e.target.getAttribute("data-value") }), "read") }]
+  });
+  var VAvatar = defineControl({ name: "VAvatar", tier: "S" });
+  var VAlert = defineControl({
+    name: "VAlert",
+    tier: "S",
+    events: [{ event: "dismiss", dom: "click", action: "dismiss", read: none }]
+  });
+  var VCard = defineControl({ name: "VCard", tier: "S" });
+  var VDescriptions = defineControl({ name: "VDescriptions", tier: "S" });
+  var VStatCard = defineControl({ name: "VStatCard", tier: "S" });
+  var VTimeline = defineControl({ name: "VTimeline", tier: "S" });
+  var VEmptyState = defineControl({ name: "VEmptyState", tier: "S" });
+  var VSkeleton = defineControl({ name: "VSkeleton", tier: "S" });
+  var VSpinner = defineControl({ name: "VSpinner", tier: "S" });
+  var VTooltip = defineControl({ name: "VTooltip", tier: "S" });
+  var VListView = defineControl({ name: "VListView", tier: "P", valueProp: "selected", callbacks: { select: "onSelect" } });
+  var VCarousel = defineControl({ name: "VCarousel", tier: "P", valueProp: "index", callbacks: { change: "onChange" } });
+  var VTable = defineControl({
+    name: "VTable",
+    tier: "S",
+    force: { rowAction: "row" },
+    events: [
+      { event: "sort", dom: "click", action: "sort", read: /* @__PURE__ */ __name((e) => ({ key: e.target.getAttribute("data-value") }), "read") },
+      { event: "rowClick", dom: "click", action: "row", read: /* @__PURE__ */ __name((e) => ({ key: e.target.getAttribute("data-value") }), "read") }
+    ]
+  });
+  var VSparkline = defineControl({ name: "VSparkline", tier: "S" });
+
+  // layer3/src/controls/navigation.js
+  var VBreadcrumb = defineControl({ name: "VBreadcrumb", tier: "S" });
+  var VPagination = defineControl({ name: "VPagination", tier: "P", valueProp: "page", callbacks: { change: "onChange" } });
+  var VTabs = defineControl({ name: "VTabs", tier: "P", valueProp: "active", callbacks: { change: "onChange" } });
+  var VAccordion = defineControl({ name: "VAccordion", tier: "P", valueProp: "open", callbacks: { toggle: "onToggle" } });
+  var VStepper = defineControl({ name: "VStepper", tier: "P", valueProp: "active", callbacks: { change: "onChange" } });
+  var VSplitButton = defineControl({ name: "VSplitButton", tier: "P", callbacks: { click: "onClick", select: "onSelect" } });
+
+  // layer3/src/controls/overlay.js
+  var MODAL = { open: "onOpen", close: "onClose", action: "onAction" };
+  var VModal = defineControl({ name: "VModal", tier: "P", detached: true, callbacks: MODAL });
+  var VDrawer = defineControl({ name: "VDrawer", tier: "P", detached: true, callbacks: MODAL });
+  var VConfirm = defineControl({ name: "VConfirm", tier: "P", detached: true });
+  var VToast = defineControl({ name: "VToast", tier: "P", detached: true });
+  var VDropdown = defineControl({ name: "VDropdown", tier: "P", callbacks: { select: "onSelect" } });
+  var VPopover = defineControl({ name: "VPopover", tier: "P", callbacks: { open: "onOpen", close: "onClose" } });
+
   // layer3/src/index.js
-  var members2 = { VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer, VButton, VRating };
+  VControl.define = defineControl;
+  var members2 = {
+    VClass,
+    VControl,
+    VBox,
+    VVBox,
+    VHBox,
+    VFrame,
+    VSplitter,
+    VContainer,
+    VButton,
+    VRating,
+    VField,
+    VInput,
+    VTextarea,
+    VSelect,
+    VCheckbox,
+    VRadioGroup,
+    VSwitch,
+    VSlider,
+    VProgress,
+    VNumberInput,
+    VSearchInput,
+    VPasswordInput,
+    VChipsInput,
+    VSelectButton,
+    VMaskedInput,
+    VDatePicker,
+    VTimePicker,
+    VDateRangePicker,
+    VButtonGroup,
+    VBadge,
+    VTag,
+    VAvatar,
+    VAlert,
+    VCard,
+    VDescriptions,
+    VStatCard,
+    VTimeline,
+    VEmptyState,
+    VSkeleton,
+    VSpinner,
+    VTooltip,
+    VListView,
+    VCarousel,
+    VTable,
+    VSparkline,
+    VBreadcrumb,
+    VPagination,
+    VTabs,
+    VAccordion,
+    VStepper,
+    VSplitButton,
+    VModal,
+    VDrawer,
+    VConfirm,
+    VToast,
+    VDropdown,
+    VPopover
+  };
   var hasOwn8 = Object.prototype.hasOwnProperty;
   for (const key in members2) {
     if (!hasOwn8.call(members2, key) || hasOwn8.call(ui_default, key)) continue;

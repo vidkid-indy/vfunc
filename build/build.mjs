@@ -48,6 +48,7 @@ const UI_KO_SOURCE = 'layer2/src/locale.ko.js';
 const UI_DATA_SOURCE = 'layer2/src/data.js';
 const UI_DIST = 'layer2/dist';
 const APP_SOURCE = 'layer3/src/index.js';
+const APP_DATA_SOURCE = 'layer3/src/data.js';
 const APP_DIST = 'layer3/dist';
 const NPM_OUT = 'build/out/npm';
 const TMP = 'build/out/tmp';
@@ -182,6 +183,65 @@ const appNoDev = {
 };
 
 /**
+ * The metadata of a layer 3 file (D-049 9, 7): _internal/catalog.js reads layer3/catalog.json in the
+ * repository; the build gives each file only its own entries ("file": "data" belongs to the data
+ * file), so the data file does not carry the core's metadata nor the core the data file's.
+ */
+function appCatalog(file) {
+  return {
+    name: 'vfunc-app-catalog',
+    setup(build) {
+      build.onLoad({ filter: /[\\/]layer3[\\/]src[\\/]_internal[\\/]catalog\.js$/ }, () => {
+        const catalog = JSON.parse(readFileSync(join(ROOT, 'layer3/catalog.json'), 'utf8'));
+        const own = catalog.components.filter((c) => (c.file || 'core') === file).map((c) => ({ name: c.name, meta: c.meta }));
+        return {
+          loader: 'js',
+          contents: 'var list = ' + JSON.stringify(own) + ';\n' +
+            'export function metaOf(name) {\n' +
+            '  for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i].meta;\n' +
+            '  throw new Error("layer3/catalog.json has no class " + name + ".");\n' +
+            '}\n'
+        };
+      });
+    }
+  };
+}
+
+/**
+ * How the layer 3 data file reaches the core (D-049 7), like uiCore does for layer 2's data file:
+ * layer3/src/_internal/core.js is replaced so the core is never bundled twice.
+ * - 'global': <script> files read window.vf, which vfunc-app.js (and vfunc-ui-data.js) filled first.
+ * - 'esm' / 'esm.min': import the core module and the layer 2 data module next to the data file.
+ */
+const APP_DATA_ESM = {
+  esm: { core: './vfunc-app.esm.js', ui: '../../layer2/dist/vfunc-ui-data.esm.js' },
+  'esm.min': { core: './vfunc-app.esm.min.js', ui: '../../layer2/dist/vfunc-ui-data.esm.min.js' }
+};
+
+function appCore(mode) {
+  return {
+    name: 'vfunc-app-core',
+    setup(build) {
+      build.onLoad({ filter: /[\\/]layer3[\\/]src[\\/]_internal[\\/]core\.js$/ }, () => {
+        if (mode === 'global') {
+          return {
+            loader: 'js',
+            contents: 'var vf = typeof window !== "undefined" ? window.vf : undefined;\n' +
+              'if (!vf || typeof vf.vfunc !== "function") throw new Error("[vfunc-app-data] load vfunc.js before this file.");\n' +
+              'if (typeof vf.vfGrid !== "function") throw new Error("[vfunc-app-data] load vfunc-ui-data.js before this file.");\n' +
+              'if (typeof vf.VControl !== "function") throw new Error("[vfunc-app-data] load vfunc-app.js before this file.");\n' +
+              'export default vf;\n'
+          };
+        }
+        return { loader: 'js', contents: 'import "vfunc-app-ui-data";\nimport "vfunc-app-main";\nexport { default } from "vfunc-engine";\n' };
+      });
+      build.onResolve({ filter: /^vfunc-app-ui-data$/ }, () => ({ path: APP_DATA_ESM[mode].ui, external: true }));
+      build.onResolve({ filter: /^vfunc-app-main$/ }, () => ({ path: APP_DATA_ESM[mode].core, external: true }));
+    }
+  };
+}
+
+/**
  * How layer 3 reaches layer 2 (D-049): layer3/src/_internal/ui.js is replaced per output, as for
  * the data file of layer 2 (uiCore).
  * - 'global': <script> files read window.vf, which vfunc.js and vfunc-ui.js filled first.
@@ -275,7 +335,13 @@ const TARGETS = [
   { dist: APP_DIST, file: 'vfunc-app.esm.js', entry: APP_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true },
   { dist: APP_DIST, file: 'vfunc-app.esm.min.js', entry: APP_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true },
   { dist: APP_DIST, file: 'vfunc-app.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 22 * 1024 },
-  // Layers 1 + 2 + 3 in one <script> file (the data file of layer 2 is separate: vfGrid is not needed by layer 3 yet).
+  // The V* controls of the layer 2 data file (VGrid, VChart; D-049 7): load after vfunc-app.js and vfunc-ui-data.js.
+  { dist: APP_DIST, file: 'vfunc-app-data.js', entry: APP_DATA_SOURCE, format: 'iife', minify: false, ui: 'global', app: true, appData: true },
+  { dist: APP_DIST, file: 'vfunc-app-data.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appData: true, budget: 2 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-app-data.esm.js', entry: APP_DATA_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appData: true },
+  { dist: APP_DIST, file: 'vfunc-app-data.esm.min.js', entry: APP_DATA_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appData: true },
+  { dist: APP_DIST, file: 'vfunc-app-data.legacy.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, appData: true, budget: 3 * 1024 },
+  // Layers 1 + 2 + 3 in one <script> file (the data files are separate: they are for the grid and the charts only).
   { dist: APP_DIST, file: 'vfunc-full.js', entry: 'build/full-entry.js', format: 'iife', minify: false, ui: 'bundle', app: true },
   { dist: APP_DIST, file: 'vfunc-full.min.js', entry: 'build/full-entry.js', format: 'iife', minify: true, ui: 'bundle', app: true },
   { dist: APP_DIST, file: 'vfunc-full.legacy.min.js', entry: 'build/full-legacy-entry.js', format: 'iife', minify: true, legacy: true, ui: 'bundle', app: true }
@@ -287,7 +353,9 @@ const distOf = (target) => target.dist || DIST;
 function pluginsOf(target) {
   if (target.ui === undefined) return [stripSourceHeader];
   if (target.app) {
-    const plugins = [stripSourceHeader, uiEngine(target.ui, 'vfunc-app'), appUi(target.ui)];
+    const plugins = target.appData
+      ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-app-data'), appCore(target.ui), appCatalog('data')]
+      : [stripSourceHeader, uiEngine(target.ui, 'vfunc-app'), appUi(target.ui), appCatalog('core')];
     return target.minify ? plugins.concat(appNoDev) : plugins;
   }
   return target.data ? [stripSourceHeader, uiEngine(target.ui), uiCore(target.ui)] : [stripSourceHeader, uiEngine(target.ui)];
@@ -539,8 +607,8 @@ function assembleNpmPackage() {
     }
   }
   for (const file of ['vfunc-ui.d.ts', 'vfunc-ui-data.d.ts']) copyFlat(join(ROOT, 'layer2/types', file), join(out, 'types', file));
+  for (const file of ['vfunc-app.d.ts', 'vfunc-app-data.d.ts']) copyFlat(join(ROOT, 'layer3/types', file), join(out, 'types', file));
   for (const file of readdirSync(join(ROOT, 'layer2/types/adapters'))) copyFlat(join(ROOT, 'layer2/types/adapters', file), join(out, 'types/adapters', file));
-  copyFlat(join(ROOT, 'layer3/types/vfunc-app.d.ts'), join(out, 'types', 'vfunc-app.d.ts'));
   for (const file of ['vfunc-ui.css', 'vfunc-ui.legacy.css']) copy(join(ROOT, UI_DIST, file), join(out, 'css', file));
   for (const file of ['vfunc-app.css', 'vfunc-app.legacy.css']) copy(join(ROOT, APP_DIST, file), join(out, 'css', file));
   for (const file of ['vfunc.d.ts', 'global.d.ts', 'plugins/update.d.ts', 'plugins/shortcut.d.ts', 'plugins/list.d.ts']) copy(join(ROOT, 'layer1/types', file), join(out, 'types', file));
@@ -601,6 +669,11 @@ function assembleNpmPackage() {
         types: './types/vfunc-app.d.ts',
         production: './dist/vfunc-app.esm.min.js',
         default: './dist/vfunc-app.esm.js'
+      },
+      './app/data': {
+        types: './types/vfunc-app-data.d.ts',
+        production: './dist/vfunc-app-data.esm.min.js',
+        default: './dist/vfunc-app-data.esm.js'
       },
       './adapters/*': {
         types: './types/adapters/*.d.ts',

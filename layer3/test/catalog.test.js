@@ -7,16 +7,20 @@ import { readFileSync } from 'node:fs';
 import '../../layer1/test/setup-dom.js';
 import { captureWarnings } from '../../layer1/test/setup-dom.js';
 import vf from '../../layer1/src/vfunc.js';
-import app, * as named from '../src/index.js';
+import app, * as coreNamed from '../src/index.js';
+import data, * as dataNamed from '../src/data.js';
 import { VClass } from '../src/index.js';
 import { checkMeta } from '../src/_internal/meta-check.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const layer2 = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
 const dts = readFileSync(new URL('../types/vfunc-app.d.ts', import.meta.url), 'utf8');
+const dataDts = readFileSync(new URL('../types/vfunc-app-data.d.ts', import.meta.url), 'utf8');
 
 const layer2Names = layer2.components.reduce((all, c) => all.concat(c.names), []);
 const names = catalog.components.map((c) => c.name);
+const namesOf = (file) => catalog.components.filter((c) => (c.file || 'core') === file).map((c) => c.name);
+const named = Object.assign({}, coreNamed, dataNamed);
 
 test('the categories are unique names and the list of classes is an array', () => {
   assert.ok(Array.isArray(catalog.categories) && catalog.categories.length > 0);
@@ -47,8 +51,10 @@ test('a class that wraps layer 2 names a function of the layer 2 catalog, and V*
 });
 
 test('every class of the catalog is exported, on vf, registered, and has the catalog entry as its meta', () => {
-  assert.deepEqual(Object.keys(named).filter((key) => key !== 'default').sort(), names.slice().sort());
-  assert.deepEqual(Object.keys(app).sort(), names.slice().sort());
+  assert.deepEqual(Object.keys(coreNamed).filter((key) => key !== 'default').sort(), namesOf('core').sort());
+  assert.deepEqual(Object.keys(dataNamed).filter((key) => key !== 'default').sort(), namesOf('data').sort());
+  assert.deepEqual(Object.keys(app).sort(), namesOf('core').sort());
+  assert.deepEqual(Object.keys(data).sort(), namesOf('data').sort());
   assert.deepEqual(VClass.list().map((m) => m.name).sort(), names.slice().sort(), 'nothing else is registered');
   for (const c of catalog.components) {
     const Class = named[c.name];
@@ -77,6 +83,14 @@ test('the methods and hooks of the metadata exist', () => {
   }
 });
 
+test('a control never takes a method name that VClass or VControl already has', () => {
+  const taken = Object.keys(VClass.prototype).concat(Object.keys(named.VControl.prototype));
+  for (const c of catalog.components) {
+    if (c.kind !== 'control') continue;
+    for (const m of c.meta.methods || []) assert.ok(taken.indexOf(m.name) < 0, c.name + '.' + m.name + ' hides a member of the base class');
+  }
+});
+
 test('the regions of the metadata are places a child can be added to', async () => {
   for (const c of catalog.components) {
     if (!c.meta.regions || c.kind === 'control') continue;
@@ -102,16 +116,32 @@ test('the props of the metadata are accepted by the class without a warning, and
       if (spec.type === 'enum') assert.ok(spec.options.indexOf(spec.default === undefined ? spec.options[0] : spec.default) >= 0, c.name + '.' + key + ' default is an option');
       if (spec.default !== undefined && spec.type !== 'enum') assert.equal(typeof spec.default, spec.type, c.name + '.' + key + ' default type');
     }
-    if (c.kind === 'base') continue;
+    // The classes that need real props to start are tried with samples in controls-all.test.js.
+    if (c.kind !== 'container') continue;
     const warnings = captureWarnings(() => { new named[c.name](given).destroy(); });
     assert.deepEqual(warnings, [], c.name + ': ' + warnings.join('|'));
   }
 });
 
-test('the declaration file declares each class and lists it on the package object and on Vf', () => {
+test('the declaration files declare each class and list it on the package object and on Vf', () => {
   for (const name of names) {
-    assert.match(dts, new RegExp('export declare class ' + name + '\\b'), name + ' is declared');
-    assert.equal((dts.match(new RegExp('readonly ' + name + ': typeof ' + name + ';', 'g')) || []).length, 2, name + ' on app and on Vf');
+    const text = namesOf('data').indexOf(name) >= 0 ? dataDts : dts;
+    assert.match(text, new RegExp('export declare class ' + name + '\\b'), name + ' is declared');
+    assert.equal((text.match(new RegExp('readonly ' + name + ': typeof ' + name + ';', 'g')) || []).length, 2, name + ' on the package object and on Vf');
+  }
+});
+
+test('the declaration files have every prop, event and method of the metadata', () => {
+  for (const c of catalog.components) {
+    if (c.kind !== 'control') continue;
+    const text = c.file === 'data' ? dataDts : dts;
+    const props = new RegExp('export interface ' + c.name + 'Props \\{([\\s\\S]*?)\\n\\}').exec(text);
+    assert.ok(props, c.name + 'Props');
+    for (const key of Object.keys(c.meta.props)) assert.match(props[1], new RegExp('\\n  ' + key + '\\?: '), c.name + '.' + key);
+    const klass = new RegExp('export declare class ' + c.name + ' extends[\\s\\S]*?\\n\\}').exec(text)[0];
+    for (const e of c.meta.events || []) assert.ok(klass.indexOf("on(event: '" + e.name + "'") >= 0, c.name + ' event ' + e.name);
+    for (const m of c.meta.methods || []) assert.ok(klass.indexOf('  ' + m.signature + ';') >= 0, c.name + ' method ' + m.name);
+    if (c.meta.value) assert.ok(klass.indexOf('getValue()') >= 0, c.name + ' getValue');
   }
 });
 
@@ -119,7 +149,7 @@ test('the declaration file has the metadata types and the registry statics', () 
   for (const name of ['VClassMeta', 'VPropSpec', 'VMethodSpec', 'VEventSpec', 'VHookSpec', 'VRegionSpec', 'VClassWithMeta']) {
     assert.match(dts, new RegExp('export interface ' + name + '\\b'), name);
   }
-  for (const member of ['static register', 'static get', 'static list', 'static create', 'static extend']) {
+  for (const member of ['static register', 'static get', 'static list', 'static create', 'static extend', 'static define']) {
     assert.ok(dts.indexOf(member) >= 0, member);
   }
 });

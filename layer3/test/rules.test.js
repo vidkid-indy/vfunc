@@ -39,9 +39,13 @@ test('only _internal/vf.js imports layer 1, and layer 3 never touches internal e
   assert.deepEqual(offenders(js, /\bvf\._|\$node\._|\.\s*_(?:cfg|hook|listeners|mounted|destroyed|adopted|accessors)\b/), []);
 });
 
-test('layer 3 imports layer 2 only through _internal/ui.js (rule 16)', () => {
-  const importsLayer2 = js.filter((f) => /from\s+['"][^'"]*layer2\//.test(f.code)).map((f) => f.path).sort();
-  assert.ok(importsLayer2.every((path) => path === 'src/_internal/ui.js'), importsLayer2.join(', '));
+test('layer 3 imports layer 2 only through _internal/ui.js and ui-data.js (rule 16)', () => {
+  const importsLayer2 = js.filter((f) => /(?:from\s+|import\s+)['"][^'"]*layer2\//.test(f.code)).map((f) => f.path).sort();
+  assert.deepEqual(importsLayer2, ['src/_internal/ui-data.js', 'src/_internal/ui.js']);
+});
+
+test('layer 3 calls layer 2 as vf.vsX / vf.vfX through ui, never by importing its modules', () => {
+  assert.deepEqual(offenders(js.filter((f) => !/_internal\/ui(-data)?\.js$/.test(f.path)), /layer2\//), []);
 });
 
 test('no syntax that has no polyfill for the legacy file (rule 19)', () => {

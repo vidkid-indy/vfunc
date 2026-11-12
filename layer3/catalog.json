@@ -22,30 +22,96 @@
         "extends": null,
         "category": "base",
         "methods": [
-          { "name": "add", "signature": "add(child, ref?, options?: { keep?: boolean }): child" },
-          { "name": "remove", "signature": "remove(child): boolean" },
-          { "name": "children", "signature": "children(): child[]" },
-          { "name": "setState", "signature": "setState(patch): void" },
-          { "name": "refresh", "signature": "refresh(): void" },
-          { "name": "listen", "signature": "listen(target, type, fn, options?): () => void" },
-          { "name": "mount", "signature": "mount(parent): Promise<this>" },
-          { "name": "destroy", "signature": "destroy(): void" },
-          { "name": "toJSON", "signature": "toJSON(): { name, props, regions }" }
+          {
+            "name": "add",
+            "signature": "add(child, ref?, options?: { keep?: boolean }): child"
+          },
+          {
+            "name": "remove",
+            "signature": "remove(child): boolean"
+          },
+          {
+            "name": "children",
+            "signature": "children(): child[]"
+          },
+          {
+            "name": "setState",
+            "signature": "setState(patch): void"
+          },
+          {
+            "name": "refresh",
+            "signature": "refresh(): void"
+          },
+          {
+            "name": "listen",
+            "signature": "listen(target, type, fn, options?): () => void"
+          },
+          {
+            "name": "mount",
+            "signature": "mount(parent): Promise<this>"
+          },
+          {
+            "name": "destroy",
+            "signature": "destroy(): void"
+          },
+          {
+            "name": "toJSON",
+            "signature": "toJSON(): { name, props, regions }"
+          }
         ],
         "hooks": [
-          { "name": "onInit", "kind": "lifecycle" },
-          { "name": "template", "kind": "render" },
-          { "name": "delegates", "kind": "data" },
-          { "name": "rootTag", "kind": "render" },
-          { "name": "rootAttrs", "kind": "render" },
-          { "name": "place", "kind": "render" },
-          { "name": "makeControls", "kind": "lifecycle" },
-          { "name": "makeLayout", "kind": "lifecycle" },
-          { "name": "refreshControls", "kind": "data" },
-          { "name": "onMount", "kind": "lifecycle" },
-          { "name": "onUpdate", "kind": "lifecycle" },
-          { "name": "onDestroy", "kind": "lifecycle" },
-          { "name": "onError", "kind": "lifecycle" }
+          {
+            "name": "onInit",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "template",
+            "kind": "render"
+          },
+          {
+            "name": "delegates",
+            "kind": "data"
+          },
+          {
+            "name": "rootTag",
+            "kind": "render"
+          },
+          {
+            "name": "rootAttrs",
+            "kind": "render"
+          },
+          {
+            "name": "place",
+            "kind": "render"
+          },
+          {
+            "name": "makeControls",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "makeLayout",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "refreshControls",
+            "kind": "data"
+          },
+          {
+            "name": "onMount",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "onUpdate",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "onDestroy",
+            "kind": "lifecycle"
+          },
+          {
+            "name": "onError",
+            "kind": "lifecycle"
+          }
         ]
       }
     },
@@ -59,22 +125,60 @@
         "extends": "VClass",
         "category": "base",
         "props": {
-          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
-          "readonly": { "type": "boolean", "editor": "boolean", "default": false }
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
         },
         "methods": [
-          { "name": "getProp", "signature": "getProp(name): any" },
-          { "name": "setProp", "signature": "setProp(name, value): void" },
-          { "name": "setProps", "signature": "setProps(patch): void" },
-          { "name": "on", "signature": "on(event, fn): this" },
-          { "name": "off", "signature": "off(event, fn?): this" },
-          { "name": "isDisabled", "signature": "isDisabled(): boolean" },
-          { "name": "setDisabled", "signature": "setDisabled(disabled): void" },
-          { "name": "isReadonly", "signature": "isReadonly(): boolean" },
-          { "name": "setReadonly", "signature": "setReadonly(readonly): void" }
+          {
+            "name": "getProp",
+            "signature": "getProp(name): any"
+          },
+          {
+            "name": "setProp",
+            "signature": "setProp(name, value): void"
+          },
+          {
+            "name": "setProps",
+            "signature": "setProps(patch): void"
+          },
+          {
+            "name": "on",
+            "signature": "on(event, fn): this"
+          },
+          {
+            "name": "off",
+            "signature": "off(event, fn?): this"
+          },
+          {
+            "name": "isDisabled",
+            "signature": "isDisabled(): boolean"
+          },
+          {
+            "name": "setDisabled",
+            "signature": "setDisabled(disabled): void"
+          },
+          {
+            "name": "isReadonly",
+            "signature": "isReadonly(): boolean"
+          },
+          {
+            "name": "setReadonly",
+            "signature": "setReadonly(readonly): void"
+          }
         ],
         "hooks": [
-          { "name": "applyProps", "kind": "lifecycle" }
+          {
+            "name": "applyProps",
+            "kind": "lifecycle"
+          }
         ]
       }
     },
@@ -88,13 +192,40 @@
         "extends": "VClass",
         "category": "layout",
         "props": {
-          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
-          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
-          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
-          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
-          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+          "gap": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "sm", "md", "lg"],
+            "default": "md"
+          },
+          "align": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["stretch", "start", "center", "end"],
+            "default": "stretch"
+          },
+          "justify": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["start", "center", "end", "between"],
+            "default": "start"
+          },
+          "wrap": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "fill": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
         },
-        "regions": [{ "name": "items" }]
+        "regions": [
+          {
+            "name": "items"
+          }
+        ]
       }
     },
     {
@@ -107,13 +238,40 @@
         "extends": "VBox",
         "category": "layout",
         "props": {
-          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
-          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
-          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
-          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
-          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+          "gap": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "sm", "md", "lg"],
+            "default": "md"
+          },
+          "align": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["stretch", "start", "center", "end"],
+            "default": "stretch"
+          },
+          "justify": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["start", "center", "end", "between"],
+            "default": "start"
+          },
+          "wrap": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "fill": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
         },
-        "regions": [{ "name": "items" }]
+        "regions": [
+          {
+            "name": "items"
+          }
+        ]
       }
     },
     {
@@ -126,13 +284,40 @@
         "extends": "VBox",
         "category": "layout",
         "props": {
-          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
-          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
-          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
-          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
-          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+          "gap": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "sm", "md", "lg"],
+            "default": "md"
+          },
+          "align": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["stretch", "start", "center", "end"],
+            "default": "stretch"
+          },
+          "justify": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["start", "center", "end", "between"],
+            "default": "start"
+          },
+          "wrap": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "fill": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
         },
-        "regions": [{ "name": "items" }]
+        "regions": [
+          {
+            "name": "items"
+          }
+        ]
       }
     },
     {
@@ -145,10 +330,22 @@
         "extends": "VClass",
         "category": "layout",
         "props": {
-          "title": { "type": "string", "editor": "text", "default": "" },
-          "scroll": { "type": "boolean", "editor": "boolean", "default": true }
+          "title": {
+            "type": "string",
+            "editor": "text",
+            "default": ""
+          },
+          "scroll": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
+          }
         },
-        "regions": [{ "name": "body" }]
+        "regions": [
+          {
+            "name": "body"
+          }
+        ]
       }
     },
     {
@@ -161,15 +358,42 @@
         "extends": "VClass",
         "category": "layout",
         "props": {
-          "orientation": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" },
-          "ratio": { "type": "number", "editor": "number", "default": 0.5 },
-          "min": { "type": "number", "editor": "number", "default": 0.1 },
-          "label": { "type": "string", "editor": "text", "default": "" }
+          "orientation": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+          },
+          "ratio": {
+            "type": "number",
+            "editor": "number",
+            "default": 0.5
+          },
+          "min": {
+            "type": "number",
+            "editor": "number",
+            "default": 0.1
+          },
+          "label": {
+            "type": "string",
+            "editor": "text",
+            "default": ""
+          }
         },
         "methods": [
-          { "name": "setRatio", "signature": "setRatio(ratio: number): void" }
+          {
+            "name": "setRatio",
+            "signature": "setRatio(ratio: number): void"
+          }
         ],
-        "regions": [{ "name": "first" }, { "name": "second" }]
+        "regions": [
+          {
+            "name": "first"
+          },
+          {
+            "name": "second"
+          }
+        ]
       }
     },
     {
@@ -182,11 +406,24 @@
         "extends": "VClass",
         "category": "layout",
         "methods": [
-          { "name": "load", "signature": "load(FormClass | name, props?): Promise<instance>" },
-          { "name": "current", "signature": "current(): instance | null" },
-          { "name": "clear", "signature": "clear(): void" }
+          {
+            "name": "load",
+            "signature": "load(FormClass | name, props?): Promise<instance>"
+          },
+          {
+            "name": "current",
+            "signature": "current(): instance | null"
+          },
+          {
+            "name": "clear",
+            "signature": "clear(): void"
+          }
         ],
-        "regions": [{ "name": "main" }]
+        "regions": [
+          {
+            "name": "main"
+          }
+        ]
       }
     },
     {
@@ -200,17 +437,1433 @@
         "category": "display",
         "layer2": "vsButton",
         "props": {
-          "label": { "type": "string", "editor": "text", "default": "" },
-          "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" },
-          "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" },
-          "type": { "type": "enum", "editor": "select", "options": ["button", "submit", "reset"], "default": "button" },
-          "action": { "type": "string", "editor": "text" },
-          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
-          "loading": { "type": "boolean", "editor": "boolean", "default": false },
-          "loadingText": { "type": "string", "editor": "text" },
-          "ariaLabel": { "type": "string", "editor": "text" }
+          "label": {
+            "type": "string",
+            "editor": "text",
+            "default": ""
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["secondary", "primary", "danger", "ghost"],
+            "default": "secondary"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["button", "submit", "reset"],
+            "default": "button"
+          },
+          "action": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "loading": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "loadingText": {
+            "type": "string",
+            "editor": "text"
+          },
+          "ariaLabel": {
+            "type": "string",
+            "editor": "text"
+          }
         },
-        "events": [{ "name": "click", "data": "{}" }]
+        "events": [
+          {
+            "name": "click",
+            "data": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "field",
+      "name": "VField",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VField",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsField",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "control": {
+            "type": "function",
+            "editor": "code"
+          }
+        }
+      }
+    },
+    {
+      "id": "input",
+      "name": "VInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsInput",
+        "value": true,
+        "props": {
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["text", "email", "tel", "url", "number", "search", "password", "date", "time", "datetime-local", "month", "week"],
+            "default": "text"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "autocomplete": {
+            "type": "string",
+            "editor": "text"
+          },
+          "inputmode": {
+            "type": "string",
+            "editor": "text"
+          },
+          "pattern": {
+            "type": "string",
+            "editor": "text"
+          },
+          "min": {
+            "type": "string",
+            "editor": "text"
+          },
+          "max": {
+            "type": "string",
+            "editor": "text"
+          },
+          "step": {
+            "type": "string",
+            "editor": "text"
+          },
+          "minlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "maxlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "input",
+            "data": "{ value: string }"
+          },
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "textarea",
+      "name": "VTextarea",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VTextarea",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsTextarea",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "rows": {
+            "type": "number",
+            "editor": "number",
+            "default": 3
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "minlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "maxlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "input",
+            "data": "{ value: string }"
+          },
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "select",
+      "name": "VSelect",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VSelect",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsSelect",
+        "value": true,
+        "props": {
+          "options": {
+            "type": "array",
+            "editor": "json"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "multiple": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string | string[] }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkbox",
+      "name": "VCheckbox",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VCheckbox",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsCheckbox",
+        "value": true,
+        "props": {
+          "checked": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ checked: boolean; value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "radio-group",
+      "name": "VRadioGroup",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VRadioGroup",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsRadioGroup",
+        "value": true,
+        "props": {
+          "options": {
+            "type": "array",
+            "editor": "json"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "direction": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["vertical", "horizontal"],
+            "default": "vertical"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch",
+      "name": "VSwitch",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VSwitch",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsSwitch",
+        "value": true,
+        "props": {
+          "checked": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ checked: boolean; value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "slider",
+      "name": "VSlider",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VSlider",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsSlider",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "number",
+            "editor": "number"
+          },
+          "min": {
+            "type": "number",
+            "editor": "number",
+            "default": 0
+          },
+          "max": {
+            "type": "number",
+            "editor": "number",
+            "default": 100
+          },
+          "step": {
+            "type": "number",
+            "editor": "number",
+            "default": 1
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "input",
+            "data": "{ value: number }"
+          },
+          {
+            "name": "change",
+            "data": "{ value: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "progress",
+      "name": "VProgress",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VProgress",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vsProgress",
+        "props": {
+          "value": {
+            "type": "number",
+            "editor": "number"
+          },
+          "max": {
+            "type": "number",
+            "editor": "number",
+            "default": 100
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "showValue": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "id": "button-group",
+      "name": "VButtonGroup",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VButtonGroup",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsButtonGroup",
+        "props": {
+          "buttons": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "attached": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "click",
+            "data": "{ action: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "name": "VBadge",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VBadge",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsBadge",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["neutral", "primary", "success", "warning", "danger", "info"]
+          },
+          "dot": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        }
+      }
+    },
+    {
+      "id": "tag",
+      "name": "VTag",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VTag",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsTag",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["neutral", "primary", "success", "warning", "danger", "info"]
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "removable": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "removeLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "remove",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "avatar",
+      "name": "VAvatar",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VAvatar",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsAvatar",
+        "props": {
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "src": {
+            "type": "string",
+            "editor": "text"
+          },
+          "alt": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          }
+        }
+      }
+    },
+    {
+      "id": "alert",
+      "name": "VAlert",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VAlert",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsAlert",
+        "props": {
+          "message": {
+            "type": "string",
+            "editor": "text"
+          },
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["info", "success", "warning", "danger"]
+          },
+          "dismissible": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "dismissLabel": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "events": [
+          {
+            "name": "dismiss",
+            "data": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "card",
+      "name": "VCard",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VCard",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsCard",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "subtitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "actions": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body": {
+            "type": "string",
+            "editor": "text"
+          },
+          "footer": {
+            "type": "string",
+            "editor": "text"
+          },
+          "headingLevel": {
+            "type": "enum",
+            "editor": "select",
+            "options": [2, 3, 4, 5, 6]
+          }
+        }
+      }
+    },
+    {
+      "id": "descriptions",
+      "name": "VDescriptions",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VDescriptions",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsDescriptions",
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "columns": {
+            "type": "enum",
+            "editor": "select",
+            "options": [1, 2, 3, 4]
+          },
+          "title": {
+            "type": "string",
+            "editor": "text"
+          }
+        }
+      }
+    },
+    {
+      "id": "stat-card",
+      "name": "VStatCard",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VStatCard",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsStatCard",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "format": {
+            "type": "object",
+            "editor": "json"
+          },
+          "delta": {
+            "type": "number",
+            "editor": "number"
+          },
+          "deltaLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "description": {
+            "type": "string",
+            "editor": "text"
+          },
+          "icon": {
+            "type": "string",
+            "editor": "text"
+          }
+        }
+      }
+    },
+    {
+      "id": "timeline",
+      "name": "VTimeline",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VTimeline",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsTimeline",
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "timeFormat": {
+            "type": "object",
+            "editor": "json"
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-state",
+      "name": "VEmptyState",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VEmptyState",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsEmptyState",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "description": {
+            "type": "string",
+            "editor": "text"
+          },
+          "icon": {
+            "type": "string",
+            "editor": "text"
+          },
+          "action": {
+            "type": "string",
+            "editor": "text"
+          }
+        }
+      }
+    },
+    {
+      "id": "skeleton",
+      "name": "VSkeleton",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VSkeleton",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsSkeleton",
+        "props": {
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["text", "rect", "circle"]
+          },
+          "lines": {
+            "type": "number",
+            "editor": "number"
+          }
+        }
+      }
+    },
+    {
+      "id": "spinner",
+      "name": "VSpinner",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VSpinner",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsSpinner",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          }
+        }
+      }
+    },
+    {
+      "id": "tooltip",
+      "name": "VTooltip",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VTooltip",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsTooltip",
+        "props": {
+          "text": {
+            "type": "string",
+            "editor": "text"
+          },
+          "trigger": {
+            "type": "function",
+            "editor": "code"
+          },
+          "placement": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["top", "bottom", "start", "end"]
+          }
+        }
+      }
+    },
+    {
+      "id": "number-input",
+      "name": "VNumberInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VNumberInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfNumberInput",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "number",
+            "editor": "number"
+          },
+          "min": {
+            "type": "number",
+            "editor": "number"
+          },
+          "max": {
+            "type": "number",
+            "editor": "number"
+          },
+          "step": {
+            "type": "number",
+            "editor": "number"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "decrementLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "incrementLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: number | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-input",
+      "name": "VSearchInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VSearchInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfSearchInput",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "ariaLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "clearLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "debounce": {
+            "type": "number",
+            "editor": "number"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "clear",
+            "signature": "clear(): void"
+          },
+          {
+            "name": "focus",
+            "signature": "focus(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "search",
+            "data": "{ value: string }"
+          },
+          {
+            "name": "clear",
+            "data": "{}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "password-input",
+      "name": "VPasswordInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VPasswordInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfPasswordInput",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "visible": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "autocomplete": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "minlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "maxlength": {
+            "type": "number",
+            "editor": "number"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "showLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hideLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "toggle",
+            "signature": "toggle(visible?: boolean): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          },
+          {
+            "name": "toggle",
+            "data": "{ visible: boolean }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chips-input",
+      "name": "VChipsInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VChipsInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfChipsInput",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "array",
+            "editor": "json"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "max": {
+            "type": "number",
+            "editor": "number"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "addChip",
+            "signature": "addChip(text: string): boolean"
+          },
+          {
+            "name": "removeChip",
+            "signature": "removeChip(text: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string[] }"
+          }
+        ]
       }
     },
     {
@@ -225,17 +1878,1513 @@
         "layer2": "vfRating",
         "value": true,
         "props": {
-          "value": { "type": "number", "editor": "number", "default": 0 },
-          "max": { "type": "number", "editor": "number", "default": 5 },
-          "readonly": { "type": "boolean", "editor": "boolean", "default": false },
-          "label": { "type": "string", "editor": "text" },
-          "name": { "type": "string", "editor": "text" },
-          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
-          "required": { "type": "boolean", "editor": "boolean", "default": false },
-          "hint": { "type": "string", "editor": "text" },
-          "error": { "type": "string", "editor": "text" }
+          "value": {
+            "type": "number",
+            "editor": "number",
+            "default": 0
+          },
+          "max": {
+            "type": "number",
+            "editor": "number",
+            "default": 5
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          }
         },
-        "events": [{ "name": "change", "data": "{ value: number }" }]
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "select-button",
+      "name": "VSelectButton",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VSelectButton",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfSelectButton",
+        "value": true,
+        "props": {
+          "options": {
+            "type": "array",
+            "editor": "json"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "multiple": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "ariaLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string | string[] }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "masked-input",
+      "name": "VMaskedInput",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VMaskedInput",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfMaskedInput",
+        "value": true,
+        "props": {
+          "mask": {
+            "type": "string",
+            "editor": "text"
+          },
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "autocomplete": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "getRawValue",
+            "signature": "getRawValue(): string"
+          }
+        ],
+        "events": [
+          {
+            "name": "input",
+            "data": "{ value: string; raw: string }"
+          },
+          {
+            "name": "change",
+            "data": "{ value: string; raw: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "date-picker",
+      "name": "VDatePicker",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VDatePicker",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfDatePicker",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "min": {
+            "type": "string",
+            "editor": "text"
+          },
+          "max": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "getDate",
+            "signature": "getDate(): Date | null"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string; date: Date | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "time-picker",
+      "name": "VTimePicker",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VTimePicker",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfTimePicker",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "string",
+            "editor": "text"
+          },
+          "min": {
+            "type": "string",
+            "editor": "text"
+          },
+          "max": {
+            "type": "string",
+            "editor": "text"
+          },
+          "step": {
+            "type": "number",
+            "editor": "number"
+          },
+          "placeholder": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ value: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "date-range-picker",
+      "name": "VDateRangePicker",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VDateRangePicker",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfDateRangePicker",
+        "value": true,
+        "props": {
+          "start": {
+            "type": "string",
+            "editor": "text"
+          },
+          "end": {
+            "type": "string",
+            "editor": "text"
+          },
+          "min": {
+            "type": "string",
+            "editor": "text"
+          },
+          "max": {
+            "type": "string",
+            "editor": "text"
+          },
+          "names": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "startLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "endLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "events": [
+          {
+            "name": "change",
+            "data": "{ start: string; end: string; startDate: Date | null; endDate: Date | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-view",
+      "name": "VListView",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VListView",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vfListView",
+        "value": true,
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "render": {
+            "type": "function",
+            "editor": "code"
+          },
+          "itemKey": {
+            "type": "string",
+            "editor": "text"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
+          },
+          "selected": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "setItems",
+            "signature": "setItems(items: unknown[]): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "select",
+            "data": "{ value: string | string[]; items: unknown[] }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carousel",
+      "name": "VCarousel",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VCarousel",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vfCarousel",
+        "value": true,
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "index": {
+            "type": "number",
+            "editor": "number",
+            "default": 0
+          },
+          "loop": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "autoplay": {
+            "type": "number",
+            "editor": "number"
+          },
+          "showDots": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
+          }
+        },
+        "methods": [
+          {
+            "name": "next",
+            "signature": "next(): void"
+          },
+          {
+            "name": "prev",
+            "signature": "prev(): void"
+          },
+          {
+            "name": "goTo",
+            "signature": "goTo(index: number): void"
+          },
+          {
+            "name": "play",
+            "signature": "play(): void"
+          },
+          {
+            "name": "pause",
+            "signature": "pause(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "breadcrumb",
+      "name": "VBreadcrumb",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VBreadcrumb",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vsBreadcrumb",
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        }
+      }
+    },
+    {
+      "id": "pagination",
+      "name": "VPagination",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VPagination",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfPagination",
+        "value": true,
+        "props": {
+          "total": {
+            "type": "number",
+            "editor": "number"
+          },
+          "page": {
+            "type": "number",
+            "editor": "number",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "editor": "number"
+          },
+          "siblings": {
+            "type": "number",
+            "editor": "number"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "setTotal",
+            "signature": "setTotal(total: number): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ page: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tabs",
+      "name": "VTabs",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VTabs",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfTabs",
+        "value": true,
+        "props": {
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ id: string; index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "accordion",
+      "name": "VAccordion",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VAccordion",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfAccordion",
+        "value": true,
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "open": {
+            "type": "array",
+            "editor": "json"
+          },
+          "headingLevel": {
+            "type": "enum",
+            "editor": "select",
+            "options": [2, 3, 4, 5, 6],
+            "default": 3
+          },
+          "multiple": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(id: string): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(id: string): void"
+          },
+          {
+            "name": "toggle",
+            "signature": "toggle(id: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "toggle",
+            "data": "{ id: string; open: boolean; openIds: string[] }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stepper",
+      "name": "VStepper",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VStepper",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfStepper",
+        "value": true,
+        "props": {
+          "steps": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "number",
+            "editor": "number",
+            "default": 0
+          },
+          "clickable": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "next",
+            "signature": "next(): void"
+          },
+          {
+            "name": "prev",
+            "signature": "prev(): void"
+          },
+          {
+            "name": "goTo",
+            "signature": "goTo(index: number): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "modal",
+      "name": "VModal",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VModal",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfModal",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "content": {
+            "type": "string",
+            "editor": "text"
+          },
+          "footer": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "dismissible": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
+          },
+          "initialFocus": {
+            "type": "string",
+            "editor": "text"
+          },
+          "closeLabel": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(reason?: string): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ],
+        "events": [
+          {
+            "name": "open",
+            "data": "{}"
+          },
+          {
+            "name": "close",
+            "data": "{ reason: string }"
+          },
+          {
+            "name": "action",
+            "data": "{ action: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "drawer",
+      "name": "VDrawer",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VDrawer",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfDrawer",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "content": {
+            "type": "string",
+            "editor": "text"
+          },
+          "footer": {
+            "type": "string",
+            "editor": "text"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "dismissible": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
+          },
+          "initialFocus": {
+            "type": "string",
+            "editor": "text"
+          },
+          "closeLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "side": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["end", "start", "bottom"],
+            "default": "end"
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(reason?: string): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ],
+        "events": [
+          {
+            "name": "open",
+            "data": "{}"
+          },
+          {
+            "name": "close",
+            "data": "{ reason: string }"
+          },
+          {
+            "name": "action",
+            "data": "{ action: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confirm",
+      "name": "VConfirm",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VConfirm",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfConfirm",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "message": {
+            "type": "string",
+            "editor": "text"
+          },
+          "confirmLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "cancelLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["primary", "danger"],
+            "default": "primary"
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): Promise<boolean>"
+          },
+          {
+            "name": "close",
+            "signature": "close(reason?: string): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ]
+      }
+    },
+    {
+      "id": "toast",
+      "name": "VToast",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VToast",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfToast",
+        "props": {
+          "position": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bottom-end", "bottom-start", "bottom-center", "top-end", "top-start", "top-center"]
+          },
+          "duration": {
+            "type": "number",
+            "editor": "number"
+          },
+          "max": {
+            "type": "number",
+            "editor": "number"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "show",
+            "signature": "show(options: object): string"
+          },
+          {
+            "name": "dismiss",
+            "signature": "dismiss(id: string): void"
+          },
+          {
+            "name": "clear",
+            "signature": "clear(): void"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dropdown",
+      "name": "VDropdown",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VDropdown",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfDropdown",
+        "props": {
+          "trigger": {
+            "type": "object",
+            "editor": "json"
+          },
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "placement": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bottom-start", "bottom-end", "top-start", "top-end"]
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ],
+        "events": [
+          {
+            "name": "select",
+            "data": "{ action: string | undefined; item: unknown }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "popover",
+      "name": "VPopover",
+      "kind": "control",
+      "category": "overlay",
+      "meta": {
+        "name": "VPopover",
+        "extends": "VControl",
+        "category": "overlay",
+        "layer2": "vfPopover",
+        "props": {
+          "trigger": {
+            "type": "object",
+            "editor": "json"
+          },
+          "content": {
+            "type": "string",
+            "editor": "text"
+          },
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placement": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bottom-start", "bottom-end", "top-start", "top-end"]
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ],
+        "events": [
+          {
+            "name": "open",
+            "data": "{}"
+          },
+          {
+            "name": "close",
+            "data": "{ reason: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "split-button",
+      "name": "VSplitButton",
+      "kind": "control",
+      "category": "navigation",
+      "meta": {
+        "name": "VSplitButton",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfSplitButton",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "action": {
+            "type": "string",
+            "editor": "text"
+          },
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "variant": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["secondary", "primary", "danger", "ghost"],
+            "default": "secondary"
+          },
+          "size": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["md", "sm", "lg"],
+            "default": "md"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "menuLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "placement": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bottom-start", "bottom-end", "top-start", "top-end"]
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "close",
+            "signature": "close(): void"
+          },
+          {
+            "name": "isOpen",
+            "signature": "isOpen(): boolean"
+          }
+        ],
+        "events": [
+          {
+            "name": "click",
+            "data": "{ action: string | undefined }"
+          },
+          {
+            "name": "select",
+            "data": "{ action: string | undefined; item: unknown }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "name": "VTable",
+      "kind": "control",
+      "category": "data",
+      "meta": {
+        "name": "VTable",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vsTable",
+        "props": {
+          "columns": {
+            "type": "array",
+            "editor": "json"
+          },
+          "data": {
+            "type": "array",
+            "editor": "json"
+          },
+          "sort": {
+            "type": "object",
+            "editor": "json"
+          },
+          "rowKey": {
+            "type": "string",
+            "editor": "text",
+            "default": "id"
+          },
+          "selected": {
+            "type": "array",
+            "editor": "json"
+          },
+          "caption": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          },
+          "loading": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "indexBase": {
+            "type": "number",
+            "editor": "number"
+          }
+        },
+        "events": [
+          {
+            "name": "sort",
+            "data": "{ key: string }"
+          },
+          {
+            "name": "rowClick",
+            "data": "{ key: string }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sparkline",
+      "name": "VSparkline",
+      "kind": "control",
+      "category": "data",
+      "meta": {
+        "name": "VSparkline",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vsSparkline",
+        "props": {
+          "data": {
+            "type": "array",
+            "editor": "json"
+          },
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["line", "bar"],
+            "default": "line"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "format": {
+            "type": "object",
+            "editor": "json"
+          }
+        }
+      }
+    },
+    {
+      "id": "grid",
+      "name": "VGrid",
+      "kind": "control",
+      "category": "data",
+      "file": "data",
+      "meta": {
+        "name": "VGrid",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfGrid",
+        "value": true,
+        "props": {
+          "columns": {
+            "type": "array",
+            "editor": "json"
+          },
+          "data": {
+            "type": "array",
+            "editor": "json"
+          },
+          "pageSize": {
+            "type": "number",
+            "editor": "number"
+          },
+          "selectable": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "single", "multiple"]
+          },
+          "height": {
+            "type": "string",
+            "editor": "text"
+          },
+          "rowKey": {
+            "type": "string",
+            "editor": "text",
+            "default": "id"
+          },
+          "mode": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["client", "server"],
+            "default": "client"
+          },
+          "total": {
+            "type": "number",
+            "editor": "number"
+          },
+          "query": {
+            "type": "string",
+            "editor": "text"
+          },
+          "sort": {
+            "type": "object",
+            "editor": "json"
+          },
+          "loading": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "caption": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: unknown[]): void"
+          },
+          {
+            "name": "getData",
+            "signature": "getData(): unknown[]"
+          },
+          {
+            "name": "setColumns",
+            "signature": "setColumns(columns: unknown[]): void"
+          },
+          {
+            "name": "getSelection",
+            "signature": "getSelection(): unknown[]"
+          },
+          {
+            "name": "clearSelection",
+            "signature": "clearSelection(): void"
+          },
+          {
+            "name": "setPage",
+            "signature": "setPage(page: number): void"
+          },
+          {
+            "name": "setQuery",
+            "signature": "setQuery(query: string): void"
+          },
+          {
+            "name": "setLoading",
+            "signature": "setLoading(loading: boolean): void"
+          },
+          {
+            "name": "setTotal",
+            "signature": "setTotal(total: number): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "rowClick",
+            "data": "{ row: unknown; key: string; index: number }"
+          },
+          {
+            "name": "select",
+            "data": "{ keys: string[]; rows: unknown[] }"
+          },
+          {
+            "name": "sort",
+            "data": "{ key: string; dir: \"asc\" | \"desc\" }"
+          },
+          {
+            "name": "page",
+            "data": "{ page: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chart",
+      "name": "VChart",
+      "kind": "control",
+      "category": "data",
+      "file": "data",
+      "meta": {
+        "name": "VChart",
+        "extends": "VControl",
+        "category": "data",
+        "layer2": "vfChart",
+        "value": true,
+        "props": {
+          "type": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
+            "default": "bar"
+          },
+          "data": {
+            "type": "object",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "height": {
+            "type": "number",
+            "editor": "number"
+          },
+          "width": {
+            "type": "number",
+            "editor": "number"
+          },
+          "valueFormat": {
+            "type": "object",
+            "editor": "json"
+          },
+          "legend": {
+            "type": "boolean",
+            "editor": "boolean"
+          },
+          "dataTable": {
+            "type": "boolean",
+            "editor": "boolean"
+          }
+        },
+        "methods": [
+          {
+            "name": "setData",
+            "signature": "setData(data: object): void"
+          },
+          {
+            "name": "setType",
+            "signature": "setType(type: string): void"
+          },
+          {
+            "name": "resize",
+            "signature": "resize(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "click",
+            "data": "{ series: string | null; index: number; label: string | number; value: number | null }"
+          }
+        ]
       }
     }
   ]

@@ -186,7 +186,32 @@ export declare class VClass<S extends object = Record<string, any>> {
 // ---------------------------------------------------------------------------------------------
 
 /** A VClass with props that can be read and changed, events and the disabled / readonly state. */
+/** What VControl.define takes: how a control wraps a layer 2 function (the same description the V* controls of this package use). */
+export interface VControlSpec {
+  /** A catalog.json entry of this package; for your own control give `meta`. */
+  name?: string;
+  /** The metadata; `meta.layer2` names the wrapped function, `meta.props` the props passed to it. */
+  meta?: VClassMeta;
+  /** 'S': the function returns markup (vs*). 'P': it returns an instance (vf*, also the ones without a vs*). */
+  tier: 'S' | 'P';
+  /** Tier S: props the control sets itself. */
+  force?: Record<string, unknown>;
+  /** Tier S: control events from DOM events. `read` returns the data (or null to skip); `sync` writes keys of it back to the state. */
+  events?: Array<{ event: string; dom: string; action?: string; read?: (e: VDelegateEvent) => Record<string, unknown> | null; sync?: string[] }>;
+  /** Tier P: control event → the callback prop of the layer 2 function. */
+  callbacks?: Record<string, string>;
+  /** Tier P: a method of the control → the method of the instance it calls, when the names differ. */
+  alias?: Record<string, string>;
+  /** Tier P: the instance puts itself in document.body when it opens (dialogs, the toast region). */
+  detached?: boolean;
+  /** The state key of getValue/setValue. Default 'value'. */
+  valueProp?: string;
+}
+
 export declare class VControl<S extends object = Record<string, any>> extends VClass<S> {
+  /** Makes and registers a control around a layer 2 function. */
+  static define(spec: VControlSpec): VClassWithMeta;
+
   getProp(name: string): unknown;
   setProp(name: string, value: unknown): void;
   setProps(patch: Partial<S>): void;
@@ -207,6 +232,8 @@ export declare class VControl<S extends object = Record<string, any>> extends VC
   setValue(value: unknown): void;
 }
 
+// <generated:controls>
+// <generated:controls>
 export interface VButtonProps {
   label?: string;
   variant?: 'secondary' | 'primary' | 'danger' | 'ghost';
@@ -219,10 +246,473 @@ export interface VButtonProps {
   ariaLabel?: string;
 }
 
-/** vsButton as a control. Event: "click". */
+/** vsButton as a control. Events: "click". */
 export declare class VButton extends VControl<VButtonProps> {
   constructor(props?: VButtonProps);
   on(event: 'click', fn: (e: VEvent<{}, this>) => void): this;
+}
+
+export interface VFieldProps {
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  control?: (args: { id: string; describedBy: string | null; invalid: boolean; required: boolean }) => SafeHtml;
+}
+
+/** vsField as a control. */
+export declare class VField extends VControl<VFieldProps> {
+  constructor(props?: VFieldProps);
+}
+
+export interface VInputProps {
+  type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'search' | 'password' | 'date' | 'time' | 'datetime-local' | 'month' | 'week';
+  value?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  inputmode?: string;
+  pattern?: string;
+  min?: string;
+  max?: string;
+  step?: string;
+  minlength?: number;
+  maxlength?: number;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsInput as a control. Events: "input", "change". */
+export declare class VInput extends VControl<VInputProps> {
+  constructor(props?: VInputProps);
+  on(event: 'input', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+}
+
+export interface VTextareaProps {
+  value?: string;
+  rows?: number;
+  placeholder?: string;
+  minlength?: number;
+  maxlength?: number;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsTextarea as a control. Events: "input", "change". */
+export declare class VTextarea extends VControl<VTextareaProps> {
+  constructor(props?: VTextareaProps);
+  on(event: 'input', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+}
+
+export interface VSelectProps {
+  options?: unknown[];
+  value?: string | string[];
+  placeholder?: string;
+  multiple?: boolean;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsSelect as a control. Events: "change". */
+export declare class VSelect extends VControl<VSelectProps> {
+  constructor(props?: VSelectProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string | string[] }, this>) => void): this;
+  getValue(): string | string[];
+  /** Never fires an event. */
+  setValue(value: string | string[]): void;
+}
+
+export interface VCheckboxProps {
+  checked?: boolean;
+  value?: string;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsCheckbox as a control. Events: "change". */
+export declare class VCheckbox extends VControl<VCheckboxProps> {
+  constructor(props?: VCheckboxProps);
+  on(event: 'change', fn: (e: VEvent<{ checked: boolean; value: string }, this>) => void): this;
+  getValue(): boolean;
+  /** Never fires an event. */
+  setValue(value: boolean): void;
+}
+
+export interface VRadioGroupProps {
+  options?: unknown[];
+  value?: string;
+  direction?: 'vertical' | 'horizontal';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsRadioGroup as a control. Events: "change". */
+export declare class VRadioGroup extends VControl<VRadioGroupProps> {
+  constructor(props?: VRadioGroupProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+}
+
+export interface VSwitchProps {
+  checked?: boolean;
+  value?: string;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsSwitch as a control. Events: "change". */
+export declare class VSwitch extends VControl<VSwitchProps> {
+  constructor(props?: VSwitchProps);
+  on(event: 'change', fn: (e: VEvent<{ checked: boolean; value: string }, this>) => void): this;
+  getValue(): boolean;
+  /** Never fires an event. */
+  setValue(value: boolean): void;
+}
+
+export interface VSliderProps {
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vsSlider as a control. Events: "input", "change". */
+export declare class VSlider extends VControl<VSliderProps> {
+  constructor(props?: VSliderProps);
+  on(event: 'input', fn: (e: VEvent<{ value: number }, this>) => void): this;
+  on(event: 'change', fn: (e: VEvent<{ value: number }, this>) => void): this;
+  getValue(): number;
+  /** Never fires an event. */
+  setValue(value: number): void;
+}
+
+export interface VProgressProps {
+  value?: number;
+  max?: number;
+  label?: string;
+  hint?: string;
+  showValue?: boolean;
+}
+
+/** vsProgress as a control. */
+export declare class VProgress extends VControl<VProgressProps> {
+  constructor(props?: VProgressProps);
+}
+
+export interface VButtonGroupProps {
+  buttons?: unknown[];
+  label?: string;
+  size?: 'md' | 'sm' | 'lg';
+  attached?: boolean;
+}
+
+/** vsButtonGroup as a control. Events: "click". */
+export declare class VButtonGroup extends VControl<VButtonGroupProps> {
+  constructor(props?: VButtonGroupProps);
+  on(event: 'click', fn: (e: VEvent<{ action: string }, this>) => void): this;
+}
+
+export interface VBadgeProps {
+  label?: string;
+  variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  dot?: boolean;
+}
+
+/** vsBadge as a control. */
+export declare class VBadge extends VControl<VBadgeProps> {
+  constructor(props?: VBadgeProps);
+}
+
+export interface VTagProps {
+  label?: string;
+  variant?: 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  value?: string;
+  removable?: boolean;
+  removeLabel?: string;
+  disabled?: boolean;
+}
+
+/** vsTag as a control. Events: "remove". */
+export declare class VTag extends VControl<VTagProps> {
+  constructor(props?: VTagProps);
+  on(event: 'remove', fn: (e: VEvent<{ value: string }, this>) => void): this;
+}
+
+export interface VAvatarProps {
+  name?: string;
+  src?: string;
+  alt?: string;
+  size?: 'md' | 'sm' | 'lg';
+}
+
+/** vsAvatar as a control. */
+export declare class VAvatar extends VControl<VAvatarProps> {
+  constructor(props?: VAvatarProps);
+}
+
+export interface VAlertProps {
+  message?: string;
+  title?: string;
+  variant?: 'info' | 'success' | 'warning' | 'danger';
+  dismissible?: boolean;
+  dismissLabel?: string;
+}
+
+/** vsAlert as a control. Events: "dismiss". */
+export declare class VAlert extends VControl<VAlertProps> {
+  constructor(props?: VAlertProps);
+  on(event: 'dismiss', fn: (e: VEvent<{}, this>) => void): this;
+}
+
+export interface VCardProps {
+  title?: string;
+  subtitle?: string;
+  actions?: string;
+  body?: string;
+  footer?: string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+
+/** vsCard as a control. */
+export declare class VCard extends VControl<VCardProps> {
+  constructor(props?: VCardProps);
+}
+
+export interface VDescriptionsProps {
+  items?: unknown[];
+  columns?: 1 | 2 | 3 | 4;
+  title?: string;
+}
+
+/** vsDescriptions as a control. */
+export declare class VDescriptions extends VControl<VDescriptionsProps> {
+  constructor(props?: VDescriptionsProps);
+}
+
+export interface VStatCardProps {
+  label?: string;
+  value?: string;
+  format?: Record<string, unknown>;
+  delta?: number;
+  deltaLabel?: string;
+  description?: string;
+  icon?: string;
+}
+
+/** vsStatCard as a control. */
+export declare class VStatCard extends VControl<VStatCardProps> {
+  constructor(props?: VStatCardProps);
+}
+
+export interface VTimelineProps {
+  items?: unknown[];
+  timeFormat?: Record<string, unknown>;
+}
+
+/** vsTimeline as a control. */
+export declare class VTimeline extends VControl<VTimelineProps> {
+  constructor(props?: VTimelineProps);
+}
+
+export interface VEmptyStateProps {
+  title?: string;
+  description?: string;
+  icon?: string;
+  action?: string;
+}
+
+/** vsEmptyState as a control. */
+export declare class VEmptyState extends VControl<VEmptyStateProps> {
+  constructor(props?: VEmptyStateProps);
+}
+
+export interface VSkeletonProps {
+  variant?: 'text' | 'rect' | 'circle';
+  lines?: number;
+}
+
+/** vsSkeleton as a control. */
+export declare class VSkeleton extends VControl<VSkeletonProps> {
+  constructor(props?: VSkeletonProps);
+}
+
+export interface VSpinnerProps {
+  label?: string;
+  size?: 'md' | 'sm' | 'lg';
+}
+
+/** vsSpinner as a control. */
+export declare class VSpinner extends VControl<VSpinnerProps> {
+  constructor(props?: VSpinnerProps);
+}
+
+export interface VTooltipProps {
+  text?: string;
+  trigger?: SafeHtml | ((args: { describedBy: string }) => SafeHtml);
+  placement?: 'top' | 'bottom' | 'start' | 'end';
+}
+
+/** vsTooltip as a control. */
+export declare class VTooltip extends VControl<VTooltipProps> {
+  constructor(props?: VTooltipProps);
+}
+
+export interface VNumberInputProps {
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  placeholder?: string;
+  size?: 'md' | 'sm' | 'lg';
+  decrementLabel?: string;
+  incrementLabel?: string;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfNumberInput as a control. Events: "change". */
+export declare class VNumberInput extends VControl<VNumberInputProps> {
+  constructor(props?: VNumberInputProps);
+  on(event: 'change', fn: (e: VEvent<{ value: number | null }, this>) => void): this;
+  getValue(): number | null;
+  /** Never fires an event. */
+  setValue(value: number | null): void;
+}
+
+export interface VSearchInputProps {
+  value?: string;
+  placeholder?: string;
+  ariaLabel?: string;
+  clearLabel?: string;
+  size?: 'md' | 'sm' | 'lg';
+  debounce?: number;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfSearchInput as a control. Events: "search", "clear". */
+export declare class VSearchInput extends VControl<VSearchInputProps> {
+  constructor(props?: VSearchInputProps);
+  on(event: 'search', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  on(event: 'clear', fn: (e: VEvent<{}, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+  clear(): void;
+  focus(): void;
+}
+
+export interface VPasswordInputProps {
+  value?: string;
+  visible?: boolean;
+  autocomplete?: string;
+  placeholder?: string;
+  minlength?: number;
+  maxlength?: number;
+  size?: 'md' | 'sm' | 'lg';
+  showLabel?: string;
+  hideLabel?: string;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfPasswordInput as a control. Events: "change", "toggle". */
+export declare class VPasswordInput extends VControl<VPasswordInputProps> {
+  constructor(props?: VPasswordInputProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  on(event: 'toggle', fn: (e: VEvent<{ visible: boolean }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+  toggle(visible?: boolean): void;
+}
+
+export interface VChipsInputProps {
+  value?: unknown[];
+  placeholder?: string;
+  max?: number;
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfChipsInput as a control. Events: "change". */
+export declare class VChipsInput extends VControl<VChipsInputProps> {
+  constructor(props?: VChipsInputProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string[] }, this>) => void): this;
+  getValue(): string[];
+  /** Never fires an event. */
+  setValue(value: string[]): void;
+  addChip(text: string): boolean;
+  removeChip(text: string): void;
 }
 
 export interface VRatingProps {
@@ -237,13 +727,425 @@ export interface VRatingProps {
   error?: string;
 }
 
-/** vfRating as a control. Event: "change". */
+/** vfRating as a control. Events: "change". */
 export declare class VRating extends VControl<VRatingProps> {
   constructor(props?: VRatingProps);
-  getValue(): number;
-  setValue(value: number): void;
   on(event: 'change', fn: (e: VEvent<{ value: number }, this>) => void): this;
+  getValue(): number;
+  /** Never fires an event. */
+  setValue(value: number): void;
 }
+
+export interface VSelectButtonProps {
+  options?: unknown[];
+  value?: string;
+  multiple?: boolean;
+  label?: string;
+  ariaLabel?: string;
+  name?: string;
+  disabled?: boolean;
+  hint?: string;
+  error?: string;
+  size?: 'md' | 'sm' | 'lg';
+}
+
+/** vfSelectButton as a control. Events: "change". */
+export declare class VSelectButton extends VControl<VSelectButtonProps> {
+  constructor(props?: VSelectButtonProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string | string[] }, this>) => void): this;
+  getValue(): string | number | Array<string | number>;
+  /** Never fires an event. */
+  setValue(value: string | number | Array<string | number>): void;
+}
+
+export interface VMaskedInputProps {
+  mask?: string;
+  value?: string;
+  placeholder?: string;
+  autocomplete?: string;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfMaskedInput as a control. Events: "input", "change". */
+export declare class VMaskedInput extends VControl<VMaskedInputProps> {
+  constructor(props?: VMaskedInputProps);
+  on(event: 'input', fn: (e: VEvent<{ value: string; raw: string }, this>) => void): this;
+  on(event: 'change', fn: (e: VEvent<{ value: string; raw: string }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+  getRawValue(): string;
+}
+
+export interface VDatePickerProps {
+  value?: string;
+  min?: string;
+  max?: string;
+  placeholder?: string;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfDatePicker as a control. Events: "change". */
+export declare class VDatePicker extends VControl<VDatePickerProps> {
+  constructor(props?: VDatePickerProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string; date: Date | null }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+  getDate(): Date | null;
+}
+
+export interface VTimePickerProps {
+  value?: string;
+  min?: string;
+  max?: string;
+  step?: number;
+  placeholder?: string;
+  size?: 'md' | 'sm' | 'lg';
+  label?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  name?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/** vfTimePicker as a control. Events: "change". */
+export declare class VTimePicker extends VControl<VTimePickerProps> {
+  constructor(props?: VTimePickerProps);
+  on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
+  getValue(): string;
+  /** Never fires an event. */
+  setValue(value: string): void;
+}
+
+export interface VDateRangePickerProps {
+  start?: string;
+  end?: string;
+  min?: string;
+  max?: string;
+  names?: unknown[];
+  label?: string;
+  startLabel?: string;
+  endLabel?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+}
+
+/** vfDateRangePicker as a control. Events: "change". */
+export declare class VDateRangePicker extends VControl<VDateRangePickerProps> {
+  constructor(props?: VDateRangePickerProps);
+  on(event: 'change', fn: (e: VEvent<{ start: string; end: string; startDate: Date | null; endDate: Date | null }, this>) => void): this;
+  getValue(): { start: string; end: string };
+  /** Never fires an event. */
+  setValue(value: { start: string; end: string }): void;
+}
+
+export interface VListViewProps {
+  items?: unknown[];
+  render?: (item: any, index: number) => SafeHtml;
+  itemKey?: string;
+  selectable?: 'none' | 'single' | 'multiple';
+  selected?: string;
+  label?: string;
+  emptyText?: string;
+}
+
+/** vfListView as a control. Events: "select". */
+export declare class VListView extends VControl<VListViewProps> {
+  constructor(props?: VListViewProps);
+  on(event: 'select', fn: (e: VEvent<{ value: string | string[]; items: unknown[] }, this>) => void): this;
+  getValue(): string | string[] | null;
+  /** Never fires an event. */
+  setValue(value: string | string[] | null): void;
+  setItems(items: unknown[]): void;
+}
+
+export interface VCarouselProps {
+  items?: unknown[];
+  label?: string;
+  index?: number;
+  loop?: boolean;
+  autoplay?: number;
+  showDots?: boolean;
+}
+
+/** vfCarousel as a control. Events: "change". */
+export declare class VCarousel extends VControl<VCarouselProps> {
+  constructor(props?: VCarouselProps);
+  on(event: 'change', fn: (e: VEvent<{ index: number }, this>) => void): this;
+  getValue(): number;
+  /** Never fires an event. */
+  setValue(value: number): void;
+  next(): void;
+  prev(): void;
+  goTo(index: number): void;
+  play(): void;
+  pause(): void;
+}
+
+export interface VBreadcrumbProps {
+  items?: unknown[];
+  label?: string;
+}
+
+/** vsBreadcrumb as a control. */
+export declare class VBreadcrumb extends VControl<VBreadcrumbProps> {
+  constructor(props?: VBreadcrumbProps);
+}
+
+export interface VPaginationProps {
+  total?: number;
+  page?: number;
+  pageSize?: number;
+  siblings?: number;
+  label?: string;
+}
+
+/** vfPagination as a control. Events: "change". */
+export declare class VPagination extends VControl<VPaginationProps> {
+  constructor(props?: VPaginationProps);
+  on(event: 'change', fn: (e: VEvent<{ page: number }, this>) => void): this;
+  getValue(): number;
+  /** Never fires an event. */
+  setValue(value: number): void;
+  setTotal(total: number): void;
+}
+
+export interface VTabsProps {
+  tabs?: unknown[];
+  active?: string;
+  label?: string;
+}
+
+/** vfTabs as a control. Events: "change". */
+export declare class VTabs extends VControl<VTabsProps> {
+  constructor(props?: VTabsProps);
+  on(event: 'change', fn: (e: VEvent<{ id: string; index: number }, this>) => void): this;
+  getValue(): string | null;
+  /** Never fires an event. */
+  setValue(value: string | null): void;
+  select(id: string): void;
+}
+
+export interface VAccordionProps {
+  items?: unknown[];
+  open?: unknown[];
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  multiple?: boolean;
+}
+
+/** vfAccordion as a control. Events: "toggle". */
+export declare class VAccordion extends VControl<VAccordionProps> {
+  constructor(props?: VAccordionProps);
+  on(event: 'toggle', fn: (e: VEvent<{ id: string; open: boolean; openIds: string[] }, this>) => void): this;
+  getValue(): string[];
+  /** Never fires an event. */
+  setValue(value: string[]): void;
+  open(id: string): void;
+  close(id: string): void;
+  toggle(id: string): void;
+}
+
+export interface VStepperProps {
+  steps?: unknown[];
+  active?: number;
+  clickable?: boolean;
+  label?: string;
+}
+
+/** vfStepper as a control. Events: "change". */
+export declare class VStepper extends VControl<VStepperProps> {
+  constructor(props?: VStepperProps);
+  on(event: 'change', fn: (e: VEvent<{ index: number }, this>) => void): this;
+  getValue(): number;
+  /** Never fires an event. */
+  setValue(value: number): void;
+  next(): void;
+  prev(): void;
+  goTo(index: number): void;
+}
+
+export interface VModalProps {
+  title?: string;
+  label?: string;
+  content?: string;
+  footer?: string;
+  size?: 'md' | 'sm' | 'lg';
+  dismissible?: boolean;
+  initialFocus?: string;
+  closeLabel?: string;
+}
+
+/** vfModal as a control. Events: "open", "close", "action". */
+export declare class VModal extends VControl<VModalProps> {
+  constructor(props?: VModalProps);
+  on(event: 'open', fn: (e: VEvent<{}, this>) => void): this;
+  on(event: 'close', fn: (e: VEvent<{ reason: string }, this>) => void): this;
+  on(event: 'action', fn: (e: VEvent<{ action: string }, this>) => void): this;
+  open(): void;
+  close(reason?: string): void;
+  isOpen(): boolean;
+}
+
+export interface VDrawerProps {
+  title?: string;
+  label?: string;
+  content?: string;
+  footer?: string;
+  size?: 'md' | 'sm' | 'lg';
+  dismissible?: boolean;
+  initialFocus?: string;
+  closeLabel?: string;
+  side?: 'end' | 'start' | 'bottom';
+}
+
+/** vfDrawer as a control. Events: "open", "close", "action". */
+export declare class VDrawer extends VControl<VDrawerProps> {
+  constructor(props?: VDrawerProps);
+  on(event: 'open', fn: (e: VEvent<{}, this>) => void): this;
+  on(event: 'close', fn: (e: VEvent<{ reason: string }, this>) => void): this;
+  on(event: 'action', fn: (e: VEvent<{ action: string }, this>) => void): this;
+  open(): void;
+  close(reason?: string): void;
+  isOpen(): boolean;
+}
+
+export interface VConfirmProps {
+  title?: string;
+  message?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  variant?: 'primary' | 'danger';
+}
+
+/** vfConfirm as a control. */
+export declare class VConfirm extends VControl<VConfirmProps> {
+  constructor(props?: VConfirmProps);
+  open(): Promise<boolean>;
+  close(reason?: string): void;
+  isOpen(): boolean;
+}
+
+export interface VToastProps {
+  position?: 'bottom-end' | 'bottom-start' | 'bottom-center' | 'top-end' | 'top-start' | 'top-center';
+  duration?: number;
+  max?: number;
+  label?: string;
+}
+
+/** vfToast as a control. */
+export declare class VToast extends VControl<VToastProps> {
+  constructor(props?: VToastProps);
+  show(options: object): string;
+  dismiss(id: string): void;
+  clear(): void;
+}
+
+export interface VDropdownProps {
+  trigger?: Record<string, unknown>;
+  items?: unknown[];
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+  label?: string;
+}
+
+/** vfDropdown as a control. Events: "select". */
+export declare class VDropdown extends VControl<VDropdownProps> {
+  constructor(props?: VDropdownProps);
+  on(event: 'select', fn: (e: VEvent<{ action: string | undefined; item: unknown }, this>) => void): this;
+  open(): void;
+  close(): void;
+  isOpen(): boolean;
+}
+
+export interface VPopoverProps {
+  trigger?: Record<string, unknown>;
+  content?: string;
+  title?: string;
+  label?: string;
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+}
+
+/** vfPopover as a control. Events: "open", "close". */
+export declare class VPopover extends VControl<VPopoverProps> {
+  constructor(props?: VPopoverProps);
+  on(event: 'open', fn: (e: VEvent<{}, this>) => void): this;
+  on(event: 'close', fn: (e: VEvent<{ reason: string }, this>) => void): this;
+  open(): void;
+  close(): void;
+  isOpen(): boolean;
+}
+
+export interface VSplitButtonProps {
+  label?: string;
+  action?: string;
+  items?: unknown[];
+  variant?: 'secondary' | 'primary' | 'danger' | 'ghost';
+  size?: 'md' | 'sm' | 'lg';
+  disabled?: boolean;
+  menuLabel?: string;
+  placement?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
+}
+
+/** vfSplitButton as a control. Events: "click", "select". */
+export declare class VSplitButton extends VControl<VSplitButtonProps> {
+  constructor(props?: VSplitButtonProps);
+  on(event: 'click', fn: (e: VEvent<{ action: string | undefined }, this>) => void): this;
+  on(event: 'select', fn: (e: VEvent<{ action: string | undefined; item: unknown }, this>) => void): this;
+  open(): void;
+  close(): void;
+  isOpen(): boolean;
+}
+
+export interface VTableProps {
+  columns?: unknown[];
+  data?: unknown[];
+  sort?: Record<string, unknown>;
+  rowKey?: string;
+  selected?: unknown[];
+  caption?: string;
+  emptyText?: string;
+  loading?: boolean;
+  indexBase?: number;
+}
+
+/** vsTable as a control. Events: "sort", "rowClick". */
+export declare class VTable extends VControl<VTableProps> {
+  constructor(props?: VTableProps);
+  on(event: 'sort', fn: (e: VEvent<{ key: string }, this>) => void): this;
+  on(event: 'rowClick', fn: (e: VEvent<{ key: string }, this>) => void): this;
+}
+
+export interface VSparklineProps {
+  data?: unknown[];
+  type?: 'line' | 'bar';
+  label?: string;
+  format?: Record<string, unknown>;
+}
+
+/** vsSparkline as a control. */
+export declare class VSparkline extends VControl<VSparklineProps> {
+  constructor(props?: VSparklineProps);
+}
+// </generated:controls>
 
 // ---------------------------------------------------------------------------------------------
 // Containers
@@ -319,7 +1221,54 @@ declare const app: {
   readonly VSplitter: typeof VSplitter;
   readonly VContainer: typeof VContainer;
   readonly VButton: typeof VButton;
+  readonly VField: typeof VField;
+  readonly VInput: typeof VInput;
+  readonly VTextarea: typeof VTextarea;
+  readonly VSelect: typeof VSelect;
+  readonly VCheckbox: typeof VCheckbox;
+  readonly VRadioGroup: typeof VRadioGroup;
+  readonly VSwitch: typeof VSwitch;
+  readonly VSlider: typeof VSlider;
+  readonly VProgress: typeof VProgress;
+  readonly VButtonGroup: typeof VButtonGroup;
+  readonly VBadge: typeof VBadge;
+  readonly VTag: typeof VTag;
+  readonly VAvatar: typeof VAvatar;
+  readonly VAlert: typeof VAlert;
+  readonly VCard: typeof VCard;
+  readonly VDescriptions: typeof VDescriptions;
+  readonly VStatCard: typeof VStatCard;
+  readonly VTimeline: typeof VTimeline;
+  readonly VEmptyState: typeof VEmptyState;
+  readonly VSkeleton: typeof VSkeleton;
+  readonly VSpinner: typeof VSpinner;
+  readonly VTooltip: typeof VTooltip;
+  readonly VNumberInput: typeof VNumberInput;
+  readonly VSearchInput: typeof VSearchInput;
+  readonly VPasswordInput: typeof VPasswordInput;
+  readonly VChipsInput: typeof VChipsInput;
   readonly VRating: typeof VRating;
+  readonly VSelectButton: typeof VSelectButton;
+  readonly VMaskedInput: typeof VMaskedInput;
+  readonly VDatePicker: typeof VDatePicker;
+  readonly VTimePicker: typeof VTimePicker;
+  readonly VDateRangePicker: typeof VDateRangePicker;
+  readonly VListView: typeof VListView;
+  readonly VCarousel: typeof VCarousel;
+  readonly VBreadcrumb: typeof VBreadcrumb;
+  readonly VPagination: typeof VPagination;
+  readonly VTabs: typeof VTabs;
+  readonly VAccordion: typeof VAccordion;
+  readonly VStepper: typeof VStepper;
+  readonly VModal: typeof VModal;
+  readonly VDrawer: typeof VDrawer;
+  readonly VConfirm: typeof VConfirm;
+  readonly VToast: typeof VToast;
+  readonly VDropdown: typeof VDropdown;
+  readonly VPopover: typeof VPopover;
+  readonly VSplitButton: typeof VSplitButton;
+  readonly VTable: typeof VTable;
+  readonly VSparkline: typeof VSparkline;
 };
 export default app;
 
@@ -334,6 +1283,53 @@ declare module '../../layer1/types/vfunc' {
     readonly VSplitter: typeof VSplitter;
     readonly VContainer: typeof VContainer;
     readonly VButton: typeof VButton;
+    readonly VField: typeof VField;
+    readonly VInput: typeof VInput;
+    readonly VTextarea: typeof VTextarea;
+    readonly VSelect: typeof VSelect;
+    readonly VCheckbox: typeof VCheckbox;
+    readonly VRadioGroup: typeof VRadioGroup;
+    readonly VSwitch: typeof VSwitch;
+    readonly VSlider: typeof VSlider;
+    readonly VProgress: typeof VProgress;
+    readonly VButtonGroup: typeof VButtonGroup;
+    readonly VBadge: typeof VBadge;
+    readonly VTag: typeof VTag;
+    readonly VAvatar: typeof VAvatar;
+    readonly VAlert: typeof VAlert;
+    readonly VCard: typeof VCard;
+    readonly VDescriptions: typeof VDescriptions;
+    readonly VStatCard: typeof VStatCard;
+    readonly VTimeline: typeof VTimeline;
+    readonly VEmptyState: typeof VEmptyState;
+    readonly VSkeleton: typeof VSkeleton;
+    readonly VSpinner: typeof VSpinner;
+    readonly VTooltip: typeof VTooltip;
+    readonly VNumberInput: typeof VNumberInput;
+    readonly VSearchInput: typeof VSearchInput;
+    readonly VPasswordInput: typeof VPasswordInput;
+    readonly VChipsInput: typeof VChipsInput;
     readonly VRating: typeof VRating;
+    readonly VSelectButton: typeof VSelectButton;
+    readonly VMaskedInput: typeof VMaskedInput;
+    readonly VDatePicker: typeof VDatePicker;
+    readonly VTimePicker: typeof VTimePicker;
+    readonly VDateRangePicker: typeof VDateRangePicker;
+    readonly VListView: typeof VListView;
+    readonly VCarousel: typeof VCarousel;
+    readonly VBreadcrumb: typeof VBreadcrumb;
+    readonly VPagination: typeof VPagination;
+    readonly VTabs: typeof VTabs;
+    readonly VAccordion: typeof VAccordion;
+    readonly VStepper: typeof VStepper;
+    readonly VModal: typeof VModal;
+    readonly VDrawer: typeof VDrawer;
+    readonly VConfirm: typeof VConfirm;
+    readonly VToast: typeof VToast;
+    readonly VDropdown: typeof VDropdown;
+    readonly VPopover: typeof VPopover;
+    readonly VSplitButton: typeof VSplitButton;
+    readonly VTable: typeof VTable;
+    readonly VSparkline: typeof VSparkline;
   }
 }

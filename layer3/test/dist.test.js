@@ -9,7 +9,8 @@ import { Window } from 'happy-dom';
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const file = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-const NAMES = catalog.components.map((c) => c.name);
+const NAMES = catalog.components.filter((c) => c.file !== 'data').map((c) => c.name);
+const DATA_NAMES = catalog.components.filter((c) => c.file === 'data').map((c) => c.name);
 
 /** Runs <script> files in a fresh page; returns its window and the console calls. */
 function loadScripts(paths) {
@@ -34,6 +35,7 @@ const SCRIPTS = [
 
 test('layer 3 files carry the package version in their banner', () => {
   for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js',
+    'vfunc-app-data.js', 'vfunc-app-data.min.js', 'vfunc-app-data.esm.js', 'vfunc-app-data.esm.min.js', 'vfunc-app-data.legacy.min.js',
     'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-app.css', 'vfunc-app.legacy.css']) {
     assert.ok(file(L3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
   }
@@ -82,6 +84,34 @@ test('a <script> file without the files before it stops with a clear error', () 
   }
 });
 
+const DATA_SCRIPTS = [
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-ui-data.js', 'vfunc-app.js', 'vfunc-app-data.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-ui-data.min.js', 'vfunc-app.min.js', 'vfunc-app-data.min.js'],
+  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-ui-data.legacy.min.js', 'vfunc-app.legacy.min.js', 'vfunc-app-data.legacy.min.js']
+];
+
+test('vfunc-app-data.js adds VGrid and VChart after the files before it, and says what is missing', async () => {
+  for (const [engine, ui, uiData, app, appData] of DATA_SCRIPTS) {
+    const { vf, page, logs } = loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + app, L3 + appData]);
+    for (const name of DATA_NAMES) assert.equal(typeof vf[name], 'function', appData + ' ' + name);
+    assert.equal(vf.VClass.get('VGrid'), vf.VGrid, appData);
+    const grid = new vf.VGrid({ columns: [{ key: 'n', label: 'N' }], data: [{ id: 'a', n: 'x' }] });
+    page.document.body.appendChild(grid.$node);
+    await grid.ready;
+    assert.ok(grid.$node.querySelector('table'), appData + ' draws a table');
+    grid.destroy();
+    assert.deepEqual(logs.warn.concat(logs.error), [], appData);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + appData]), /\[vfunc-app-data\] load vfunc-ui-data\.js before this file/, appData);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + appData]), /\[vfunc-app-data\] load vfunc-app\.js before this file/, appData);
+    assert.throws(() => loadScripts([L3 + appData]), /\[vfunc-app-data\] load vfunc\.js before this file/, appData);
+  }
+});
+
+test('the core files do not carry the data classes and the data files not the core', () => {
+  for (const name of ['vfunc-app.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /"VGrid"|name:"VGrid"|layer2:"vfGrid"/, name);
+  assert.doesNotMatch(file(L3 + 'vfunc-app-data.min.js'), /VInput|VButton|"VTabs"/);
+});
+
 test('vfunc-full files hold the three layers in one <script>', () => {
   for (const name of ['vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
     const { vf, logs } = loadScripts([L3 + name]);
@@ -96,14 +126,17 @@ test('the ES module files import the files next to them', () => {
   assert.match(file(L3 + 'vfunc-app.esm.js'), /from "\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.js"/);
   assert.match(file(L3 + 'vfunc-app.esm.js'), /import "\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.js"/);
   assert.match(file(L3 + 'vfunc-app.esm.min.js'), /\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.min\.js/);
+  assert.match(file(L3 + 'vfunc-app-data.esm.js'), /"\.\/vfunc-app\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-app-data.esm.js'), /"\.\.\/\.\.\/layer2\/dist\/vfunc-ui-data\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-app-data.esm.min.js'), /vfunc-app\.esm\.min\.js/);
 });
 
 test('minified files carry no development messages and the legacy files are one IIFE', () => {
-  for (const name of ['vfunc-app.min.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
+  for (const name of ['vfunc-app.min.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js', 'vfunc-app-data.min.js', 'vfunc-app-data.legacy.min.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
     const text = file(L3 + name);
     assert.doesNotMatch(text, /metadata: |delegates\(\) (?:maps|key)|is not in meta\.|is sealed \(D-049\)|put this\.slot/, name);
   }
-  for (const name of ['vfunc-app.legacy.min.js', 'vfunc-full.legacy.min.js']) {
+  for (const name of ['vfunc-app.legacy.min.js', 'vfunc-app-data.legacy.min.js', 'vfunc-full.legacy.min.js']) {
     const body = file(L3 + name).replace(/^\/\*![\s\S]*?\*\//, '').replace(/^\s+/, '');
     assert.match(body, /^(\(function\s*\(|!function\s*\()/, name);
   }
