@@ -20,7 +20,7 @@
 |---|---|---|---|
 | layer1 | 엔진 `vf.vfunc` + 헬퍼(attach, html, router, store, i18n 등) | `vfunc.js` 단일 파일 (+ IE용 `vfunc.legacy.min.js`) | 1단계 |
 | layer2 | 클래스를 쓰지 않는 `vs*`/`vf*` 컴포넌트, 기본 그리드·차트, 서드파티 어댑터 | `vfunc-ui.js`, `vfunc-ui.css`, 어댑터 파일 | 2단계 |
-| layer3 | VClass 계열, 템플릿, VApplication, 도구 | 미정 | 3단계 |
+| layer3 | VClass 계열, `V*` 컨트롤, 템플릿, VApplication, 클래스 등록부(1차). 도구는 2차 | `vfunc-app.js` (미공개, 진행 중) | 3단계 |
 
 ## 저장소 구조
 
@@ -28,7 +28,7 @@
 |---|---|
 | `layer1/` | `src/vfunc.js`(단일 소스), `types/`, `dist/`(생성물), `examples/`, `ai/`(LLM 레퍼런스와 프롬프트), `css/`, `starter/`, `plugins/`, `test/`, `bench/`(성능 벤치마크, 배포 제외) |
 | `layer2/` | `src/`(단일 진입 `index.js`, `components/`, `locales/`, `_internal/`은 비공개), `css/`, `types/vfunc-ui.d.ts`, `catalog.json`(컴포넌트 목록 단일 원본), `dist/`(생성물), `test/` |
-| `layer3/` | 3단계에서 채웁니다 |
+| `layer3/` | `src/`(단일 진입 `index.js`, `_internal/`은 비공개), `catalog.json`(클래스 목록·메타데이터 단일 원본), `types/vfunc-app.d.ts`, `dist/`(생성물), `test/`. 지금은 기반(Phase 0)만 있습니다 |
 | `site/` | 홈페이지와 문서(정적 페이지 + vfunc 섬, GitHub Pages). **사용자용 API 레퍼런스는 `site/content/*/api.md`** |
 | `build/` | 배포 전용 빌드 스크립트 |
 | `third-party.json` | 서드파티 라이선스 단일 원본 |

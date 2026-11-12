@@ -5,6 +5,8 @@
 //   node build/build.mjs           build layer1/dist, layer2/dist, license files and the npm package folder
 //   node build/build.mjs --check   build in memory and fail when committed files are out of date
 //
+// Layer 3 outputs (layer3/dist/, D-049): vfunc-app.{js,min.js,esm.js,esm.min.js,legacy.min.js}.
+//
 // Layer 2 outputs (layer2/dist/, D-029): vfunc-ui.{js,min.js,esm.js,esm.min.js,legacy.min.js}
 // and the data file vfunc-ui-data.* (grid and charts, D-031, D-033; budgets 12 KB / 15 KB gzip),
 // and the official adapters vfunc-<kind>-<vendor>.{js,min.js,esm.js} (D-034: no vendor inside, no
@@ -45,6 +47,8 @@ const UI_SOURCE = 'layer2/src/index.js';
 const UI_KO_SOURCE = 'layer2/src/locale.ko.js';
 const UI_DATA_SOURCE = 'layer2/src/data.js';
 const UI_DIST = 'layer2/dist';
+const APP_SOURCE = 'layer3/src/index.js';
+const APP_DIST = 'layer3/dist';
 const NPM_OUT = 'build/out/npm';
 const TMP = 'build/out/tmp';
 
@@ -83,8 +87,11 @@ function pluginBanner(name) {
 
 const uiBanner = '/*! vfunc-ui (vfunc.js layer 2) v' + version + ' | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */';
 
+const appBanner = '/*! vfunc-app (vfunc.js layer 3) v' + version + ' | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */';
+
 function bannerOf(target) {
   if (target.plugin) return pluginBanner(target.plugin);
+  if (target.app) return appBanner;
   return target.ui === undefined ? banner : uiBanner;
 }
 
@@ -97,17 +104,18 @@ function bannerOf(target) {
  */
 const UI_ENGINE_ESM = { esm: '../../layer1/dist/vfunc.esm.js', 'esm.min': '../../layer1/dist/vfunc.esm.min.js' };
 
-function uiEngine(mode) {
+function uiEngine(mode, label) {
   return {
     name: 'vfunc-ui-engine',
     setup(build) {
       if (mode === 'bundle') return;
-      build.onLoad({ filter: /[\\/]layer2[\\/]src[\\/]_internal[\\/]vf\.js$/ }, () => {
+      // Layer 3 reaches the engine the same way as layer 2 (D-049): only the error text differs.
+      build.onLoad({ filter: /[\\/]layer[23][\\/]src[\\/]_internal[\\/]vf\.js$/ }, () => {
         if (mode === 'global') {
           return {
             loader: 'js',
             contents: 'var vf = typeof window !== "undefined" ? window.vf : undefined;\n' +
-              'if (!vf || typeof vf.vfunc !== "function") throw new Error("[vfunc-ui] load vfunc.js before this file.");\n' +
+              'if (!vf || typeof vf.vfunc !== "function") throw new Error("[' + (label || 'vfunc-ui') + '] load vfunc.js before this file.");\n' +
               'export default vf;\n'
           };
         }
@@ -147,6 +155,21 @@ function uiCore(mode) {
     }
   };
 }
+
+/**
+ * Layer 3 checks the metadata of a class in development (D-049 9). Minified and legacy files are
+ * built without development code, so the check is replaced by an empty one: its messages never
+ * reach them, as `if (DEV) warn(...)` does for the engine (keepNames keeps unused functions).
+ */
+const appNoDevCheck = {
+  name: 'vfunc-app-no-dev-check',
+  setup(build) {
+    build.onLoad({ filter: /[\\/]layer3[\\/]src[\\/]_internal[\\/]meta-check\.js$/ }, () => ({
+      loader: 'js',
+      contents: 'export function checkMeta() { return []; }\nexport function warnMeta() {}\n'
+    }));
+  }
+};
 
 /** The source keeps its own header for readers; the build replaces it with the stamped banner. */
 const stripSourceHeader = {
@@ -203,7 +226,13 @@ const TARGETS = [
   { dist: UI_DIST, file: 'vfunc-ui.locale.ko.esm.min.js', entry: UI_KO_SOURCE, format: 'esm', minify: true, ui: 'esm.min' },
   { dist: UI_DIST, file: 'vfunc-all.js', entry: 'build/all-entry.js', format: 'iife', minify: false, ui: 'bundle' },
   { dist: UI_DIST, file: 'vfunc-all.min.js', entry: 'build/all-entry.js', format: 'iife', minify: true, ui: 'bundle' },
-  { dist: UI_DIST, file: 'vfunc-all.legacy.min.js', entry: 'build/all-legacy-entry.js', format: 'iife', minify: true, legacy: true, ui: 'bundle' }
+  { dist: UI_DIST, file: 'vfunc-all.legacy.min.js', entry: 'build/all-legacy-entry.js', format: 'iife', minify: true, legacy: true, ui: 'bundle' },
+  // Layer 3 (D-049). Temporary budgets 14 KB / 16 KB gzip: fixed after Phase 1 measures them.
+  { dist: APP_DIST, file: 'vfunc-app.js', entry: APP_SOURCE, format: 'iife', minify: false, ui: 'global', app: true },
+  { dist: APP_DIST, file: 'vfunc-app.min.js', entry: APP_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, budget: 14 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-app.esm.js', entry: APP_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true },
+  { dist: APP_DIST, file: 'vfunc-app.esm.min.js', entry: APP_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true },
+  { dist: APP_DIST, file: 'vfunc-app.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 16 * 1024 }
 ];
 
 const distOf = (target) => target.dist || DIST;
@@ -211,6 +240,10 @@ const distOf = (target) => target.dist || DIST;
 /** esbuild plugins for a target: the engine header, and for layer 2 how it reaches the engine. */
 function pluginsOf(target) {
   if (target.ui === undefined) return [stripSourceHeader];
+  if (target.app) {
+    const plugins = [stripSourceHeader, uiEngine(target.ui, 'vfunc-app')];
+    return target.minify ? plugins.concat(appNoDevCheck) : plugins;
+  }
   return target.data ? [stripSourceHeader, uiEngine(target.ui), uiCore(target.ui)] : [stripSourceHeader, uiEngine(target.ui)];
 }
 
@@ -370,7 +403,7 @@ async function main() {
 
   // Minified builds must not carry development warnings (D-003, round 14).
   for (const target of TARGETS.filter((t) => t.minify)) {
-    if (/is a reserved name|must be a function; string handlers|is not one of|is not allowed in component markup/.test(outputOf(target))) {
+    if (/is a reserved name|must be a function; string handlers|is not one of|is not allowed in component markup|\w metadata: /.test(outputOf(target))) {
       failures.push(target.file + ' still contains development warnings; guard them with `if (DEV)`.');
     }
   }
@@ -453,6 +486,7 @@ function assembleNpmPackage() {
   }
   for (const file of ['vfunc-ui.d.ts', 'vfunc-ui-data.d.ts']) copyFlat(join(ROOT, 'layer2/types', file), join(out, 'types', file));
   for (const file of readdirSync(join(ROOT, 'layer2/types/adapters'))) copyFlat(join(ROOT, 'layer2/types/adapters', file), join(out, 'types/adapters', file));
+  copyFlat(join(ROOT, 'layer3/types/vfunc-app.d.ts'), join(out, 'types', 'vfunc-app.d.ts'));
   for (const file of ['vfunc-ui.css', 'vfunc-ui.legacy.css']) copy(join(ROOT, UI_DIST, file), join(out, 'css', file));
   for (const file of ['vfunc.d.ts', 'global.d.ts', 'plugins/update.d.ts', 'plugins/shortcut.d.ts', 'plugins/list.d.ts']) copy(join(ROOT, 'layer1/types', file), join(out, 'types', file));
   // Optional design tokens (D-011). Not generated: the file in layer1/css is the source.
@@ -508,6 +542,11 @@ function assembleNpmPackage() {
         production: './dist/vfunc-ui-data.esm.min.js',
         default: './dist/vfunc-ui-data.esm.js'
       },
+      './app': {
+        types: './types/vfunc-app.d.ts',
+        production: './dist/vfunc-app.esm.min.js',
+        default: './dist/vfunc-app.esm.js'
+      },
       './adapters/*': {
         types: './types/adapters/*.d.ts',
         default: './dist/vfunc-*.esm.js'
@@ -537,7 +576,7 @@ function assembleNpmPackage() {
     // The <script> builds write window.vf / window.vfUpdate / window.vfShortcut / window.vfList. The engine module has no
     // side effects; the layer 2 modules add their members to the engine's vf object when imported.
     sideEffects: ['./dist/vfunc.js', './dist/vfunc.min.js', './dist/vfunc.legacy.min.js', './dist/plugins/update.min.js',
-      './dist/plugins/shortcut.min.js', './dist/plugins/list.min.js', './dist/vfunc-ui*.js', './dist/vfunc-all*.js', './css/*.css'],
+      './dist/plugins/shortcut.min.js', './dist/plugins/list.min.js', './dist/vfunc-ui*.js', './dist/vfunc-all*.js', './dist/vfunc-app*.js', './css/*.css'],
     files: ['dist/', 'types/', 'css/', 'ai/', 'README.md', 'README.ko.md', 'LICENSE', 'NOTICE', 'CHANGELOG.md', OUTPUTS.text]
   };
   writeFileSync(join(out, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');

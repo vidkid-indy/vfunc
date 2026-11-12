@@ -1,0 +1,15 @@
+{
+  "$comment": "Single source for the layer 3 class list and the metadata an editor reads (D-049 9). Phase 0 holds the format only; Phase 1 adds the classes. Every entry matches a class of layer3/src and a declaration in layer3/types/vfunc-app.d.ts (layer3/test/catalog.test.js). Descriptions are messages (rule 22), not stored here. An entry is { id, name, kind, category, meta } with kind: base | control | container | tab | template | shell; Phase 1 fixes the rest.",
+  "categories": [
+    "base",
+    "input",
+    "display",
+    "navigation",
+    "overlay",
+    "data",
+    "layout",
+    "template",
+    "shell"
+  ],
+  "components": []
+}
