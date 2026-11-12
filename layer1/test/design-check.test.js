@@ -91,4 +91,7 @@ test('the starter and the layer 2 and 3 examples pass', () => {
   assert.deepEqual(rules(examples), []);
   const layer3 = designCheck(join(ROOT, 'layer3/examples'), { tokens: '../../layer1/css/vfunc.tokens.css' });
   assert.deepEqual(rules(layer3), []);
+  // The sample projects (SimpleFrontend01 …) follow the same design rules (D-051).
+  const projects = designCheck(join(ROOT, 'projects/SimpleFrontend01'), { tokens: '../../layer1/css/vfunc.tokens.css' });
+  assert.deepEqual(rules(projects), []);
 });

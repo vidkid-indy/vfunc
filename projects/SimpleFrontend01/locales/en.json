@@ -1,0 +1,18 @@
+{
+  "app": {
+    "title": "SimpleFrontend01",
+    "language": "Language",
+    "ready": "The mock server is ready: {count} tables."
+  },
+  "common": {
+    "all": "All",
+    "total": "Total {count}"
+  },
+  "codes": {
+    "title": "Common codes",
+    "group": "Group",
+    "code": "Code",
+    "name": "Name",
+    "order": "Order"
+  }
+}

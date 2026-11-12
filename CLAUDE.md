@@ -29,6 +29,7 @@
 | `layer1/` | `src/vfunc.js`(단일 소스), `types/`, `dist/`(생성물), `examples/`, `ai/`(LLM 레퍼런스와 프롬프트), `css/`, `starter/`, `plugins/`, `test/`, `bench/`(성능 벤치마크, 배포 제외) |
 | `layer2/` | `src/`(단일 진입 `index.js`, `components/`, `locales/`, `_internal/`은 비공개), `css/`, `types/vfunc-ui.d.ts`, `catalog.json`(컴포넌트 목록 단일 원본), `dist/`(생성물), `test/` |
 | `layer3/` | `src/`(단일 진입 `index.js`, 데이터 파일 `data.js`, `_internal/`은 비공개), `catalog.json`(클래스 목록·메타데이터 단일 원본), `css/`, `types/vfunc-app.d.ts`·`vfunc-app-data.d.ts`, `ai/{en,ko}/`(킷), `examples/`(admin-app, gallery), `dist/`(생성물), `test/` |
+| `projects/` | 샘플 프로젝트(`SimpleFrontend01` 등, 앞으로 `SimpleBackend01`). 라이브러리 `dist/`를 상대 경로로 쓰는 완성형 앱. README는 한국어·영어 병기, e2e는 `projects/<이름>/test/e2e/`(`npm run test:examples`에 포함), 디자인 규칙 검사 대상 |
 | `site/` | 홈페이지와 문서(정적 페이지 + vfunc 섬, GitHub Pages). **사용자용 API 레퍼런스는 `site/content/*/api.md`** |
 | `build/` | 배포 전용 빌드 스크립트 |
 | `third-party.json` | 서드파티 라이선스 단일 원본 |

@@ -170,6 +170,17 @@
         "layer3 VExcelSheetjs (loaded by the app; not bundled)"
       ],
       "bundled": false
+    },
+    {
+      "name": "sql.js",
+      "version": "1.13.0",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2016 Alon Zakai, Ophir Lojkine and contributors",
+      "url": "https://github.com/sql-js/sql.js",
+      "usedIn": [
+        "projects/SimpleFrontend01 (the mock database; loaded from jsDelivr with SRI, not bundled)"
+      ],
+      "bundled": false
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "app": {
+    "title": "SimpleFrontend01",
+    "language": "언어",
+    "ready": "모의 서버가 준비되었습니다. 테이블 {count}개."
+  },
+  "common": {
+    "all": "전체",
+    "total": "총 {count}건"
+  },
+  "codes": {
+    "title": "공통 코드",
+    "group": "그룹",
+    "code": "코드",
+    "name": "이름",
+    "order": "순서"
+  }
+}

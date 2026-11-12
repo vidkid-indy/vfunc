@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- sql.js (the mock database) is the only script from another host: an exact version with SRI.
+       'wasm-unsafe-eval' lets the browser compile its WebAssembly; connect-src lets it fetch the .wasm file. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>SimpleFrontend01</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../layer1/css/vfunc.tokens.css">
+  <link rel="stylesheet" href="../../layer2/dist/vfunc-ui.css">
+  <link rel="stylesheet" href="../../layer3/dist/vfunc-app.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="../../layer1/dist/vfunc.js"></script>
+  <script src="../../layer2/dist/vfunc-ui.js"></script>
+  <script src="../../layer2/dist/vfunc-ui-data.js"></script>
+  <script src="../../layer2/dist/vfunc-ui.locale.ko.js"></script>
+  <script src="../../layer3/dist/vfunc-app.js"></script>
+  <script src="../../layer3/dist/vfunc-app-data.js"></script>
+  <script src="../../layer3/dist/vfunc-app.locale.ko.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"
+          integrity="sha384-DJiKBv+LC78e5InEB+MvFIAH079ynMK/ERTtFUCpDzXhH1Bht7aVfpg3yOVsuYl9" crossorigin="anonymous"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

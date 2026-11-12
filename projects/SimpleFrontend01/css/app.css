@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The look of SimpleFrontend01: layout only, from the tokens of vfunc.tokens.css (rule 21).
+   Components bring their own look (vfunc-ui.css, vfunc-app.css). */
+
+body {
+  margin: 0;
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+  background: var(--vf-color-surface);
+}
+
+.sf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vf-space-4);
+  padding-block: var(--vf-space-3);
+  padding-inline: var(--vf-space-5);
+  border-block-end: 1px solid var(--vf-color-border);
+}
+
+.sf-header__title { margin: 0; font-size: var(--vf-font-size-lg); }
+
+.sf-main {
+  box-sizing: border-box;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--vf-space-5);
+}
