@@ -47,5 +47,5 @@ export function badValue(owner, name, value, allowed) {
 }
 
 export function layoutOverridden(owner) {
-  warn(nameOf(owner) + ': makeLayout() of a layout form is sealed (D-049); fill the area hooks instead.');
+  warn(nameOf(owner) + ': makeLayout() is sealed (D-049) in this class; fill the place hooks or use makeControls() instead.');
 }

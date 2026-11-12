@@ -3,6 +3,12 @@
 // Korean messages of layer 3 (same keys as en.js).
 
 export default {
+  app: {
+    toggleMenu: '메뉴 열기·닫기'
+  },
+  nav: {
+    label: '주 메뉴'
+  },
   layoutForm: {
     search: '검색',
     reset: '초기화'

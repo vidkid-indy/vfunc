@@ -52,7 +52,7 @@ test('the hooks of the places fill them; what a hook returns is owned by the for
 test('makeLayout of a layout form is sealed: overriding it is reported', () => {
   const Bad = VLayoutForm.extend({ makeLayout() {} }, { meta: { name: 'VFormBad' } });
   const warnings = captureWarnings(() => { new Bad(); });
-  assert.match(warnings[0], /makeLayout\(\) of a layout form is sealed/);
+  assert.match(warnings[0], /makeLayout\(\) is sealed/);
   const Good = VLayoutForm.extend({}, { meta: { name: 'VFormGood' } });
   assert.deepEqual(captureWarnings(() => { new Good(); }), []);
 });

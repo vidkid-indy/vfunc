@@ -5,6 +5,12 @@ import { default as default2 } from "../../layer1/dist/vfunc.esm.js";
 
 // layer3/src/locales/ko.js
 var ko_default = {
+  app: {
+    toggleMenu: "메뉴 열기·닫기"
+  },
+  nav: {
+    label: "주 메뉴"
+  },
   layoutForm: {
     search: "검색",
     reset: "초기화"

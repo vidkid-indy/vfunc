@@ -45,6 +45,12 @@ proto.load = function (Form, props) {
   return form.ready.then(function () { return form; });
 };
 
+/** Destroys the form with the container; current() is null afterwards. */
+proto.destroy = function () {
+  this._form = null;
+  VClass.prototype.destroy.call(this);
+};
+
 /** The form that is in, or null. */
 proto.current = function () {
   return this._form || null;

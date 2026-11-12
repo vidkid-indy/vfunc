@@ -33,6 +33,8 @@ import { VLayoutForm, VSingleBodyForm } from './templates/VLayoutForm.js';
 import { VSearchBodyForm, VMultiBodyForm } from './templates/VSearchBodyForm.js';
 import { VDashboardForm } from './templates/VDashboardForm.js';
 import { VTabFrameForm } from './templates/VTabFrameForm.js';
+import { VNavTree } from './shell/VNavTree.js';
+import { VApplication } from './shell/VApplication.js';
 
 // The English messages are defaults of the engine's i18n, below the app's own (D-028).
 vf.i18n.add('en', en, { defaults: true });
@@ -44,6 +46,7 @@ const members = {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
   VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
+  VNavTree, VApplication,
   VButton, VRating,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
@@ -64,6 +67,7 @@ export {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
   VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
+  VNavTree, VApplication,
   VButton, VRating,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,

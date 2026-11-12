@@ -5,7 +5,7 @@
 // layer3/catalog.json and the exports of layer3/src/index.js (layer3/test/catalog.test.js).
 // In the npm package this file sits next to vfunc.d.ts in types/.
 
-import type { SafeHtml, VfuncInstance } from '../../layer1/types/vfunc';
+import type { SafeHtml, VfuncInstance, Router, RouteContext } from '../../layer1/types/vfunc';
 
 // ---------------------------------------------------------------------------------------------
 // Metadata: what a form editor reads about a class (D-049 9)
@@ -234,6 +234,7 @@ export declare class VControl<S extends object = Record<string, any>> extends VC
   setValue(value: unknown): void;
 }
 
+// <generated:controls>
 // <generated:controls>
 // <generated:controls>
 // <generated:controls>
@@ -1365,6 +1366,103 @@ export declare class VTabFrameForm extends VLayoutForm<VTabFrameFormProps> {
 }
 
 // ---------------------------------------------------------------------------------------------
+// The shell
+// ---------------------------------------------------------------------------------------------
+
+export interface VNavItem {
+  id: string;
+  label: string;
+  /** An app path or URL; a leaf with an href is a link, without it a button. */
+  href?: string;
+  disabled?: boolean;
+  children?: VNavItem[];
+}
+
+export interface VNavTreeProps {
+  items?: VNavItem[];
+  /** The id of the current item (aria-current="page"); its groups are opened when it is set. */
+  current?: string;
+  /** The ids of the open groups. */
+  expanded?: string[];
+  /** The accessible name of the menu. */
+  label?: string;
+}
+
+/**
+ * The menu as a tree of links: a <nav> with lists, links for leaves and buttons with aria-expanded
+ * for groups. One item is in the tab order; arrow keys move between the visible items (right opens
+ * or goes in, left closes or goes to the parent). Event: "select".
+ */
+export declare class VNavTree extends VControl<VNavTreeProps> {
+  constructor(props?: VNavTreeProps);
+  on(event: 'select', fn: (e: VEvent<{ id: string; href: string | null }, this>) => void): this;
+  /** The id of the current item. */
+  getValue(): string | undefined;
+  expand(id: string): void;
+  collapse(id: string): void;
+  toggle(id: string, open?: boolean): void;
+}
+
+export interface VMenuItem {
+  id: string;
+  label: string;
+  /** An app path of `routes`; becomes a link the router follows. */
+  route?: string;
+  disabled?: boolean;
+  children?: VMenuItem[];
+}
+
+/** A form class, or the name of a registered class. */
+export type VRouteTarget = (new (props?: any) => VClass) | string;
+
+export interface VApplicationProps {
+  /** The text in the header. */
+  title?: string;
+  menu?: VMenuItem[];
+  /** { pattern: form }, patterns as in vf.router ('/users/:id'). Kept from the constructor, since classes are not state. */
+  routes?: Record<string, VRouteTarget>;
+  /** The form for any other path. */
+  notFound?: VRouteTarget;
+  /** 'hash' (any static server, IE) or 'history'. Default 'hash'. */
+  mode?: 'hash' | 'history';
+  base?: string;
+  /** Where canEnter's refusal goes (unless it is the path that was refused). */
+  deniedRoute?: string;
+  /** The sidebar starts closed. */
+  collapsed?: boolean;
+}
+
+/** What a form of a route gets as props. */
+export interface VRouteProps {
+  params: Record<string, string>;
+  query: Record<string, string>;
+  path: string;
+  route: string | null;
+}
+
+/**
+ * The shell of an app: a header (title, menu button, the place "header"), a sidebar (the menu and the
+ * place "sidebar"), the main area (a VContainer) and a footer. It owns a vf.router; each route's form
+ * is loaded by the container with VRouteProps. makeLayout() is sealed: put your controls in the
+ * places in makeControls(). A client-side check is never access control: authorize on the server.
+ */
+export declare class VApplication extends VClass<VApplicationProps> {
+  constructor(props?: VApplicationProps);
+  readonly router: Router;
+  readonly container: VContainer;
+  readonly nav: VNavTree;
+  /** Before a form is loaded: true to go on, false to refuse, a path to go to instead. May return a promise. */
+  canEnter(ctx: RouteContext): boolean | string | void | Promise<boolean | string | void>;
+  /** canEnter refused. The default empties the main area and goes to `deniedRoute`. */
+  onDenied(ctx: RouteContext): void;
+  /** The form of a route is loaded and ready. */
+  onRoute(ctx: RouteContext, form: VClass): void | Promise<unknown>;
+  go(path: string): void;
+  toggleMenu(collapsed?: boolean): void;
+  current(): RouteContext;
+}
+
+// ---------------------------------------------------------------------------------------------
 // The package
 // ---------------------------------------------------------------------------------------------
 
@@ -1388,6 +1486,8 @@ declare const app: {
   readonly VMultiBodyForm: typeof VMultiBodyForm;
   readonly VDashboardForm: typeof VDashboardForm;
   readonly VTabFrameForm: typeof VTabFrameForm;
+  readonly VNavTree: typeof VNavTree;
+  readonly VApplication: typeof VApplication;
   readonly VButton: typeof VButton;
   readonly VField: typeof VField;
   readonly VInput: typeof VInput;
@@ -1461,6 +1561,8 @@ declare module '../../layer1/types/vfunc' {
     readonly VMultiBodyForm: typeof VMultiBodyForm;
     readonly VDashboardForm: typeof VDashboardForm;
     readonly VTabFrameForm: typeof VTabFrameForm;
+    readonly VNavTree: typeof VNavTree;
+    readonly VApplication: typeof VApplication;
     readonly VButton: typeof VButton;
     readonly VField: typeof VField;
     readonly VInput: typeof VInput;

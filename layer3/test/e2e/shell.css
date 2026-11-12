@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The test page of the layer 3 shell: a fixed size, so the places can be measured. */
+body { margin: 0; }
+#root { block-size: 24rem; }
+#log { min-block-size: 2em; margin: var(--vf-space-2); }

@@ -1220,6 +1220,146 @@
       }
     },
     {
+      "id": "nav-tree",
+      "name": "VNavTree",
+      "kind": "shell",
+      "category": "navigation",
+      "meta": {
+        "name": "VNavTree",
+        "extends": "VControl",
+        "category": "navigation",
+        "value": true,
+        "props": {
+          "items": {
+            "type": "array",
+            "editor": "json"
+          },
+          "current": {
+            "type": "string",
+            "editor": "text"
+          },
+          "expanded": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "expand",
+            "signature": "expand(id: string): void"
+          },
+          {
+            "name": "collapse",
+            "signature": "collapse(id: string): void"
+          },
+          {
+            "name": "toggle",
+            "signature": "toggle(id: string, open?: boolean): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "select",
+            "data": "{ id: string; href: string | null }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "application",
+      "name": "VApplication",
+      "kind": "shell",
+      "category": "shell",
+      "meta": {
+        "name": "VApplication",
+        "extends": "VClass",
+        "category": "shell",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "menu": {
+            "type": "array",
+            "editor": "json"
+          },
+          "routes": {
+            "type": "object",
+            "editor": "json"
+          },
+          "notFound": {
+            "type": "string",
+            "editor": "text"
+          },
+          "mode": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["hash", "history"],
+            "default": "hash"
+          },
+          "base": {
+            "type": "string",
+            "editor": "text"
+          },
+          "deniedRoute": {
+            "type": "string",
+            "editor": "text"
+          },
+          "collapsed": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "go",
+            "signature": "go(path: string): void"
+          },
+          {
+            "name": "toggleMenu",
+            "signature": "toggleMenu(collapsed?: boolean): void"
+          },
+          {
+            "name": "current",
+            "signature": "current(): object"
+          }
+        ],
+        "hooks": [
+          {
+            "name": "canEnter",
+            "kind": "data"
+          },
+          {
+            "name": "onDenied",
+            "kind": "event"
+          },
+          {
+            "name": "onRoute",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "header"
+          },
+          {
+            "name": "sidebar"
+          },
+          {
+            "name": "main"
+          },
+          {
+            "name": "footer"
+          }
+        ]
+      }
+    },
+    {
       "id": "button",
       "name": "VButton",
       "kind": "control",

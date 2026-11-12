@@ -4,6 +4,12 @@
 // (layer3/test/messages.test.js).
 
 export default {
+  app: {
+    toggleMenu: 'Toggle menu'
+  },
+  nav: {
+    label: 'Main menu'
+  },
   layoutForm: {
     search: 'Search',
     reset: 'Reset'
