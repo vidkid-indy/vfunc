@@ -426,6 +426,10 @@ export interface VsTabsProps {
   active?: string;
   /** The tablist's aria-label. */
   label?: string;
+  /** 'vertical': the tabs in a column, arrow keys up and down. Default 'horizontal'. */
+  orientation?: 'horizontal' | 'vertical';
+  /** false: the tab list only, no panels and no aria-controls (the app shows its own content). Default true. */
+  panels?: boolean;
   /** Base of the tab and panel ids; generated when absent. */
   id?: string;
   ref?: string;

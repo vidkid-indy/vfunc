@@ -72,6 +72,43 @@
 .v-splitter__bar:hover { background: #cbd5e1; }
 .v-splitter__bar:focus-visible { outline: none; background: #2563eb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); }
 
+.v-tab__panel { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; }
+.v-tab__panel[hidden] { display: none; }
+.v-tab__panel:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); border-radius: 4px; }
+.v-tab[data-direction="row"] > .vf-tabs { flex: none; }
+
+.v-layout-form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: #0f172a;
+}
+.v-layout-form__heading { margin: 0; font-size: 20px; }
+.v-layout-form__area:empty { display: none; }
+.v-layout-form__section {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.v-layout-form__info { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v-layout-form__body, .v-layout-form__body2 { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.v-layout-form__cards, .v-layout-form__tabs { flex: 1 1 auto; min-height: 0; }
+.v-layout-form__cards { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
+.v-layout-form[data-columns="1"] > .v-layout-form__cards { grid-template-columns: minmax(0, 1fr); }
+.v-layout-form[data-columns="2"] > .v-layout-form__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v-layout-form[data-columns="4"] > .v-layout-form__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.v-layout-form__split { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-height: 0; }
+.v-layout-form[data-split="horizontal"] > .v-layout-form__split { flex-direction: row; }
+.v-layout-form__split > .v-layout-form__section { min-width: 0; }
+
 .v-container {
   display: flex;
   flex-direction: column;

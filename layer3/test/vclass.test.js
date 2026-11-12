@@ -237,6 +237,23 @@ test('onMount: the children added before mount get it before the parent; later o
   parent.destroy();
 });
 
+test('children keep their order when the parent is mounted: instances and plain nodes mixed', async () => {
+  const P = sub({ template() { return vf.html`${this.slot('body')}`; } });
+  const parent = new P();
+  const log = [];
+  const first = Child(log, 'one');
+  const second = document.createElement('hr');
+  const third = Child(log, 'three');
+  const fourth = document.createElement('i');
+  parent.add(first, 'body');
+  parent.add(second, 'body');
+  parent.add(third, 'body');
+  parent.add(fourth, 'body');
+  await parent.mount(holder());
+  assert.deepEqual(Array.from(parent.refs.body.children), [first.$node, second, third.$node, fourth]);
+  parent.destroy();
+});
+
 test('a vfunc instance and a DOM node can be children; a node is never destroyed', async () => {
   const log = [];
   const P = sub({ template() { return vf.html`${this.slot('body')}`; } });

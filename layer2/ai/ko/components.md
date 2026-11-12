@@ -1013,6 +1013,8 @@ interface VsTabsProps {
   tabs: Array<{ id: string; label: VsContent; content?: VsSlot; disabled?: boolean }>;
   active?: string;
   label?: string;
+  orientation?: 'horizontal' | 'vertical';
+  panels?: boolean;
   id?: string;
   ref?: string;
   className?: string;

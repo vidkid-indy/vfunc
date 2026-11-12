@@ -11,6 +11,9 @@ const ROWS = [{ id: 'a', name: 'Ada', age: 36 }, { id: 'b', name: 'Linus', age: 
 /** @param {object} vf - the global vf (for vf.html in the props that take markup) */
 export function makeSamples(vf) {
   return {
+    VTabBar: { label: 'Sections', tabs: [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two' }, { id: 'three', label: 'Three', disabled: true }] },
+    VHTabBar: { label: 'Sections', tabs: [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two' }] },
+    VVTabBar: { label: 'Sections', tabs: [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two' }] },
     VButton: { label: 'Save', variant: 'primary' },
     VRating: { value: 2, label: 'Quality' },
     VField: { label: 'Color', hint: 'Pick one', control: (a) => vf.html`<input type="color" id="${a.id}" aria-describedby="${a.describedBy}">` },

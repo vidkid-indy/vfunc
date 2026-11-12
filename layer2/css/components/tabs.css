@@ -35,6 +35,24 @@
 
 .vf-tabs__tab:disabled { color: var(--vf-color-text-disabled); cursor: not-allowed; }
 
+/* orientation: "vertical": the tabs in a column next to the panels */
+.vf-tabs[data-orientation="vertical"] { display: flex; gap: var(--vf-space-4); }
+.vf-tabs[data-orientation="vertical"] .vf-tabs__list {
+  flex-direction: column;
+  overflow-x: visible;
+  border-block-end: 0;
+  border-inline-end: 1px solid var(--vf-color-border);
+}
+.vf-tabs[data-orientation="vertical"] .vf-tabs__tab {
+  margin-block-end: 0;
+  margin-inline-end: -1px;
+  text-align: start;
+  border-block-end: 0;
+  border-inline-end: 2px solid transparent;
+}
+.vf-tabs[data-orientation="vertical"] .vf-tabs__tab[aria-selected="true"] { border-inline-end-color: var(--vf-color-primary); }
+.vf-tabs[data-orientation="vertical"] .vf-tabs__panel { flex: 1 1 auto; min-inline-size: 0; }
+
 .vf-tabs__panel { padding-block: var(--vf-space-4); }
 .vf-tabs__panel:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); border-radius: var(--vf-radius-sm); }
 .vf-tabs__panel[hidden] { display: none; }

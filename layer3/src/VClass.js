@@ -212,10 +212,13 @@ proto._engineMounted = function () {
 function mountKid(kid, slot) {
   const child = kid.child;
   if (!child || !child.$node || !slot) return;
+  const next = child.$node.parentNode === slot ? child.$node.nextSibling : null;
   if (child.$node.parentNode === slot) slot.removeChild(child.$node);
   if (typeof child._mountInto === 'function') child._mountInto(slot);
   else if (child.isvfunc) child.mount(slot);
   else slot.appendChild(child.$node);
+  // mount() appended it at the end: put it back where it was, among the other children.
+  if (next && next.parentNode === slot) slot.insertBefore(child.$node, next);
 }
 
 /** Used by the parent: appends the root to `parent` and runs onMount, without waiting for `ready`. */
@@ -290,7 +293,8 @@ proto.place = function (ref) {
  * - Owned (the default): destroyed with this instance, or by remove().
  * - Borrowed (`{ keep: true }`): only taken out of the page. Use it for an instance made elsewhere
  *   that you want to use again; mount it again where you like.
- * A plain DOM node is always borrowed.
+ * A plain DOM node is always borrowed. `{ internal: true }` marks a part of the class itself (a
+ * tab bar): toJSON() leaves it out.
  * @returns the child
  */
 proto.add = function (child, ref, options) {
@@ -302,6 +306,7 @@ proto.add = function (child, ref, options) {
   const kid = {
     child: child, node: node, ref: ref || '',
     keep: !!(options && options.keep) || !child.$node,
+    internal: !!(options && options.internal),
     pending: false
   };
   slot.appendChild(node);
@@ -367,7 +372,7 @@ proto.toJSON = function () {
   const regions = {};
   for (let i = 0; i < this._kids.length; i++) {
     const kid = this._kids[i];
-    if (typeof kid.child.toJSON !== 'function') continue;
+    if (kid.internal || typeof kid.child.toJSON !== 'function') continue;
     const region = kid.ref || 'items';
     (regions[region] = regions[region] || []).push(kid.child.toJSON());
   }

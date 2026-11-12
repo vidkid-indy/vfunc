@@ -50,6 +50,7 @@ function layer2Props(meta, state, fns, force) {
  * @param {Object} spec
  * @param {string} [spec.name] - a catalog.json entry; without it give `spec.meta`
  * @param {Object} [spec.meta] - the metadata, for a class that is not in catalog.json (meta.layer2 names the wrapped function)
+ * @param {Function} [spec.parent] - the class to extend, a VControl subclass (default VControl); meta.extends names it
  * @param {'S'|'P'} spec.tier
  * @param {Object} [spec.force] - tier S: props the control sets itself (for example { rowAction: 'row' })
  * @param {Array} [spec.events] - tier S: { event, dom, action?, read?(e) → data | null, sync?: [state keys] }
@@ -64,10 +65,11 @@ export function defineControl(spec) {
   const layer2 = meta.layer2;
   const valueProp = spec.valueProp || 'value';
 
+  const Parent = spec.parent || VControl;
   function Control(props) {
-    VControl.call(this, props);
+    Parent.call(this, props);
   }
-  inherit(Control, VControl);
+  inherit(Control, Parent);
   const proto = Control.prototype;
 
   proto.rootTag = function () { return 'span'; };

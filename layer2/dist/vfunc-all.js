@@ -4020,6 +4020,8 @@
     const base = present(p.id) ? String(p.id) : uid("tabs");
     const tabs = p.tabs || [];
     const current = activeIndex(tabs, p.active);
+    const vertical = p.orientation === "vertical";
+    const withPanels = p.panels !== false;
     const buttons = [];
     const panels = [];
     for (let i = 0; i < tabs.length; i++) {
@@ -4030,7 +4032,7 @@
         role: "tab",
         class: "vf-tabs__tab",
         id: base + "-tab-" + i,
-        "aria-controls": base + "-panel-" + i,
+        "aria-controls": withPanels ? base + "-panel-" + i : null,
         "aria-selected": on,
         tabindex: on ? 0 : -1,
         "data-action": "tab",
@@ -4038,7 +4040,7 @@
         "data-index": i,
         disabled: !!t2.disabled
       })}>${t2.label}</button>`);
-      panels.push(html36`<div ${attrs({
+      if (withPanels) panels.push(html36`<div ${attrs({
         role: "tabpanel",
         class: "vf-tabs__panel",
         id: base + "-panel-" + i,
@@ -4047,7 +4049,7 @@
         hidden: !on
       })}>${t2.content}</div>`);
     }
-    return html36`<div ${attrs({ class: cls("vf-tabs", p.className), id: base, "data-ref": p.ref })}><div ${attrs({ class: "vf-tabs__list", role: "tablist", "aria-label": p.label })}>${buttons}</div>${panels}</div>`;
+    return html36`<div ${attrs({ class: cls("vf-tabs", p.className), id: base, "data-ref": p.ref, "data-orientation": vertical ? "vertical" : null })}><div ${attrs({ class: "vf-tabs__list", role: "tablist", "aria-label": p.label, "aria-orientation": vertical ? "vertical" : null })}>${buttons}</div>${panels}</div>`;
   }
   __name(vsTabs, "vsTabs");
   function vfTabs(props) {
@@ -4106,10 +4108,13 @@
             const rtl = typeof window !== "undefined" && window.getComputedStyle && window.getComputedStyle(e.sender.$node).direction === "rtl";
             const key = e.event.key;
             let to = null;
-            if (key === "ArrowRight" || key === "Right") to = move(e.sender, from, rtl ? -1 : 1);
+            if (s.orientation === "vertical") {
+              if (key === "ArrowDown" || key === "Down") to = move(e.sender, from, 1);
+              else if (key === "ArrowUp" || key === "Up") to = move(e.sender, from, -1);
+            } else if (key === "ArrowRight" || key === "Right") to = move(e.sender, from, rtl ? -1 : 1);
             else if (key === "ArrowLeft" || key === "Left") to = move(e.sender, from, rtl ? 1 : -1);
-            else if (key === "Home") to = move(e.sender, -1, 1);
-            else if (key === "End") to = move(e.sender, tabs.length, -1);
+            if (to == null && key === "Home") to = move(e.sender, -1, 1);
+            else if (to == null && key === "End") to = move(e.sender, tabs.length, -1);
             if (to == null) return;
             e.event.preventDefault();
             select(e.sender, e.event, to, true);

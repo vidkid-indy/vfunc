@@ -72,6 +72,8 @@ export interface VClassMeta {
   events?: VEventSpec[];
   hooks?: VHookSpec[];
   regions?: VRegionSpec[];
+  /** The prop whose items (each with an `id`) name more places, one per item: the tabs of a tab container. */
+  regionsFrom?: string;
 }
 
 /** A class with static metadata of its own. */
@@ -232,6 +234,7 @@ export declare class VControl<S extends object = Record<string, any>> extends VC
   setValue(value: unknown): void;
 }
 
+// <generated:controls>
 // <generated:controls>
 // <generated:controls>
 export interface VButtonProps {
@@ -1208,6 +1211,160 @@ export declare class VContainer extends VClass {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Tabs
+// ---------------------------------------------------------------------------------------------
+
+export interface VTabItem {
+  id: string;
+  label: string;
+  disabled?: boolean;
+}
+
+export interface VTabBarProps {
+  /** Base of the tab ids (a tab container uses it to link its panels); generated when absent. */
+  id?: string;
+  tabs?: VTabItem[];
+  active?: string;
+  label?: string;
+}
+
+/** The tabs without panels, as a row. Wraps vfTabs with panels: false. Event: "change". */
+export declare class VTabBar extends VControl<VTabBarProps> {
+  constructor(props?: VTabBarProps);
+  on(event: 'change', fn: (e: VEvent<{ id: string; index: number }, this>) => void): this;
+  getValue(): string | null;
+  setValue(value: string | null): void;
+  select(id: string): void;
+}
+
+/** A row of tabs; left and right arrow keys. */
+export declare class VHTabBar extends VTabBar {}
+
+/** A column of tabs; up and down arrow keys. */
+export declare class VVTabBar extends VTabBar {}
+
+export interface VTabProps extends VBoxProps {
+  tabs?: VTabItem[];
+  active?: string;
+  label?: string;
+}
+
+/**
+ * A tab bar above one panel per tab. The places are the ids of the tabs: add(child, 'profile') puts
+ * the child in that tab's panel, and it stays alive while the tab is hidden. `static TabBar` is the
+ * bar class (VHTabBar).
+ */
+export declare class VTab extends VVBox {
+  constructor(props?: VTabProps);
+  static TabBar: typeof VTabBar;
+  /** Shows the panel of a tab and calls onSelect. */
+  select(id: string): void;
+  /** The id of the tab that is shown. */
+  getValue(): string | null;
+  /** A tab was chosen, by the bar or by select(). */
+  onSelect(id: string, index: number): void;
+}
+
+/** VTab with the bar at the side (VVTabBar). */
+export declare class VSideTab extends VTab {}
+
+// ---------------------------------------------------------------------------------------------
+// Layout templates
+// ---------------------------------------------------------------------------------------------
+
+/** What a place hook returns: something to put in the place, or nothing. */
+export type VLayoutChild = VClass | VfuncInstance | Node | null | void;
+
+export interface VLayoutFormProps {
+  /** A heading above the place "title". */
+  title?: string;
+}
+
+/**
+ * A screen of places (title, search, bodyInfo, bodyInfoButtons, body, bodyButtons, body2Info,
+ * body2InfoButtons, body2, body2Buttons, globalButtons, footer). A subclass makes its controls in
+ * makeControls() and returns them from the hook of each place. makeLayout() is sealed: it draws the
+ * places and puts what the hooks return in them; do not override it.
+ */
+export declare class VLayoutForm<S extends object = VLayoutFormProps> extends VClass<S> {
+  constructor(props?: VLayoutFormProps);
+  /** The places this class has, in order. */
+  static areas: ReadonlyArray<string>;
+  getTitleLayout(): VLayoutChild;
+  getSearchLayout(): VLayoutChild;
+  getBodyInfoLayout(): VLayoutChild;
+  getBodyInfoButtonsLayout(): VLayoutChild;
+  getBodyLayout(): VLayoutChild;
+  getBodyButtonsLayout(): VLayoutChild;
+  getBody2InfoLayout(): VLayoutChild;
+  getBody2InfoButtonsLayout(): VLayoutChild;
+  getBody2Layout(): VLayoutChild;
+  getBody2ButtonsLayout(): VLayoutChild;
+  getGlobalButtonsLayout(): VLayoutChild;
+  getFooterLayout(): VLayoutChild;
+}
+
+/** Title, one body with its info line and buttons, global buttons and a footer. */
+export declare class VSingleBodyForm extends VLayoutForm {}
+
+/**
+ * VSingleBodyForm with a search bar: getSearchFields() gives the fields, the bar adds a Search and a
+ * Reset button (messages layoutForm.search, layoutForm.reset), and Search or Enter in a field calls
+ * onSearch(), which loads the data again with refreshControls() by default.
+ */
+export declare class VSearchBodyForm extends VSingleBodyForm {
+  /** The fields of the search bar. */
+  getSearchFields(): VLayoutChild;
+  /** Runs the search; the Search button shows it is busy. Resolves when onSearch() is done. */
+  search(): Promise<void>;
+  /** What a search does. May return a promise. */
+  onSearch(): void | Promise<unknown>;
+  onReset(): void;
+}
+
+export interface VMultiBodyFormProps extends VLayoutFormProps {
+  /** 'horizontal': the two bodies side by side. Default: stacked. */
+  split?: 'horizontal' | 'vertical';
+}
+
+/** A master-detail screen: the master in the body, the detail in the second body. */
+export declare class VMultiBodyForm extends VSearchBodyForm {
+  constructor(props?: VMultiBodyFormProps);
+  /** The item of the master that is chosen, set by masterSelected(). */
+  master: unknown;
+  /** Call it when the user chooses an item of the master. */
+  masterSelected(item: unknown): unknown;
+  /** An item of the master was chosen: load and show its detail. */
+  onMasterSelect(item: unknown): void | Promise<unknown>;
+}
+
+export interface VDashboardFormProps extends VLayoutFormProps {
+  /** Cards per row, 1 to 4. Default 3. */
+  columns?: 1 | 2 | 3 | 4;
+}
+
+/** A title and a grid of cards (the place "cards"). */
+export declare class VDashboardForm extends VLayoutForm<VDashboardFormProps> {
+  constructor(props?: VDashboardFormProps);
+  getCardsLayout(): VLayoutChild;
+}
+
+export interface VTabFrameFormProps extends VLayoutFormProps {
+  tabs?: VTabItem[];
+  active?: string;
+  label?: string;
+}
+
+/** A title and tabs; the places of the tabs are their ids. `static Tab` is VTab (VSideTab for a side bar). */
+export declare class VTabFrameForm extends VLayoutForm<VTabFrameFormProps> {
+  constructor(props?: VTabFrameFormProps);
+  static Tab: typeof VTab;
+  select(id: string): void;
+  /** A tab was chosen: its id and position. */
+  onTabSelect(id: string, index: number): void;
+}
+
+// ---------------------------------------------------------------------------------------------
 // The package
 // ---------------------------------------------------------------------------------------------
 
@@ -1220,6 +1377,17 @@ declare const app: {
   readonly VFrame: typeof VFrame;
   readonly VSplitter: typeof VSplitter;
   readonly VContainer: typeof VContainer;
+  readonly VTabBar: typeof VTabBar;
+  readonly VHTabBar: typeof VHTabBar;
+  readonly VVTabBar: typeof VVTabBar;
+  readonly VTab: typeof VTab;
+  readonly VSideTab: typeof VSideTab;
+  readonly VLayoutForm: typeof VLayoutForm;
+  readonly VSingleBodyForm: typeof VSingleBodyForm;
+  readonly VSearchBodyForm: typeof VSearchBodyForm;
+  readonly VMultiBodyForm: typeof VMultiBodyForm;
+  readonly VDashboardForm: typeof VDashboardForm;
+  readonly VTabFrameForm: typeof VTabFrameForm;
   readonly VButton: typeof VButton;
   readonly VField: typeof VField;
   readonly VInput: typeof VInput;
@@ -1282,6 +1450,17 @@ declare module '../../layer1/types/vfunc' {
     readonly VFrame: typeof VFrame;
     readonly VSplitter: typeof VSplitter;
     readonly VContainer: typeof VContainer;
+    readonly VTabBar: typeof VTabBar;
+    readonly VHTabBar: typeof VHTabBar;
+    readonly VVTabBar: typeof VVTabBar;
+    readonly VTab: typeof VTab;
+    readonly VSideTab: typeof VSideTab;
+    readonly VLayoutForm: typeof VLayoutForm;
+    readonly VSingleBodyForm: typeof VSingleBodyForm;
+    readonly VSearchBodyForm: typeof VSearchBodyForm;
+    readonly VMultiBodyForm: typeof VMultiBodyForm;
+    readonly VDashboardForm: typeof VDashboardForm;
+    readonly VTabFrameForm: typeof VTabFrameForm;
     readonly VButton: typeof VButton;
     readonly VField: typeof VField;
     readonly VInput: typeof VInput;

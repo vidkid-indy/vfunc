@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The test page of the layer 3 tabs and templates: only sizes, so the places have room to be measured. */
+body { margin: var(--vf-space-4); font-family: var(--vf-font-body); }
+#side, #frame, #multi { inline-size: 640px; block-size: 200px; margin-block-end: var(--vf-space-4); }
+#log { min-block-size: 2em; }

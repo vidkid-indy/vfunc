@@ -46,7 +46,8 @@ test('a class that wraps layer 2 names a function of the layer 2 catalog, and V*
   for (const c of catalog.components) {
     if (!c.meta.layer2) continue;
     assert.ok(layer2Names.indexOf(c.meta.layer2) >= 0, c.id + ' wraps ' + c.meta.layer2);
-    assert.equal(c.name, 'V' + c.meta.layer2.slice(2), c.id + ' is named after what it wraps');
+    // The tab bars also wrap vfTabs, but they are tab classes with their own names.
+    if (c.kind === 'control') assert.equal(c.name, 'V' + c.meta.layer2.slice(2), c.id + ' is named after what it wraps');
   }
 });
 
@@ -116,8 +117,8 @@ test('the props of the metadata are accepted by the class without a warning, and
       if (spec.type === 'enum') assert.ok(spec.options.indexOf(spec.default === undefined ? spec.options[0] : spec.default) >= 0, c.name + '.' + key + ' default is an option');
       if (spec.default !== undefined && spec.type !== 'enum') assert.equal(typeof spec.default, spec.type, c.name + '.' + key + ' default type');
     }
-    // The classes that need real props to start are tried with samples in controls-all.test.js.
-    if (c.kind !== 'container') continue;
+    // The controls need real props to start; they are tried with samples in controls-all.test.js.
+    if (c.kind !== 'container' && c.kind !== 'template') continue;
     const warnings = captureWarnings(() => { new named[c.name](given).destroy(); });
     assert.deepEqual(warnings, [], c.name + ': ' + warnings.join('|'));
   }

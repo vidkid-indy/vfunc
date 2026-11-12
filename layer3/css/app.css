@@ -78,6 +78,45 @@
 .v-splitter__bar:hover { background: var(--vf-color-border-strong); }
 .v-splitter__bar:focus-visible { outline: none; background: var(--vf-color-primary); box-shadow: var(--vf-focus-ring); }
 
+/* VTab, VSideTab: the bar and one panel per tab (VVBox / a row for the side bar) */
+.v-tab__panel { flex: 1 1 auto; min-inline-size: 0; min-block-size: 0; overflow: auto; }
+.v-tab__panel[hidden] { display: none; }
+.v-tab__panel:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); border-radius: var(--vf-radius-sm); }
+.v-tab[data-direction="row"] > .vf-tabs { flex: none; }
+
+/* Layout templates: the places of a screen */
+.v-layout-form {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: var(--vf-space-3);
+  min-inline-size: 0;
+  min-block-size: 0;
+  block-size: 100%;
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+}
+.v-layout-form__heading { margin: 0; font-size: var(--vf-font-size-xl); }
+.v-layout-form__area:empty { display: none; }
+.v-layout-form__section {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--vf-space-2);
+  min-block-size: 0;
+}
+.v-layout-form__info { display: flex; align-items: center; justify-content: space-between; gap: var(--vf-space-2); }
+.v-layout-form__body, .v-layout-form__body2 { flex: 1 1 auto; min-block-size: 0; overflow: auto; }
+.v-layout-form__cards, .v-layout-form__tabs { flex: 1 1 auto; min-block-size: 0; }
+.v-layout-form__cards { display: grid; gap: var(--vf-space-4); grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; }
+.v-layout-form[data-columns="1"] > .v-layout-form__cards { grid-template-columns: minmax(0, 1fr); }
+.v-layout-form[data-columns="2"] > .v-layout-form__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v-layout-form[data-columns="4"] > .v-layout-form__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Two bodies (master and detail) are stacked; data-split="horizontal" puts them side by side. */
+.v-layout-form__split { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--vf-space-3); min-block-size: 0; }
+.v-layout-form[data-split="horizontal"] > .v-layout-form__split { flex-direction: row; }
+.v-layout-form__split > .v-layout-form__section { min-inline-size: 0; }
+
 /* VContainer */
 .v-container {
   display: flex;

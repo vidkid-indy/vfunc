@@ -91,7 +91,7 @@ test('VSplitter: two places, a separator with aria, the share as the first area 
   assert.ok(split.refs.second.contains(right));
   const vertical = new VSplitter({ orientation: 'vertical' });
   assert.equal(vertical.$node.querySelector('[role="separator"]').getAttribute('aria-orientation'), 'horizontal');
-  assert.equal(vertical.$node.querySelector('[role="separator"]').hasAttribute('aria-label'), false, 'no empty label');
+  assert.equal(vertical.$node.querySelector('[role="separator"]').getAttribute('aria-label'), 'Resize', 'the message layer 3 brings (splitter.label)');
 });
 
 test('VSplitter: arrow keys, Home and End move the bar within the limits; other keys do nothing', async () => {

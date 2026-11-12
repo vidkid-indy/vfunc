@@ -30,6 +30,8 @@ export function activeIndex(tabs, active) {
  * @param {Array<{id: string, label: *, content?: *, disabled?: boolean}>} props.tabs
  * @param {string} [props.active] - the id of the active tab (default: the first enabled)
  * @param {string} [props.label] - the tablist's aria-label
+ * @param {'horizontal'|'vertical'} [props.orientation='horizontal'] - vertical: `aria-orientation`, `data-orientation`, the tabs in a column
+ * @param {boolean} [props.panels=true] - false: the tab list only (no panels, no `aria-controls`); the app shows its own content
  * @param {string} [props.id] - base of the tab and panel ids; generated when absent
  *   Also: ref, className
  * @returns {SafeHtml}
@@ -39,6 +41,8 @@ export function vsTabs(props) {
   const base = present(p.id) ? String(p.id) : uid('tabs');
   const tabs = p.tabs || [];
   const current = activeIndex(tabs, p.active);
+  const vertical = p.orientation === 'vertical';
+  const withPanels = p.panels !== false;
   const buttons = [];
   const panels = [];
   for (let i = 0; i < tabs.length; i++) {
@@ -49,7 +53,7 @@ export function vsTabs(props) {
       role: 'tab',
       class: 'vf-tabs__tab',
       id: base + '-tab-' + i,
-      'aria-controls': base + '-panel-' + i,
+      'aria-controls': withPanels ? base + '-panel-' + i : null,
       'aria-selected': on,
       tabindex: on ? 0 : -1,
       'data-action': 'tab',
@@ -57,7 +61,7 @@ export function vsTabs(props) {
       'data-index': i,
       disabled: !!t.disabled
     })}>${t.label}</button>`);
-    panels.push(html`<div ${attrs({
+    if (withPanels) panels.push(html`<div ${attrs({
       role: 'tabpanel',
       class: 'vf-tabs__panel',
       id: base + '-panel-' + i,
@@ -66,7 +70,7 @@ export function vsTabs(props) {
       hidden: !on
     })}>${t.content}</div>`);
   }
-  return html`<div ${attrs({ class: cls('vf-tabs', p.className), id: base, 'data-ref': p.ref })}><div ${attrs({ class: 'vf-tabs__list', role: 'tablist', 'aria-label': p.label })}>${buttons}</div>${panels}</div>`;
+  return html`<div ${attrs({ class: cls('vf-tabs', p.className), id: base, 'data-ref': p.ref, 'data-orientation': vertical ? 'vertical' : null })}><div ${attrs({ class: 'vf-tabs__list', role: 'tablist', 'aria-label': p.label, 'aria-orientation': vertical ? 'vertical' : null })}>${buttons}</div>${panels}</div>`;
 }
 
 /**
@@ -125,10 +129,14 @@ export function vfTabs(props) {
             window.getComputedStyle(e.sender.$node).direction === 'rtl';
           const key = e.event.key;
           let to = null;
-          if (key === 'ArrowRight' || key === 'Right') to = move(e.sender, from, rtl ? -1 : 1);
+          if (s.orientation === 'vertical') {
+            // A column of tabs follows the up and down arrows, whatever the text direction.
+            if (key === 'ArrowDown' || key === 'Down') to = move(e.sender, from, 1);
+            else if (key === 'ArrowUp' || key === 'Up') to = move(e.sender, from, -1);
+          } else if (key === 'ArrowRight' || key === 'Right') to = move(e.sender, from, rtl ? -1 : 1);
           else if (key === 'ArrowLeft' || key === 'Left') to = move(e.sender, from, rtl ? 1 : -1);
-          else if (key === 'Home') to = move(e.sender, -1, 1);
-          else if (key === 'End') to = move(e.sender, tabs.length, -1);
+          if (to == null && key === 'Home') to = move(e.sender, -1, 1);
+          else if (to == null && key === 'End') to = move(e.sender, tabs.length, -1);
           if (to == null) return;
           e.event.preventDefault();
           select(e.sender, e.event, to, true);

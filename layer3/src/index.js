@@ -6,6 +6,7 @@
 // (D-049). The list follows layer3/catalog.json; VGrid and VChart are in the data file (data.js).
 
 import vf from './_internal/ui.js';
+import en from './locales/en.js';
 import { VClass } from './VClass.js';
 import { VControl } from './VControl.js';
 import { defineControl } from './defineControl.js';
@@ -26,12 +27,23 @@ import {
 } from './controls/display.js';
 import { VBreadcrumb, VPagination, VTabs, VAccordion, VStepper, VSplitButton } from './controls/navigation.js';
 import { VModal, VDrawer, VConfirm, VToast, VDropdown, VPopover } from './controls/overlay.js';
+import { VTabBar, VHTabBar, VVTabBar } from './tabs/VTabBar.js';
+import { VTab, VSideTab } from './tabs/VTab.js';
+import { VLayoutForm, VSingleBodyForm } from './templates/VLayoutForm.js';
+import { VSearchBodyForm, VMultiBodyForm } from './templates/VSearchBodyForm.js';
+import { VDashboardForm } from './templates/VDashboardForm.js';
+import { VTabFrameForm } from './templates/VTabFrameForm.js';
+
+// The English messages are defaults of the engine's i18n, below the app's own (D-028).
+vf.i18n.add('en', en, { defaults: true });
 
 // VControl.define: a wrapper of your own around a layer 2 function (data files use it too).
 VControl.define = defineControl;
 
 const members = {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
+  VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
   VButton, VRating,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
@@ -50,6 +62,8 @@ for (const key in members) {
 
 export {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
+  VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
   VButton, VRating,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,

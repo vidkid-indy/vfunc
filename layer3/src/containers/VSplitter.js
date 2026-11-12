@@ -11,6 +11,7 @@ import { VClass } from '../VClass.js';
 import { registry } from '../_internal/registry.js';
 import { metaOf } from '../_internal/catalog.js';
 import { inherit } from '../_internal/subclass.js';
+import { msg } from '../_internal/messages.js';
 
 const STEP = 0.05;
 
@@ -47,8 +48,7 @@ proto.rootAttrs = function (state) {
 
 proto.template = function (state) {
   const horizontal = state.orientation !== 'vertical';
-  const label = state.label ? vf.html` aria-label="${state.label}"` : '';
-  return vf.html`${this.slot('first', 'v-splitter__first')}<div class="v-splitter__bar" role="separator" tabindex="0" data-action="split" aria-orientation="${horizontal ? 'vertical' : 'horizontal'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(state.ratio * 100)}"${label}></div>${this.slot('second', 'v-splitter__second')}`;
+  return vf.html`${this.slot('first', 'v-splitter__first')}<div class="v-splitter__bar" role="separator" tabindex="0" data-action="split" aria-orientation="${horizontal ? 'vertical' : 'horizontal'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(state.ratio * 100)}" aria-label="${msg('splitter.label', state.label)}"></div>${this.slot('second', 'v-splitter__second')}`;
 };
 
 proto.delegates = function () {

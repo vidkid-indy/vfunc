@@ -1728,6 +1728,23 @@ button.vf-stepper__button:focus-visible { outline: none; box-shadow: 0 0 0 3px r
 
 .vf-tabs__tab:disabled { color: #94a3b8; cursor: not-allowed; }
 
+.vf-tabs[data-orientation="vertical"] { display: flex; gap: 16px; }
+.vf-tabs[data-orientation="vertical"] .vf-tabs__list {
+  flex-direction: column;
+  overflow-x: visible;
+  border-bottom: 0;
+  border-right: 1px solid #e2e8f0;
+}
+.vf-tabs[data-orientation="vertical"] .vf-tabs__tab {
+  margin-bottom: 0;
+  margin-right: -1px;
+  text-align: left;
+  border-bottom: 0;
+  border-right: 2px solid transparent;
+}
+.vf-tabs[data-orientation="vertical"] .vf-tabs__tab[aria-selected="true"] { border-right-color: #2563eb; }
+.vf-tabs[data-orientation="vertical"] .vf-tabs__panel { flex: 1 1 auto; min-width: 0; }
+
 .vf-tabs__panel { padding-top: 16px; padding-bottom: 16px; }
 .vf-tabs__panel:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); border-radius: 4px; }
 .vf-tabs__panel[hidden] { display: none; }

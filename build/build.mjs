@@ -335,6 +335,10 @@ const TARGETS = [
   { dist: APP_DIST, file: 'vfunc-app.esm.js', entry: APP_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true },
   { dist: APP_DIST, file: 'vfunc-app.esm.min.js', entry: APP_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true },
   { dist: APP_DIST, file: 'vfunc-app.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 22 * 1024 },
+  // Korean messages of layer 3 (like vfunc-ui.locale.ko.*): load after vfunc-app.js.
+  { dist: APP_DIST, file: 'vfunc-app.locale.ko.js', entry: 'layer3/src/locale.ko.js', format: 'iife', minify: true, legacy: true, ui: 'global', app: true },
+  { dist: APP_DIST, file: 'vfunc-app.locale.ko.esm.js', entry: 'layer3/src/locale.ko.js', format: 'esm', minify: false, ui: 'esm', app: true },
+  { dist: APP_DIST, file: 'vfunc-app.locale.ko.esm.min.js', entry: 'layer3/src/locale.ko.js', format: 'esm', minify: true, ui: 'esm.min', app: true },
   // The V* controls of the layer 2 data file (VGrid, VChart; D-049 7): load after vfunc-app.js and vfunc-ui-data.js.
   { dist: APP_DIST, file: 'vfunc-app-data.js', entry: APP_DATA_SOURCE, format: 'iife', minify: false, ui: 'global', app: true, appData: true },
   { dist: APP_DIST, file: 'vfunc-app-data.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appData: true, budget: 2 * 1024 },
@@ -669,6 +673,10 @@ function assembleNpmPackage() {
         types: './types/vfunc-app.d.ts',
         production: './dist/vfunc-app.esm.min.js',
         default: './dist/vfunc-app.esm.js'
+      },
+      './app/locale/ko': {
+        production: './dist/vfunc-app.locale.ko.esm.min.js',
+        default: './dist/vfunc-app.locale.ko.esm.js'
       },
       './app/data': {
         types: './types/vfunc-app-data.d.ts',

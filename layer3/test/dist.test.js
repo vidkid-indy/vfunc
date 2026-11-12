@@ -36,6 +36,7 @@ const SCRIPTS = [
 test('layer 3 files carry the package version in their banner', () => {
   for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js',
     'vfunc-app-data.js', 'vfunc-app-data.min.js', 'vfunc-app-data.esm.js', 'vfunc-app-data.esm.min.js', 'vfunc-app-data.legacy.min.js',
+    'vfunc-app.locale.ko.js', 'vfunc-app.locale.ko.esm.js', 'vfunc-app.locale.ko.esm.min.js',
     'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-app.css', 'vfunc-app.legacy.css']) {
     assert.ok(file(L3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
   }
@@ -120,6 +121,21 @@ test('vfunc-full files hold the three layers in one <script>', () => {
     for (const n of NAMES) assert.equal(typeof vf[n], 'function', name + ' ' + n);
     assert.deepEqual(logs.warn.concat(logs.error), [], name);
   }
+});
+
+test('the Korean messages file adds the ko bundle after vfunc-app.js', async () => {
+  for (const [engine, ui, app] of SCRIPTS) {
+    const { vf, page, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + 'vfunc-app.locale.ko.js']);
+    await vf.i18n.set('ko');
+    assert.equal(vf.t('layoutForm.search'), '검색', app);
+    const form = new vf.VSearchBodyForm();
+    await form.ready;
+    assert.deepEqual(Array.from(form.$node.querySelectorAll('button')).map((b) => b.textContent.trim()), ['검색', '초기화'], app);
+    assert.deepEqual(logs.warn.concat(logs.error), [], app);
+    form.destroy();
+    void page;
+  }
+  assert.throws(() => loadScripts([L3 + 'vfunc-app.locale.ko.js']), /load vfunc\.js before this file/);
 });
 
 test('the ES module files import the files next to them', () => {

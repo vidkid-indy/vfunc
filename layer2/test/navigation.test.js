@@ -102,6 +102,39 @@ test('vsTabs: tablist, tabs and panels linked, roving tabindex, first enabled ta
   assert.equal(root.querySelectorAll('[role="tabpanel"][hidden]').length, 2);
 });
 
+test('vsTabs: orientation "vertical" and panels: false (layer 3 tab bars)', () => {
+  const tabs = [{ id: 'a', label: 'A', content: 'x' }, { id: 'b', label: 'B', content: 'y' }];
+  const plain = parse(vsTabs({ id: 't', tabs }));
+  assert.equal(plain.hasAttribute('data-orientation'), false);
+  assert.equal(plain.querySelector('[role="tablist"]').hasAttribute('aria-orientation'), false);
+  const column = parse(vsTabs({ id: 't', tabs, orientation: 'vertical' }));
+  assert.equal(column.getAttribute('data-orientation'), 'vertical');
+  assert.equal(column.querySelector('[role="tablist"]').getAttribute('aria-orientation'), 'vertical');
+  assert.equal(column.querySelectorAll('[role="tabpanel"]').length, 2);
+  const listOnly = parse(vsTabs({ id: 't', tabs, panels: false }));
+  assert.equal(listOnly.querySelectorAll('[role="tab"]').length, 2);
+  assert.equal(listOnly.querySelectorAll('[role="tabpanel"]').length, 0);
+  assert.equal(listOnly.querySelector('[role="tab"]').hasAttribute('aria-controls'), false, 'no panel to point to');
+});
+
+test('vfTabs: a vertical column follows the up and down arrows, not left and right', () => {
+  const onChange = recorder();
+  const t = mounted(vfTabs({ orientation: 'vertical', panels: false, tabs: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }], onChange }));
+  const tab = (i) => t.$node.querySelectorAll('[role="tab"]')[i];
+  key(tab(0), 'ArrowRight');
+  assert.equal(t.getValue(), 'a', 'left and right do nothing in a column');
+  key(tab(0), 'ArrowDown');
+  assert.equal(t.getValue(), 'b');
+  key(tab(1), 'ArrowUp');
+  key(tab(0), 'ArrowUp');
+  assert.equal(t.getValue(), 'c', 'wraps');
+  key(tab(2), 'Home');
+  assert.equal(t.getValue(), 'a');
+  key(tab(0), 'End');
+  assert.equal(t.getValue(), 'c');
+  assert.equal(t.$node.querySelectorAll('[role="tabpanel"]').length, 0);
+});
+
 test('vfTabs: click, arrow keys skip disabled tabs and wrap, Home/End, focus follows, onChange', () => {
   const onChange = recorder();
   const t = mounted(vfTabs({ tabs: [{ id: 'a', label: 'A' }, { id: 'b', label: 'B', disabled: true }, { id: 'c', label: 'C' }], onChange }));

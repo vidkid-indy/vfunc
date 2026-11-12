@@ -29,8 +29,8 @@ test('there is a control for every entry of the layer 2 catalog, named after it'
   }
 });
 
-test('every control has sample props in the gallery', () => {
-  for (const c of controls) assert.ok(samples[c.name], c.name);
+test('every control and every tab bar has sample props in the gallery', () => {
+  for (const c of catalog.components.filter((x) => x.meta.layer2)) assert.ok(samples[c.name], c.name);
 });
 
 for (const c of controls) {

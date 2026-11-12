@@ -427,6 +427,799 @@
       }
     },
     {
+      "id": "tab-bar",
+      "name": "VTabBar",
+      "kind": "tab",
+      "category": "navigation",
+      "meta": {
+        "name": "VTabBar",
+        "extends": "VControl",
+        "category": "navigation",
+        "layer2": "vfTabs",
+        "value": true,
+        "props": {
+          "id": {
+            "type": "string",
+            "editor": "text"
+          },
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ id: string; index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "h-tab-bar",
+      "name": "VHTabBar",
+      "kind": "tab",
+      "category": "navigation",
+      "meta": {
+        "name": "VHTabBar",
+        "extends": "VTabBar",
+        "category": "navigation",
+        "layer2": "vfTabs",
+        "value": true,
+        "props": {
+          "id": {
+            "type": "string",
+            "editor": "text"
+          },
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ id: string; index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v-tab-bar",
+      "name": "VVTabBar",
+      "kind": "tab",
+      "category": "navigation",
+      "meta": {
+        "name": "VVTabBar",
+        "extends": "VTabBar",
+        "category": "navigation",
+        "layer2": "vfTabs",
+        "value": true,
+        "props": {
+          "id": {
+            "type": "string",
+            "editor": "text"
+          },
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ id: string; index: number }"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab",
+      "name": "VTab",
+      "kind": "tab",
+      "category": "navigation",
+      "meta": {
+        "name": "VTab",
+        "extends": "VVBox",
+        "category": "navigation",
+        "props": {
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "gap": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "sm", "md", "lg"],
+            "default": "md"
+          },
+          "align": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["stretch", "start", "center", "end"],
+            "default": "stretch"
+          },
+          "justify": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["start", "center", "end", "between"],
+            "default": "start"
+          },
+          "wrap": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "fill": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          },
+          {
+            "name": "getValue",
+            "signature": "getValue(): string | null"
+          }
+        ],
+        "hooks": [
+          {
+            "name": "onSelect",
+            "kind": "event"
+          },
+          {
+            "name": "place",
+            "kind": "render"
+          }
+        ],
+        "regionsFrom": "tabs"
+      }
+    },
+    {
+      "id": "side-tab",
+      "name": "VSideTab",
+      "kind": "tab",
+      "category": "navigation",
+      "meta": {
+        "name": "VSideTab",
+        "extends": "VTab",
+        "category": "navigation",
+        "props": {
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "gap": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["none", "sm", "md", "lg"],
+            "default": "md"
+          },
+          "align": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["stretch", "start", "center", "end"],
+            "default": "stretch"
+          },
+          "justify": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["start", "center", "end", "between"],
+            "default": "start"
+          },
+          "wrap": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "fill": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          },
+          {
+            "name": "getValue",
+            "signature": "getValue(): string | null"
+          }
+        ],
+        "hooks": [
+          {
+            "name": "onSelect",
+            "kind": "event"
+          },
+          {
+            "name": "place",
+            "kind": "render"
+          }
+        ],
+        "regionsFrom": "tabs"
+      }
+    },
+    {
+      "id": "layout-form",
+      "name": "VLayoutForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VLayoutForm",
+        "extends": "VClass",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSearchLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2InfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2InfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2Layout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2ButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "bodyInfo"
+          },
+          {
+            "name": "bodyInfoButtons"
+          },
+          {
+            "name": "body"
+          },
+          {
+            "name": "bodyButtons"
+          },
+          {
+            "name": "body2Info"
+          },
+          {
+            "name": "body2InfoButtons"
+          },
+          {
+            "name": "body2"
+          },
+          {
+            "name": "body2Buttons"
+          },
+          {
+            "name": "globalButtons"
+          },
+          {
+            "name": "footer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "single-body-form",
+      "name": "VSingleBodyForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VSingleBodyForm",
+        "extends": "VLayoutForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "bodyInfo"
+          },
+          {
+            "name": "bodyInfoButtons"
+          },
+          {
+            "name": "body"
+          },
+          {
+            "name": "bodyButtons"
+          },
+          {
+            "name": "globalButtons"
+          },
+          {
+            "name": "footer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-body-form",
+      "name": "VSearchBodyForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VSearchBodyForm",
+        "extends": "VSingleBodyForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSearchLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSearchFields",
+            "kind": "render"
+          },
+          {
+            "name": "onSearch",
+            "kind": "event"
+          },
+          {
+            "name": "onReset",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "bodyInfo"
+          },
+          {
+            "name": "bodyInfoButtons"
+          },
+          {
+            "name": "body"
+          },
+          {
+            "name": "bodyButtons"
+          },
+          {
+            "name": "globalButtons"
+          },
+          {
+            "name": "footer"
+          }
+        ],
+        "methods": [
+          {
+            "name": "search",
+            "signature": "search(): Promise<void>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-body-form",
+      "name": "VMultiBodyForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VMultiBodyForm",
+        "extends": "VSearchBodyForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "split": {
+            "type": "enum",
+            "editor": "select",
+            "options": ["horizontal", "vertical"],
+            "default": "horizontal"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSearchLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2InfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2InfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2Layout",
+            "kind": "render"
+          },
+          {
+            "name": "getBody2ButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSearchFields",
+            "kind": "render"
+          },
+          {
+            "name": "onSearch",
+            "kind": "event"
+          },
+          {
+            "name": "onReset",
+            "kind": "event"
+          },
+          {
+            "name": "onMasterSelect",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "search"
+          },
+          {
+            "name": "bodyInfo"
+          },
+          {
+            "name": "bodyInfoButtons"
+          },
+          {
+            "name": "body"
+          },
+          {
+            "name": "bodyButtons"
+          },
+          {
+            "name": "body2Info"
+          },
+          {
+            "name": "body2InfoButtons"
+          },
+          {
+            "name": "body2"
+          },
+          {
+            "name": "body2Buttons"
+          },
+          {
+            "name": "globalButtons"
+          },
+          {
+            "name": "footer"
+          }
+        ],
+        "methods": [
+          {
+            "name": "search",
+            "signature": "search(): Promise<void>"
+          },
+          {
+            "name": "masterSelected",
+            "signature": "masterSelected(item: unknown): unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dashboard-form",
+      "name": "VDashboardForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VDashboardForm",
+        "extends": "VLayoutForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "columns": {
+            "type": "enum",
+            "editor": "select",
+            "options": [1, 2, 3, 4],
+            "default": 3
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getCardsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "cards"
+          },
+          {
+            "name": "footer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tab-frame-form",
+      "name": "VTabFrameForm",
+      "kind": "template",
+      "category": "template",
+      "meta": {
+        "name": "VTabFrameForm",
+        "extends": "VLayoutForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "tabs": {
+            "type": "array",
+            "editor": "json"
+          },
+          "active": {
+            "type": "string",
+            "editor": "text"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          },
+          {
+            "name": "onTabSelect",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "tabs"
+          },
+          {
+            "name": "footer"
+          }
+        ],
+        "methods": [
+          {
+            "name": "select",
+            "signature": "select(id: string): void"
+          }
+        ],
+        "regionsFrom": "tabs"
+      }
+    },
+    {
       "id": "button",
       "name": "VButton",
       "kind": "control",

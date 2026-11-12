@@ -65,6 +65,7 @@ export function checkMeta(meta) {
   if (meta.category !== undefined && typeof meta.category !== 'string') problems.push('category must be a string');
   if (meta.layer2 !== undefined && !/^v[sf][A-Z]/.test(meta.layer2)) problems.push('layer2 "' + meta.layer2 + '" is not a vs*/vf* name');
   if (meta.value !== undefined && typeof meta.value !== 'boolean') problems.push('value must be true or false');
+  if (meta.regionsFrom !== undefined && !(meta.props && meta.props[meta.regionsFrom])) problems.push('regionsFrom "' + meta.regionsFrom + '" is not in props');
   checkProps(meta.props, problems);
   checkList(meta.methods, 'methods', problems, (item, at) => {
     if (!MEMBER.test(item.name)) problems.push(at + ' name is not lowerCamelCase');
