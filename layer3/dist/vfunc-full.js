@@ -1,10 +1,10 @@
-/*! vfunc-app (vfunc.js layer 3) v1.2.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-app (vfunc.js layer 3) v1.3.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.2.0";
+  var VERSION = false ? "0.0.0-dev" : "1.3.0";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {

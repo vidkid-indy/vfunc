@@ -1,4 +1,4 @@
-/*! vfunc-app (vfunc.js layer 3) v1.2.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-app (vfunc.js layer 3) v1.3.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 
 // layer3/src/_internal/vf.js
 import { default as default2 } from "../../layer1/dist/vfunc.esm.js";

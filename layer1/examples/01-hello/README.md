@@ -12,8 +12,8 @@ The smallest vfunc.js page: one `<script>` tag and one component. `esm.html` sho
 
 ```html
 <!-- Production: exact version + SRI / 운영: 정확한 버전 + SRI -->
-<script src="https://cdn.jsdelivr.net/npm/vfunc@1.2.0/dist/vfunc.min.js"
-        integrity="sha384-yTR0o8US3nk+D1XIBAsv1O/lMFA5tV3V021xPo8yxyqnBNSxi1rqINVvBOykAEkK"
+<script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc.min.js"
+        integrity="sha384-zs6nHoXPKvXXhqVHeNJ0TK0YM6N2w0wb/kBjujI41Cxg9ZV0vAvOKbub67LbDwrw"
         crossorigin="anonymous"></script>
 ```
 
