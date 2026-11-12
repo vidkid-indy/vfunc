@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
-- Layer 3 foundation (not released yet): `layer3/dist/vfunc-app.*` files, the metadata format of a class (`layer3/catalog.json`, `layer3/types/vfunc-app.d.ts`) and the class registry. The classes (`VClass`, the `V*` controls, containers, templates, `VApplication`) follow in the next releases; the npm package gets `vfunc/app` then.
+- Layer 3 (not released yet, `layer3/`): `dist/vfunc-app.*` (needs `vfunc.js` and `vfunc-ui.js` first), `dist/vfunc-full.*` (layers 1 to 3 in one file) and `dist/vfunc-app.css`. So far `VClass` (a thin class on `vf.vfunc`; owned and borrowed children; `ready`; `VClass.extend` for ES5), `VControl`, the controls `VButton` and `VRating`, the containers `VBox`, `VVBox`, `VHBox`, `VFrame`, `VSplitter`, `VContainer`, and the class registry with the metadata an editor reads (`VClass.register / get / list / create`, `layer3/catalog.json`). More classes (the other `V*` controls, tabs, layout templates, `VApplication`) follow before the first release; the npm package gets `vfunc/app` then.
 
 ### Changed
 - Size budget of `vfunc-ui.min.js`: 25 KB gzip (was 24 KB). The extra kilobyte is for fixes and accessibility only; new components go into optional files such as `vfunc-ui-data.js`, not the core file (`CONTRIBUTING.md`).

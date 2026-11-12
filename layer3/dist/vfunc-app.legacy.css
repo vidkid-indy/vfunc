@@ -1,0 +1,81 @@
+/*! vfunc-app (vfunc.js layer 3) v1.2.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/* IE11: fixed light theme values, left to right. Load it after vfunc-ui.legacy.css. */
+
+.v-control { display: contents; }
+
+.v-box {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 12px;
+}
+.v-box[data-direction="column"] { flex-direction: column; }
+.v-box[data-direction="row"] { flex-direction: row; }
+.v-box[data-gap="none"] { gap: 0; }
+.v-box[data-gap="sm"] { gap: 8px; }
+.v-box[data-gap="lg"] { gap: 24px; }
+.v-box[data-align="start"] { align-items: flex-start; }
+.v-box[data-align="center"] { align-items: center; }
+.v-box[data-align="end"] { align-items: flex-end; }
+.v-box[data-justify="center"] { justify-content: center; }
+.v-box[data-justify="end"] { justify-content: flex-end; }
+.v-box[data-justify="between"] { justify-content: space-between; }
+.v-box[data-wrap] { flex-wrap: wrap; }
+.v-box[data-fill] { flex: 1 1 auto; min-height: 0; }
+
+.v-frame {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+.v-frame__title {
+  flex: none;
+  padding-top: 8px; padding-bottom: 8px;
+  padding-left: 16px; padding-right: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+}
+.v-frame__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 16px;
+}
+.v-frame[data-scroll] > .v-frame__body { overflow: auto; }
+
+.v-splitter {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.v-splitter[data-orientation="vertical"] { flex-direction: column; }
+.v-splitter__first { flex: 0 0 50%; min-width: 0; min-height: 0; overflow: auto; }
+.v-splitter__second { flex: 1 1 0; min-width: 0; min-height: 0; overflow: auto; }
+.v-splitter__bar {
+  flex: none;
+  width: 8px;
+  background: #e2e8f0;
+  cursor: col-resize;
+  touch-action: none;
+}
+.v-splitter[data-orientation="vertical"] > .v-splitter__bar {
+  width: auto;
+  height: 8px;
+  cursor: row-resize;
+}
+.v-splitter__bar:hover { background: #cbd5e1; }
+.v-splitter__bar:focus-visible { outline: none; background: #2563eb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); }
+
+.v-container {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.v-container__main { flex: 1 1 auto; min-height: 0; }

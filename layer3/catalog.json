@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source for the layer 3 class list and the metadata an editor reads (D-049 9). Phase 0 holds the format only; Phase 1 adds the classes. Every entry matches a class of layer3/src and a declaration in layer3/types/vfunc-app.d.ts (layer3/test/catalog.test.js). Descriptions are messages (rule 22), not stored here. An entry is { id, name, kind, category, meta } with kind: base | control | container | tab | template | shell; Phase 1 fixes the rest.",
+  "$comment": "Single source for the layer 3 class list and the metadata an editor reads (D-049 9). The classes take their static `meta` from here (src/_internal/catalog.js), so file and class cannot disagree; layer3/test/catalog.test.js also checks that each class does what its meta says. An entry is { id, name, kind, category, meta } with kind: base | control | container | tab | template | shell. Descriptions are messages (rule 22), not stored here.",
   "categories": [
     "base",
     "input",
@@ -11,5 +11,232 @@
     "template",
     "shell"
   ],
-  "components": []
+  "components": [
+    {
+      "id": "class",
+      "name": "VClass",
+      "kind": "base",
+      "category": "base",
+      "meta": {
+        "name": "VClass",
+        "extends": null,
+        "category": "base",
+        "methods": [
+          { "name": "add", "signature": "add(child, ref?, options?: { keep?: boolean }): child" },
+          { "name": "remove", "signature": "remove(child): boolean" },
+          { "name": "children", "signature": "children(): child[]" },
+          { "name": "setState", "signature": "setState(patch): void" },
+          { "name": "refresh", "signature": "refresh(): void" },
+          { "name": "listen", "signature": "listen(target, type, fn, options?): () => void" },
+          { "name": "mount", "signature": "mount(parent): Promise<this>" },
+          { "name": "destroy", "signature": "destroy(): void" },
+          { "name": "toJSON", "signature": "toJSON(): { name, props, regions }" }
+        ],
+        "hooks": [
+          { "name": "onInit", "kind": "lifecycle" },
+          { "name": "template", "kind": "render" },
+          { "name": "delegates", "kind": "data" },
+          { "name": "rootTag", "kind": "render" },
+          { "name": "rootAttrs", "kind": "render" },
+          { "name": "place", "kind": "render" },
+          { "name": "makeControls", "kind": "lifecycle" },
+          { "name": "makeLayout", "kind": "lifecycle" },
+          { "name": "refreshControls", "kind": "data" },
+          { "name": "onMount", "kind": "lifecycle" },
+          { "name": "onUpdate", "kind": "lifecycle" },
+          { "name": "onDestroy", "kind": "lifecycle" },
+          { "name": "onError", "kind": "lifecycle" }
+        ]
+      }
+    },
+    {
+      "id": "control",
+      "name": "VControl",
+      "kind": "base",
+      "category": "base",
+      "meta": {
+        "name": "VControl",
+        "extends": "VClass",
+        "category": "base",
+        "props": {
+          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
+          "readonly": { "type": "boolean", "editor": "boolean", "default": false }
+        },
+        "methods": [
+          { "name": "getProp", "signature": "getProp(name): any" },
+          { "name": "setProp", "signature": "setProp(name, value): void" },
+          { "name": "setProps", "signature": "setProps(patch): void" },
+          { "name": "on", "signature": "on(event, fn): this" },
+          { "name": "off", "signature": "off(event, fn?): this" },
+          { "name": "isDisabled", "signature": "isDisabled(): boolean" },
+          { "name": "setDisabled", "signature": "setDisabled(disabled): void" },
+          { "name": "isReadonly", "signature": "isReadonly(): boolean" },
+          { "name": "setReadonly", "signature": "setReadonly(readonly): void" }
+        ],
+        "hooks": [
+          { "name": "applyProps", "kind": "lifecycle" }
+        ]
+      }
+    },
+    {
+      "id": "box",
+      "name": "VBox",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VBox",
+        "extends": "VClass",
+        "category": "layout",
+        "props": {
+          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
+          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
+          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
+          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
+          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+        },
+        "regions": [{ "name": "items" }]
+      }
+    },
+    {
+      "id": "vbox",
+      "name": "VVBox",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VVBox",
+        "extends": "VBox",
+        "category": "layout",
+        "props": {
+          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
+          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
+          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
+          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
+          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+        },
+        "regions": [{ "name": "items" }]
+      }
+    },
+    {
+      "id": "hbox",
+      "name": "VHBox",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VHBox",
+        "extends": "VBox",
+        "category": "layout",
+        "props": {
+          "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" },
+          "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" },
+          "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" },
+          "wrap": { "type": "boolean", "editor": "boolean", "default": false },
+          "fill": { "type": "boolean", "editor": "boolean", "default": false }
+        },
+        "regions": [{ "name": "items" }]
+      }
+    },
+    {
+      "id": "frame",
+      "name": "VFrame",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VFrame",
+        "extends": "VClass",
+        "category": "layout",
+        "props": {
+          "title": { "type": "string", "editor": "text", "default": "" },
+          "scroll": { "type": "boolean", "editor": "boolean", "default": true }
+        },
+        "regions": [{ "name": "body" }]
+      }
+    },
+    {
+      "id": "splitter",
+      "name": "VSplitter",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VSplitter",
+        "extends": "VClass",
+        "category": "layout",
+        "props": {
+          "orientation": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" },
+          "ratio": { "type": "number", "editor": "number", "default": 0.5 },
+          "min": { "type": "number", "editor": "number", "default": 0.1 },
+          "label": { "type": "string", "editor": "text", "default": "" }
+        },
+        "methods": [
+          { "name": "setRatio", "signature": "setRatio(ratio: number): void" }
+        ],
+        "regions": [{ "name": "first" }, { "name": "second" }]
+      }
+    },
+    {
+      "id": "container",
+      "name": "VContainer",
+      "kind": "container",
+      "category": "layout",
+      "meta": {
+        "name": "VContainer",
+        "extends": "VClass",
+        "category": "layout",
+        "methods": [
+          { "name": "load", "signature": "load(FormClass | name, props?): Promise<instance>" },
+          { "name": "current", "signature": "current(): instance | null" },
+          { "name": "clear", "signature": "clear(): void" }
+        ],
+        "regions": [{ "name": "main" }]
+      }
+    },
+    {
+      "id": "button",
+      "name": "VButton",
+      "kind": "control",
+      "category": "display",
+      "meta": {
+        "name": "VButton",
+        "extends": "VControl",
+        "category": "display",
+        "layer2": "vsButton",
+        "props": {
+          "label": { "type": "string", "editor": "text", "default": "" },
+          "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" },
+          "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" },
+          "type": { "type": "enum", "editor": "select", "options": ["button", "submit", "reset"], "default": "button" },
+          "action": { "type": "string", "editor": "text" },
+          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
+          "loading": { "type": "boolean", "editor": "boolean", "default": false },
+          "loadingText": { "type": "string", "editor": "text" },
+          "ariaLabel": { "type": "string", "editor": "text" }
+        },
+        "events": [{ "name": "click", "data": "{}" }]
+      }
+    },
+    {
+      "id": "rating",
+      "name": "VRating",
+      "kind": "control",
+      "category": "input",
+      "meta": {
+        "name": "VRating",
+        "extends": "VControl",
+        "category": "input",
+        "layer2": "vfRating",
+        "value": true,
+        "props": {
+          "value": { "type": "number", "editor": "number", "default": 0 },
+          "max": { "type": "number", "editor": "number", "default": 5 },
+          "readonly": { "type": "boolean", "editor": "boolean", "default": false },
+          "label": { "type": "string", "editor": "text" },
+          "name": { "type": "string", "editor": "text" },
+          "disabled": { "type": "boolean", "editor": "boolean", "default": false },
+          "required": { "type": "boolean", "editor": "boolean", "default": false },
+          "hint": { "type": "string", "editor": "text" },
+          "error": { "type": "string", "editor": "text" }
+        },
+        "events": [{ "name": "change", "data": "{ value: number }" }]
+      }
+    }
+  ]
 }

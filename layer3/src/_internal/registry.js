@@ -19,9 +19,10 @@ export function createRegistry() {
 
   /** Adds a class under `Class.meta.name`. Returns the class so it can be used as `export const X = register(class ...)`. */
   function register(Class) {
-    const meta = Class && Class.meta;
-    if (typeof Class !== 'function' || !meta || typeof meta.name !== 'string') {
-      throw new TypeError('register(Class) needs a class with a static meta that has a name.');
+    // Its own meta: a subclass that forgot to say what it is would otherwise register as its parent.
+    const meta = typeof Class === 'function' && Object.prototype.hasOwnProperty.call(Class, 'meta') ? Class.meta : null;
+    if (!meta || typeof meta.name !== 'string') {
+      throw new TypeError('register(Class) needs a class with a static meta of its own that has a name.');
     }
     if (Object.prototype.hasOwnProperty.call(classes, meta.name)) {
       throw new Error('"' + meta.name + '" is already registered; a registered name is never replaced.');

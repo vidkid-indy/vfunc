@@ -51,6 +51,10 @@ test('no syntax that has no polyfill for the legacy file (rule 19)', () => {
   assert.deepEqual(offenders(js, /\bObject\.(?:assign|entries|values|fromEntries)\b|\bArray\.from\b|\.includes\(|\.startsWith\(|\.endsWith\(|\.padStart\(/), []);
 });
 
+test('constructor functions, not the class keyword: the legacy build puts class helpers outside its IIFE (rule 19)', () => {
+  assert.deepEqual(offenders(js, /^\s*(?:export\s+(?:default\s+)?)?class\s+[A-Za-z_$][\w$]*(?:\s+extends\s+[\w$.]+)?\s*\{|\bsuper\s*[.(]/m), []);
+});
+
 test('no way around the safe markup rules, no eval, no stored login (rule 20)', () => {
   assert.deepEqual(offenders(js, /\beval\s*\(|new\s+Function\s*\(|setTimeout\s*\(\s*['"`]/), []);
   assert.deepEqual(offenders(js, /\blocalStorage\b|\bsessionStorage\b|document\.cookie/), []);

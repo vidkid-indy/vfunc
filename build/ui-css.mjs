@@ -31,6 +31,23 @@ export function buildUiCss(root, banner) {
   return { modern: modern, legacy: legacy, problems: problems };
 }
 
+/**
+ * Layer 3 CSS (D-049): layer3/css/*.css in @layer vf.app, after the layers of vfunc-ui.css, and the
+ * IE11 file converted the same way as for layer 2 (no gap in flexbox there: that part is lost).
+ * @returns {{ modern: string, legacy: string, problems: string[] }}
+ */
+export function buildAppCss(root, banner) {
+  const dir = join(root, 'layer3/css');
+  const files = readdirSync(dir).filter((name) => name.endsWith('.css')).sort()
+    .map((name) => readFileSync(join(dir, name), 'utf8').trim());
+  const modern = banner + '\n@layer vf.base, vf.components, vf.app;\n\n@layer vf.app {\n' + files.join('\n\n') + '\n}\n';
+  const tokens = lightTokens(readFileSync(join(root, 'layer1/css/vfunc.tokens.css'), 'utf8'));
+  const problems = [];
+  const legacy = banner + '\n/* IE11: fixed light theme values, left to right. Load it after vfunc-ui.legacy.css. */\n\n' +
+    toLegacy(files.join('\n\n'), tokens, problems).replace(/vfunc-ui\.legacy\.css/g, 'vfunc-app.legacy.css') + '\n';
+  return { modern: modern, legacy: legacy, problems: problems.map((p) => p.replace('vfunc-ui.legacy.css', 'vfunc-app.legacy.css')) };
+}
+
 /** The custom properties of the first `:root { … }` block (the light theme). */
 export function lightTokens(css) {
   const block = /:root\s*\{([^}]*)\}/.exec(css);

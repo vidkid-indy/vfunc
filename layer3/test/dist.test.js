@@ -7,7 +7,9 @@ import { runInNewContext } from 'node:vm';
 import { Window } from 'happy-dom';
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const file = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
+const NAMES = catalog.components.map((c) => c.name);
 
 /** Runs <script> files in a fresh page; returns its window and the console calls. */
 function loadScripts(paths) {
@@ -21,41 +23,88 @@ function loadScripts(paths) {
   return { vf: page.vf, page: page, logs: logs };
 }
 
-const LAYER1 = 'layer1/dist/';
-const LAYER3 = 'layer3/dist/';
-const SCRIPTS = [['vfunc.js', 'vfunc-app.js'], ['vfunc.min.js', 'vfunc-app.min.js'], ['vfunc.legacy.min.js', 'vfunc-app.legacy.min.js']];
+const L1 = 'layer1/dist/';
+const L2 = 'layer2/dist/';
+const L3 = 'layer3/dist/';
+const SCRIPTS = [
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-app.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-app.min.js'],
+  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-app.legacy.min.js']
+];
 
 test('layer 3 files carry the package version in their banner', () => {
-  for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js']) {
-    assert.ok(file(LAYER3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
+  for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js',
+    'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-app.css', 'vfunc-app.legacy.css']) {
+    assert.ok(file(L3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
   }
 });
 
-test('the <script> files load after vfunc.js without errors or warnings and leave window.vf as it was', () => {
-  for (const [engine, app] of SCRIPTS) {
-    const before = loadScripts([LAYER1 + engine]);
-    const { vf, logs } = loadScripts([LAYER1 + engine, LAYER3 + app]);
-    assert.equal(typeof vf.vfunc, 'function', app);
+test('vfunc-app.js joins the window.vf that vfunc.js and vfunc-ui.js made, without errors or warnings', () => {
+  for (const [engine, ui, app] of SCRIPTS) {
+    const { vf, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app]);
+    for (const name of NAMES) assert.equal(typeof vf[name], 'function', app + ' ' + name);
+    assert.equal(vf.VClass.get('VButton'), vf.VButton, app);
     assert.equal(vf.version, pkg.version, app);
-    assert.deepEqual(Object.keys(vf).sort(), Object.keys(before.vf).sort(), app + ': Phase 0 adds nothing to vf');
     assert.deepEqual(logs.warn.concat(logs.error), [], app);
   }
 });
 
-test('a <script> file without vfunc.js stops with a clear error', () => {
-  for (const app of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.legacy.min.js']) {
-    assert.throws(() => loadScripts([LAYER3 + app]), /\[vfunc-app\] load vfunc\.js before this file/, app);
+test('the classes work in the built files: a button, a rating, a box with children, a container', async () => {
+  for (const [engine, ui, app] of SCRIPTS) {
+    const { vf, page } = loadScripts([L1 + engine, L2 + ui, L3 + app]);
+    const doc = page.document;
+    const button = new vf.VButton({ label: 'Go' });
+    let clicks = 0;
+    button.on('click', () => { clicks++; });
+    doc.body.appendChild(button.$node);
+    button.$node.querySelector('button').dispatchEvent(new page.MouseEvent('click', { bubbles: true }));
+    assert.equal(clicks, 1, app);
+    const box = new vf.VHBox({ gap: 'sm' });
+    box.add(new vf.VRating({ value: 2 }));
+    box.add(button);
+    await box.mount(doc.body);
+    assert.equal(box.$node.getAttribute('data-direction'), 'row', app);
+    assert.equal(box.$node.querySelectorAll('input[type="radio"]').length, 5, app);
+    const container = new vf.VContainer();
+    const form = await container.load(vf.VFrame, { title: 'T' });
+    assert.equal(form.$node.querySelector('.v-frame__title').textContent, 'T', app);
+    box.destroy();
+    container.destroy();
   }
 });
 
-test('the ES module files import the engine file next to them', () => {
-  assert.match(file(LAYER3 + 'vfunc-app.esm.js'), /from "\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.js"/);
-  assert.match(file(LAYER3 + 'vfunc-app.esm.min.js'), /from"\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.min\.js"/);
+test('a <script> file without the files before it stops with a clear error', () => {
+  for (const [, , app] of SCRIPTS) {
+    assert.throws(() => loadScripts([L3 + app]), /\[vfunc-app\] load vfunc\.js before this file/, app);
+  }
+  for (const [engine, , app] of SCRIPTS) {
+    assert.throws(() => loadScripts([L1 + engine, L3 + app]), /\[vfunc-app\] load vfunc-ui\.js before this file/, app);
+  }
 });
 
-test('minified files carry no development warnings and the legacy file is one IIFE', () => {
-  assert.doesNotMatch(file(LAYER3 + 'vfunc-app.min.js'), /metadata: |\[vfunc-app\] [A-Za-z]+ metadata/);
-  assert.doesNotMatch(file(LAYER3 + 'vfunc-app.legacy.min.js'), /metadata: /);
-  const body = file(LAYER3 + 'vfunc-app.legacy.min.js').replace(/^\/\*![\s\S]*?\*\//, '').replace(/^\s+/, '');
-  assert.match(body, /^(\(function\s*\(|!function\s*\()/);
+test('vfunc-full files hold the three layers in one <script>', () => {
+  for (const name of ['vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
+    const { vf, logs } = loadScripts([L3 + name]);
+    assert.equal(typeof vf.vfunc, 'function', name);
+    assert.equal(typeof vf.vsButton, 'function', name);
+    for (const n of NAMES) assert.equal(typeof vf[n], 'function', name + ' ' + n);
+    assert.deepEqual(logs.warn.concat(logs.error), [], name);
+  }
+});
+
+test('the ES module files import the files next to them', () => {
+  assert.match(file(L3 + 'vfunc-app.esm.js'), /from "\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-app.esm.js'), /import "\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-app.esm.min.js'), /\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.min\.js/);
+});
+
+test('minified files carry no development messages and the legacy files are one IIFE', () => {
+  for (const name of ['vfunc-app.min.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
+    const text = file(L3 + name);
+    assert.doesNotMatch(text, /metadata: |delegates\(\) (?:maps|key)|is not in meta\.|is sealed \(D-049\)|put this\.slot/, name);
+  }
+  for (const name of ['vfunc-app.legacy.min.js', 'vfunc-full.legacy.min.js']) {
+    const body = file(L3 + name).replace(/^\/\*![\s\S]*?\*\//, '').replace(/^\s+/, '');
+    assert.match(body, /^(\(function\s*\(|!function\s*\()/, name);
+  }
 });

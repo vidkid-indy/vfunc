@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The test page of the layer 3 core: only sizes, so the containers have room to be measured. */
+body { margin: var(--vf-space-4); font-family: var(--vf-font-body); }
+#stage { inline-size: 600px; block-size: 200px; }
+#log { min-block-size: 2em; }

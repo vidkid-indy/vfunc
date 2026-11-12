@@ -1,0 +1,88 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* vfunc-app (layer 3): containers and the wrapper of the V* controls. Built into dist/vfunc-app.css
+   inside @layer vf.app, after the layers of vfunc-ui.css. Only var(--vf-*) tokens and logical
+   properties (rule 21, RTL ready). Hooks are the data-* attributes VClass.rootAttrs() sets. */
+
+/* A V* control wraps the layer 2 markup in a span that takes no box of its own. */
+.v-control { display: contents; }
+
+/* VBox, VVBox, VHBox */
+.v-box {
+  display: flex;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  gap: var(--vf-space-3);
+}
+.v-box[data-direction="column"] { flex-direction: column; }
+.v-box[data-direction="row"] { flex-direction: row; }
+.v-box[data-gap="none"] { gap: 0; }
+.v-box[data-gap="sm"] { gap: var(--vf-space-2); }
+.v-box[data-gap="lg"] { gap: var(--vf-space-5); }
+.v-box[data-align="start"] { align-items: flex-start; }
+.v-box[data-align="center"] { align-items: center; }
+.v-box[data-align="end"] { align-items: flex-end; }
+.v-box[data-justify="center"] { justify-content: center; }
+.v-box[data-justify="end"] { justify-content: flex-end; }
+.v-box[data-justify="between"] { justify-content: space-between; }
+.v-box[data-wrap] { flex-wrap: wrap; }
+.v-box[data-fill] { flex: 1 1 auto; min-block-size: 0; }
+
+/* VFrame */
+.v-frame {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+  background: var(--vf-color-surface);
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-md);
+}
+.v-frame__title {
+  flex: none;
+  padding-block: var(--vf-space-2);
+  padding-inline: var(--vf-space-4);
+  font-weight: var(--vf-font-weight-strong);
+  border-block-end: 1px solid var(--vf-color-border);
+}
+.v-frame__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  padding: var(--vf-space-4);
+}
+.v-frame[data-scroll] > .v-frame__body { overflow: auto; }
+
+/* VSplitter: the share of the first area is the flex-basis the control writes (a number per instance). */
+.v-splitter {
+  display: flex;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.v-splitter[data-orientation="vertical"] { flex-direction: column; }
+.v-splitter__first { flex: 0 0 50%; min-inline-size: 0; min-block-size: 0; overflow: auto; }
+.v-splitter__second { flex: 1 1 0; min-inline-size: 0; min-block-size: 0; overflow: auto; }
+.v-splitter__bar {
+  flex: none;
+  inline-size: var(--vf-space-2);
+  background: var(--vf-color-border);
+  cursor: col-resize;
+  touch-action: none;
+}
+.v-splitter[data-orientation="vertical"] > .v-splitter__bar {
+  inline-size: auto;
+  block-size: var(--vf-space-2);
+  cursor: row-resize;
+}
+.v-splitter__bar:hover { background: var(--vf-color-border-strong); }
+.v-splitter__bar:focus-visible { outline: none; background: var(--vf-color-primary); box-shadow: var(--vf-focus-ring); }
+
+/* VContainer */
+.v-container {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.v-container__main { flex: 1 1 auto; min-block-size: 0; }

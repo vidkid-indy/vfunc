@@ -33,6 +33,9 @@ test('register needs a class with a named static meta', () => {
   assert.throws(() => r.register({ meta: { name: 'VAlpha' } }), TypeError);
   assert.throws(() => r.register(class {}), TypeError);
   assert.throws(() => r.register(make({ nameless: true })), TypeError);
+  class Parent { static meta = { name: 'VParentOnly' }; }
+  class Child extends Parent {}
+  assert.throws(() => r.register(Child), TypeError, 'meta of the parent is not its own');
   assert.throws(() => r.register(undefined), TypeError);
 });
 
@@ -77,7 +80,7 @@ test('malformed metadata is registered with a development warning, not refused',
   assert.ok(r.get('VBad'));
 });
 
-test('each registry is separate; the package registry starts empty in Phase 0', () => {
+test('each registry is separate; the package registry holds nothing until a class is defined', () => {
   const a = createRegistry();
   const b = createRegistry();
   a.register(make({ name: 'VAlpha' }));
