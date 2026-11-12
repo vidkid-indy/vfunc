@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The admin app: the page fills the window; everything else is vfunc-ui.css and vfunc-app.css. */
+
+html, body { block-size: 100%; margin: 0; }
+#app { block-size: 100%; }
+#app > .v-app { block-size: 100%; }
+.admin-note { margin: 0; color: var(--vf-color-text-muted); }

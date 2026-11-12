@@ -37,6 +37,7 @@ import { gzipSync } from 'node:zlib';
 import { ROOT, readThirdParty, checkBundledInputs, writeLicenses, OUTPUTS } from './licenses.mjs';
 import { writeLlms, generateLlmsFull, LLMS_FULL } from './llms.mjs';
 import { writeComponents } from './components.mjs';
+import { writeClasses, metaJson, META_JSON } from './classes.mjs';
 import { buildUiCss, buildAppCss } from './ui-css.mjs';
 
 const SOURCE = 'layer1/src/vfunc.js';
@@ -546,7 +547,9 @@ async function main() {
   }
 
   // components.md before anything reads it: llms-full.txt (and the starter's copy) include the English one.
-  const staleComponents = writeComponents({ check: check });
+  const staleComponents = writeComponents({ check: check }).concat(writeClasses({ check: check }));
+  // The data a form editor reads (D-049 9): every class with its summaries in both languages.
+  outputs[META_JSON] = metaJson(version);
 
   // The starter template carries copies of vfunc and of the AI kit (D-019): generated here, never edited.
   for (const [from, to] of STARTER_COPIES) {
@@ -627,12 +630,14 @@ function assembleNpmPackage() {
       const source = join(from, name);
       if (source === join(ROOT, 'layer1/ai/eval')) continue;
       if (statSync(source).isDirectory()) copyDir(source, join(to, name), noOverwrite);
-      else if (noOverwrite && existsSync(join(to, name))) throw new Error('layer2/ai and layer1/ai both have ' + join(to, name).slice(out.length + 1));
+      else if (noOverwrite && existsSync(join(to, name))) throw new Error('two layers of the kit have the file ' + join(to, name).slice(out.length + 1));
       else copy(source, join(to, name));
     }
   };
   copyDir(join(ROOT, 'layer1/ai'), join(out, 'ai'), false);
   copyDir(join(ROOT, 'layer2/ai'), join(out, 'ai'), true);
+  copyDir(join(ROOT, 'layer3/ai'), join(out, 'ai'), true);
+  copy(join(ROOT, META_JSON), join(out, 'dist', 'vfunc-app.meta.json'));
   for (const file of ['README.md', 'README.ko.md', 'LICENSE', 'NOTICE', 'CHANGELOG.md', OUTPUTS.text]) {
     copyFileSync(join(ROOT, file), join(out, file));
   }

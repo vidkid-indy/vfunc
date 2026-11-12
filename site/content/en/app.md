@@ -1,0 +1,157 @@
+# Class apps (layer 3)
+
+Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You write one class per screen and put controls, containers, templates and the app shell together into an app. Use it where it helps; plain HTML with layers 1 and 2 stays fine. It is not released yet (planned for 1.3.0), so load `dist/vfunc-app.js` from the repository.
+
+## Loading
+
+```html
+<link rel="stylesheet" href="css/vfunc.tokens.css">
+<link rel="stylesheet" href="css/vfunc-ui.css">
+<link rel="stylesheet" href="css/vfunc-app.css">
+
+<script src="dist/vfunc.min.js"></script>
+<script src="dist/vfunc-ui.min.js"></script>
+<script src="dist/vfunc-app.min.js"></script>
+<!-- when you need VGrid and VChart -->
+<script src="dist/vfunc-ui-data.min.js"></script>
+<script src="dist/vfunc-app-data.min.js"></script>
+<!-- built-in Korean texts -->
+<script src="dist/vfunc-app.locale.ko.js"></script>
+```
+
+- For the three layers in one file use `dist/vfunc-full.min.js` (the data files stay separate). With ES modules, `import 'vfunc/app'` (and `'vfunc/app/data'`).
+- IE11 uses `vfunc-app.legacy.min.js` and `vfunc-app.legacy.css`, or `vfunc-full.legacy.min.js`. The source has no `class` keyword, so you can subclass in ES5 too (`VClass.extend`).
+- A missing file before it gives an error that says which one.
+
+## A first class
+
+```js
+class Hello extends vf.VClass {
+  template(state) {
+    return vf.html`<h2>Hello ${state.name}</h2><div data-ref="body" data-vf-keep="body"></div>`;
+  }
+  makeControls() {
+    const save = new vf.VButton({ label: 'Save', variant: 'primary' });
+    save.on('click', () => this.setState({ name: 'saved' }));
+    this.add(save, 'body');
+  }
+}
+new Hello({ name: 'vfunc' }).mount('#app');
+```
+
+- `props` become the state (functions are left out). `template(state)` builds markup with `vf.html`.
+- `this.slot('body')` makes a place for children (an element with `data-ref` and `data-vf-keep`). The place and what is in it survive a redraw.
+- Delegate events with `delegates() { return { 'click save': 'onSave' }; }`: it matches `[data-action="save"]`, never a class.
+
+## Lifecycle and children
+
+The hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise; one that throws goes to `onError` and `ready` rejects. `mount(parent)` waits for `ready`.
+
+- `add(child, place)` **owns** the child: it is destroyed with the parent.
+- `add(child, place, { keep: true })` **borrows** it: when the parent goes, the child is only taken out of the page and stays alive, so you can `mount` it elsewhere.
+- A child can be a `VClass`, a `vf.vfunc` instance or a DOM node (a node is always borrowed).
+- `listen(document, 'keydown', fn)` adds a listener outside the root; `destroy()` removes it.
+
+## The V* controls
+
+Each layer 2 component has a `V*` control (`vsInput` → `VInput`, `vfTabs` → `VTabs`, `vfModal` → `VModal` …), all with one shape.
+
+```js
+const date = new vf.VDatePicker({ label: 'Due', value: '2026-11-12' });
+date.on('change', (e) => console.log(e.data.value));   // the handler gets { sender, event, data }
+date.setProps({ min: '2026-01-01' });                  // draws again
+date.setValue('2026-12-01');                           // fires no event
+```
+
+- `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
+- A prop or event the class does not list is reported by development builds.
+- Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.
+- To wrap a layer 2 style function of your own the same way, use `vf.VControl.define({ meta, tier })`.
+
+## Containers and tabs
+
+- `VVBox` / `VHBox` (both extend `VBox`) lay children out in a column or a row (`gap`, `align`, `justify`, `wrap`, `fill`). `VFrame` is an area with a title; `VSplitter` is two areas with a bar that moves by drag or arrow keys.
+- `VContainer.load(Form or name, props)` destroys the form that is in and puts the new one in.
+- `VTab` is a tab bar above one panel per tab. The places are the tab ids: `tab.add(child, 'profile')`. Children of hidden tabs stay alive. With the bar at the side it is `VSideTab`.
+
+## Layout templates
+
+A template is a screen of places (title, search, body, second body, buttons, footer). A subclass makes its controls in `makeControls()` and returns them from the hooks of the places (`getBodyLayout()` …). The layout (`makeLayout()`) is sealed; overriding it gives a development warning.
+
+```js
+class Customers extends vf.VSearchBodyForm {
+  makeControls() {
+    this.name = new vf.VInput({ label: 'Name' });
+    this.table = new vf.VTable({ columns: [{ key: 'name', label: 'Name' }], data: [] });
+  }
+  getSearchFields() { return this.name; }
+  getBodyLayout() { return this.table; }
+  refreshControls() {                       // at the start and on every Search or Enter
+    return fetch('/api/customers?q=' + encodeURIComponent(this.name.getValue()))
+      .then((r) => r.json()).then((rows) => this.table.setProps({ data: rows }));
+  }
+}
+```
+
+- `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab).
+- The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
+
+## The app shell and routes
+
+```js
+class Admin extends vf.VApplication {
+  canEnter(ctx) { return ctx.path !== '/admin'; }   // only a convenience for the screen
+}
+new Admin({
+  title: 'Admin',
+  menu: [{ id: 'home', label: 'Home', route: '/' }, { id: 'customers', label: 'Customers', route: '/customers' }],
+  routes: { '/': Dashboard, '/customers': Customers, '/customers/:id': CustomerView },
+  notFound: Missing,
+  deniedRoute: '/denied'
+}).mount('#app');
+```
+
+- A header, a sidebar menu (`VNavTree`), the main area (`VContainer`) and a footer. The menu button closes the sidebar. A form gets `{ params, query, path, route }` as props.
+- The router is `vf.router`, in hash mode by default. Keep one shell on a page.
+- `canEnter(ctx)` is asked before a form is loaded (`true`, `false`, a path to go to, or a promise of one). **A client-side check is not access control.** Authorize on the server and keep the login in an HttpOnly cookie. The shell stores no login.
+- `VNavTree` is a native list of links and buttons. One item is in the tab order and the arrow keys move between items.
+
+## Metadata for editors
+
+Every class has its name, props (type, editor, default), methods, events, hooks and places in `static meta`. It is shaped so a form editor can list the components and draw a property panel.
+
+```js
+vf.VClass.list({ category: 'input' });           // the metadata
+const input = vf.VClass.create('VInput', { label: 'Name' });
+input.toJSON();                                    // { name: 'VInput', props: { label: 'Name' }, regions: {} }
+```
+
+- The registry has `register(Class)` (a name is never replaced), `get`, `list` and `create`. Your own class needs a `static meta` to be registered (prefix its name with `ext.`).
+- `dist/vfunc-app.meta.json` has every class with summaries in Korean and English. `examples/gallery` draws its property panel and log from this data alone.
+
+## Moving from the pilot
+
+What changes when you move a pilot `VClass` family.
+
+| Pilot | Now |
+|---|---|
+| `new VClass($pnodeOrId, options)` | `new VClass(props)`; the parent through `mount(parent)` |
+| `getTemplate()` string | `template(state)` → `vf.html` |
+| `events() { 'click .sel': 'm' }` | `delegates() { 'click save': 'onSave' }` (matches `data-action`) |
+| `onInit` → `onRender` → `makeControls` → `makeLayout` → `refreshControls` | `onInit` → first draw → `makeControls` → `makeLayout` → `refreshControls` |
+| `initPromise` | `ready` |
+| `registerChild(child)` | `add(child, place)` owns, `{ keep: true }` borrows |
+| `setTheme()`, `setStyle()` | gone: tokens and `data-*` |
+| `localStorage` login | gone: the `canEnter` hook and a check on the server |
+| `VVBox`, `VHBox` | the same (both extend `VBox`) |
+| `VTab`, `VHTabBar`, `VVTabBar` | `VTab`, `VHTabBar`, `VVTabBar` (the bars extend `VTabBar`), and `VSideTab` for a bar at the side |
+| 15 `VLayoutForm` classes | 6 (`VLayoutForm`, `VSingleBodyForm`, `VSearchBodyForm`, `VMultiBodyForm`, `VDashboardForm`, `VTabFrameForm`); the combinations put instances in the places |
+| `VDataTable`, `VConfirmDialog`, `VToast` | `VGrid`, `VConfirm`, `VToast` (the layer 2 name without `vs` / `vf`) |
+| `VValueControl`, `VOverlayControl`, `VDataControl` | gone: `VControl` and layer 2 do the work |
+| three catalogs (`class-catalog.js` …) | one `static meta` (`catalog.json` is the source) |
+
+## All classes
+
+{{classes}}
+
+Every prop, method, event and place is in `ai/en/classes.md` (for AI, generated) and `dist/vfunc-app.meta.json`. The examples are in `layer3/examples` (`admin-app`, `gallery`) on the [examples](examples.md) page.

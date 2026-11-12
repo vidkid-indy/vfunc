@@ -71,6 +71,26 @@ export function vsPriceTag({ amount, was, currency = 'USD' }) {
 - **Markup / 마크업** — Hooks on `id`, `data-ref`, `data-action`; your own class names as `<block>__<element>` (not `vf-*`, which is ours); state in `aria-*` or `data-state`. / 훅은 `id`·`data-ref`·`data-action`, 클래스는 내 블록 이름(`vf-*`는 공식).
 - **Design and text / 디자인과 문구** — CSS with `--vf-*` tokens only, no colors or sizes in JS; visible text from `vf.t` keys or props. / CSS는 토큰만, 문구는 `vf.t` 키나 props.
 
+## Your own classes (layer 3) / 내 클래스
+
+Layer 3 (`vfunc-app`, planned for 1.3.0) gives you classes to subclass: `VClass`, the `V*` controls, the layout templates, `VApplication`. Site page: `app`; class list: `ai/en/classes.md`; samples: `layer3/examples`.
+layer3(1.3.0 예정)는 상속해서 쓰는 클래스를 줍니다: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, `VApplication`. 사이트 `app` 페이지, 클래스 목록 `ai/ko/classes.md`, 샘플 `layer3/examples`.
+
+```js
+class OrderForm extends vf.VSearchBodyForm {            // or vf.VSearchBodyForm.extend({ … }, { meta })
+  static meta = { name: 'ext.OrderForm', extends: 'VSearchBodyForm', category: 'template' };
+  makeControls() { this.table = new vf.VTable({ columns: COLUMNS, data: [] }); }
+  getBodyLayout() { return this.table; }
+}
+vf.VClass.register(OrderForm);                           // now vf.VClass.create('ext.OrderForm') works
+```
+
+- **Subclass / 상속** — Extend the closest class and fill its hooks: the place hooks of a template (`getBodyLayout()` …), `makeControls()`, `refreshControls()`, `delegates()`. Never override a sealed `makeLayout()` (templates, `VApplication`). / 가장 가까운 클래스를 상속해 훅을 채웁니다. 봉인된 `makeLayout()`은 덮지 않습니다.
+- **Name and meta / 이름과 메타** — `static meta` with your own `name` is needed to register; use the `ext.` prefix (`ext.OrderForm`). A registered name is never replaced, official names included. The meta (props with type and editor, methods, events, places) is what a form editor shows. / 등록하려면 자기 `name`이 있는 `static meta`가 필요하고, 이름은 `ext.`로 시작하길 권합니다. 등록된 이름은 공식 이름 포함 덮어쓰지 않습니다.
+- **Wrap a layer 2 function / layer2 함수 감싸기** — `vf.VControl.define({ meta, tier: 'S' | 'P', events, callbacks })` makes a control with the same shape as the `V*` controls around your own `vs*` / `vf*` function (set `meta.layer2` to its name on `vf`). / 내 `vs*`/`vf*` 함수를 `V*` 컨트롤과 같은 모양으로 감쌉니다.
+- **Children / 자식** — `add(child, place)` owns, `{ keep: true }` borrows. Never keep a reference to a destroyed child. / `add`는 소유, `{ keep: true }`는 빌림.
+- **Rules / 규칙** — Markup with `vf.html`; hooks on `data-action` / `data-ref` / `id`; CSS from `--vf-*` tokens; no login in the shell or in `localStorage`: `canEnter` is a convenience, the server decides. / 마크업은 `vf.html`, 훅은 `data-*`·`id`, CSS는 토큰, 로그인은 저장하지 않고 권한은 서버에서.
+
 ## Third-party adapters (C4) / 서드파티 어댑터
 
 Bring a library (map, editor, chart, grid …) in at the level you need: **L0** direct use in one component, **L1** an app wrapper, **L2** an adapter that keeps a kind's contract so it can replace another by name.

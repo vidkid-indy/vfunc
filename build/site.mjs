@@ -17,6 +17,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { markdown, esc, inline, slug } from './markdown.mjs';
 import { zipFolder } from './zip.mjs';
+import { classList } from './classes.mjs';
 import { manualTotal } from '../layer1/ai/eval/tools/report.mjs';
 import { VARIANTS as BENCH_VARIANTS, environmentLine, summaryRows } from '../layer1/bench/report.mjs';
 
@@ -120,19 +121,21 @@ function examplesBlock(lang) {
   const l1 = readdirSync(join(ROOT, 'layer1/examples')).filter((name) => /^\d\d-/.test(name)).sort();
   const l2dir = join(ROOT, 'layer2/examples');
   const l2 = readdirSync(l2dir).filter((name) => existsSync(join(l2dir, name, 'README.md'))).sort();
-  return table('layer1/examples', l1) + '\n' + table('layer2/examples', l2);
+  const l3dir = join(ROOT, 'layer3/examples');
+  const l3 = existsSync(l3dir) ? readdirSync(l3dir).filter((name) => existsSync(join(l3dir, name, 'README.md'))).sort() : [];
+  return table('layer1/examples', l1) + '\n' + table('layer2/examples', l2) + (l3.length ? '\n' + table('layer3/examples', l3) : '');
 }
 
 function promptsBlock(lang, t) {
   // Layer 1's kit, then layer 2's (published in the same /ai/<lang>/ folder). The generated
   // component list is a reference, linked from the components page instead.
   const files = [];
-  for (const base of [join(ROOT, 'layer1/ai', lang), join(ROOT, 'layer2/ai', lang)]) {
+  for (const base of [join(ROOT, 'layer1/ai', lang), join(ROOT, 'layer2/ai', lang), join(ROOT, 'layer3/ai', lang)]) {
     (function walk(dir) {
       for (const name of readdirSync(dir).sort()) {
         const full = join(dir, name);
         if (statSync(full).isDirectory()) walk(full);
-        else if (name !== 'components.md') files.push({ base: base, file: relative(base, full).split('\\').join('/') });
+        else if (name !== 'components.md' && name !== 'classes.md') files.push({ base: base, file: relative(base, full).split('\\').join('/') });
       }
     })(base);
   }
@@ -219,6 +222,26 @@ export function componentsBlock(lang) {
     rows.join('') + '</tbody></table></div>';
 }
 
+/** The layer 3 class list from layer3/catalog.json (D-049): one table, a group per kind. */
+export function classesBlock(lang) {
+  const groups = lang === 'ko'
+    ? { base: '기반', container: '컨테이너', tab: '탭', template: '레이아웃 템플릿', shell: '쉘', control: 'V* 컨트롤' }
+    : { base: 'Base', container: 'Containers', tab: 'Tabs', template: 'Layout templates', shell: 'Shell', control: 'V* controls' };
+  const head = lang === 'ko' ? ['이름', '상속', '설명'] : ['Name', 'Extends', 'What it is'];
+  const all = classList();
+  const rows = [];
+  for (const kind of Object.keys(groups)) {
+    const items = all.filter((c) => c.kind === kind);
+    if (!items.length) continue;
+    rows.push('<tr><th colspan="3" scope="colgroup">' + esc(groups[kind]) + '</th></tr>');
+    for (const c of items) {
+      rows.push('<tr><td><code>' + esc(c.name) + '</code></td><td>' + (c.meta.extends ? '<code>' + esc(c.meta.extends) + '</code>' : '') + '</td><td>' +
+        esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-app-data.js)</span>' : '') + '</td></tr>');
+    }
+  }
+  return '<div class="table"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.join('') + '</tbody></table></div>';
+}
 // ---- landing page (D-048) -------------------------------------------------------------------------
 
 const gzipKB = (path) => (gzipSync(readFileSync(join(ROOT, path)), { level: 9 }).length / 1024).toFixed(1);
@@ -402,6 +425,7 @@ export function buildSite(outDir) {
       eval: evalBlock(lang),
       bench: benchBlock(lang),
       components: componentsBlock(lang),
+      classes: classesBlock(lang),
       ...tutorialBlocks(lang, version, t)
     };
     const search = [];
@@ -468,10 +492,14 @@ export function buildSite(outDir) {
   // Layer 2: the built files and the examples with their relative paths (gallery, D-036).
   copyDir(join(ROOT, 'layer2/dist'), join(out, 'layer2/dist'));
   copyDir(join(ROOT, 'layer2/examples'), join(out, 'layer2/examples'));
+  // Layer 3: the built files (and the editor data) and the examples (D-049).
+  copyDir(join(ROOT, 'layer3/dist'), join(out, 'layer3/dist'));
+  copyDir(join(ROOT, 'layer3/examples'), join(out, 'layer3/examples'));
   // The evaluation set is repository tooling: the site shows its results table only (D-024).
   copyDir(join(ROOT, 'layer1/ai'), join(out, 'ai'), (name, path) => name === 'eval' && dirname(path) === join(ROOT, 'layer1/ai'));
   // The layer 2 kit joins the same language folders, as in the npm package (D-034 9).
   copyDir(join(ROOT, 'layer2/ai'), join(out, 'ai'));
+  copyDir(join(ROOT, 'layer3/ai'), join(out, 'ai'));
   for (const file of ['llms.txt', 'llms.ko.txt', 'llms-full.txt']) copyFileSync(join(ROOT, 'layer1/ai', file), join(out, file));
   writeFileSync(join(out, '.nojekyll'), '');
   return { out: out, pages: report.pages, version: version };

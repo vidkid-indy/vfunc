@@ -17,6 +17,10 @@
       "name": "VClass",
       "kind": "base",
       "category": "base",
+      "summary": {
+        "en": "The base of layer 3: a thin class on vf.vfunc with lifecycle hooks, a `ready` promise, owned and borrowed children, and a class registry.",
+        "ko": "layer3의 바탕: vf.vfunc 위의 얇은 클래스. 생명주기 훅, `ready`, 소유·빌린 자식, 클래스 등록부를 가집니다."
+      },
       "meta": {
         "name": "VClass",
         "extends": null,
@@ -120,6 +124,10 @@
       "name": "VControl",
       "kind": "base",
       "category": "base",
+      "summary": {
+        "en": "A VClass with props you can read and change, events (on/off) and the disabled and readonly state. Every V* control is one.",
+        "ko": "읽고 바꿀 수 있는 props, 이벤트(on/off), disabled·readonly 상태를 가진 VClass. 모든 V* 컨트롤의 바탕입니다."
+      },
       "meta": {
         "name": "VControl",
         "extends": "VClass",
@@ -187,6 +195,10 @@
       "name": "VBox",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "The base of the boxes: gap, alignment, wrapping and filling. Use VVBox or VHBox.",
+        "ko": "박스의 바탕: 간격, 정렬, 줄바꿈, 채움. VVBox나 VHBox를 씁니다."
+      },
       "meta": {
         "name": "VBox",
         "extends": "VClass",
@@ -233,6 +245,10 @@
       "name": "VVBox",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "Children in a column.",
+        "ko": "자식을 세로로 놓습니다."
+      },
       "meta": {
         "name": "VVBox",
         "extends": "VBox",
@@ -279,6 +295,10 @@
       "name": "VHBox",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "Children in a row.",
+        "ko": "자식을 가로로 놓습니다."
+      },
       "meta": {
         "name": "VHBox",
         "extends": "VBox",
@@ -325,6 +345,10 @@
       "name": "VFrame",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "One area with an optional title and a body that scrolls on its own.",
+        "ko": "제목(선택)과 따로 스크롤되는 본문을 가진 한 영역."
+      },
       "meta": {
         "name": "VFrame",
         "extends": "VClass",
@@ -353,6 +377,10 @@
       "name": "VSplitter",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "Two areas with a bar that moves by drag or arrow keys.",
+        "ko": "끌거나 방향키로 움직이는 막대로 나뉜 두 영역."
+      },
       "meta": {
         "name": "VSplitter",
         "extends": "VClass",
@@ -401,6 +429,10 @@
       "name": "VContainer",
       "kind": "container",
       "category": "layout",
+      "summary": {
+        "en": "The area of a screen where forms are exchanged: load(Form) destroys the old form and puts the new one in.",
+        "ko": "폼을 바꿔 끼우는 영역: load(Form)이 앞 폼을 없애고 새 폼을 넣습니다."
+      },
       "meta": {
         "name": "VContainer",
         "extends": "VClass",
@@ -431,6 +463,10 @@
       "name": "VTabBar",
       "kind": "tab",
       "category": "navigation",
+      "summary": {
+        "en": "The tabs without panels (a row), wrapping vfTabs. The base of the horizontal and vertical bars.",
+        "ko": "패널 없는 탭 줄(가로), vfTabs를 감쌉니다. 가로·세로 탭 줄의 바탕."
+      },
       "meta": {
         "name": "VTabBar",
         "extends": "VControl",
@@ -474,6 +510,10 @@
       "name": "VHTabBar",
       "kind": "tab",
       "category": "navigation",
+      "summary": {
+        "en": "A row of tabs; left and right arrow keys.",
+        "ko": "가로 탭 줄; ←/→ 키."
+      },
       "meta": {
         "name": "VHTabBar",
         "extends": "VTabBar",
@@ -517,6 +557,10 @@
       "name": "VVTabBar",
       "kind": "tab",
       "category": "navigation",
+      "summary": {
+        "en": "A column of tabs; up and down arrow keys.",
+        "ko": "세로 탭 줄; ↑/↓ 키."
+      },
       "meta": {
         "name": "VVTabBar",
         "extends": "VTabBar",
@@ -560,6 +604,10 @@
       "name": "VTab",
       "kind": "tab",
       "category": "navigation",
+      "summary": {
+        "en": "A tab bar above one panel per tab. The places are the ids of the tabs; hidden panels keep their children alive.",
+        "ko": "탭 줄 아래에 탭마다 패널 하나. 자리는 탭 id이고, 숨은 패널의 자식도 살아 있습니다."
+      },
       "meta": {
         "name": "VTab",
         "extends": "VVBox",
@@ -634,6 +682,10 @@
       "name": "VSideTab",
       "kind": "tab",
       "category": "navigation",
+      "summary": {
+        "en": "VTab with the tab bar at the side.",
+        "ko": "탭 줄이 옆에 있는 VTab."
+      },
       "meta": {
         "name": "VSideTab",
         "extends": "VTab",
@@ -708,6 +760,10 @@
       "name": "VLayoutForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A screen of places (title, search, body, second body, buttons, footer) filled by the hooks of the places. The layout is sealed.",
+        "ko": "자리(제목, 검색, 본문, 두 번째 본문, 버튼, 푸터)로 이루어진 화면. 자리 훅이 채우고, 배치는 봉인되어 있습니다."
+      },
       "meta": {
         "name": "VLayoutForm",
         "extends": "VClass",
@@ -813,6 +869,10 @@
       "name": "VSingleBodyForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A form with a title, one body with its info line and buttons, global buttons and a footer.",
+        "ko": "제목, 본문 하나(정보 줄·버튼 포함), 전체 버튼, 푸터를 가진 폼."
+      },
       "meta": {
         "name": "VSingleBodyForm",
         "extends": "VLayoutForm",
@@ -883,6 +943,10 @@
       "name": "VSearchBodyForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A single-body form with a search bar (your fields, Search and Reset); Search or Enter calls onSearch, which loads the data again.",
+        "ko": "검색줄(내 필드, 검색, 초기화)이 있는 폼; 검색이나 Enter가 onSearch를 부르고 기본은 데이터를 다시 읽습니다."
+      },
       "meta": {
         "name": "VSearchBodyForm",
         "extends": "VSingleBodyForm",
@@ -978,6 +1042,10 @@
       "name": "VMultiBodyForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A master-detail screen: the master in the body, the detail in a second body; masterSelected(item) tells it which item is chosen.",
+        "ko": "마스터-디테일 화면: 본문에 마스터, 두 번째 본문에 디테일; masterSelected(item)으로 선택을 알립니다."
+      },
       "meta": {
         "name": "VMultiBodyForm",
         "extends": "VSearchBodyForm",
@@ -1115,6 +1183,10 @@
       "name": "VDashboardForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A title and a grid of cards (1 to 4 columns).",
+        "ko": "제목과 카드 격자(1~4열)."
+      },
       "meta": {
         "name": "VDashboardForm",
         "extends": "VLayoutForm",
@@ -1163,6 +1235,10 @@
       "name": "VTabFrameForm",
       "kind": "template",
       "category": "template",
+      "summary": {
+        "en": "A title and tabs, each tab with its own panel; the places are the tab ids.",
+        "ko": "제목과 탭, 탭마다 패널; 자리는 탭 id입니다."
+      },
       "meta": {
         "name": "VTabFrameForm",
         "extends": "VLayoutForm",
@@ -1224,6 +1300,10 @@
       "name": "VNavTree",
       "kind": "shell",
       "category": "navigation",
+      "summary": {
+        "en": "The menu as a tree of links: native list, links and buttons with aria-expanded and aria-current, one tab stop and arrow keys.",
+        "ko": "메뉴를 링크 트리로: 네이티브 목록·링크·버튼, aria-expanded·aria-current, 탭 정지 한 곳과 방향키."
+      },
       "meta": {
         "name": "VNavTree",
         "extends": "VControl",
@@ -1274,6 +1354,10 @@
       "name": "VApplication",
       "kind": "shell",
       "category": "shell",
+      "summary": {
+        "en": "The shell of an app: header, menu, main area with a router, footer. canEnter(ctx) is asked before a form is loaded; no login is stored.",
+        "ko": "앱의 쉘: 헤더, 메뉴, 라우터가 있는 본문, 푸터. 폼을 불러오기 전에 canEnter(ctx)를 묻고, 로그인은 저장하지 않습니다."
+      },
       "meta": {
         "name": "VApplication",
         "extends": "VClass",

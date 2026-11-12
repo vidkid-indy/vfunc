@@ -82,6 +82,7 @@
   flex-direction: column;
   box-sizing: border-box;
   gap: 12px;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -184,15 +185,17 @@
   border-right: 1px solid #e2e8f0;
 }
 .v-app[data-state="collapsed"] .v-app__sidebar { display: none; }
-.v-app__main { flex: 1 1 auto; min-width: 0; padding: 16px; overflow: auto; }
+.v-app__main { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; padding: 16px; overflow: auto; }
+.v-app__main-slot { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
 .v-app__main:focus { outline: none; }
 .v-app__footer:empty { display: none; }
 .v-app__footer { flex: none; padding: 8px 16px; border-top: 1px solid #e2e8f0; }
 
 .v-container {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
 }
-.v-container__main { flex: 1 1 auto; min-height: 0; }
+.v-container__main { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
