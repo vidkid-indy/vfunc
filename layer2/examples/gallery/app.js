@@ -239,6 +239,18 @@
     options: ['bar', 'line', 'area', 'pie', 'donut'],
     onChange: function (e) { chart.setType(e.data.value); log('chart type ' + e.data.value); } }));
 
+  mount('tree', vf.vfTree({ id: 'places', label: 'Places', expanded: ['eu'], selected: 'se',
+    items: [
+      { id: 'eu', label: 'Europe', children: [{ id: 'se', label: 'Sweden' }, { id: 'fr', label: 'France' }] },
+      { id: 'as', label: 'Asia', children: [{ id: 'kr', label: 'Korea' }] }
+    ],
+    onSelect: function (e) { log('tree select ' + e.data.id); },
+    onToggle: function (e) { log('tree ' + (e.data.open ? 'open ' : 'close ') + e.data.id); } }));
+
+  mount('transfer', vf.vfTransfer({ id: 'roles', label: 'Roles', value: ['editor'],
+    items: [{ key: 'admin', label: 'Admin' }, { key: 'editor', label: 'Editor' }, { key: 'guest', label: 'Guest' }],
+    onChange: function (e) { log('transfer ' + e.data.to + ' ' + e.data.value.join(',')); } }));
+
   // --- language and shortcut -------------------------------------------------------------------
 
   vf.vfSelectButton({ ariaLabel: 'Language', id: 'lang-switch', options: [{ value: 'en', label: 'English' }, { value: 'ko', label: '한국어' }], value: 'en',

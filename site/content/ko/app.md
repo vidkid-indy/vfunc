@@ -12,7 +12,7 @@ layer3(`vfunc-app`)는 엔진과 layer2 위에 얹는 클래스입니다. 화면
 <script src="dist/vfunc.min.js"></script>
 <script src="dist/vfunc-ui.min.js"></script>
 <script src="dist/vfunc-app.min.js"></script>
-<!-- VGrid, VChart가 필요하면 -->
+<!-- VGrid, VChart, VTree, VTransfer나 그리드·차트·트리 폼이 필요하면 -->
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
 <!-- 한국어 문구 -->
@@ -145,7 +145,7 @@ input.toJSON();                                    // { name: 'VInput', props: {
 | `localStorage` 로그인 | 없음. `canEnter` 훅과 서버 확인 |
 | `VVBox`, `VHBox` | 그대로(`VBox` 상속) |
 | `VTab`, `VHTabBar`, `VVTabBar` | `VTab`, `VHTabBar`, `VVTabBar`(탭 줄은 `VTabBar` 상속), 옆 탭은 `VSideTab` |
-| `VLayoutForm` 계열 15개 | 6개(`VLayoutForm`, `VSingleBodyForm`, `VSearchBodyForm`, `VMultiBodyForm`, `VDashboardForm`, `VTabFrameForm`). 조합 클래스는 칸에 인스턴스를 넣어 대신 |
+| `VLayoutForm` 계열 15개 | 같은 이름으로 16개: 코어 6개(`VLayoutForm`, `VSingleBodyForm`, `VSearchBodyForm`, `VMultiBodyForm`, `VDashboardForm`, `VTabFrameForm`)와 데이터 파일의 `VSearch{Grid,Chart,Frame}Form`, `VSearch{Grid,Chart}{Grid,Chart,Frame}Form`, `VTreeMasterForm`. 칸의 그리드·차트 클래스는 `static Grid` / `Chart` / `Tree`로 바꿉니다 |
 | `VDataTable`, `VConfirmDialog`, `VToast` | `VGrid`, `VConfirm`, `VToast`(layer2 이름에서 `vs`/`vf`를 뗀 이름) |
 | `VValueControl`, `VOverlayControl`, `VDataControl` | 없음. `VControl`과 layer2가 맡음 |
 | 카탈로그 3개(`class-catalog.js` …) | `static meta` 하나(`catalog.json`이 원본) |

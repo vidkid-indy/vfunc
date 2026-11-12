@@ -2078,4 +2078,149 @@ button.vf-stepper__button:focus-visible { outline: none; box-shadow: var(--vf-fo
 @media (prefers-reduced-motion: reduce) {
   .vf-tooltip__bubble { transition: none; }
 }
+
+/* SPDX-License-Identifier: Apache-2.0 */
+/* vsTransfer / vfTransfer (data file): two panels of checkboxes with the move buttons between them. */
+
+.vf-transfer {
+  display: flex;
+  align-items: stretch;
+  gap: var(--vf-space-3);
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+}
+
+.vf-transfer__panel {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-md);
+}
+
+.vf-transfer__title {
+  margin: 0;
+  padding-block: var(--vf-space-2);
+  padding-inline: var(--vf-space-3);
+  font-weight: var(--vf-font-weight-strong);
+  border-block-end: 1px solid var(--vf-color-border);
+}
+
+.vf-transfer__count { color: var(--vf-color-text-muted); font-weight: normal; font-variant-numeric: tabular-nums; }
+
+.vf-transfer__list {
+  margin: 0;
+  padding: var(--vf-space-1);
+  list-style: none;
+  min-block-size: 8rem;
+  max-block-size: 20rem;
+  overflow: auto;
+}
+
+.vf-transfer__option {
+  display: flex;
+  align-items: center;
+  gap: var(--vf-space-2);
+  padding-block: var(--vf-space-1);
+  padding-inline: var(--vf-space-2);
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+
+.vf-transfer__option:hover { background: var(--vf-color-surface-muted); }
+
+.vf-transfer__check {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  accent-color: var(--vf-color-primary);
+}
+
+.vf-transfer__check:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); }
+.vf-transfer__check:disabled + span { color: var(--vf-color-text-disabled); }
+.vf-transfer__empty { padding: var(--vf-space-2); color: var(--vf-color-text-muted); }
+
+.vf-transfer__controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--vf-space-2);
+}
+
+.vf-transfer__move {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  font: inherit;
+  font-size: var(--vf-font-size-lg);
+  color: inherit;
+  background: var(--vf-color-surface);
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+
+.vf-transfer__move:hover:not(:disabled) { background: var(--vf-color-surface-muted); }
+.vf-transfer__move:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); }
+.vf-transfer__move:disabled { color: var(--vf-color-text-disabled); cursor: not-allowed; }
+
+/* SPDX-License-Identifier: Apache-2.0 */
+/* vsTree / vfTree (data file). Parents have aria-expanded; the selected item aria-selected="true";
+   one item has tabindex 0 and shows the focus ring. Children are indented by their group. */
+
+.vf-tree,
+.vf-tree__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vf-tree {
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+}
+
+.vf-tree__group { padding-inline-start: var(--vf-space-5); }
+
+.vf-tree__item:focus { outline: none; }
+.vf-tree__item:focus-visible > .vf-tree__row { box-shadow: var(--vf-focus-ring); }
+
+.vf-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--vf-space-1);
+  padding-block: var(--vf-space-1);
+  padding-inline: var(--vf-space-1);
+  border-radius: var(--vf-radius-sm);
+}
+
+.vf-tree__row:hover { background: var(--vf-color-surface-muted); }
+.vf-tree__item[aria-selected="true"] > .vf-tree__row { background: var(--vf-color-primary-soft); font-weight: var(--vf-font-weight-strong); }
+.vf-tree__item[aria-disabled="true"] > .vf-tree__row { color: var(--vf-color-text-disabled); }
+
+.vf-tree__toggle {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  cursor: pointer;
+}
+
+.vf-tree__toggle[data-state]::before {
+  content: "";
+  display: block;
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  margin: 0.4em;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--vf-duration-fast) var(--vf-easing);
+}
+
+.vf-tree__toggle[data-state="open"]::before { transform: rotate(45deg); }
+
+.vf-tree__label { flex: 1 1 auto; min-inline-size: 0; cursor: pointer; overflow-wrap: anywhere; }
+.vf-tree__item[aria-disabled="true"] .vf-tree__label { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-tree__toggle[data-state]::before { transition: none; }
+}
 }

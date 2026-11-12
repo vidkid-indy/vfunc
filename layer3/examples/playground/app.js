@@ -288,7 +288,7 @@ async function show(name) {
   }
   document.getElementById('stage').textContent = '';
   try {
-    const made = VClass.create(name, current.values);
+    const made = fixtures.create(name, current.values);
     instance = made;
     (meta.events || []).forEach((event) => {
       if (typeof made.on === 'function') made.on(event.name, (e) => say(name + ' ' + event.name + ' ' + describe(e.data)));

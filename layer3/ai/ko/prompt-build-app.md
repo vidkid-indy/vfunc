@@ -43,5 +43,5 @@
 - [ ] 데이터는 `refreshControls()`에서, 값은 `getValue` / `setValue`로
 - [ ] `canEnter`는 편의일 뿐, 서버가 결정, 토큰·역할을 `localStorage`에 두지 않음
 - [ ] 마크업은 `vf.html`, 훅은 `data-action` / `data-ref` / `id`, CSS는 토큰, 인라인 style·script 없음
-- [ ] 파일을 순서대로 불러옴, 데이터 파일은 `VGrid` / `VChart`를 쓸 때만
+- [ ] 파일을 순서대로 불러옴, 데이터 파일은 `VGrid` / `VChart` / `VTree` / `VTransfer`나 그리드·차트·트리 폼을 쓸 때만
 - [ ] 키보드만으로 동작, 콘솔 에러 없음

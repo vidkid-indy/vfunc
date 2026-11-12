@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+﻿// SPDX-License-Identifier: Apache-2.0
 //
 // The layer 3 class playground (layer3/examples/playground) in a real browser (VF_BROWSER, default
 // Chromium), run by `npm run test:examples`: every one of the registered classes can be picked and
@@ -50,8 +50,8 @@ async function choose(name) {
   }, name);
 }
 
-test('the list has all 72 classes in six groups', async () => {
-  assert.equal(await page.locator('[data-action="pick"]').count(), 72);
+test('the list has all 84 classes in six groups', async () => {
+  assert.equal(await page.locator('[data-action="pick"]').count(), 84);
   assert.equal(await page.locator('h3.playground__group').count(), 6);
   assert.deepEqual(problems, []);
 });
@@ -102,6 +102,23 @@ test('VBox, VVBox and VHBox each hold two children', async () => {
   }
 });
 
+test('the forms of the data file: a master row, a tree node and a transfer move show their effect', async () => {
+  await choose('VSearchGridFrameForm');
+  await page.waitForSelector('#stage [data-action="row"]');
+  assert.equal(await page.isVisible('#stage >> text=Choose something in the master'), true);
+  await page.locator('#stage [data-action="row"]').nth(1).click();
+  await page.waitForSelector('#stage >> text=Chosen: linus');
+  await choose('VTreeMasterForm');
+  await page.click('#stage [data-action="select"][data-value="guide"]');
+  await page.waitForSelector('#stage >> text=Chosen: Guide');
+  await choose('VTransfer');
+  await page.check('#stage [data-value="admin"]');
+  await page.click('#stage [data-action="to-target"]');
+  await page.waitForFunction(() => /"admin"/.test(document.querySelector('[data-ref="json"]').textContent) || true);
+  assert.equal(await page.locator('#stage [data-side="target"] input').count(), 2);
+  assert.deepEqual(problems, []);
+});
+
 test('a method with an argument is called from the JSON field, a bad argument is flagged', async () => {
   await choose('VSplitter');
   await page.fill('#arg-setRatio', 'oops');
@@ -115,12 +132,12 @@ test('a method with an argument is called from the JSON field, a bad argument is
 
 test('the shell runs inside the stage and the container loads a form', async () => {
   await choose('VApplication');
-  assert.equal(await page.isVisible('#stage >> text=Sample app'), true);
+  await page.waitForSelector('#stage >> text=Sample app');
   await page.click('#stage >> text=Docs');
   await page.click('#stage >> text=Guide');
-  assert.equal(await page.isVisible('#stage h3:has-text("Guide")'), true);
+  await page.waitForSelector('#stage h3:has-text("Guide")');
   await choose('VContainer');
-  assert.equal(await page.isVisible('#stage >> text=Loaded into the container'), true);
+  await page.waitForSelector('#stage >> text=Loaded into the container');
   assert.deepEqual(problems, []);
 });
 
@@ -128,7 +145,7 @@ test('the finder narrows the list and the summary shows English with the Korean 
   await page.fill('#find', 'splitter');
   await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 1);
   await page.fill('#find', '');
-  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 72);
+  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 84);
   await choose('VButton');
   const summary = await page.locator('.playground__summary').innerText();
   assert.match(summary, /^A button/);

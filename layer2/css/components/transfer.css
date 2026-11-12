@@ -1,0 +1,82 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* vsTransfer / vfTransfer (data file): two panels of checkboxes with the move buttons between them. */
+
+.vf-transfer {
+  display: flex;
+  align-items: stretch;
+  gap: var(--vf-space-3);
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+}
+
+.vf-transfer__panel {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-md);
+}
+
+.vf-transfer__title {
+  margin: 0;
+  padding-block: var(--vf-space-2);
+  padding-inline: var(--vf-space-3);
+  font-weight: var(--vf-font-weight-strong);
+  border-block-end: 1px solid var(--vf-color-border);
+}
+
+.vf-transfer__count { color: var(--vf-color-text-muted); font-weight: normal; font-variant-numeric: tabular-nums; }
+
+.vf-transfer__list {
+  margin: 0;
+  padding: var(--vf-space-1);
+  list-style: none;
+  min-block-size: 8rem;
+  max-block-size: 20rem;
+  overflow: auto;
+}
+
+.vf-transfer__option {
+  display: flex;
+  align-items: center;
+  gap: var(--vf-space-2);
+  padding-block: var(--vf-space-1);
+  padding-inline: var(--vf-space-2);
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+
+.vf-transfer__option:hover { background: var(--vf-color-surface-muted); }
+
+.vf-transfer__check {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  accent-color: var(--vf-color-primary);
+}
+
+.vf-transfer__check:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); }
+.vf-transfer__check:disabled + span { color: var(--vf-color-text-disabled); }
+.vf-transfer__empty { padding: var(--vf-space-2); color: var(--vf-color-text-muted); }
+
+.vf-transfer__controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--vf-space-2);
+}
+
+.vf-transfer__move {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  font: inherit;
+  font-size: var(--vf-font-size-lg);
+  color: inherit;
+  background: var(--vf-color-surface);
+  border: 1px solid var(--vf-color-border);
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+
+.vf-transfer__move:hover:not(:disabled) { background: var(--vf-color-surface-muted); }
+.vf-transfer__move:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); }
+.vf-transfer__move:disabled { color: var(--vf-color-text-disabled); cursor: not-allowed; }

@@ -64,6 +64,8 @@ export function makeSamples(vf) {
     VTable: { caption: 'Users', columns: COLUMNS, data: ROWS },
     VSparkline: { data: [3, 5, 4, 8, 7], type: 'line' },
     VGrid: { columns: COLUMNS, data: ROWS, pageSize: 2, selectable: 'multiple' },
-    VChart: { type: 'bar', label: 'Monthly sales', data: { labels: ['Jan', 'Feb', 'Mar'], series: [{ name: '2026', data: [12, 19, 15] }] } }
+    VChart: { type: 'bar', label: 'Monthly sales', data: { labels: ['Jan', 'Feb', 'Mar'], series: [{ name: '2026', data: [12, 19, 15] }] } },
+    VTree: { label: 'Menu', items: [{ id: 'a', label: 'Alpha', children: [{ id: 'a1', label: 'Alpha one' }, { id: 'a2', label: 'Alpha two' }] }, { id: 'b', label: 'Beta' }], expanded: ['a'], selected: 'a1' },
+    VTransfer: { label: 'Roles', items: [{ key: 'admin', label: 'Admin' }, { key: 'editor', label: 'Editor' }, { key: 'guest', label: 'Guest' }], value: ['editor'] }
   };
 }

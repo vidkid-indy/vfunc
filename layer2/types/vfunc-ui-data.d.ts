@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// vfunc-ui-data — the grid and the charts of layer 2 (D-031, D-033). Load it after vfunc-ui
+// vfunc-ui-data — the grid, the charts, the tree and the transfer list of layer 2 (D-031, D-033, D-051). Load it after vfunc-ui
 // (<script>: vfunc.js, vfunc-ui.js, then vfunc-ui-data.js; ES modules: import 'vfunc/ui/data').
 // Kept in sync with layer2/catalog.json ("file": "data") and the exports of layer2/src/data.js.
 // The grid and chart props follow the G-1 contracts, so an adapter (vfGridAg, vfChartEcharts …)
@@ -131,11 +131,111 @@ export interface VfChartMethods {
 /** vsChart with focusable marks and a tooltip, legend toggles, a fade-in on new data, width tracking. */
 export declare function vfChart(props: VfChartProps): VfuncInstance & VfChartMethods;
 
+// ---------------------------------------------------------------------------------------------
+// Tree
+// ---------------------------------------------------------------------------------------------
+
+export interface VsTreeItem {
+  id: string;
+  label: VsContent;
+  children?: VsTreeItem[];
+  disabled?: boolean;
+}
+
+export interface VsTreeProps {
+  items: VsTreeItem[];
+  /** Ids of the open parents; 'all' opens every parent. */
+  expanded?: string[] | 'all';
+  /** Id of the selected item. */
+  selected?: string | null;
+  /** Id of the item that has tabindex 0. Default: the selected one, else the first on screen. */
+  active?: string | null;
+  /** The tree's accessible name. Default: the `tree.label` message. */
+  label?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+
+/** `ul[role=tree]` with `li[role=treeitem]` (aria-level, aria-expanded on parents, aria-selected). */
+export declare function vsTree(props: VsTreeProps): SafeHtml;
+
+export interface VfTreeProps extends VsTreeProps {
+  onSelect?: (e: VfUiEvent<{ id: string; item: VsTreeItem }>) => void;
+  onToggle?: (e: VfUiEvent<{ id: string; open: boolean; expanded: string[] }>) => void;
+}
+
+export interface VfTreeMethods {
+  /** The selected id, or null. */
+  getValue(): string | null;
+  setValue(id: string | null): void;
+  expand(id: string): void;
+  collapse(id: string): void;
+  toggle(id: string): void;
+  expandAll(): void;
+  collapseAll(): void;
+  setItems(items: VsTreeItem[]): void;
+}
+
+/** Click a label to select, the arrow to open; Up, Down, Left, Right, Home, End, Enter and Space. */
+export declare function vfTree(props: VfTreeProps): VfuncInstance & VfTreeMethods;
+
+// ---------------------------------------------------------------------------------------------
+// Transfer
+// ---------------------------------------------------------------------------------------------
+
+export interface VsTransferItem {
+  key: string;
+  label: VsContent;
+  disabled?: boolean;
+}
+
+export interface VsTransferProps {
+  /** Every candidate. */
+  items: VsTransferItem[];
+  /** Keys of the items in the second (chosen) list. */
+  value?: string[];
+  /** Keys of the checked items, in either list. */
+  checked?: string[];
+  /** Title of the first list. Default: the `transfer.source` message. */
+  sourceTitle?: VsContent;
+  /** Title of the second list. Default: the `transfer.target` message. */
+  targetTitle?: VsContent;
+  /** The group's accessible name. */
+  label?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+
+/** Two lists of checkboxes with a move button each way. */
+export declare function vsTransfer(props: VsTransferProps): SafeHtml;
+
+export interface VfTransferProps extends VsTransferProps {
+  /** `to` is 'target' (moved to the chosen list) or 'source' (moved back). */
+  onChange?: (e: VfUiEvent<{ value: string[]; moved: string[]; to: 'target' | 'source' }>) => void;
+}
+
+export interface VfTransferMethods {
+  /** The keys in the chosen list, in the order of `items`. */
+  getValue(): string[];
+  setValue(keys: string[]): void;
+  /** The checked keys. */
+  getChecked(): string[];
+  setItems(items: VsTransferItem[]): void;
+}
+
+export declare function vfTransfer(props: VfTransferProps): VfuncInstance & VfTransferMethods;
+
 /** Every member of the data file; importing it also adds them to `vf`. */
 declare const data: {
   readonly vfGrid: typeof vfGrid;
   readonly vsChart: typeof vsChart;
   readonly vfChart: typeof vfChart;
+  readonly vsTree: typeof vsTree;
+  readonly vfTree: typeof vfTree;
+  readonly vsTransfer: typeof vsTransfer;
+  readonly vfTransfer: typeof vfTransfer;
 };
 export default data;
 
@@ -144,6 +244,10 @@ declare module '../../layer1/types/vfunc' {
     readonly vfGrid: typeof vfGrid;
     readonly vsChart: typeof vsChart;
     readonly vfChart: typeof vfChart;
+    readonly vsTree: typeof vsTree;
+    readonly vfTree: typeof vfTree;
+    readonly vsTransfer: typeof vsTransfer;
+    readonly vfTransfer: typeof vfTransfer;
   }
 }
 

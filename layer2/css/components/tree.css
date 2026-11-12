@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* vsTree / vfTree (data file). Parents have aria-expanded; the selected item aria-selected="true";
+   one item has tabindex 0 and shows the focus ring. Children are indented by their group. */
+
+.vf-tree,
+.vf-tree__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vf-tree {
+  font-family: var(--vf-font-body);
+  color: var(--vf-color-text);
+}
+
+.vf-tree__group { padding-inline-start: var(--vf-space-5); }
+
+.vf-tree__item:focus { outline: none; }
+.vf-tree__item:focus-visible > .vf-tree__row { box-shadow: var(--vf-focus-ring); }
+
+.vf-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--vf-space-1);
+  padding-block: var(--vf-space-1);
+  padding-inline: var(--vf-space-1);
+  border-radius: var(--vf-radius-sm);
+}
+
+.vf-tree__row:hover { background: var(--vf-color-surface-muted); }
+.vf-tree__item[aria-selected="true"] > .vf-tree__row { background: var(--vf-color-primary-soft); font-weight: var(--vf-font-weight-strong); }
+.vf-tree__item[aria-disabled="true"] > .vf-tree__row { color: var(--vf-color-text-disabled); }
+
+.vf-tree__toggle {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  cursor: pointer;
+}
+
+.vf-tree__toggle[data-state]::before {
+  content: "";
+  display: block;
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  margin: 0.4em;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--vf-duration-fast) var(--vf-easing);
+}
+
+.vf-tree__toggle[data-state="open"]::before { transform: rotate(45deg); }
+
+.vf-tree__label { flex: 1 1 auto; min-inline-size: 0; cursor: pointer; overflow-wrap: anywhere; }
+.vf-tree__item[aria-disabled="true"] .vf-tree__label { cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vf-tree__toggle[data-state]::before { transition: none; }
+}

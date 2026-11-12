@@ -342,10 +342,10 @@ const TARGETS = [
   { dist: APP_DIST, file: 'vfunc-app.locale.ko.esm.min.js', entry: 'layer3/src/locale.ko.js', format: 'esm', minify: true, ui: 'esm.min', app: true },
   // The V* controls of the layer 2 data file (VGrid, VChart; D-049 7): load after vfunc-app.js and vfunc-ui-data.js.
   { dist: APP_DIST, file: 'vfunc-app-data.js', entry: APP_DATA_SOURCE, format: 'iife', minify: false, ui: 'global', app: true, appData: true },
-  { dist: APP_DIST, file: 'vfunc-app-data.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appData: true, budget: 2 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-app-data.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appData: true, budget: 6 * 1024 },
   { dist: APP_DIST, file: 'vfunc-app-data.esm.js', entry: APP_DATA_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appData: true },
   { dist: APP_DIST, file: 'vfunc-app-data.esm.min.js', entry: APP_DATA_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appData: true },
-  { dist: APP_DIST, file: 'vfunc-app-data.legacy.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, appData: true, budget: 3 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-app-data.legacy.min.js', entry: APP_DATA_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, appData: true, budget: 7 * 1024 },
   // Layers 1 + 2 + 3 in one <script> file (the data files are separate: they are for the grid and the charts only).
   { dist: APP_DIST, file: 'vfunc-full.js', entry: 'build/full-entry.js', format: 'iife', minify: false, ui: 'bundle', app: true },
   { dist: APP_DIST, file: 'vfunc-full.min.js', entry: 'build/full-entry.js', format: 'iife', minify: true, ui: 'bundle', app: true },

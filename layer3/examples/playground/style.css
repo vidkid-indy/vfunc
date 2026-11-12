@@ -52,6 +52,9 @@
   border-radius: var(--vf-radius-md);
 }
 
+/* A form fills the height of its container; the stage has none, so the forms get one here. */
+.playground__canvas > .v-layout-form { block-size: 28rem; }
+
 .playground__row { display: grid; gap: var(--vf-space-1); margin-block-end: var(--vf-space-3); }
 .playground__label { font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
 .playground__row input[type="text"],

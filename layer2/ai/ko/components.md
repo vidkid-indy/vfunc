@@ -103,6 +103,33 @@ interface VfChartMethods {
   setValue(data: VfChartData): void;
   readonly instance: unknown;
 }
+interface VsTreeItem {
+  id: string;
+  label: VsContent;
+  children?: VsTreeItem[];
+  disabled?: boolean;
+}
+interface VfTreeMethods {
+  getValue(): string | null;
+  setValue(id: string | null): void;
+  expand(id: string): void;
+  collapse(id: string): void;
+  toggle(id: string): void;
+  expandAll(): void;
+  collapseAll(): void;
+  setItems(items: VsTreeItem[]): void;
+}
+interface VsTransferItem {
+  key: string;
+  label: VsContent;
+  disabled?: boolean;
+}
+interface VfTransferMethods {
+  getValue(): string[];
+  setValue(keys: string[]): void;
+  getChecked(): string[];
+  setItems(items: VsTransferItem[]): void;
+}
 ```
 
 ## 입력
@@ -561,6 +588,36 @@ interface VfDateRangePickerProps extends VsCommonProps {
 }
 // Two native date inputs (data-action "start" / "end") in a fieldset; the end never precedes the start.
 function vfDateRangePicker(props: VfDateRangePickerProps): VfValueInstance<{ start: string; end: string }>;
+```
+
+### `vsTransfer` · `vfTransfer` — P
+
+체크박스 두 목록과 이동 버튼(데이터 파일): 역할·권한 배정. 두 번째 목록이 값입니다.
+
+파일: `vfunc-ui-data.js`(`vfunc-ui.js` 다음에 로드). 메시지: `transfer.empty`, `transfer.source`, `transfer.target`, `transfer.toSource`, `transfer.toTarget`
+
+```js
+vf.vfTransfer({ items: roles.map((r) => ({ key: r.id, label: r.name })), value: user.roleIds })
+```
+
+```ts
+interface VsTransferProps {
+  items: VsTransferItem[];
+  value?: string[];
+  checked?: string[];
+  sourceTitle?: VsContent;
+  targetTitle?: VsContent;
+  label?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+// Two lists of checkboxes with a move button each way.
+function vsTransfer(props: VsTransferProps): SafeHtml;
+interface VfTransferProps extends VsTransferProps {
+  onChange?: (e: VfUiEvent<{ value: string[]; moved: string[]; to: 'target' | 'source' }>) => void;
+}
+function vfTransfer(props: VfTransferProps): VfuncInstance & VfTransferMethods;
 ```
 
 ## 표시
@@ -1391,6 +1448,37 @@ interface VfChartProps extends VsChartProps {
 }
 // vsChart with focusable marks and a tooltip, legend toggles, a fade-in on new data, width tracking.
 function vfChart(props: VfChartProps): VfuncInstance & VfChartMethods;
+```
+
+### `vsTree` · `vfTree` — P
+
+트리(데이터 파일): WAI-ARIA 트리. 열기·닫기, 선택, 하나만 tabindex 0, 방향키.
+
+파일: `vfunc-ui-data.js`(`vfunc-ui.js` 다음에 로드). 메시지: `tree.label`
+
+```js
+vf.vfTree({ items: menuTree, expanded: 'all', onSelect: (e) => load(e.data.id) })
+```
+
+```ts
+interface VsTreeProps {
+  items: VsTreeItem[];
+  expanded?: string[] | 'all';
+  selected?: string | null;
+  active?: string | null;
+  label?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+// `ul[role=tree]` with `li[role=treeitem]` (aria-level, aria-expanded on parents, aria-selected).
+function vsTree(props: VsTreeProps): SafeHtml;
+interface VfTreeProps extends VsTreeProps {
+  onSelect?: (e: VfUiEvent<{ id: string; item: VsTreeItem }>) => void;
+  onToggle?: (e: VfUiEvent<{ id: string; open: boolean; expanded: string[] }>) => void;
+}
+// Click a label to select, the arrow to open; Up, Down, Left, Right, Home, End, Enter and Space.
+function vfTree(props: VfTreeProps): VfuncInstance & VfTreeMethods;
 ```
 
 ## 어댑터 (기본 그리드·차트와 같은 props·메서드 + `lib`, `options`)

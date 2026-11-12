@@ -43,5 +43,5 @@ You are building screens of a vfunc.js app with the layer 3 classes (`vf.VClass`
 - [ ] Data loaded in `refreshControls()`; values through `getValue` / `setValue`
 - [ ] `canEnter` is only a convenience; the server decides; no token or role in `localStorage`
 - [ ] Markup with `vf.html`; hooks on `data-action` / `data-ref` / `id`; tokens in CSS; no inline style or script
-- [ ] Files loaded in order; the data files only when `VGrid` / `VChart` are used
+- [ ] Files loaded in order; the data files only when `VGrid` / `VChart` / `VTree` / `VTransfer` or a form with a grid, chart or tree is used
 - [ ] Works with the keyboard only; no console errors

@@ -12,7 +12,7 @@ Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You 
 <script src="dist/vfunc.min.js"></script>
 <script src="dist/vfunc-ui.min.js"></script>
 <script src="dist/vfunc-app.min.js"></script>
-<!-- when you need VGrid and VChart -->
+<!-- when you need VGrid, VChart, VTree, VTransfer or the forms with a grid, chart or tree -->
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
 <!-- built-in Korean texts -->
@@ -145,7 +145,7 @@ What changes when you move a pilot `VClass` family.
 | `localStorage` login | gone: the `canEnter` hook and a check on the server |
 | `VVBox`, `VHBox` | the same (both extend `VBox`) |
 | `VTab`, `VHTabBar`, `VVTabBar` | `VTab`, `VHTabBar`, `VVTabBar` (the bars extend `VTabBar`), and `VSideTab` for a bar at the side |
-| 15 `VLayoutForm` classes | 6 (`VLayoutForm`, `VSingleBodyForm`, `VSearchBodyForm`, `VMultiBodyForm`, `VDashboardForm`, `VTabFrameForm`); the combinations put instances in the places |
+| 15 `VLayoutForm` classes | 16 with the same names: 6 in the core (`VLayoutForm`, `VSingleBodyForm`, `VSearchBodyForm`, `VMultiBodyForm`, `VDashboardForm`, `VTabFrameForm`) and, in the data file, `VSearch{Grid,Chart,Frame}Form`, `VSearch{Grid,Chart}{Grid,Chart,Frame}Form` and `VTreeMasterForm`; the grid, chart or tree class of a place is `static Grid` / `Chart` / `Tree` |
 | `VDataTable`, `VConfirmDialog`, `VToast` | `VGrid`, `VConfirm`, `VToast` (the layer 2 name without `vs` / `vf`) |
 | `VValueControl`, `VOverlayControl`, `VDataControl` | gone: `VControl` and layer 2 do the work |
 | three catalogs (`class-catalog.js` …) | one `static meta` (`catalog.json` is the source) |

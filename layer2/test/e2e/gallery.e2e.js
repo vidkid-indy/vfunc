@@ -283,6 +283,21 @@ test('vfChart: keyboard focus shows the tooltip, Enter-less click reports, legen
   assert.equal(await page.locator('#sales .vf-visually-hidden table').count(), 1, 'a data table for screen readers');
 });
 
+test('vfTree: the arrow opens, the keys move and select; vfTransfer: check, then move to the chosen list', async () => {
+  await page.click('#places [data-action="toggle"][data-value="as"]');
+  await waitLog('tree open as');
+  await page.focus('#places [role="treeitem"][data-value="as"]');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-value')), 'kr', 'Right on an open parent goes to its first child');
+  await page.keyboard.press('Enter');
+  await waitLog('tree select kr');
+  assert.equal(await page.getAttribute('#places [data-value="kr"]', 'aria-selected'), 'true');
+  await page.check('#roles [data-value="admin"]');
+  await page.click('#roles [data-action="to-target"]');
+  await waitLog('transfer target admin,editor');
+  assert.equal(await page.locator('#roles [data-side="target"] input').count(), 2);
+});
+
 test('switching the language re-renders the messages', async () => {
   await page.click('#lang [data-value="ko"]');
   await page.waitForFunction(() => document.querySelector('#pages').getAttribute('aria-label') === '페이지 이동');

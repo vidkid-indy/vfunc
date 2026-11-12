@@ -326,8 +326,8 @@ function vfGrid(props) {
         selector: '[data-action="row"]',
         eventType: "click",
         onEvent: /* @__PURE__ */ __name(function(e) {
-          for (let node = e.event.target; node && node !== e.target; node = node.parentNode) {
-            if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL)$/.test(node.tagName)) return;
+          for (let node2 = e.event.target; node2 && node2 !== e.target; node2 = node2.parentNode) {
+            if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL)$/.test(node2.tagName)) return;
           }
           const key = e.target.getAttribute("data-value");
           const index = Number(e.target.getAttribute("data-index"));
@@ -468,15 +468,15 @@ function markAttrs(s, series, index, label, value, className) {
   };
 }
 __name(markAttrs, "markAttrs");
-function cartesian(s, d, visible, W, H) {
+function cartesian(s, d, visible2, W, H) {
   const plotW = W - PAD.left - PAD.right;
   const plotH = H - PAD.top - PAD.bottom;
   let lo = Infinity;
   let hi = -Infinity;
-  for (let i = 0; i < visible.length; i++) {
-    for (let j = 0; j < visible[i].data.length; j++) {
-      lo = Math.min(lo, visible[i].data[j]);
-      hi = Math.max(hi, visible[i].data[j]);
+  for (let i = 0; i < visible2.length; i++) {
+    for (let j = 0; j < visible2[i].data.length; j++) {
+      lo = Math.min(lo, visible2[i].data[j]);
+      hi = Math.max(hi, visible2[i].data[j]);
     }
   }
   const axis = niceTicks(lo === Infinity ? 0 : lo, hi === -Infinity ? 1 : hi, 5);
@@ -496,9 +496,9 @@ function cartesian(s, d, visible, W, H) {
   }
   const zero = y(Math.max(axis.min, Math.min(0, axis.max)));
   if (s.type === "bar") {
-    const inner = band * 0.8 / Math.max(1, visible.length);
-    for (let k = 0; k < visible.length; k++) {
-      const series = visible[k];
+    const inner = band * 0.8 / Math.max(1, visible2.length);
+    for (let k = 0; k < visible2.length; k++) {
+      const series = visible2[k];
       for (let i = 0; i < n && i < series.data.length; i++) {
         const v = series.data[i];
         const top = Math.min(y(v), zero);
@@ -507,8 +507,8 @@ function cartesian(s, d, visible, W, H) {
       }
     }
   } else {
-    for (let k = 0; k < visible.length; k++) {
-      const series = visible[k];
+    for (let k = 0; k < visible2.length; k++) {
+      const series = visible2[k];
       const pts = [];
       for (let i = 0; i < n && i < series.data.length; i++) pts.push([r2(PAD.left + band * (i + 0.5)), y(series.data[i])]);
       if (!pts.length) continue;
@@ -584,9 +584,9 @@ function draw(s) {
   const st = extend({}, s, { type, hidden: s.hidden || [] });
   const W = Math.max(120, Math.round(Number(s.width) || 600));
   const H = Math.max(80, Math.round(Number(s.height) || 240));
-  const visible = [];
-  for (let i = 0; i < d.series.length; i++) if (st.hidden.indexOf(i) < 0) visible.push(d.series[i]);
-  const marks = type === "pie" || type === "donut" ? radial(st, d, W, H) : cartesian(st, d, visible, W, H);
+  const visible2 = [];
+  for (let i = 0; i < d.series.length; i++) if (st.hidden.indexOf(i) < 0) visible2.push(d.series[i]);
+  const marks = type === "pie" || type === "donut" ? radial(st, d, W, H) : cartesian(st, d, visible2, W, H);
   const tooltip = s.interactive ? html2`<div ${attrs({ class: "vf-chart__tooltip", id: s.id + "-tooltip", "aria-hidden": true, hidden: true })}></div>` : "";
   return html2`<figure ${attrs({
     class: cls("vf-chart", s.className),
@@ -730,11 +730,347 @@ function vfChart(props) {
 }
 __name(vfChart, "vfChart");
 
+// layer2/src/data/tree.js
+var html3 = default2.html;
+function kidsOf(item) {
+  return item && item.children && item.children.length ? item.children : null;
+}
+__name(kidsOf, "kidsOf");
+function visible(items, expanded, parent, level, out) {
+  const list = items || [];
+  for (let i = 0; i < list.length; i++) {
+    const id = String(list[i].id);
+    out.push({ item: list[i], id, parent, level });
+    if (kidsOf(list[i]) && hasValue(expanded, id)) visible(list[i].children, expanded, id, level + 1, out);
+  }
+  return out;
+}
+__name(visible, "visible");
+function find(items, id) {
+  const list = items || [];
+  for (let i = 0; i < list.length; i++) {
+    if (String(list[i].id) === id) return list[i];
+    const found = find(list[i].children, id);
+    if (found) return found;
+  }
+  return null;
+}
+__name(find, "find");
+function ids(items, out) {
+  const list = items || [];
+  for (let i = 0; i < list.length; i++) {
+    if (kidsOf(list[i])) out.push(String(list[i].id));
+    ids(list[i].children, out);
+  }
+  return out;
+}
+__name(ids, "ids");
+function holder(p, rows) {
+  const want = [p.active, p.selected];
+  for (let w = 0; w < want.length; w++) {
+    if (!present(want[w])) continue;
+    for (let i = 0; i < rows.length; i++) if (rows[i].id === String(want[w])) return rows[i].id;
+  }
+  return rows.length ? rows[0].id : null;
+}
+__name(holder, "holder");
+function node(item, level, p, tab) {
+  const id = String(item.id);
+  const kids = kidsOf(item);
+  const open = !!kids && hasValue(p.expanded, id);
+  const inner = [];
+  if (open) for (let i = 0; i < kids.length; i++) inner.push(node(kids[i], level + 1, p, tab));
+  return html3`<li ${attrs({
+    class: "vf-tree__item",
+    role: "treeitem",
+    "aria-level": level,
+    "aria-expanded": kids ? open : null,
+    "aria-selected": present(p.selected) && String(p.selected) === id,
+    "aria-disabled": item.disabled ? true : null,
+    tabindex: id === tab ? 0 : -1,
+    "data-value": id
+  })}><div class="vf-tree__row"><span ${attrs({ class: "vf-tree__toggle", "data-action": kids ? "toggle" : null, "data-value": id, "data-state": kids ? open ? "open" : "closed" : null })}></span><span ${attrs({ class: "vf-tree__label", "data-action": "select", "data-value": id })}>${item.label}</span></div>${open ? html3`<ul class="vf-tree__group" role="group">${inner}</ul>` : ""}</li>`;
+}
+__name(node, "node");
+function vsTree(props) {
+  const p = extend({}, props);
+  if (p.expanded === "all") p.expanded = ids(p.items, []);
+  const rows = visible(p.items, p.expanded, null, 1, []);
+  const tab = holder(p, rows);
+  const items = [];
+  const list = p.items || [];
+  for (let i = 0; i < list.length; i++) items.push(node(list[i], 1, p, tab));
+  return html3`<ul ${attrs({ class: cls("vf-tree", p.className), role: "tree", "aria-label": msg("tree.label", p.label), id: p.id, "data-ref": p.ref })}>${items}</ul>`;
+}
+__name(vsTree, "vsTree");
+function vfTree(props) {
+  const p = props || {};
+  const state = stateOf(p, "tree");
+  state.expanded = p.expanded === "all" ? ids(p.items, []) : (p.expanded || []).map(String);
+  state.selected = present(p.selected) ? String(p.selected) : null;
+  state.active = present(p.active) ? String(p.active) : null;
+  function focusOn(sender, id) {
+    const list = sender.$node.querySelectorAll('[role="treeitem"]');
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].getAttribute("data-value") === id) {
+        list[i].focus();
+        return;
+      }
+    }
+  }
+  __name(focusOn, "focusOn");
+  function activate(sender, id) {
+    sender.state.active = id;
+    sender.refresh();
+    focusOn(sender, id);
+  }
+  __name(activate, "activate");
+  function setOpen(sender, event, id, open) {
+    const s = sender.state;
+    const item = find(s.items, id);
+    if (!kidsOf(item) || hasValue(s.expanded, id) === open) return;
+    const next = [];
+    for (let i = 0; i < s.expanded.length; i++) if (s.expanded[i] !== id) next.push(s.expanded[i]);
+    if (open) next.push(id);
+    s.expanded = next;
+    sender.refresh();
+    if (event) emit(p.onToggle, sender, event, { id, open, expanded: next.slice() });
+  }
+  __name(setOpen, "setOpen");
+  function choose(sender, event, id) {
+    const item = find(sender.state.items, id);
+    if (!item || item.disabled) return;
+    const changed = sender.state.selected !== id;
+    sender.state.selected = id;
+    sender.state.active = id;
+    sender.refresh();
+    focusOn(sender, id);
+    if (changed && event) emit(p.onSelect, sender, event, { id, item });
+  }
+  __name(choose, "choose");
+  return instance({
+    state,
+    render: /* @__PURE__ */ __name(function(s) {
+      return vsTree(s);
+    }, "render"),
+    delegates: [
+      { selector: '[data-action="select"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+        choose(e.sender, e.event, e.target.getAttribute("data-value"));
+      }, "onEvent") },
+      {
+        selector: '[data-action="toggle"]',
+        eventType: "click",
+        onEvent: /* @__PURE__ */ __name(function(e) {
+          const id = e.target.getAttribute("data-value");
+          setOpen(e.sender, e.event, id, !hasValue(e.sender.state.expanded, id));
+        }, "onEvent")
+      },
+      {
+        selector: '[role="treeitem"]',
+        eventType: "keydown",
+        onEvent: /* @__PURE__ */ __name(function(e) {
+          const s = e.sender.state;
+          const id = e.target.getAttribute("data-value");
+          const rows = visible(s.items, s.expanded, null, 1, []);
+          let at = -1;
+          for (let i = 0; i < rows.length; i++) if (rows[i].id === id) at = i;
+          if (at < 0) return;
+          const key = e.event.key;
+          const open = hasValue(s.expanded, id);
+          const kids = kidsOf(rows[at].item);
+          let to = null;
+          if (key === "ArrowDown" || key === "Down") to = rows[Math.min(rows.length - 1, at + 1)].id;
+          else if (key === "ArrowUp" || key === "Up") to = rows[Math.max(0, at - 1)].id;
+          else if (key === "Home") to = rows[0].id;
+          else if (key === "End") to = rows[rows.length - 1].id;
+          else if (key === "ArrowRight" || key === "Right") {
+            if (kids && !open) {
+              e.event.preventDefault();
+              setOpen(e.sender, e.event, id, true);
+              return;
+            }
+            if (kids) to = rows[at + 1].id;
+          } else if (key === "ArrowLeft" || key === "Left") {
+            if (kids && open) {
+              e.event.preventDefault();
+              setOpen(e.sender, e.event, id, false);
+              return;
+            }
+            if (rows[at].parent) to = rows[at].parent;
+          } else if (key === "Enter" || key === " " || key === "Spacebar") {
+            e.event.preventDefault();
+            choose(e.sender, e.event, id);
+            return;
+          }
+          if (to == null) return;
+          e.event.preventDefault();
+          activate(e.sender, to);
+        }, "onEvent")
+      }
+    ],
+    methods: {
+      getValue: /* @__PURE__ */ __name(function() {
+        return this.state.selected;
+      }, "getValue"),
+      setValue: /* @__PURE__ */ __name(function(id) {
+        const item = present(id) ? find(this.state.items, String(id)) : null;
+        this.setState({ selected: item && !item.disabled ? String(id) : null });
+      }, "setValue"),
+      expand: /* @__PURE__ */ __name(function(id) {
+        setOpen(this, null, String(id), true);
+      }, "expand"),
+      collapse: /* @__PURE__ */ __name(function(id) {
+        setOpen(this, null, String(id), false);
+      }, "collapse"),
+      toggle: /* @__PURE__ */ __name(function(id) {
+        setOpen(this, null, String(id), !hasValue(this.state.expanded, String(id)));
+      }, "toggle"),
+      expandAll: /* @__PURE__ */ __name(function() {
+        this.setState({ expanded: ids(this.state.items, []) });
+      }, "expandAll"),
+      collapseAll: /* @__PURE__ */ __name(function() {
+        this.setState({ expanded: [] });
+      }, "collapseAll"),
+      setItems: /* @__PURE__ */ __name(function(items) {
+        this.setState({ items: items || [] });
+      }, "setItems")
+    }
+  });
+}
+__name(vfTree, "vfTree");
+
+// layer2/src/data/transfer.js
+var html4 = default2.html;
+function keyOf2(item) {
+  return String(item.key);
+}
+__name(keyOf2, "keyOf");
+function split(items, value) {
+  const source = [];
+  const target = [];
+  const list = items || [];
+  for (let i = 0; i < list.length; i++) (hasValue(value, keyOf2(list[i])) ? target : source).push({ item: list[i], index: i });
+  return { source, target };
+}
+__name(split, "split");
+function panel(base, side, rows, p) {
+  const title = side === "source" ? msg("transfer.source", p.sourceTitle) : msg("transfer.target", p.targetTitle);
+  const boxes = [];
+  for (let i = 0; i < rows.length; i++) {
+    const item = rows[i].item;
+    boxes.push(html4`<li class="vf-transfer__item"><label class="vf-transfer__option"><input ${attrs({
+      type: "checkbox",
+      class: "vf-transfer__check",
+      id: base + "-opt-" + rows[i].index,
+      "data-action": "check",
+      "data-value": keyOf2(item),
+      checked: hasValue(p.checked, keyOf2(item)),
+      disabled: !!item.disabled
+    })}><span>${item.label}</span></label></li>`);
+  }
+  return html4`<div ${attrs({ class: "vf-transfer__panel", "data-side": side })}><p ${attrs({ class: "vf-transfer__title", id: base + "-" + side + "-title" })}>${title} <span class="vf-transfer__count">${default2.fmt.number(rows.length)}</span></p><ul ${attrs({ class: "vf-transfer__list", "aria-labelledby": base + "-" + side + "-title" })}>${boxes.length ? boxes : html4`<li class="vf-transfer__empty">${msg("transfer.empty")}</li>`}</ul></div>`;
+}
+__name(panel, "panel");
+function vsTransfer(props) {
+  const p = props || {};
+  const base = present(p.id) ? String(p.id) : uid("transfer");
+  const sides = split(p.items, p.value);
+  let toTarget = false;
+  let toSource = false;
+  for (let i = 0; i < sides.source.length; i++) if (hasValue(p.checked, keyOf2(sides.source[i].item))) toTarget = true;
+  for (let i = 0; i < sides.target.length; i++) if (hasValue(p.checked, keyOf2(sides.target[i].item))) toSource = true;
+  return html4`<div ${attrs({ class: cls("vf-transfer", p.className), id: base, role: "group", "aria-label": p.label, "data-ref": p.ref })}>${panel(base, "source", sides.source, p)}<div class="vf-transfer__controls"><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-target", "aria-label": msg("transfer.toTarget"), id: base + "-to-target", disabled: !toTarget })}>&rsaquo;</button><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-source", "aria-label": msg("transfer.toSource"), id: base + "-to-source", disabled: !toSource })}>&lsaquo;</button></div>${panel(base, "target", sides.target, p)}</div>`;
+}
+__name(vsTransfer, "vsTransfer");
+function vfTransfer(props) {
+  const p = props || {};
+  function ordered(items, keys) {
+    const out = [];
+    const list = items || [];
+    for (let i = 0; i < list.length; i++) if (hasValue(keys, keyOf2(list[i]))) out.push(keyOf2(list[i]));
+    return out;
+  }
+  __name(ordered, "ordered");
+  function move(sender, event, to) {
+    const s = sender.state;
+    const sides = split(s.items, s.value);
+    const from = to === "target" ? sides.source : sides.target;
+    const moved = [];
+    for (let i = 0; i < from.length; i++) {
+      const key = keyOf2(from[i].item);
+      if (hasValue(s.checked, key) && !from[i].item.disabled) moved.push(key);
+    }
+    if (!moved.length) return;
+    const next = [];
+    const current = s.value || [];
+    if (to === "target") {
+      for (let i = 0; i < current.length; i++) next.push(current[i]);
+      for (let i = 0; i < moved.length; i++) next.push(moved[i]);
+    } else {
+      for (let i = 0; i < current.length; i++) if (!hasValue(moved, current[i])) next.push(current[i]);
+    }
+    const checked = [];
+    for (let i = 0; i < s.checked.length; i++) if (!hasValue(moved, s.checked[i])) checked.push(s.checked[i]);
+    sender.setState({ value: ordered(s.items, next), checked });
+    if (event) emit(p.onChange, sender, event, { value: sender.state.value.slice(), moved, to });
+  }
+  __name(move, "move");
+  const state = stateOf(p, "transfer");
+  state.value = ordered(p.items, p.value || []);
+  state.checked = (p.checked || []).map(String);
+  return instance({
+    state,
+    render: /* @__PURE__ */ __name(function(s) {
+      return vsTransfer(s);
+    }, "render"),
+    delegates: [
+      {
+        selector: '[data-action="check"]',
+        eventType: "change",
+        onEvent: /* @__PURE__ */ __name(function(e) {
+          const key = e.target.getAttribute("data-value");
+          const was = hasValue(e.sender.state.checked, key);
+          const next = [];
+          const list = e.sender.state.checked;
+          for (let i = 0; i < list.length; i++) if (list[i] !== key) next.push(list[i]);
+          if (!was) next.push(key);
+          e.sender.setState({ checked: next });
+        }, "onEvent")
+      },
+      { selector: '[data-action="to-target"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+        move(e.sender, e.event, "target");
+      }, "onEvent") },
+      { selector: '[data-action="to-source"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+        move(e.sender, e.event, "source");
+      }, "onEvent") }
+    ],
+    methods: {
+      getValue: /* @__PURE__ */ __name(function() {
+        return this.state.value.slice();
+      }, "getValue"),
+      setValue: /* @__PURE__ */ __name(function(keys) {
+        this.setState({ value: ordered(this.state.items, keys || []) });
+      }, "setValue"),
+      getChecked: /* @__PURE__ */ __name(function() {
+        return this.state.checked.slice();
+      }, "getChecked"),
+      setItems: /* @__PURE__ */ __name(function(items) {
+        this.setState({ items: items || [], value: ordered(items, this.state.value), checked: ordered(items, this.state.checked) });
+      }, "setItems")
+    }
+  });
+}
+__name(vfTransfer, "vfTransfer");
+
 // layer2/src/data.js
 var members = {
   vfGrid,
   vsChart,
-  vfChart
+  vfChart,
+  vsTree,
+  vfTree,
+  vsTransfer,
+  vfTransfer
 };
 var hasOwn2 = Object.prototype.hasOwnProperty;
 var conflicts = [];
@@ -752,6 +1088,10 @@ export {
   data_default as default,
   vfChart,
   vfGrid,
-  vsChart
+  vfTransfer,
+  vfTree,
+  vsChart,
+  vsTransfer,
+  vsTree
 };
 //# sourceMappingURL=vfunc-ui-data.esm.js.map

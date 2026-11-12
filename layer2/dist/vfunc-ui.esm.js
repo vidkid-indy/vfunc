@@ -107,6 +107,16 @@ var en_default = {
   toast: {
     dismiss: "Dismiss",
     region: "Notifications"
+  },
+  transfer: {
+    source: "Available",
+    target: "Selected",
+    toTarget: "Move the checked items to the selected list",
+    toSource: "Move the checked items back to the available list",
+    empty: "No items"
+  },
+  tree: {
+    label: "Tree"
   }
 };
 

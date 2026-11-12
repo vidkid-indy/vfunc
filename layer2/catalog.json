@@ -921,6 +921,50 @@
         "ko": "SVG 차트(데이터 파일): 막대·선·영역·원·도넛·스파크라인, 색은 --vf-chart-* 토큰. vfChart는 툴팁, 범례 토글, 폭 추적."
       },
       "example": "vf.vfChart({ type: 'line', label: 'Monthly sales', data: { labels: ['Jan', 'Feb', 'Mar'], series: [{ name: '2026', data: [12, 19, 15] }] } })"
+    },
+    {
+      "id": "tree",
+      "tier": "P",
+      "category": "data",
+      "names": [
+        "vsTree",
+        "vfTree"
+      ],
+      "source": "layer2/src/data/tree.js",
+      "file": "data",
+      "css": "layer2/css/components/tree.css",
+      "messages": [
+        "tree.label"
+      ],
+      "summary": {
+        "en": "A tree (data file): WAI-ARIA tree with open and close, selection, roving tabindex and arrow keys.",
+        "ko": "트리(데이터 파일): WAI-ARIA 트리. 열기·닫기, 선택, 하나만 tabindex 0, 방향키."
+      },
+      "example": "vf.vfTree({ items: menuTree, expanded: 'all', onSelect: (e) => load(e.data.id) })"
+    },
+    {
+      "id": "transfer",
+      "tier": "P",
+      "category": "input",
+      "names": [
+        "vsTransfer",
+        "vfTransfer"
+      ],
+      "source": "layer2/src/data/transfer.js",
+      "file": "data",
+      "css": "layer2/css/components/transfer.css",
+      "messages": [
+        "transfer.empty",
+        "transfer.source",
+        "transfer.target",
+        "transfer.toSource",
+        "transfer.toTarget"
+      ],
+      "summary": {
+        "en": "Two lists with checkboxes and move buttons (data file): assign roles or rights; the second list is the value.",
+        "ko": "체크박스 두 목록과 이동 버튼(데이터 파일): 역할·권한 배정. 두 번째 목록이 값입니다."
+      },
+      "example": "vf.vfTransfer({ items: roles.map((r) => ({ key: r.id, label: r.name })), value: user.roleIds })"
     }
   ]
 }
