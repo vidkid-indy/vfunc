@@ -2,11 +2,112 @@
   "app": {
     "title": "SimpleFrontend01",
     "language": "Language",
+    "logout": "Sign out",
+    "user": "{name} ({role})",
     "ready": "The mock server is ready: {count} tables."
+  },
+  "role": {
+    "R_ADMIN": "Administrator",
+    "R_USER": "User",
+    "R_DEV": "Developer"
   },
   "common": {
     "all": "All",
-    "total": "Total {count}"
+    "total": "Total {count}",
+    "close": "Close",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "more": "More",
+    "none": "Nothing yet.",
+    "unexpected": "Something went wrong. Try again."
+  },
+  "login": {
+    "title": "Sign in",
+    "lead": "A sample admin site on vfunc.js layer 3.",
+    "userId": "User id",
+    "password": "Password",
+    "submit": "Sign in",
+    "register": "Create an account",
+    "forgot": "Forgot your password?",
+    "demoTitle": "Demo accounts",
+    "demoHint": "These exist only in the mock database. Choose one to fill the form.",
+    "notices": "Latest notices",
+    "faq": "Frequently asked questions",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "error": {
+      "BAD_LOGIN": "The user id or the password is wrong.",
+      "LOCKED": "Too many wrong passwords: the account is locked for a while.",
+      "PENDING": "Your account is waiting for approval by an administrator.",
+      "NOT_ACTIVE": "This account is not active.",
+      "default": "Could not sign in. Try again."
+    }
+  },
+  "register": {
+    "title": "Create an account",
+    "userId": "User id",
+    "userIdHint": "4 to 16 letters and numbers.",
+    "password": "Password",
+    "passwordConfirm": "Password again",
+    "name": "Name",
+    "email": "E-mail (optional)",
+    "rules": "The password needs",
+    "rule": {
+      "length": "At least {count} characters",
+      "lower": "A lowercase letter",
+      "upper": "A capital letter",
+      "number": "A number",
+      "special": "A special character",
+      "match": "The two passwords match"
+    },
+    "agreements": "Agreements",
+    "required": "Required",
+    "optional": "Optional",
+    "agreeTerms": "I accept the terms of use",
+    "agreePrivacy": "I accept the privacy policy",
+    "agreeMarketing": "I want news and offers",
+    "agreeNight": "I accept such messages at night (21:00 to 08:00)",
+    "view": "Read",
+    "submit": "Create account",
+    "doneActive": "Your account is ready. You can sign in.",
+    "donePending": "Your account is created and waits for an administrator to approve it.",
+    "error": {
+      "DUPLICATE_ID": "That user id is taken.",
+      "BAD_USER_ID": "The user id is 4 to 16 letters and numbers.",
+      "NAME_REQUIRED": "The name is required.",
+      "AGREE_REQUIRED": "Accept the terms of use and the privacy policy.",
+      "BAD_PASSWORD": "The password does not follow the rules.",
+      "default": "Could not create the account. Try again."
+    }
+  },
+  "otp": {
+    "title": "Verify it is you",
+    "sent": "A 6-digit code was sent. Type it below.",
+    "code": "Code",
+    "resend": "Send again",
+    "verify": "Verify",
+    "expires": "Valid for {time}",
+    "expired": "The code has expired. Send a new one.",
+    "mock": "Mock server: the code is {code}. (A real server sends it by e-mail or SMS and never shows it.)",
+    "error": {
+      "OTP_WRONG": "The code is wrong.",
+      "OTP_EXPIRED": "The code has expired. Send a new one.",
+      "OTP_TOO_MANY": "Too many wrong codes. Send a new one.",
+      "default": "Could not verify the code. Try again."
+    }
+  },
+  "forgot": {
+    "title": "Forgot your password?",
+    "lead": "Type your user id. After a code check, a temporary password is issued.",
+    "userId": "User id",
+    "submit": "Verify and issue",
+    "done": "A temporary password was issued. Sign in with it and change it.",
+    "mockTemp": "Mock server: the temporary password is {password}. (A real server sends it to you and never shows it.)",
+    "error": {
+      "NO_USER": "There is no such account.",
+      "BAD_TICKET": "The verification has expired. Start again.",
+      "default": "Could not issue a password. Try again."
+    }
   },
   "codes": {
     "title": "Common codes",
@@ -14,5 +115,32 @@
     "code": "Code",
     "name": "Name",
     "order": "Order"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "lead": "What needs your attention.",
+    "refresh": "Refresh",
+    "users": "Users",
+    "pending": "Waiting for approval",
+    "notices": "Notices",
+    "qnaWaiting": "Questions without an answer",
+    "myQna": "My questions",
+    "myQnaValue": "{answered} of {total} answered",
+    "apis": "APIs",
+    "apiReady": "To do",
+    "apiDoing": "In progress",
+    "apiDone": "Done",
+    "posts": "Posts by kind",
+    "postsLabel": "Posts by kind",
+    "recent": "Recent notices"
+  },
+  "popup": {
+    "hideToday": "Do not show again today",
+    "close": "Close"
+  },
+  "screen": {
+    "later": "This screen is built in step {step} of the sample.",
+    "notFound": "There is no such screen.",
+    "denied": "You may not open this screen. (The server decides: this check only saves a trip.)"
   }
 }

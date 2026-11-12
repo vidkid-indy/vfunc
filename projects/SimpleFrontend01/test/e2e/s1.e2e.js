@@ -1,0 +1,201 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// SimpleFrontend01, step S1 in a real browser (VF_BROWSER, default Chromium), run by
+// `npm run test:examples`: the login page, the register, the one-time code and the forgotten
+// password dialogs, the shell with the menu of the role, the dashboard, the popup notice, the
+// language and the way out. Selectors use roles, labels and visible text (rule 21). Each test starts
+// from a fresh page (a new mock database, nobody signed in).
+
+import { test, before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
+import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+
+let browser;
+let server;
+let context;
+let page;
+const problems = [];
+
+before(async () => {
+  server = await startServer();
+  browser = await launchBrowser();
+});
+
+after(async () => {
+  if (context) await context.close();
+  if (browser) await browser.close();
+  if (server) await server.close();
+});
+
+beforeEach(async () => {
+  if (context) await context.close();
+  context = await browser.newContext({ locale: 'en-US' });
+  page = await context.newPage();
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+  });
+  page.on('pageerror', (err) => problems.push('page error: ' + err.message));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+});
+
+const dialog = () => page.locator('[role="dialog"]');
+
+async function signIn(userId, password) {
+  await page.getByLabel('User id').fill(userId);
+  await page.locator('input[name="password"]').first().fill(password);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+}
+
+/** Signs in and closes the popup notice, if the day shows one. */
+async function enter(userId, password) {
+  await signIn(userId, password);
+  await page.waitForSelector('.v-app');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  await popup.waitFor();
+  await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+}
+
+test('the login page: the form, the latest notices and questions, the demo accounts that fill the form', async () => {
+  assert.equal(await page.isVisible('h2:has-text("Sign in")'), true);
+  assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to SimpleFrontend01")'), true);
+  assert.equal(await page.isVisible('[data-ref="faq"] li:has-text("How do I sign in?")'), true);
+  assert.equal(await page.locator('[data-ref="notices"] li:has-text("A private")').count(), 0);
+  await page.getByRole('button', { name: /^user · User$/ }).click();
+  assert.equal(await page.getByLabel('User id').inputValue(), 'user');
+  assert.equal(await page.locator('input[name="password"]').first().inputValue(), 'User!2345');
+  assert.deepEqual(problems, []);
+});
+
+test('a wrong password shows the message and signs nobody in; five of them lock the account', async () => {
+  await signIn('user', 'nope');
+  await page.waitForSelector('[data-ref="error"]:has-text("The user id or the password is wrong.")');
+  for (let i = 0; i < 5; i += 1) {
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.waitForTimeout(40);
+  }
+  await page.waitForSelector('[data-ref="error"]:has-text("locked")');
+  assert.equal(await page.locator('.v-app').count(), 0);
+});
+
+test('the user signs in: the shell shows who, the menu of the role and a dashboard of their own; the popup notice can be hidden for the day', async () => {
+  await signIn('user', 'User!2345');
+  await page.waitForSelector('.v-app');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  await popup.waitFor();
+  assert.equal(await popup.getByText('This is a sample site built on vfunc.js layer 3.').isVisible(), true);
+  await popup.getByLabel('Do not show again today').check();
+  await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+  assert.equal(await page.isVisible('.v-app__header >> text=Una User (User)'), true);
+  const menu = await page.locator('.v-app nav').innerText();
+  assert.match(menu, /Notices/);
+  assert.doesNotMatch(menu, /Users and access|System|Operations/);
+  await page.waitForSelector('main h2:has-text("Dashboard")');
+  assert.equal(await page.locator('main .vf-stat-card').count(), 2, 'a user sees the notices and their own questions only');
+  // Sign out and in again: the notice is hidden for today.
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await page.waitForSelector('form[data-action="login"]');
+  await signIn('user', 'User!2345');
+  await page.waitForSelector('.v-app');
+  await page.waitForTimeout(300);
+  assert.equal(await dialog().count(), 0);
+  assert.deepEqual(problems, []);
+});
+
+test('the administrator has more: every menu group, more cards, the codes screen of S0 and the screens that come later', async () => {
+  await enter('admin', 'Admin!2345');
+  const menu = await page.locator('.v-app nav').innerText();
+  for (const name of ['Users and access', 'Content', 'System', 'Operations']) assert.match(menu, new RegExp(name));
+  await page.waitForSelector('main .vf-stat-card');
+  assert.ok(await page.locator('main .vf-stat-card').count() >= 5, 'the cards of the administrator');
+  assert.equal(await page.isVisible('main >> text=Questions without an answer'), true);
+  await page.locator('.v-app nav').getByText('Common codes', { exact: true }).click();
+  await page.waitForSelector('main h2:has-text("Common codes")');
+  await page.waitForSelector('main [data-action="row"]');
+  assert.equal(await page.locator('main [data-action="row"]').count(), 6);
+  await page.locator('.v-app nav').getByText('Roles', { exact: true }).click();
+  await page.waitForSelector('main >> text=This screen is built in step S2 of the sample.');
+  assert.deepEqual(problems, []);
+});
+
+test('a path the menu of the role does not have is a path the page does not know: the not-found screen (the server refuses the data anyway)', async () => {
+  await enter('user', 'User!2345');
+  await page.evaluate(() => { location.hash = '#/user'; });
+  await page.waitForSelector('main >> text=There is no such screen.');
+  await page.evaluate(() => { location.hash = '#/nowhere'; });
+  await page.waitForSelector('main >> text=There is no such screen.');
+});
+
+test('the language switches in the shell: the menu and the header follow, and signing out leaves the page in Korean', async () => {
+  await enter('user', 'User!2345');
+  await page.locator('.v-app__header [data-value="ko"]').click();
+  await page.waitForSelector('.v-app nav >> text=공지사항');
+  await page.waitForSelector('.v-app__header >> text=Una User (일반 사용자)');
+  await page.getByRole('button', { name: '로그아웃' }).click();
+  await page.waitForSelector('h2:has-text("로그인")');
+  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
+});
+
+test('register: the rules follow the typing, the terms can be read, errors come from the server, a new account waits for approval', async () => {
+  await page.getByRole('button', { name: 'Create an account' }).click();
+  await dialog().waitFor();
+  const rule = (name) => page.locator('[data-rule="' + name + '"]');
+  await page.waitForSelector('[data-rule="match"]');
+  assert.equal(await rule('length').getAttribute('data-state'), 'todo');
+  await dialog().locator('input[name="password"]').fill('Abcd!2345');
+  await page.waitForFunction(() => document.querySelector('[data-rule="length"]').getAttribute('data-state') === 'ok');
+  for (const name of ['lower', 'upper', 'number', 'special']) assert.equal(await rule(name).getAttribute('data-state'), 'ok', name);
+  assert.equal(await rule('match').getAttribute('data-state'), 'todo');
+  await dialog().locator('input[name="confirm"]').fill('Abcd!2345');
+  await page.waitForFunction(() => document.querySelector('[data-rule="match"]').getAttribute('data-state') === 'ok');
+  // The terms open on top of the dialog.
+  await page.getByRole('button', { name: 'Read' }).first().click();
+  await page.waitForSelector('.sf-message:has-text("sample terms")');
+  await page.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('.sf-message:has-text("sample terms")', { state: 'detached' });
+  // The server checks the rest: the id, the name and the agreements.
+  await dialog().getByLabel('User id').fill('admin');
+  await dialog().getByLabel('Name').fill('Newcomer');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForSelector('[data-ref="error"]:has-text("Accept the terms of use")');
+  await dialog().getByLabel(/I accept the terms of use/).check();
+  await dialog().getByLabel(/I accept the privacy policy/).check();
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForSelector('[data-ref="error"]:has-text("That user id is taken.")');
+  await dialog().getByLabel('User id').fill('newcomer');
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await page.waitForSelector('text=waits for an administrator to approve it');
+  await dialog().waitFor({ state: 'detached' });
+  await signIn('newcomer', 'Abcd!2345');
+  await page.waitForSelector('[data-ref="error"]:has-text("waiting for approval")');
+  assert.deepEqual(problems, []);
+});
+
+test('forgot password: the user id, a one-time code (a wrong one is refused), then a temporary password that signs in', async () => {
+  await page.getByRole('button', { name: 'Forgot your password?' }).click();
+  await dialog().waitFor();
+  await page.getByLabel('User id').last().fill('user');
+  await page.getByRole('button', { name: 'Verify and issue' }).click();
+  const code = page.locator('[data-ref="mock"]:has-text("the code is")');
+  await code.waitFor();
+  const digits = /the code is (\d{6})/.exec(await code.innerText())[1];
+  assert.match(await page.locator('[data-ref="timer"]').innerText(), /Valid for 2:5\d|Valid for 3:00/);
+  await page.getByLabel('Code').fill(digits === '000000' ? '111111' : '000000');
+  await page.getByRole('button', { name: 'Verify', exact: true }).click();
+  await page.waitForSelector('[data-ref="error"]:has-text("The code is wrong.")');
+  await page.getByLabel('Code').fill(digits);
+  await page.getByRole('button', { name: 'Verify', exact: true }).click();
+  const temp = page.locator('[data-ref="mock"]:has-text("temporary password is")');
+  await temp.waitFor();
+  const password = /temporary password is (\S+?)\. \(/.exec(await temp.innerText())[1];
+  await page.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await dialog().waitFor({ state: 'detached' });
+  await signIn('user', password);
+  await page.waitForSelector('.v-app');
+  assert.deepEqual(problems, []);
+});

@@ -151,8 +151,11 @@ const LICENSES = [
   ['xlsx', '0.18.5', 'Apache-2.0', 'https://github.com/SheetJS/sheetjs', 'Excel export and import', 'Copyright (C) 2012-present SheetJS LLC', 'Licensed under the Apache License, Version 2.0.']
 ];
 
+/** A day, as a date text, some days from today (the popup notice is always in its window). */
+const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
+
 const BOARDS = [
-  ['NOTICE', null, 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, '2026-11-01', '2026-12-31'],
+  ['NOTICE', null, 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, day(-1), day(90)],
   ['NOTICE', null, 'Planned maintenance', 'The mock database is rebuilt on every page load, so nothing you change stays after a reload.', 'admin', 'Ada Admin', 0, 0, null, null],
   ['FREE', null, 'How do I add a screen?', 'Make a class on the closest layout template and add a menu row.', 'user', 'Una User', 0, 0, null, null],
   ['FREE', null, 'Tips for the grid', 'Give each row an id; the grid keeps selections by it.', 'dev', 'Dev Developer', 0, 0, null, null],

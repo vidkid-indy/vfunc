@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* The look of SimpleFrontend01: layout only, from the tokens of vfunc.tokens.css (rule 21).
-   Components bring their own look (vfunc-ui.css, vfunc-app.css). */
+   Components bring their own look (vfunc-ui.css, vfunc-app.css). Names are <block>__<element>. */
 
 body {
   margin: 0;
@@ -9,21 +9,62 @@ body {
   background: var(--vf-color-surface);
 }
 
-.sf-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--vf-space-4);
-  padding-block: var(--vf-space-3);
-  padding-inline: var(--vf-space-5);
-  border-block-end: 1px solid var(--vf-color-border);
+/* --- shared pieces --------------------------------------------------------------------------- */
+
+.sf-form { display: grid; gap: var(--vf-space-3); }
+.sf-form__row { display: flex; align-items: end; gap: var(--vf-space-2); }
+.sf-form__row > :first-child { flex: 1 1 auto; }
+
+.sf-actions { display: flex; justify-content: end; gap: var(--vf-space-2); margin-block-start: var(--vf-space-2); }
+.sf-actions--stretch > * { flex: 1 1 auto; }
+
+.sf-error {
+  margin: 0;
+  padding: var(--vf-space-2) var(--vf-space-3);
+  color: var(--vf-color-danger);
+  background: var(--vf-color-surface-muted);
+  border-inline-start: 3px solid var(--vf-color-danger);
+  border-radius: var(--vf-radius-sm);
 }
 
-.sf-header__title { margin: 0; font-size: var(--vf-font-size-lg); }
+.sf-note {
+  margin: 0;
+  padding: var(--vf-space-2) var(--vf-space-3);
+  font-size: var(--vf-font-size-sm);
+  color: var(--vf-color-text-muted);
+  background: var(--vf-color-surface-muted);
+  border-radius: var(--vf-radius-sm);
+}
 
-.sf-main {
-  box-sizing: border-box;
-  max-inline-size: 72rem;
-  margin-inline: auto;
-  padding: var(--vf-space-5);
+.sf-message { margin-block: 0; white-space: pre-wrap; }
+.sf-message__meta { margin-block: 0 var(--vf-space-2); font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
+.sf-timer { margin: 0; font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); font-variant-numeric: tabular-nums; }
+.sf-fieldset { display: grid; gap: var(--vf-space-1); margin: 0; padding: var(--vf-space-3); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); }
+
+.sf-rules { font-size: var(--vf-font-size-sm); }
+.sf-rules__title { margin-block: 0 var(--vf-space-1); color: var(--vf-color-text-muted); }
+.sf-rules__list { display: flex; flex-wrap: wrap; gap: var(--vf-space-1) var(--vf-space-3); margin: 0; padding: 0; list-style: none; }
+.sf-rules__item::before { content: "○ "; }
+.sf-rules__item[data-state="ok"] { color: var(--vf-color-success); }
+.sf-rules__item[data-state="ok"]::before { content: "● "; }
+
+/* --- the login page -------------------------------------------------------------------------- */
+
+.sf-login { box-sizing: border-box; max-inline-size: 64rem; margin-inline: auto; padding: var(--vf-space-5); }
+.sf-login__header { display: flex; align-items: center; justify-content: space-between; gap: var(--vf-space-4); margin-block-end: var(--vf-space-5); }
+.sf-login__title { margin: 0; font-size: var(--vf-font-size-xl); }
+.sf-login__body { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: var(--vf-space-5); align-items: start; }
+.sf-login__card, .sf-login__panel { display: grid; gap: var(--vf-space-3); padding: var(--vf-space-4); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); }
+.sf-login__side { display: grid; gap: var(--vf-space-4); }
+.sf-login__heading { margin: 0; font-size: var(--vf-font-size-lg); }
+.sf-login__subheading { margin: 0; font-size: var(--vf-font-size-md); }
+.sf-login__lead, .sf-login__hint, .sf-login__none { margin: 0; color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); }
+.sf-login__links { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.sf-login__demo { display: grid; gap: var(--vf-space-2); padding-block-start: var(--vf-space-3); border-block-start: 1px solid var(--vf-color-border); }
+.sf-login__chips { display: flex; flex-wrap: wrap; gap: var(--vf-space-2); }
+.sf-login__list { margin: 0; padding-inline-start: var(--vf-space-4); }
+.sf-login__footer { display: flex; gap: var(--vf-space-3); margin-block-start: var(--vf-space-5); }
+
+@media (max-width: 48rem) {
+  .sf-login__body { grid-template-columns: minmax(0, 1fr); }
 }

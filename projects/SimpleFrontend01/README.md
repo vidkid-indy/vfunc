@@ -2,7 +2,7 @@
 
 A sample admin site built on vfunc.js layer 3, with a mock server in the page (SQLite compiled to WebAssembly). It is the front end of a pair: SimpleBackend01 will answer the same calls over HTTP. / vfunc.js layer3로 만든 관리자 사이트 예제입니다. 서버는 페이지 안의 모의 서버(WebAssembly로 컴파일한 SQLite)입니다. 짝이 되는 SimpleBackend01이 같은 호출을 HTTP로 받게 됩니다.
 
-> Status / 진행: **S0** (foundation / 기반). Next: S1 shell and login, S2 admin screens, S3 content, S4 system and operations, S5 polish. / 다음: S1 쉘과 로그인, S2 관리 화면, S3 콘텐츠, S4 시스템·운영, S5 마무리.
+> Status / 진행: **S1** (shell and login / 쉘과 로그인). Next: S2 admin screens, S3 content, S4 system and operations, S5 polish. / 다음: S2 관리 화면, S3 콘텐츠, S4 시스템·운영, S5 마무리.
 
 ## Run / 실행
 
@@ -12,12 +12,14 @@ python -m http.server 8080
 
 Open `http://localhost:8080/projects/SimpleFrontend01/` (the repository root is served; `localhost` is a secure context, which the password hashing needs). / 저장소 루트를 서빙하고 위 주소를 엽니다(`localhost`는 보안 컨텍스트라서 비밀번호 해시가 동작합니다).
 
-## What S0 has / S0에 있는 것
+## What there is so far / 지금까지 있는 것
 
 - **The API boundary / API 경계** — `js/api/client.js` is the only place that reaches the server; `js/api/routes.js` lists every call with its HTTP method and path. In mock mode the answer comes from `js/mock/`; with `?mode=http` the same calls go to `config.baseUrl` with `fetch` and the session cookie. / 서버에 닿는 곳은 `client.js` 하나이고, `routes.js`가 모든 호출과 HTTP 메서드·경로를 적습니다. 모의 모드는 `js/mock/`이 답하고, `?mode=http`는 같은 호출을 `fetch`와 세션 쿠키로 `config.baseUrl`에 보냅니다.
 - **The mock server / 모의 서버** — `js/mock/`: sql.js (SQLite, `sql-wasm.js` from jsDelivr with an exact version and SRI), a schema, a seed written for this sample, and handlers that check who asks. The database is rebuilt on every load; nothing is kept. / sql.js(정확한 버전과 SRI), 스키마, 이 예제용으로 쓴 시드, 요청자를 확인하는 핸들러. 데이터베이스는 로드할 때마다 새로 만들어지고 아무것도 남지 않습니다.
 - **Texts / 문구** — fixed texts in `locales/ko.json` and `en.json`; dynamic texts (menu and code names) in the dictionary table, read through `vf.t('dict.…')`. The language follows the saved choice, then the browser. / 고정 문구는 `locales/*.json`, 동적 문구(메뉴·코드 이름)는 사전 테이블에서 `vf.t('dict.…')`로 읽습니다.
-- **The first screen / 첫 화면** — `js/forms/CodesForm.js`: a `VSearchGridForm` with a search by group, rows from `codes.list`, names from the dictionary. / 그룹으로 검색하고 `codes.list`의 행을 보여 주는 `VSearchGridForm`.
+- **The login page / 로그인 화면** — `js/forms/LoginPage.js`: the form, the latest notices and questions, the demo accounts (mock mode), the terms. Dialogs in `js/dialogs/` (a layer 3 `VModal` around a class of its own): register (the password rules follow your typing; the server checks them again), the one-time code (OTP, a countdown, 5 tries), the forgotten password (code check, then a temporary password), the system messages. / 폼, 최신 공지·FAQ, 데모 계정(모의 모드), 약관. 대화상자는 `js/dialogs/`에 있습니다(`VModal`이 감싸는 내 클래스): 회원가입(입력하는 동안 비밀번호 규칙이 따라가고 서버가 다시 검사), 일회용 인증번호(카운트다운, 5회), 비밀번호 찾기(인증 후 임시 비밀번호), 시스템 문구.
+- **The shell / 쉘** — `js/app/SfApplication.js` (`VApplication`): header with who is signed in, the language and the way out; the sidebar menu is what `menus.mine` gives this user (the server decides), one class per screen. A path the menu of the role does not have is "not found". The notice marked as a popup opens once after the sign-in ("do not show again today" is a browser preference). / 헤더(로그인한 사람, 언어, 로그아웃), 사이드바 메뉴는 서버가 `menus.mine`으로 준 것, 화면마다 클래스 하나. 그 역할의 메뉴에 없는 경로는 "없는 화면"입니다. 팝업으로 지정한 공지는 로그인 뒤 한 번 열리고 "오늘 하루 보지 않기"는 브라우저 설정입니다.
+- **Screens / 화면** — the dashboard (`VDashboardForm`: cards by role, a chart of posts, the newest notices) and, from S0, the common codes (`VSearchGridForm`). The other menu items open a short page that says which step builds them. / 대시보드(역할별 카드, 게시글 차트, 최근 공지)와 S0의 공통 코드. 나머지 메뉴는 어느 단계에서 만드는지 알려 주는 짧은 화면이 열립니다.
 
 ## Demo accounts / 데모 계정
 

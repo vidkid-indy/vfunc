@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// SimpleFrontend01, step S0 (projects/SimpleFrontend01) in a real browser (VF_BROWSER, default
-// Chromium), run by `npm run test:examples`: the page starts under its strict CSP with the mock
-// server (sql.js from the CDN, with SRI), the first screen is a layer 3 form fed by the API and the
-// dictionary, the language switches, and the calls of the mock server behave like a server.
+// SimpleFrontend01, the mock server (S0, S1) in a real browser (VF_BROWSER, default Chromium), run by
+// `npm run test:examples`: the page starts under its strict CSP with the mock server (sql.js from the
+// CDN, with SRI) and the calls of the mock server behave like a server: sessions, locks, roles,
+// registration, one-time codes. The screens are in s1.e2e.js.
 // The calls run in the page with the app's own api client (a dynamic import, never a string of code:
 // the CSP has no unsafe-eval).
 
@@ -30,7 +30,7 @@ before(async () => {
   page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
   page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
-  await page.waitForSelector('main [data-action="row"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
 });
 
 after(async () => {
@@ -39,29 +39,15 @@ after(async () => {
   if (server) await server.close();
 });
 
-test('the page starts under its CSP: the mock database is made, the first screen has its rows', async () => {
+/** A new page: the mock database starts again from its seed (an earlier test may have changed accounts). */
+async function fresh() {
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+}
+
+test('the page starts under its CSP with the mock database: the visitor sees the login page, nothing is logged', async () => {
   assert.equal(await page.title(), 'SimpleFrontend01');
-  assert.equal(await page.locator('main [data-action="row"]').count(), 6, 'the first page of the 12 codes');
-  assert.equal(await page.isVisible('main h2:has-text("Common codes")'), true);
-  assert.deepEqual(problems, []);
-});
-
-test('names come from the dictionary in the language in use; the search by group narrows the grid', async () => {
-  assert.equal(await page.isVisible('main td:has-text("Free board")'), true, 'a code name of the first page, from the dictionary');
-  await page.selectOption('main select', 'FAQ_CAT');
-  await page.click('main button:has-text("Search")');
-  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 4);
-  assert.equal(await page.isVisible('main td:has-text("Account and access")'), true);
-  assert.equal(await page.isVisible('main td:has-text("FAQ category")'), true, 'the group name is a dictionary text too');
-});
-
-test('the language switches: fixed texts and dictionary texts follow', async () => {
-  await page.click('header [data-value="ko"]');
-  await page.waitForSelector('main h2:has-text("공통 코드")');
-  await page.waitForSelector('main td:has-text("계정과 권한")');
-  assert.equal(await page.getAttribute('html', 'lang'), 'ko');
-  await page.click('header [data-value="en"]');
-  await page.waitForSelector('main h2:has-text("Common codes")');
+  assert.equal(await page.isVisible('form[data-action="login"]'), true);
   assert.deepEqual(problems, []);
 });
 
@@ -141,5 +127,94 @@ test('the dictionary of a language is a flat list of texts; an unknown call is r
   assert.equal(result.size, 39);
   assert.equal(result.unknown, 'UNKNOWN_CALL');
   assert.equal(result.groups, 3);
+  assert.deepEqual(problems, []);
+});
+
+test('register: the server checks the id, the password and the agreements again; a taken id is refused; the account waits for approval', async () => {
+  const result = await page.evaluate(async () => {
+    const { call } = await import('./js/api/client.js');
+    const out = {};
+    const good = { userId: 'fresh1', password: 'Abcd!2345', passwordConfirm: 'Abcd!2345', name: 'Fresh', agreeTerms: true, agreePrivacy: true };
+    const code = async (body) => { try { await call('auth.register', body); return 'ok'; } catch (e) { return e.code; } };
+    out.badId = await code({ ...good, userId: 'a b' });
+    out.shortPw = await code({ ...good, password: 'Ab!1', passwordConfirm: 'Ab!1' });
+    out.noUpper = await code({ ...good, password: 'abcd!2345', passwordConfirm: 'abcd!2345' });
+    out.mismatch = await code({ ...good, passwordConfirm: 'Different!2345' });
+    out.noName = await code({ ...good, name: ' ' });
+    out.noAgree = await code({ ...good, agreePrivacy: false });
+    out.taken = await code({ ...good, userId: 'admin' });
+    out.created = await call('auth.register', good);
+    try { await call('auth.login', { userId: 'fresh1', password: 'Abcd!2345' }); out.login = 'signed in'; } catch (e) { out.login = e.code; }
+    return out;
+  });
+  assert.deepEqual(result, {
+    badId: 'BAD_USER_ID', shortPw: 'BAD_PASSWORD', noUpper: 'BAD_PASSWORD', mismatch: 'BAD_PASSWORD', noName: 'NAME_REQUIRED',
+    noAgree: 'AGREE_REQUIRED', taken: 'DUPLICATE_ID', created: { userId: 'fresh1', status: 'PENDING' }, login: 'PENDING'
+  });
+});
+
+test('one-time codes: no code, a wrong one, too many tries; a ticket is used once and only for its user id; the temporary password signs in', async () => {
+  await fresh();
+  const result = await page.evaluate(async () => {
+    const { call } = await import('./js/api/client.js');
+    const out = {};
+    const code = async (name, body) => { try { return await call(name, body); } catch (e) { return e.code; } };
+    out.none = await code('otp.verify', { target: 'user', code: '123456' });
+    out.noTicket = await code('auth.resetPassword', { userId: 'user', ticket: 'nope' });
+    let sent = await call('otp.send', { target: 'user' });
+    out.digits = /^\d{6}$/.test(sent.mockCode);
+    out.wrong = await code('otp.verify', { target: 'user', code: sent.mockCode === '111111' ? '222222' : '111111' });
+    const verified = await call('otp.verify', { target: 'user', code: sent.mockCode });
+    out.again = await code('otp.verify', { target: 'user', code: sent.mockCode });
+    out.otherUser = await code('auth.resetPassword', { userId: 'dev', ticket: verified.ticket });
+    const reset = await call('auth.resetPassword', { userId: 'user', ticket: verified.ticket });
+    out.reuse = await code('auth.resetPassword', { userId: 'user', ticket: verified.ticket });
+    out.loginNew = (await call('auth.login', { userId: 'user', password: reset.mockTempPassword })).id;
+    await call('auth.logout');
+    sent = await call('otp.send', { target: 'dev' });
+    const tries = [];
+    for (let i = 0; i < 6; i += 1) tries.push(await code('otp.verify', { target: 'dev', code: sent.mockCode === '111111' ? '222222' : '111111' }));
+    out.tries = tries;
+    return out;
+  });
+  assert.equal(result.none, 'OTP_EXPIRED');
+  assert.equal(result.noTicket, 'BAD_TICKET');
+  assert.equal(result.digits, true);
+  assert.equal(result.wrong, 'OTP_WRONG');
+  assert.equal(result.again, 'OTP_EXPIRED', 'a code is checked once');
+  assert.equal(result.otherUser, 'BAD_TICKET', 'a ticket belongs to the user id it was made for');
+  assert.equal(result.reuse, 'BAD_TICKET', 'and is used once');
+  assert.equal(result.loginNew, 'user');
+  assert.deepEqual(result.tries, ['OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_TOO_MANY']);
+});
+
+test('the dashboard numbers depend on the role; the latest posts leave out the secret ones; popups need a session', async () => {
+  await fresh();
+  const result = await page.evaluate(async () => {
+    const { call } = await import('./js/api/client.js');
+    const out = {};
+    out.latest = (await call('boards.latest', { type: 'FREE', limit: 5 })).length;
+    out.qnaPublic = (await call('boards.latest', { type: 'QNA' })).length;
+    try { await call('boards.popups'); out.popupsAnon = 'no error'; } catch (e) { out.popupsAnon = e.code; }
+    try { await call('dashboard.stats'); out.statsAnon = 'no error'; } catch (e) { out.statsAnon = e.code; }
+    const shape = async (userId, password) => {
+      await call('auth.login', { userId, password });
+      const s = await call('dashboard.stats');
+      const popups = await call('boards.popups');
+      await call('auth.logout');
+      return { users: !!s.users, qnaWaiting: s.qnaWaiting !== null, apis: s.apis ? s.apis.total : null, notices: s.notices.length, popups: popups.map((p) => p.title) };
+    };
+    out.user = await shape('user', 'User!2345');
+    out.admin = await shape('admin', 'Admin!2345');
+    out.dev = await shape('dev', 'Dev!23456');
+    return out;
+  });
+  assert.equal(result.latest, 2);
+  assert.equal(result.qnaPublic, 0, 'the questions are not on the public page');
+  assert.equal(result.popupsAnon, 'UNAUTHENTICATED');
+  assert.equal(result.statsAnon, 'UNAUTHENTICATED');
+  assert.deepEqual(result.user, { users: false, qnaWaiting: false, apis: null, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
+  assert.deepEqual(result.admin, { users: true, qnaWaiting: true, apis: 5, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
+  assert.deepEqual(result.dev, { users: false, qnaWaiting: false, apis: 5, notices: 2, popups: ['Welcome to SimpleFrontend01'] });
   assert.deepEqual(problems, []);
 });

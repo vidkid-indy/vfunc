@@ -7,7 +7,7 @@
 import { config } from '../config.js';
 import { ApiError } from '../api/client.js';
 import { openDb } from './db.js';
-import { handlers } from './handlers.js';
+import { handlers } from './handlers/index.js';
 import { session } from './session.js';
 
 const copy = (value) => (value === undefined ? undefined : JSON.parse(JSON.stringify(value)));
