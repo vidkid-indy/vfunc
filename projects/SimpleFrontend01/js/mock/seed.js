@@ -156,7 +156,7 @@ const LICENSES = [
   ['vfunc.js', '1.3.0', 'Apache-2.0', 'https://github.com/vidkid-indy/vfunc', 'Everything in the page', 'Copyright vidkid','Licensed under the Apache License, Version 2.0.'],
   ['sql.js', '1.13.0', 'MIT', 'https://github.com/sql-js/sql.js', 'The mock database', 'Copyright (c) 2016 Alon Zakai, Ophir Lojkine and contributors', 'Released under the MIT License.'],
   ['suneditor', '2.47.5', 'MIT', 'https://github.com/JiHong88/SunEditor', 'The editor of the board screens', 'Copyright (c) 2017 JiHong Lee', 'Released under the MIT License.'],
-  ['xlsx', '0.18.5', 'Apache-2.0', 'https://github.com/SheetJS/sheetjs', 'Excel export and import', 'Copyright (C) 2012-present SheetJS LLC', 'Licensed under the Apache License, Version 2.0.']
+  ['xlsx', '0.19.3', 'Apache-2.0', 'https://github.com/SheetJS/sheetjs', 'Excel export and import', 'Copyright (C) 2012-present SheetJS LLC', 'Licensed under the Apache License, Version 2.0.']
 ];
 
 /** A day, as a date text, some days from today (the popup notice is always in its window). */

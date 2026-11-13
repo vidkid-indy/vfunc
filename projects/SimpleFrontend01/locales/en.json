@@ -4,7 +4,8 @@
     "language": "Language",
     "logout": "Sign out",
     "user": "{name} ({role})",
-    "ready": "The mock server is ready: {count} tables."
+    "ready": "The mock server is ready: {count} tables.",
+    "profile": "My page"
   },
   "role": {
     "R_ADMIN": "Administrator",
@@ -52,7 +53,9 @@
       "PENDING": "Your account is waiting for approval by an administrator.",
       "NOT_ACTIVE": "This account is not active.",
       "default": "Could not sign in. Try again."
-    }
+    },
+    "licenses": "Open source licenses",
+    "privacyOfficer": "Privacy questions: {email}"
   },
   "register": {
     "title": "Create an account",
@@ -184,7 +187,13 @@
     "default": "Something went wrong. Try again.",
     "BAD_DATE": "The dates of the popup are not right.",
     "BAD_TARGET": "That popup target is not allowed.",
-    "BAD_VALUE": "That value is not allowed."
+    "BAD_VALUE": "That value is not allowed.",
+    "WRONG_PASSWORD": "The current password is wrong.",
+    "MISMATCH": "The two new passwords are not the same.",
+    "SAME_PASSWORD": "The new password is the old one.",
+    "BAD_TICKET": "The verification is missing or has expired. Try again.",
+    "OTP_CANCELLED": "The verification was cancelled.",
+    "NAME_REQUIRED": "The name is required."
   },
   "roles": {
     "search": "Role",
@@ -469,5 +478,22 @@
     "result": "{created} added, {skipped} already there, {refused} refused.",
     "row": "Row {row}",
     "unreadable": "The file could not be read."
+  },
+  "licensenotice": {
+    "title": "Open source licenses"
+  },
+  "profile": {
+    "title": "My page",
+    "userId": "User id",
+    "name": "Name",
+    "email": "E-mail",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordConfirm": "New password again",
+    "passwordHint": "Fill the three password fields only to change the password. A one-time code proves that it is you.",
+    "ruleLength": "at least {count} characters",
+    "ruleNumber": "a number",
+    "ruleUpper": "a capital letter",
+    "ruleSpecial": "a special character"
   }
 }

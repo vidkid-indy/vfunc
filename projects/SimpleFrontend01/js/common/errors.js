@@ -3,7 +3,7 @@
 // What a screen tells the user when a call fails: the text for the code of the ApiError (the server
 // answers with a code, the screen has the words, in the language in use).
 
-const KNOWN = ['REQUIRED', 'BAD_ID', 'BAD_USER_ID', 'BAD_PASSWORD', 'BAD_STATUS', 'BAD_TYPE', 'BAD_PARENT', 'BAD_DATE', 'BAD_TARGET', 'BAD_VALUE', 'DUPLICATE', 'NOT_FOUND', 'IN_USE',
+const KNOWN = ['REQUIRED', 'BAD_ID', 'BAD_USER_ID', 'BAD_PASSWORD', 'BAD_STATUS', 'BAD_TYPE', 'BAD_PARENT', 'BAD_DATE', 'BAD_TARGET', 'BAD_VALUE', 'WRONG_PASSWORD', 'MISMATCH', 'SAME_PASSWORD', 'BAD_TICKET', 'OTP_CANCELLED', 'NAME_REQUIRED', 'DUPLICATE', 'NOT_FOUND', 'IN_USE',
   'PROTECTED', 'SELF', 'HAS_CHILDREN', 'FORBIDDEN', 'UNAUTHENTICATED'];
 
 /** @param {*} error - what a call threw */

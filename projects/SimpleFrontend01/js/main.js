@@ -32,7 +32,8 @@ async function showApp(user, fresh) {
   document.title = vf.t('app.title');
   page = await SfApplication.create(user, {
     logout: async () => { await call('auth.logout'); showLogin(); },
-    relocalize: () => showApp(user, false)
+    relocalize: () => showApp(user, false),
+    refresh: async () => showApp(await call('auth.me'), false)
   });
   await page.mount('#app');
   if (fresh) showPopups();

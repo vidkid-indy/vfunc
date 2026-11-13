@@ -11,6 +11,7 @@ import { LOCALES, changeLocale } from '../i18n.js';
 import { register } from '../dialogs/RegisterBody.js';
 import { forgotPassword } from '../dialogs/ForgotBody.js';
 import { showSysMessage } from '../dialogs/SysMessageBody.js';
+import { showLicenses } from '../dialogs/LicenseNoticeBody.js';
 
 export class LoginPage extends vf.VClass {
   onInit() {
@@ -25,16 +26,18 @@ export class LoginPage extends vf.VClass {
     this.forgot = new vf.VButton({ label: vf.t('login.forgot'), variant: 'ghost' });
     this.terms = new vf.VButton({ label: vf.t('login.terms'), variant: 'ghost', size: 'sm' });
     this.privacy = new vf.VButton({ label: vf.t('login.privacy'), variant: 'ghost', size: 'sm' });
+    this.licenses = new vf.VButton({ label: vf.t('login.licenses'), variant: 'ghost', size: 'sm' });
     this.language = new vf.VSelectButton({ ariaLabel: vf.t('app.language'), options: LOCALES, value: vf.i18n.locale() });
     this.register.on('click', () => register());
     this.forgot.on('click', () => forgotPassword());
-    this.terms.on('click', () => showSysMessage('MSG_TERMS', vf.t('login.terms')));
-    this.privacy.on('click', () => showSysMessage('MSG_PRIVACY', vf.t('login.privacy')));
+    this.terms.on('click', () => showSysMessage('terms', vf.t('login.terms')));
+    this.privacy.on('click', () => showSysMessage('privacy', vf.t('login.privacy')));
+    this.licenses.on('click', () => showLicenses());
     this.language.on('change', async (e) => {
       await changeLocale(e.data.value);
       this.props.relocalize();
     });
-    ['userId', 'password', 'submit', 'register', 'forgot', 'terms', 'privacy', 'language'].forEach((key) => this.add(this[key], key));
+    ['userId', 'password', 'submit', 'register', 'forgot', 'terms', 'privacy', 'licenses', 'language'].forEach((key) => this.add(this[key], key));
     if (config.mode === 'mock') {
       this.demo = DEMO_ACCOUNTS.map((account) => {
         const button = new vf.VButton({ label: account.userId + ' · ' + vf.t('role.' + account.role), size: 'sm' });
@@ -75,7 +78,7 @@ export class LoginPage extends vf.VClass {
           <section class="sf-login__panel" data-ref="faq"><h3 class="sf-login__subheading">${vf.t('login.faq')}</h3>${list(state.faq)}</section>
         </div>
       </div>
-      <footer class="sf-login__footer">${this.slot('terms')}${this.slot('privacy')}</footer>
+      <footer class="sf-login__footer">${this.slot('terms')}${this.slot('privacy')}${this.slot('licenses')}</footer>
     </div>`;
   }
 

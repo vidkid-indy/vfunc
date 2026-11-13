@@ -155,6 +155,10 @@ input.toJSON();                                    // { name: 'VInput', props: {
 | `VValueControl`, `VOverlayControl`, `VDataControl` | 없음. `VControl`과 layer2가 맡음 |
 | 카탈로그 3개(`class-catalog.js` …) | `static meta` 하나(`catalog.json`이 원본) |
 
+## 샘플 프로젝트
+
+`projects/SimpleFrontend01`은 layer3로 만든 완성형 관리자 사이트이며 파일럿의 모든 화면을 새로 썼습니다. 저장소 루트에서 `python -m http.server 8080`을 띄우고 `/projects/SimpleFrontend01/`을 열면 페이지 안의 모의 서버(WebAssembly로 컴파일한 SQLite)로 네트워크 없이 실행됩니다. 서드파티 코드는 라이선스와 함께 `vendor/`에 들어 있습니다. 서버로 가는 호출은 모두 `js/api/client.js` 한 파일을 지나고 `js/api/routes.js`가 메서드와 경로를 적어 두므로, 그 경로에 답하는 백엔드가 모의 서버를 대신할 수 있습니다(`?mode=http`). 파일럿 화면과 layer3 클래스의 대응표는 프로젝트 README에 있습니다.
+
 ## 클래스 목록
 
 {{classes}}

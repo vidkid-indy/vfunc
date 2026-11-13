@@ -79,3 +79,6 @@ body {
 .sf-answer { display: grid; gap: var(--vf-space-2); padding: var(--vf-space-3); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); background: var(--vf-color-surface-muted); }
 .sf-answer h3 { margin: 0; font-size: var(--vf-font-size-md); }
 .sf-link { background: none; border: 0; padding: 0; color: var(--vf-color-primary); cursor: pointer; text-decoration: underline; font: inherit; }
+
+/* The text of a license: as it was written. */
+.sf-license { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--vf-font-size-sm); max-block-size: 16rem; overflow: auto; }

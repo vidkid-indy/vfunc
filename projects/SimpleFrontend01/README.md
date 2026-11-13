@@ -2,7 +2,7 @@
 
 A sample admin site built on vfunc.js layer 3, with a mock server in the page (SQLite compiled to WebAssembly). It is the front end of a pair: SimpleBackend01 will answer the same calls over HTTP. / vfunc.js layer3로 만든 관리자 사이트 예제입니다. 서버는 페이지 안의 모의 서버(WebAssembly로 컴파일한 SQLite)입니다. 짝이 되는 SimpleBackend01이 같은 호출을 HTTP로 받게 됩니다.
 
-> Status / 진행: **S4** (system and operations / 시스템·운영). Next: S5 polish. / 다음: S5 마무리.
+> Status / 진행: **complete** for the front end (the pilot's screens are all here). The back end SimpleBackend01 comes later and will answer the same calls. / 프런트엔드는 완성입니다(파일럿의 화면이 모두 있습니다). 백엔드 SimpleBackend01은 나중에 같은 호출에 답합니다.
 
 ## Run / 실행
 
@@ -22,6 +22,7 @@ Open `http://localhost:8080/projects/SimpleFrontend01/` (the repository root is 
 - **Screens / 화면** — the dashboard (`VDashboardForm`: cards by role, a chart of posts, the newest notices) and the five administration screens of S2 (administrator only; the server refuses anybody else): **common codes** (`VSearchGridGridForm`: groups and the codes of the chosen group), **users** (`VSearchGridForm` with check boxes: search, add, change, approve, unlock, delete), **roles** (a form with a `VTransfer` of the menus), **what a role may open** (`VMultiBodyForm`: roles and a `VTransfer`), **menus** (`VTreeMasterForm`: the tree and the form of a menu; the names go to the dictionary; order with up and down buttons). The other menu items open a short page that says which step builds them. / 대시보드와 S2의 관리 화면 5개(관리자 전용이고 다른 사람은 서버가 거부): 공통 코드(그룹과 코드), 사용자(체크박스 그리드: 검색·추가·수정·승인·잠금 해제·삭제), 역할(메뉴 `VTransfer`가 있는 폼), 역할별 메뉴(역할 목록과 `VTransfer`), 메뉴(트리와 메뉴 폼, 이름은 사전에 저장, 순서는 위·아래 버튼). 나머지 메뉴는 어느 단계에서 만드는지 알려 주는 짧은 화면이 열립니다.
 - **Posts / 게시물 (S3)** — **notices** (administrators write; category, optional popup after sign-in with dates and a target role), the **board** (any user writes; own posts changed and deleted), the **FAQ** (`VSearchBodyForm` with a `VAccordion`), **questions** (secret ones are read by the writer and the administrators; an administrator answers in the dialog; the writer changes a question until it is answered). The text is written in the HTML editor `VEditorSun` (SunEditor, a copy in `vendor/suneditor/`; layer 2 `vfEditorSun` and `vfunc-app-thirdparty.js`), cleaned by the server with an allow list and again before it is shown (`js/common/sanitize.js`; a real backend needs its own cleaning). Questions are plain text. / 공지사항(관리자 작성, 구분, 로그인 후 팝업과 기간·대상), 게시판(누구나 작성, 본인 글만 수정·삭제), FAQ(`VSearchBodyForm` + `VAccordion`), 질문과 답변(비밀글은 작성자와 관리자만, 답변은 관리자, 답변 전까지 작성자 수정). 본문은 HTML 에디터 `VEditorSun`(SunEditor, `vendor/suneditor/`의 사본)으로 쓰고 서버가 허용 목록으로 걸러내며 보여 줄 때 다시 거릅니다(실제 백엔드는 자기 정화가 필요). 질문은 일반 글자입니다.
 - **System and operations / 시스템·운영 (S4, administrator only; the API list also for developers)** — **settings** (each value is checked by its kind), **system messages** (terms and privacy policy: a version for each language; the newest is shown on the login page), the **dictionary** (menu, code and group names; a key in use stays), **licenses**, the **API list** (`VSearchGridGridForm`: the APIs and the history of the chosen one; a new version needs a change note; "add the routes of the front end" lists the contract of `js/api/routes.js`), **batch jobs** (run now; the run log; the audit of what administrators did to the personal data of users), **database migration** (tables in the order a real database takes them; the mock server only counts the rows, a real backend writes them), the **access log** (search by period, user and action) and the **menu log** (`VSearchGridChartForm`: how often each menu was opened, fed by the shell). Excel files go through the layer 3 class `VExcelSheetjs` (licenses, API list and access log export; the API list also imports). SheetJS 0.19.3 (a copy in `vendor/xlsx/`) is loaded with SRI the first time a screen needs it; it has the fix for the weakness of 0.18.5 with files made to harm. / 설정(종류별 값 검사), 시스템 문구(약관·개인정보 처리방침, 언어별 버전), 다국어 사전(사용 중인 키는 삭제 불가), 라이선스, API 관리(API 목록과 이력, 버전을 바꾸면 변경 내용 필수, "프런트의 라우트 추가"는 `js/api/routes.js` 계약을 목록으로), 배치 작업(즉시 실행, 실행 이력, 관리자가 사용자 개인정보에 한 일의 감사 기록), DB 이전(실제 DB가 받는 순서; 모의 서버는 행 수만 세고 실제 백엔드가 씁니다), 접속 로그(기간·사용자·작업 검색), 메뉴 로그(메뉴별 열린 횟수, 쉘이 기록). 엑셀은 layer 3 `VExcelSheetjs`로 처리합니다(라이선스·API·접속 로그 내보내기, API 가져오기). SheetJS 0.19.3(`vendor/xlsx/`의 사본)은 화면이 처음 필요로 할 때 SRI로 불러오며, 0.18.5의 악의적인 파일 약점이 고쳐진 버전입니다.
+- **Account and notices / 계정과 안내** — **My page** (the header button: name, e-mail, and a new password that needs the current one and a one-time code), the terms of use and the privacy policy (the messages the settings name; the privacy policy shows who answers questions), and the **open source licenses** notice (on the login page; it reads the active rows of the license screen). / 마이페이지(헤더 버튼: 이름·이메일, 새 비밀번호는 현재 비밀번호와 일회용 코드가 필요), 이용약관과 개인정보 처리방침(설정이 가리키는 문구이며 처리방침에는 문의처가 나옴), 오픈소스 라이선스 안내(로그인 화면, 라이선스 화면의 사용 중인 행을 읽음).
 - **Shared pieces / 공통 부품** — `js/dialogs/RecordBody.js`: a form for one record described by its fields (text, password, number, select, check box, transfer), in a dialog or inline; `js/common/confirm.js` (VConfirm), `toolbar.js` (a row of buttons), `errors.js` (the words for the error codes of the server). / `RecordBody`는 필드 목록으로 한 레코드의 폼을 만들고(대화상자 또는 인라인), `confirm`·`toolbar`·`errors`가 확인·버튼 줄·오류 문구를 맡습니다.
 
 ## Demo accounts / 데모 계정
@@ -42,6 +43,35 @@ Five wrong passwords lock an account for ten minutes (`LOGIN_FAIL_LIMIT`, `LOGIN
 - CSP without `unsafe-inline` for scripts and style elements; no other host (the third-party code is in `vendor/`), `wasm-unsafe-eval` lets the browser compile the WebAssembly, and `style-src-attr 'unsafe-inline'` is what SunEditor needs for style attributes. / 스크립트와 `<style>`에는 `unsafe-inline` 없는 CSP, 다른 호스트는 없고(서드파티 코드는 `vendor/`에 있음) `wasm-unsafe-eval`은 WebAssembly 컴파일용, `style-src-attr 'unsafe-inline'`은 SunEditor의 style 속성용입니다.
 - Statements are prepared and bound, markup is built with `vf.html`, CSS uses the `--vf-*` tokens. / 문장은 준비·바인딩하고, 마크업은 `vf.html`, CSS는 `--vf-*` 토큰만 씁니다.
 - Origin: the screens and the data model follow the pilot (`SamplePrototype01`) and are written anew for layer 3. / 화면과 데이터 모델은 파일럿(`SamplePrototype01`)을 따르되 layer3로 새로 썼습니다.
+
+## From the pilot / 파일럿에서
+
+Every screen of the pilot `SamplePrototype01` is here, written anew for layer 3 (not copied). The layout templates keep the names of the pilot. / 파일럿 `SamplePrototype01`의 화면은 모두 layer3로 새로 써서 들어 있습니다(복사하지 않았습니다). 레이아웃 템플릿은 파일럿의 이름을 그대로 씁니다.
+
+| Pilot / 파일럿 | Here / 여기 | Built on / 바탕 |
+|---|---|---|
+| `FwApplication` | `app/SfApplication.js` | `VApplication` |
+| `FwLoginForm`, `FwPublicPanel` | `forms/LoginPage.js` | `VClass` |
+| `FwRegisterModal`, `FwAuthOtpModal`, `FwForgotPasswordModal` | `dialogs/RegisterBody.js`, `OtpBody.js`, `ForgotBody.js` | `VModal` |
+| `FwTermsModal`, `FwPrivacyModal`, `FwTermsNoticeModal`, `FwPrivacyPolicyModal` | `dialogs/SysMessageBody.js` | `VModal` |
+| `FwLicenseNoticeModal` | `dialogs/LicenseNoticeBody.js` | `VModal`, `VAccordion` |
+| `FwMyProfileModal` | `dialogs/ProfileBody.js` | `VModal`, `RecordBody` |
+| `FwNoticePopup` | `app/popups.js` | `VModal` |
+| `FwDashboardForm` | `forms/DashboardForm.js` | `VDashboardForm` |
+| `FwCodeManageForm` | `forms/CodeManageForm.js` | `VSearchGridGridForm` |
+| `FwUserManageForm` | `forms/UserManageForm.js` | `VSearchGridForm` |
+| `FwRoleManageForm`, `FwRoleMenuMapForm` | `forms/RoleManageForm.js`, `RoleMenuMapForm.js` | `VSearchGridForm` + `VTransfer`, `VMultiBodyForm` |
+| `FwMenuManageForm` | `forms/MenuManageForm.js` | `VTreeMasterForm` |
+| `FwNoticeForm`, `FwBoardForm`, `FwQnaForm` | `forms/NoticeForm.js`, `BoardForm.js`, `QnaForm.js` (`PostListForm.js`) | `VSearchGridForm`, `VEditorSun` |
+| `FwFaqForm` | `forms/FaqForm.js` | `VSearchBodyForm` + `VAccordion` |
+| `FwSettingsForm`, `FwSysMessageForm`, `FwDictionaryForm`, `FwLicenseManageForm` | the same names without `Fw` | `VSearchGridForm`, `VExcelSheetjs` |
+| `FwApiManageForm` | `forms/ApiManageForm.js` | `VSearchGridGridForm`, `VExcelSheetjs` |
+| `FwBatchManageForm` | `forms/BatchManageForm.js` | `VSearchGridGridForm` |
+| `FwDbMigrationForm` | `forms/DbMigrationForm.js` | `VSingleBodyForm` |
+| `FwAccessLogForm`, `FwMenuLogForm` | `forms/AccessLogForm.js`, `MenuLogForm.js` | `VSearchGridForm`, `VSearchGridChartForm` |
+| `VDataTable`, `VSunEditor`, `VExcelUtil`, `VTransfer` | `VGrid`, `VEditorSun`, `VExcelSheetjs`, `VTransfer` | layer 3 |
+
+What is different on purpose / 일부러 다르게 한 것: no inline styles or colors in the scripts (tokens only); the server checks every permission and every value (the screens only hide buttons); the pilot's login in `localStorage` is gone (a session on the server); HTML written in the editor is cleaned; the texts are in `locales/` and the dictionary table, not in the scripts; a menu is opened with up and down buttons, not by dragging. / 스크립트에 인라인 스타일과 색이 없고(토큰만), 서버가 모든 권한과 값을 검사하며(화면은 버튼을 숨길 뿐), 파일럿의 `localStorage` 로그인은 없어지고(서버 세션), 에디터의 HTML은 걸러내며, 문구는 `locales/`와 사전 테이블에 있고, 메뉴 순서는 끌어다 놓기 대신 위·아래 버튼입니다.
 
 ## Test / 시험
 

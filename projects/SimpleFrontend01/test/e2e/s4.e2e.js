@@ -267,7 +267,7 @@ test('settings: every setting is listed, a row opens its dialog, a value out of 
   await dialog().getByRole('button', { name: 'Save' }).click();
   await toast('Saved.').first().waitFor();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
-  assert.match(await rows().filter({ hasText: 'PW_MIN_LENGTH' }).innerText(), /10/);
+  await page.waitForFunction(() => [...document.querySelectorAll('main [data-action="row"]')].some((r) => /PW_MIN_LENGTH\s+10\b/.test(r.innerText)));
   // A yes/no setting offers yes and no, a message setting offers the messages there are.
   await rows().filter({ hasText: 'AUTO_APPROVE_USER' }).click();
   assert.deepEqual(await dialog().locator('select[name="value"] option').allInnerTexts(), ['Yes', 'No']);

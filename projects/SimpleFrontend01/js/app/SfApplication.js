@@ -26,6 +26,7 @@ import { BatchManageForm } from '../forms/BatchManageForm.js';
 import { DbMigrationForm } from '../forms/DbMigrationForm.js';
 import { AccessLogForm } from '../forms/AccessLogForm.js';
 import { MenuLogForm } from '../forms/MenuLogForm.js';
+import { editProfile } from '../dialogs/ProfileBody.js';
 import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderForm.js';
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
@@ -89,14 +90,17 @@ export class SfApplication extends vf.VApplication {
     const roles = user.roles.map((r) => vf.t('role.' + r)).join(', ');
     this.who = new vf.VBadge({ label: vf.t('app.user', { name: user.name, role: roles }), variant: 'info' });
     this.language = new vf.VSelectButton({ ariaLabel: vf.t('app.language'), options: LOCALES, value: vf.i18n.locale() });
+    this.profile = new vf.VButton({ label: vf.t('app.profile'), variant: 'ghost' });
     this.logout = new vf.VButton({ label: vf.t('app.logout'), variant: 'ghost' });
     this.language.on('change', async (e) => {
       await changeLocale(e.data.value);
       handlers.relocalize();
     });
+    this.profile.on('click', async () => { if (await editProfile(user)) handlers.refresh(); });
     this.logout.on('click', () => handlers.logout());
     this.add(this.who, 'header');
     this.add(this.language, 'header');
+    this.add(this.profile, 'header');
     this.add(this.logout, 'header');
   }
 }

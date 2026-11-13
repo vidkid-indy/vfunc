@@ -736,6 +736,10 @@ What changes when you move a pilot `VClass` family.
 | `VValueControl`, `VOverlayControl`, `VDataControl` | gone: `VControl` and layer 2 do the work |
 | three catalogs (`class-catalog.js` …) | one `static meta` (`catalog.json` is the source) |
 
+### The sample project
+
+`projects/SimpleFrontend01` is a complete admin site on layer 3: every screen of the pilot, written anew. It runs from the repository root (`python -m http.server 8080`, then `/projects/SimpleFrontend01/`) with a mock server in the page (SQLite compiled to WebAssembly) and no network: its third-party code is in `vendor/` with the licenses. All calls to the server go through one file, `js/api/client.js`, and `js/api/routes.js` lists them with their method and path; a back end that answers those paths can replace the mock server (`?mode=http`). Its README has the table from the pilot screens to the layer 3 classes.
+
 ### All classes
 
 (See the website for the classes list.)

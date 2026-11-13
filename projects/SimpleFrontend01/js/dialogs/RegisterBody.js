@@ -31,8 +31,8 @@ class RegisterBody extends vf.VClass {
     this.readPrivacy = new vf.VButton({ label: vf.t('register.view'), variant: 'ghost', size: 'sm' });
     this.cancel = new vf.VButton({ label: vf.t('common.cancel') });
     this.submit = new vf.VButton({ label: vf.t('register.submit'), variant: 'primary', type: 'submit' });
-    this.readTerms.on('click', () => showSysMessage('MSG_TERMS', vf.t('login.terms')));
-    this.readPrivacy.on('click', () => showSysMessage('MSG_PRIVACY', vf.t('login.privacy')));
+    this.readTerms.on('click', () => showSysMessage('terms', vf.t('login.terms')));
+    this.readPrivacy.on('click', () => showSysMessage('privacy', vf.t('login.privacy')));
     this.cancel.on('click', () => this.props.finish());
     ['userId', 'password', 'confirm', 'name', 'email', 'agreeTerms', 'agreePrivacy', 'agreeMarketing', 'agreeNight', 'readTerms', 'readPrivacy', 'cancel', 'submit']
       .forEach((key) => this.add(this[key], key));

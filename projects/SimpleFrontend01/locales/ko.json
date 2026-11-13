@@ -4,7 +4,8 @@
     "language": "언어",
     "logout": "로그아웃",
     "user": "{name} ({role})",
-    "ready": "모의 서버가 준비되었습니다. 테이블 {count}개."
+    "ready": "모의 서버가 준비되었습니다. 테이블 {count}개.",
+    "profile": "마이페이지"
   },
   "role": {
     "R_ADMIN": "관리자",
@@ -52,7 +53,9 @@
       "PENDING": "계정이 관리자 승인을 기다리고 있습니다.",
       "NOT_ACTIVE": "사용할 수 없는 계정입니다.",
       "default": "로그인하지 못했습니다. 다시 시도해 주세요."
-    }
+    },
+    "licenses": "오픈소스 라이선스",
+    "privacyOfficer": "개인정보 문의: {email}"
   },
   "register": {
     "title": "회원가입",
@@ -184,7 +187,13 @@
     "default": "문제가 생겼습니다. 다시 시도해 주세요.",
     "BAD_DATE": "팝업 날짜가 올바르지 않습니다.",
     "BAD_TARGET": "그 팝업 대상은 쓸 수 없습니다.",
-    "BAD_VALUE": "그 값은 쓸 수 없습니다."
+    "BAD_VALUE": "그 값은 쓸 수 없습니다.",
+    "WRONG_PASSWORD": "현재 비밀번호가 맞지 않습니다.",
+    "MISMATCH": "새 비밀번호 두 칸이 같지 않습니다.",
+    "SAME_PASSWORD": "새 비밀번호가 기존 비밀번호와 같습니다.",
+    "BAD_TICKET": "본인 확인이 없거나 시간이 지났습니다. 다시 해 주세요.",
+    "OTP_CANCELLED": "본인 확인을 취소했습니다.",
+    "NAME_REQUIRED": "이름을 입력하세요."
   },
   "roles": {
     "search": "역할",
@@ -469,5 +478,22 @@
     "result": "{created}개 추가, {skipped}개는 이미 있음, {refused}개 거부.",
     "row": "{row}행",
     "unreadable": "파일을 읽지 못했습니다."
+  },
+  "licensenotice": {
+    "title": "오픈소스 라이선스"
+  },
+  "profile": {
+    "title": "마이페이지",
+    "userId": "아이디",
+    "name": "이름",
+    "email": "이메일",
+    "currentPassword": "현재 비밀번호",
+    "newPassword": "새 비밀번호",
+    "passwordConfirm": "새 비밀번호 확인",
+    "passwordHint": "비밀번호를 바꿀 때만 세 칸을 채우세요. 일회용 코드로 본인임을 확인합니다.",
+    "ruleLength": "{count}자 이상",
+    "ruleNumber": "숫자",
+    "ruleUpper": "대문자",
+    "ruleSpecial": "특수문자"
   }
 }
