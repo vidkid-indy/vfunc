@@ -267,7 +267,9 @@ export function landingNumbers(lang) {
   return {
     engine: gzipKB('layer1/dist/vfunc.min.js'),
     ui: gzipKB('layer2/dist/vfunc-ui.min.js'),
+    app: gzipKB('layer3/dist/vfunc-app.min.js'),
     components: String(json('layer2/catalog.json').components.length),
+    classes: String(json('layer3/catalog.json').components.length),
     evalTasks: String(tasks),
     evalRuns: evalRuns
   };
@@ -328,9 +330,10 @@ export function landingPage(lang, version, t, link) {
     esc(d.clicks) + '"></div></div><p class="landing__hint">' + md(d.hint) + '</p>');
 
   const card = (iconId, title, text, extra) => '<div class="landing__card">' + icon(iconId, 'icon--lg') + '<h3>' + esc(title) + '</h3><p>' + md(text) + '</p>' + (extra || '') + '</div>';
-  const layers = section('layers', L.layers.title, '<div class="landing__grid landing__grid--2">' +
+  const layers = section('layers', L.layers.title, '<div class="landing__grid landing__grid--3">' +
     card('engine', L.layers.engine.name, L.layers.engine.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.engine.size)) + '</p>') +
-    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>') + '</div>');
+    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>') +
+    card('app', L.layers.app.name, L.layers.app.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.app.size)) + '</p>') + '</div>');
   const features = section('features', L.features.title, '<div class="landing__grid landing__grid--4">' +
     L.features.items.map((f) => card(f.icon, f.title, f.text)).join('') + '</div>');
 
@@ -344,6 +347,10 @@ export function landingPage(lang, version, t, link) {
     esc(k.image) + '" loading="lazy" decoding="async"></figure><p class="landing__links"><a href="' + href(k.link.href) + '">' + esc(k.link.label) + icon('arrow') +
     '</a> <a href="' + href(k.gallery.href) + '">' + esc(k.gallery.label) + icon('arrow') + '</a></p>');
 
+  const o = L.app;
+  const app = section('app', o.title, '<p>' + md(o.lead) + '</p><ul class="landing__list">' + o.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+    '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p>');
+
   const a = L.ai;
   const ai = section('ai', a.title, '<ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
@@ -356,7 +363,7 @@ export function landingPage(lang, version, t, link) {
   const faq = section('faq', q.title, q.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + md(x.a) + '</p></details>').join('') + more(q.link));
 
   return {
-    html: hero + demo + layers + features + compare + components + ai + start + faq,
+    html: hero + demo + layers + features + compare + components + app + ai + start + faq,
     title: L.title,
     description: L.description,
     headings: headings

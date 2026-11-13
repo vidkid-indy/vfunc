@@ -53,8 +53,8 @@ for (const lang of ['ko', 'en']) {
       await page.waitForFunction(() => document.querySelector('[data-ref="count"]').textContent === '1');
       const n = landingNumbers(lang);
       const text = await page.innerText('#content');
-      for (const value of [n.engine, n.ui, n.components]) assert.ok(text.indexOf(value) >= 0, 'shows ' + value);
-      assert.equal(await page.locator('#content h2').count(), 8);
+      for (const value of [n.engine, n.ui, n.app, n.components, n.classes]) assert.ok(text.indexOf(value) >= 0, 'shows ' + value);
+      assert.equal(await page.locator('#content h2').count(), 9);
       assert.deepEqual(problems, []);
     } finally {
       await context.close();

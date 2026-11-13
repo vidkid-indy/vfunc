@@ -18,9 +18,10 @@
     "hint": "`<b>굵게</b>`를 넣어도 글자로 나옵니다."
   },
   "layers": {
-    "title": "파일은 두 개",
+    "title": "파일은 세 개",
     "engine": { "name": "vfunc.js", "text": "컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어. 의존성이 없습니다.", "size": "gzip {engine}KB" },
-    "ui": { "name": "vfunc-ui (선택)", "text": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개. 필요한 페이지에서만 불러옵니다.", "size": "gzip {ui}KB" }
+    "ui": { "name": "vfunc-ui (선택)", "text": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개. 필요한 페이지에서만 불러옵니다.", "size": "gzip {ui}KB" },
+    "app": { "name": "vfunc-app (선택)", "text": "업무 앱용 클래스 {classes}개: `VClass`, `V*` 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘. 위의 두 파일이 먼저 필요합니다.", "size": "gzip {app}KB" }
   },
   "features": {
     "title": "무엇이 다른가",
@@ -49,6 +50,18 @@
     "image": "컴포넌트 갤러리 화면",
     "link": { "label": "전체 목록", "href": "components.md" },
     "gallery": { "label": "갤러리 열기", "href": "../layer2/examples/gallery/index.html" }
+  },
+  "app": {
+    "title": "layer3로 만든 앱 한 벌",
+    "lead": "SimpleFrontend01은 로그인, 사용자, 역할, 메뉴, HTML 에디터가 있는 게시물, 설정, 로그, 엑셀까지 갖춘 관리자 사이트로 화면이 스무 개가 넘습니다. 빌드도 네트워크도 없이 저장소에서 바로 실행됩니다.",
+    "items": [
+      "화면은 템플릿 위의 클래스입니다. 검색줄 아래 그리드는 `VSearchGridForm`, 목록과 그 상세는 `VSearchGridGridForm`입니다.",
+      "프런트엔드는 서버를 파일 하나(`js/api/client.js`)로만 부릅니다. 진짜 백엔드가 생기기 전에는 페이지 안의 SQLite 모의 서버가 답합니다.",
+      "vfunc 밖의 라이브러리(SunEditor, SheetJS, sql.js)는 밖에 둡니다. 샘플은 이를 라이선스와 함께 `vendor/` 폴더에 가지고 있습니다."
+    ],
+    "link": { "label": "layer3 사용법", "href": "app.md" },
+    "sample": { "label": "샘플 프로젝트", "href": "app.md#샘플-프로젝트" },
+    "source": { "label": "GitHub에서 소스 보기", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {
     "title": "AI 코딩 도구와 함께",

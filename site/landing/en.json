@@ -18,9 +18,10 @@
     "hint": "Type `<b>bold</b>`: it shows up as text."
   },
   "layers": {
-    "title": "Two files",
+    "title": "Three files",
     "engine": { "name": "vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "size": "{engine} KB gzipped" },
-    "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "size": "{ui} KB gzipped" }
+    "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "size": "{ui} KB gzipped" },
+    "app": { "name": "vfunc-app (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "size": "{app} KB gzipped" }
   },
   "features": {
     "title": "What is different",
@@ -49,6 +50,18 @@
     "image": "The component gallery",
     "link": { "label": "The full list", "href": "components.md" },
     "gallery": { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" }
+  },
+  "app": {
+    "title": "A whole app on layer 3",
+    "lead": "SimpleFrontend01 is an admin site with sign-in, users, roles, menus, posts with an HTML editor, settings, logs and Excel files: more than twenty screens. It runs from the repository without a build or a network.",
+    "items": [
+      "A screen is a class on a template: a search bar over a grid is `VSearchGridForm`, a list with its detail is `VSearchGridGridForm`.",
+      "The front end calls the server through one file (`js/api/client.js`). A mock server with SQLite in the page answers until a real back end does.",
+      "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."
+    ],
+    "link": { "label": "How layer 3 works", "href": "app.md" },
+    "sample": { "label": "The sample project", "href": "app.md#the-sample-project" },
+    "source": { "label": "Source on GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {
     "title": "With AI coding tools",
