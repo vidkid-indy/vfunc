@@ -40,5 +40,10 @@ export const routes = {
   'sysmessages.active': ['GET', '/sysmessages/active'], // public
   'boards.latest': ['GET', '/boards/latest'], // public
   'boards.popups': ['GET', '/boards/popups'],
+  'boards.search': ['GET', '/boards'],
+  'boards.get': ['GET', '/boards/item'],
+  'boards.save': ['POST', '/boards/save'], // notice and FAQ: administrator; board and questions: the writer
+  'boards.delete': ['POST', '/boards/delete'], // the writer or an administrator
+  'boards.answer': ['POST', '/boards/answer'], // administrator
   'dashboard.stats': ['GET', '/dashboard/stats']
 };

@@ -13,10 +13,14 @@ import { UserManageForm } from '../forms/UserManageForm.js';
 import { RoleManageForm } from '../forms/RoleManageForm.js';
 import { RoleMenuMapForm } from '../forms/RoleMenuMapForm.js';
 import { MenuManageForm } from '../forms/MenuManageForm.js';
+import { NoticeForm } from '../forms/NoticeForm.js';
+import { BoardForm } from '../forms/BoardForm.js';
+import { FaqForm } from '../forms/FaqForm.js';
+import { QnaForm } from '../forms/QnaForm.js';
 import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderForm.js';
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
-const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm };
+const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm, NoticeForm, BoardForm, FaqForm, QnaForm };
 
 /** The menu of the server as the shell takes it, with the routes of its screens. */
 function build(tree) {

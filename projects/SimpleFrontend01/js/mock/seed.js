@@ -92,18 +92,23 @@ const DICTIONARY = [
   ['code.faq_cat.usage', 'How to use', '사용법'],
   ['code.faq_cat.error', 'Errors', '오류'],
   ['code.faq_cat.etc', 'Other', '기타'],
+  ['code.notice_cat.general', 'General', '일반'],
+  ['code.notice_cat.urgent', 'Urgent', '긴급'],
+  ['code.notice_cat.maintenance', 'Maintenance', '점검'],
   ['code.board_type.notice', 'Notice', '공지'],
   ['code.board_type.free', 'Free board', '자유 게시판'],
   ['code.board_type.qna', 'Question', '질문'],
   ['code.board_type.faq', 'FAQ', '자주 묻는 질문'],
   ['group.user_status', 'User status', '회원 상태'],
   ['group.faq_cat', 'FAQ category', 'FAQ 분류'],
+  ['group.notice_cat', 'Notice category', '공지 구분'],
   ['group.board_type', 'Board type', '게시판 종류']
 ];
 
 const CODE_GROUPS = [
   ['USER_STATUS', 'group.user_status', 'The state of an account.'],
   ['FAQ_CAT', 'group.faq_cat', 'The categories of the FAQ.'],
+  ['NOTICE_CAT', 'group.notice_cat', 'The categories of the notices.'],
   ['BOARD_TYPE', 'group.board_type', 'The kinds of post.']
 ];
 
@@ -112,6 +117,9 @@ const CODES = [
   ['USER_STATUS', 'PENDING', 'code.user_status.pending'],
   ['USER_STATUS', 'DORMANT', 'code.user_status.dormant'],
   ['USER_STATUS', 'WITHDRAWN', 'code.user_status.withdrawn'],
+  ['NOTICE_CAT', 'GENERAL', 'code.notice_cat.general'],
+  ['NOTICE_CAT', 'URGENT', 'code.notice_cat.urgent'],
+  ['NOTICE_CAT', 'MAINTENANCE', 'code.notice_cat.maintenance'],
   ['FAQ_CAT', 'ACCOUNT', 'code.faq_cat.account'],
   ['FAQ_CAT', 'USAGE', 'code.faq_cat.usage'],
   ['FAQ_CAT', 'ERROR', 'code.faq_cat.error'],
@@ -155,8 +163,8 @@ const LICENSES = [
 const day = (offset) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
 
 const BOARDS = [
-  ['NOTICE', null, 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, day(-1), day(90)],
-  ['NOTICE', null, 'Planned maintenance', 'The mock database is rebuilt on every page load, so nothing you change stays after a reload.', 'admin', 'Ada Admin', 0, 0, null, null],
+  ['NOTICE', 'GENERAL', 'Welcome to SimpleFrontend01', 'This is a sample site built on vfunc.js layer 3. Every list, form and editor here talks to a mock server in the page.', 'admin', 'Ada Admin', 0, 1, day(-1), day(90)],
+  ['NOTICE', 'MAINTENANCE', 'Planned maintenance', 'The mock database is rebuilt on every page load, so nothing you change stays after a reload.', 'admin', 'Ada Admin', 0, 0, null, null],
   ['FREE', null, 'How do I add a screen?', 'Make a class on the closest layout template and add a menu row.', 'user', 'Una User', 0, 0, null, null],
   ['FREE', null, 'Tips for the grid', 'Give each row an id; the grid keeps selections by it.', 'dev', 'Dev Developer', 0, 0, null, null],
   ['QNA', null, 'Can I change my password here?', 'Where is the password form?', 'user', 'Una User', 0, 0, null, null],
@@ -231,6 +239,8 @@ export async function seed(db) {
   run('INSERT INTO tb_licenses (library_name, version, license_type, homepage_url, used_scope, copyright_notice, license_text) VALUES (?, ?, ?, ?, ?, ?, ?)', LICENSES);
   run('INSERT INTO tb_boards (board_type, category, title, content, writer_id, writer_name, is_secret, is_popup, popup_start_date, popup_end_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     BOARDS.map((b) => b.concat([NOW])));
+  run('UPDATE tb_boards SET answer_content = ?, answer_writer_id = ?, answer_writer_name = ? WHERE title = ?',
+    [['Not in this sample: an administrator manages the accounts on the Users screen.', 'admin', 'Ada Admin', 'Can I change my password here?']]);
   run('INSERT INTO tb_apis (api_id, api_group, api_name, api_method, api_url, used_in_forms, api_version, api_status, dev_status, developer_id, description, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
     APIS.map((a) => a.concat([NOW, NOW])));
   run('INSERT INTO tb_api_history (api_id, api_version, change_type, change_log, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?)',

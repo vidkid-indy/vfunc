@@ -124,7 +124,7 @@ test('the dictionary of a language is a flat list of texts; an unknown call is r
     return out;
   });
   assert.equal(result.ko, '홈');
-  assert.equal(result.size, 39);
+  assert.equal(result.size, 43);
   assert.equal(result.unknown, 'UNKNOWN_CALL');
   assert.equal(result.groups, 'UNAUTHENTICATED', 'the codes are for a signed-in user');
   assert.deepEqual(problems, []);

@@ -106,7 +106,7 @@ test('codes: a group and a code are made, changed, refused when they are taken, 
   });
   assert.deepEqual(result, {
     badId: 'BAD_ID', noName: 'REQUIRED', made: 'ok', taken: 'DUPLICATE', changed: 'ok', unknown: 'NOT_FOUND', code: 'ok', codeTaken: 'DUPLICATE', noGroup: 'NOT_FOUND',
-    codes: ['RED:1'], inactive: 0, deleted: 'ok', afterGroups: 'BOARD_TYPE,FAQ_CAT,USER_STATUS', afterCodes: 0, deleteTwice: 'NOT_FOUND', again: 'ok'
+    codes: ['RED:1'], inactive: 0, deleted: 'ok', afterGroups: 'BOARD_TYPE,FAQ_CAT,NOTICE_CAT,USER_STATUS', afterCodes: 0, deleteTwice: 'NOT_FOUND', again: 'ok'
   });
 });
 
@@ -234,16 +234,16 @@ test('menus: a folder and a screen are made, kept out of cycles and of the wrong
 test('common codes: the groups, the codes of the chosen group, a new code, a taken group id is refused in the dialog, a code is deleted after a confirmation', async () => {
   await admin('Common codes');
   await page.waitForSelector('main [data-action="row"]');
-  assert.equal(await rows().count(), 3);
+  assert.equal(await rows().count(), 4);
   assert.equal(await page.getByRole('button', { name: 'New code' }).isDisabled(), true, 'a code needs a chosen group');
   await page.locator('main [data-action="select-row"][data-value="USER_STATUS"]').check();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 7);
+  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 8);
   assert.equal(await page.isVisible('main td:has-text("Waiting for approval")'), true);
   await page.getByRole('button', { name: 'New code' }).click();
   await dialog().getByLabel('Code').fill('LOCKED');
   await dialog().getByLabel('Name').fill('Locked out');
   await dialog().getByRole('button', { name: 'Save' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 8);
+  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 9);
   await toast('Saved.').first().waitFor();
   // A taken group id is refused by the server and the dialog keeps what was typed.
   await page.getByRole('button', { name: 'New group' }).click();
@@ -258,10 +258,10 @@ test('common codes: the groups, the codes of the chosen group, a new code, a tak
   await page.getByRole('button', { name: 'Delete' }).last().click();
   await dialog().getByRole('button', { name: 'Cancel' }).click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
-  assert.equal(await rows().count(), 8, 'cancelled: nothing was deleted');
+  assert.equal(await rows().count(), 9, 'cancelled: nothing was deleted');
   await page.getByRole('button', { name: 'Delete' }).last().click();
   await dialog().getByRole('button', { name: 'Delete' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 7);
+  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 8);
   assert.deepEqual(problems, []);
 });
 

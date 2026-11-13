@@ -6,12 +6,15 @@
   <!-- sql.js (the mock database) is the only script from another host: an exact version with SRI.
        'wasm-unsafe-eval' lets the browser compile its WebAssembly; connect-src lets it fetch the .wasm file. -->
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'">
+        content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>SimpleFrontend01</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../layer1/css/vfunc.tokens.css">
   <link rel="stylesheet" href="../../layer2/dist/vfunc-ui.css">
   <link rel="stylesheet" href="../../layer3/dist/vfunc-app.css">
+  <!-- SunEditor (the HTML editor of the posts) is not part of vfunc: an exact version with SRI, like sql.js. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/css/suneditor.min.css"
+        integrity="sha384-cKg2JXx5+ObXWYAz8PX/hvQmOeD/b8sk57yvjxE86AJfcqKENJg2ZR6ggmXqn1o6" crossorigin="anonymous">
   <link rel="stylesheet" href="./css/app.css">
 </head>
 <body>
@@ -24,6 +27,10 @@
   <script src="../../layer3/dist/vfunc-app.js"></script>
   <script src="../../layer3/dist/vfunc-app-data.js"></script>
   <script src="../../layer3/dist/vfunc-app.locale.ko.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js"
+          integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+  <script src="../../layer2/dist/vfunc-editor-sun.js"></script>
+  <script src="../../layer3/dist/vfunc-app-thirdparty.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"
           integrity="sha384-DJiKBv+LC78e5InEB+MvFIAH079ynMK/ERTtFUCpDzXhH1Bht7aVfpg3yOVsuYl9" crossorigin="anonymous"></script>
   <script type="module" src="./js/main.js"></script>

@@ -5,6 +5,7 @@
 
 import { call } from '../api/client.js';
 import { openDialog } from '../dialogs/openDialog.js';
+import { richHtml } from '../common/sanitize.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 const hiddenKey = (id) => 'sf.popup.' + id;
@@ -31,7 +32,7 @@ class PopupBody extends vf.VClass {
   }
 
   template() {
-    return vf.html`<div class="sf-form"><p class="sf-message">${this.props.text}</p><div class="sf-actions">${this.slot('hide')}${this.slot('close')}</div></div>`;
+    return vf.html`<div class="sf-form"><div class="sf-richtext">${richHtml(this.props.text)}</div><div class="sf-actions">${this.slot('hide')}${this.slot('close')}</div></div>`;
   }
 }
 

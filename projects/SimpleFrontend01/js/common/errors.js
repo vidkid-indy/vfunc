@@ -5,7 +5,7 @@
 
 import { ApiError } from '../api/client.js';
 
-const KNOWN = ['REQUIRED', 'BAD_ID', 'BAD_USER_ID', 'BAD_PASSWORD', 'BAD_STATUS', 'BAD_TYPE', 'BAD_PARENT', 'DUPLICATE', 'NOT_FOUND', 'IN_USE',
+const KNOWN = ['REQUIRED', 'BAD_ID', 'BAD_USER_ID', 'BAD_PASSWORD', 'BAD_STATUS', 'BAD_TYPE', 'BAD_PARENT', 'BAD_DATE', 'BAD_TARGET', 'DUPLICATE', 'NOT_FOUND', 'IN_USE',
   'PROTECTED', 'SELF', 'HAS_CHILDREN', 'FORBIDDEN', 'UNAUTHENTICATED'];
 
 /** @param {*} error - what a call threw */

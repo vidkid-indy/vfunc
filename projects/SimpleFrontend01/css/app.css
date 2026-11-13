@@ -68,3 +68,14 @@ body {
 @media (max-width: 48rem) {
   .sf-login__body { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Posts (S3): the text written in the editor, the answer of a question, the line under a title. */
+.sf-meta { margin-block: 0; font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
+.sf-richtext { overflow-wrap: anywhere; line-height: 1.6; }
+.sf-richtext :where(img) { max-inline-size: 100%; block-size: auto; }
+.sf-richtext :where(table) { border-collapse: collapse; }
+.sf-richtext :where(td, th) { border: 1px solid var(--vf-color-border); padding: var(--vf-space-1) var(--vf-space-2); }
+.sf-richtext :where(blockquote) { margin-inline: 0; padding-inline-start: var(--vf-space-3); border-inline-start: 3px solid var(--vf-color-border-strong); color: var(--vf-color-text-muted); }
+.sf-answer { display: grid; gap: var(--vf-space-2); padding: var(--vf-space-3); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); background: var(--vf-color-surface-muted); }
+.sf-answer h3 { margin: 0; font-size: var(--vf-font-size-md); }
+.sf-link { background: none; border: 0; padding: 0; color: var(--vf-color-primary); cursor: pointer; text-decoration: underline; font: inherit; }
