@@ -4,12 +4,12 @@
 
 [한국어](README.ko.md) · [Website](https://vidkid-indy.github.io/vfunc/en/) · [Discussions](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **Status: 1.0.0.** The engine (layer 1) and the components (layer 2) are stable and follow semantic versioning.
+> **Status: 1.3.0.** The engine (layer 1), the components (layer 2) and the class layer (layer 3, new in 1.3.0) follow semantic versioning.
 
 vfunc.js is a small vanilla JavaScript library for building interactive pages and single-page apps.
 Its core idea: **keep your HTML as it is, and turn only the parts you need to control into vfunc components.**
 
-- **No build step** — load one `<script>` and start. No bundler, no JSX, no transpiler. 8.8 KB min+gzip.
+- **No build step** — load one `<script>` and start. No bundler, no JSX, no transpiler. 9.5 KB min+gzip.
 - **Works with published HTML** — `vf.attach` adds behavior to markup your designers or publishers already made.
 - **Safe by default** — `vf.html` escapes every value by its position and refuses `on*` attributes, unquoted values and `javascript:` URLs.
 - **Easy for AI to write** — a small, explicit API (`state`, `render`, `delegates`, `methods`). An `llms.txt` reference, an `AGENTS.md` template and prompts ship with the package.
@@ -42,7 +42,7 @@ counter.mount('#counter');
 npm (ES module, no bundler needed in the browser either):
 
 ```bash
-npm install vfunc@next
+npm install vfunc
 ```
 
 ```js
@@ -58,10 +58,23 @@ import vf from 'vfunc';
 | `css/vfunc.tokens.css` | Optional neutral design tokens (`--vf-*`) |
 | `ai/` | `llms.txt`, `llms-full.txt`, `AGENTS.md` template, prompts, design templates |
 
+The other layers are optional files that load after it:
+
+| File | Use |
+|---|---|
+| `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | Layer 2: the components |
+| `dist/vfunc-ui-data.min.js` | Layer 2: grid, chart, tree and transfer list |
+| `dist/vfunc-all.min.js` | Layers 1 and 2 in one file |
+| `dist/vfunc-app.min.js`, `dist/vfunc-app.css` | Layer 3: `VClass`, the `V*` controls, layout templates, an app shell with routes and a menu |
+| `dist/vfunc-app-data.min.js` | Layer 3: `VGrid`, `VChart`, `VTree`, `VTransfer` and the search-and-grid forms |
+| `dist/vfunc-app-thirdparty.min.js` | Layer 3: wrappers for AG Grid, Tabulator, Chart.js, ECharts, SunEditor and SheetJS (the vendor library is not included) |
+| `dist/vfunc-full.min.js` | Layers 1 to 3 in one file |
+
 ## Learn
 
 - [Website](https://vidkid-indy.github.io/vfunc/en/) — getting started, guides, API reference, AI prompts.
-- [Examples](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 21 runnable samples, no build ([source](layer1/examples/)).
+- [Examples](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 21 runnable samples, no build ([source](layer1/examples/)); [layer 2](https://vidkid-indy.github.io/vfunc/layer2/examples/) (a component gallery and more) and [layer 3](https://vidkid-indy.github.io/vfunc/layer3/examples/) (an admin app, a gallery of all the classes, a playground).
+- [SimpleFrontend01](projects/SimpleFrontend01/) — a complete admin site on layer 3 (sign-in, users, roles, menus, posts with an HTML editor, settings, logs, Excel files) with a mock server in the page. It runs from the repository without a build or a network.
 - [Starter](layer1/starter/) — a project skeleton with router, store, i18n, theme and version-folder deployment.
 - [AI kit](layer1/ai/) — give `llms.txt` and `AGENTS.template.md` to your AI assistant.
 - [Extending](EXTENDING.md) — plugins through `vf.use`, without modifying vfunc.
@@ -78,8 +91,8 @@ import vf from 'vfunc';
 | Layer | Contents | Status |
 |---|---|---|
 | layer1 | The engine `vf.vfunc` and helpers (`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | 1.0 |
-| layer2 | Class-free components (`vs*` returns markup, `vf*` returns an instance), grid, chart, third-party adapters (`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
-| layer3 | Class-based framework (`VClass`) and tools | Planned |
+| layer2 | Class-free components (`vs*` returns markup, `vf*` returns an instance), grid, chart, tree, third-party adapters (`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
+| layer3 | Class-based layer: `VClass`, the `V*` controls, layout templates, an app shell, forms with a grid, chart or tree, wrappers for third-party libraries (`vfunc/app`, `vfunc/app/data`, `vfunc/app/thirdparty`). The editor tools come later | 1.3 |
 
 ## Contributing and security
 

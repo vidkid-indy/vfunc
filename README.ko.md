@@ -4,12 +4,12 @@
 
 [English](README.md) · [웹사이트](https://vidkid-indy.github.io/vfunc/ko/) · [토론 게시판](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **상태: 1.0.0.** 엔진(layer1)과 컴포넌트(layer2)는 안정 버전이며 유의적 버전(semver)을 따릅니다.
+> **상태: 1.3.0.** 엔진(layer1), 컴포넌트(layer2), 클래스 계층(layer3, 1.3.0에서 새로 나옴)은 유의적 버전(semver)을 따릅니다.
 
 vfunc.js는 인터랙티브한 페이지와 SPA를 만드는 작은 바닐라 자바스크립트 라이브러리입니다.
 핵심 개념은 **"HTML은 그대로 쓰고, 제어가 필요한 곳만 vfunc 컴포넌트로 만든다"**입니다.
 
-- **빌드 없음** — `<script>` 하나로 시작합니다. 번들러도, JSX도, 트랜스파일러도 필요 없습니다. min+gzip 8.8KB.
+- **빌드 없음** — `<script>` 하나로 시작합니다. 번들러도, JSX도, 트랜스파일러도 필요 없습니다. min+gzip 9.5KB.
 - **퍼블리싱 HTML과 함께** — `vf.attach`로 디자이너나 퍼블리셔가 만든 마크업에 동작만 붙입니다.
 - **기본이 안전** — `vf.html`은 모든 값을 위치에 맞게 이스케이프하고, `on*` 속성·따옴표 없는 값·`javascript:` URL을 거부합니다.
 - **AI가 작성하기 쉬움** — 작고 명시적인 API(`state`, `render`, `delegates`, `methods`). `llms.txt` 레퍼런스, `AGENTS.md` 템플릿, 프롬프트가 패키지에 들어 있습니다.
@@ -42,7 +42,7 @@ counter.mount('#counter');
 npm(ES 모듈, 브라우저에서도 번들러 없이 씁니다):
 
 ```bash
-npm install vfunc@next
+npm install vfunc
 ```
 
 ```js
@@ -58,10 +58,23 @@ import vf from 'vfunc';
 | `css/vfunc.tokens.css` | 선택 사항인 중립 디자인 토큰(`--vf-*`) |
 | `ai/` | `llms.txt`, `llms-full.txt`, `AGENTS.md` 템플릿, 프롬프트, 디자인 템플릿 |
 
+나머지 계층은 이 파일 뒤에 불러오는 선택 파일입니다:
+
+| 파일 | 용도 |
+|---|---|
+| `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | layer2: 컴포넌트 |
+| `dist/vfunc-ui-data.min.js` | layer2: 그리드, 차트, 트리, 전송 목록 |
+| `dist/vfunc-all.min.js` | layer1과 layer2를 한 파일로 |
+| `dist/vfunc-app.min.js`, `dist/vfunc-app.css` | layer3: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 라우트와 메뉴가 있는 앱 쉘 |
+| `dist/vfunc-app-data.min.js` | layer3: `VGrid`, `VChart`, `VTree`, `VTransfer`와 검색줄 + 그리드 폼 |
+| `dist/vfunc-app-thirdparty.min.js` | layer3: AG Grid, Tabulator, Chart.js, ECharts, SunEditor, SheetJS 래퍼(벤더 라이브러리는 들어 있지 않음) |
+| `dist/vfunc-full.min.js` | layer1~3을 한 파일로 |
+
 ## 배우기
 
 - [웹사이트](https://vidkid-indy.github.io/vfunc/ko/) — 시작하기, 가이드, API 레퍼런스, AI 프롬프트.
-- [예제](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 빌드 없이 실행하는 샘플 21종([소스](layer1/examples/)).
+- [예제](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 빌드 없이 실행하는 샘플 21종([소스](layer1/examples/)). [layer2](https://vidkid-indy.github.io/vfunc/layer2/examples/)(컴포넌트 갤러리 등)와 [layer3](https://vidkid-indy.github.io/vfunc/layer3/examples/)(관리자 앱, 모든 클래스의 갤러리, 플레이그라운드) 예제도 있습니다.
+- [SimpleFrontend01](projects/SimpleFrontend01/) — layer3로 만든 완성형 관리자 사이트(로그인, 사용자, 역할, 메뉴, HTML 에디터가 있는 게시물, 설정, 로그, 엑셀)로 페이지 안에 모의 서버가 있습니다. 빌드도 네트워크도 없이 저장소에서 바로 실행됩니다.
 - [스타터](layer1/starter/) — 라우터, 스토어, 다국어, 테마, 버전 폴더 배포가 들어 있는 프로젝트 뼈대.
 - [AI 킷](layer1/ai/) — `llms.txt`와 `AGENTS.template.md`를 AI 어시스턴트에게 주세요.
 - [확장](EXTENDING.md) — vfunc를 고치지 않고 `vf.use`로 플러그인을 붙이는 방법.
@@ -78,8 +91,8 @@ import vf from 'vfunc';
 | 레이어 | 내용 | 상태 |
 |---|---|---|
 | layer1 | 엔진 `vf.vfunc`와 헬퍼(`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | 1.0 |
-| layer2 | 클래스 없는 컴포넌트(`vs*`는 마크업, `vf*`는 인스턴스 반환), 그리드, 차트, 서드파티 어댑터(`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
-| layer3 | 클래스 기반 프레임워크(`VClass`)와 도구 | 계획 |
+| layer2 | 클래스 없는 컴포넌트(`vs*`는 마크업, `vf*`는 인스턴스 반환), 그리드, 차트, 트리, 서드파티 어댑터(`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
+| layer3 | 클래스 계층: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 앱 쉘, 그리드·차트·트리 폼, 서드파티 라이브러리 래퍼(`vfunc/app`, `vfunc/app/data`, `vfunc/app/thirdparty`). 편집 도구는 나중에 | 1.3 |
 
 ## 기여와 보안
 
