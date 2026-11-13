@@ -31,10 +31,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Docs: `vfunc-ui.js` contains the list plugin, so `vf.vfListView` is already keyed; load `plugins/list.min.js` only for lists you build yourself.
 
 ### Security
-- `vfGridTabulator` (and `VGridTabulator`): a column `label` reached Tabulator as HTML, also when it was made with `vf.html`, because Tabulator writes a title as markup. A label that comes from user data could run a script on a page without a strict CSP. The title and the "no rows" text are escaped now. Versions 1.0.0 to 1.2.0 of the adapter have this problem: update, or escape the labels yourself with `vf.esc`.
+- `vfGridTabulator` (and `VGridTabulator`): a column `label` reached Tabulator as HTML, also when it was made with `vf.html`, because Tabulator writes a title as markup. A label that comes from user data could run a script on a page without a strict CSP. The title and the "no rows" text are escaped now. Versions 1.0.0 to 1.2.0 of the adapter have this problem (advisory GHSA-jvq4-c854-9fwr); 1.2.1 has the same fix for the 1.2 line.
 - Layer 2 no longer copies a `__proto__` key of the props (props read from JSON could swap the prototype of a component's state; nothing global was affected).
 - Layer 3: `rootAttrs()` sends `href`, `src`, `action`, `formaction` and `poster` through `vf.safeUrl` and never sets `srcdoc`; `VExcelSheetjs.importRows` drops headers named `__proto__`, `constructor` or `prototype`.
 - Docs and the sample name SunEditor 2.47.12 (versions up to 2.47.10 have a cleaning bypass, CVE-2026-59167) and SheetJS 0.20.3 (a slow regular expression in older versions, CVE-2024-22363, fixed in 0.20.2). Neither library is part of vfunc: check the version you load.
+
+## [1.2.1] - 2026-11-13
+
+### Security
+- `vfGridTabulator`: a column `label` reached Tabulator as HTML, also when it was made with `vf.html`, because Tabulator writes a title as markup. A label that comes from user data could run a script on a page without a strict Content Security Policy. The title and the "no rows" text are escaped now. Versions 1.0.0 to 1.2.0 of the adapter have this problem: update, or escape the labels yourself with `vf.esc`.
 
 ## [1.2.0] - 2026-09-27
 
