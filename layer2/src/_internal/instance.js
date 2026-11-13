@@ -11,7 +11,7 @@ import { uid, present, extend } from './common.js';
 export function stateOf(p, prefix, extra) {
   const state = {};
   for (const key in p) {
-    if (Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== 'function') state[key] = p[key];
+    if (key !== '__proto__' && Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== 'function') state[key] = p[key];
   }
   state.id = present(p.id) ? String(p.id) : uid(prefix);
   return extend(state, extra);

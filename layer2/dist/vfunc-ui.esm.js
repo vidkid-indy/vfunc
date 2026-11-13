@@ -211,7 +211,7 @@ function extend(target) {
     const source = arguments[i];
     if (!source) continue;
     for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+      if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
     }
   }
   return target;
@@ -735,7 +735,7 @@ __name(vsTooltip, "vsTooltip");
 function stateOf(p, prefix, extra) {
   const state = {};
   for (const key in p) {
-    if (Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
+    if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
   }
   state.id = present(p.id) ? String(p.id) : uid(prefix);
   return extend(state, extra);
@@ -2109,7 +2109,7 @@ function slotChilds(items, key, idOf) {
       continue;
     }
     const copy = {};
-    for (const k in item) if (Object.prototype.hasOwnProperty.call(item, k)) copy[k] = item[k];
+    for (const k in item) if (k !== "__proto__" && Object.prototype.hasOwnProperty.call(item, k)) copy[k] = item[k];
     copy[key] = "";
     out.push(copy);
     childs.push({ targetId: idOf(i), component: item[key] });

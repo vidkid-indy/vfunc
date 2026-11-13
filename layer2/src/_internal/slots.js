@@ -37,7 +37,7 @@ export function slotChilds(items, key, idOf) {
       continue;
     }
     const copy = {};
-    for (const k in item) if (Object.prototype.hasOwnProperty.call(item, k)) copy[k] = item[k];
+    for (const k in item) if (k !== '__proto__' && Object.prototype.hasOwnProperty.call(item, k)) copy[k] = item[k];
     copy[key] = '';
     out.push(copy);
     childs.push({ targetId: idOf(i), component: item[key] });

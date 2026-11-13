@@ -113,6 +113,22 @@ test('the HTML of the editor is cleaned on the server: no script, no event, no s
   assert.ok(result.includes('href="https://example.test/"') && result.includes('rel="noopener noreferrer nofollow"'), 'a good link stays, with its rel: ' + result);
 });
 
+test('pictures in a post: a pasted bitmap (a data: address) stays; an SVG data: address, a script address and a refused link do not', async () => {
+  const result = await page.evaluate(async () => {
+    const { call } = await import('./js/api/client.js');
+    await call('auth.login', { userId: 'user', password: 'User!2345' });
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
+    const dirty = '<p>pic <img src="' + png + '" alt="dot"></p><img src="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+" alt="svg">'
+      + '<img src="javascript:alert(1)" alt="js"><img src="data:text/html;base64,PHNjcmlwdD4=" alt="html"><a href="javascript:alert(2)">link</a>';
+    const { id } = await call('boards.save', { type: 'FREE', title: 'Pictures', content: dirty });
+    return { content: (await call('boards.get', { id })).content, png };
+  });
+  assert.ok(result.content.includes('src="' + result.png + '"'), 'the bitmap stays: ' + result.content.slice(0, 120));
+  assert.equal((result.content.match(/<img/g) || []).length, 1, 'only the bitmap is a picture: ' + result.content);
+  assert.ok(!/svg\+xml|javascript:|text\/html|href=/.test(result.content), result.content);
+  assert.ok(result.content.includes('<a rel='), 'the link stays without its address');
+});
+
 test('a secret question is read by its writer and the administrators; it is changed until it is answered; the answer comes from the administrator', async () => {
   const result = await page.evaluate(async () => {
     const { call } = await import('./js/api/client.js');

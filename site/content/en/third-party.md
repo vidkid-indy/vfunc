@@ -22,7 +22,7 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 | `vf.vfGridTabulator` | `vfunc-grid-tabulator.js` | Tabulator 6.5.3 | MIT | no |
 | `vf.vfChartChartjs` | `vfunc-chart-chartjs.js` | Chart.js 4.5.1 | MIT | no |
 | `vf.vfChartEcharts` | `vfunc-chart-echarts.js` | Apache ECharts 6.1.0 | Apache-2.0 | no |
-| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.5 | MIT | no |
+| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.12 | MIT | no |
 
 `vfEditorSun` is an HTML editor (the editor contract G-3: `value`, `onChange`, `setValue` without an event, `getValue`, `focus`, `setReadonly`; and `getText()` and `isEmpty()` to ask whether anything is written). SunEditor sets style attributes, so a page with a strict CSP needs `style-src-attr 'unsafe-inline'` (scripts and style elements stay without `unsafe-inline`). Its value is HTML typed by the user: clean it on the server before you show it to anyone. Layer 3 has wrappers for these adapters in `vfunc-app-thirdparty.js` (`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`; see [class apps](app.md)).
 

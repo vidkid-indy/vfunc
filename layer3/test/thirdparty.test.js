@@ -190,6 +190,20 @@ test('VExcelSheetjs.importRows: a file gives rows, headerMap renames, a sheet ca
   await assert.rejects(excel.importRows(null), /needs a file/);
 });
 
+test('VExcelSheetjs.importRows: a header named __proto__, constructor or prototype never becomes a key of a row (rule 20)', async () => {
+  const X = mockXlsx();
+  const hostile = JSON.parse('{"Name":"Ada","__proto__":{"polluted":"yes"},"constructor":"c","prototype":"p","Evil":"x"}');
+  X.read = () => ({ SheetNames: ['First'], Sheets: { First: { rows: [hostile] } } });
+  const file = { arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) };
+  const excel = new VExcelSheetjs({ lib: X });
+  const plain = await excel.importRows(file);
+  assert.deepEqual(Object.keys(plain[0]).sort(), ['Evil', 'Name']);
+  assert.equal(plain[0].polluted, undefined);
+  const mapped = await excel.importRows(file, { headerMap: { Evil: '__proto__', Name: 'name' } });
+  assert.deepEqual(Object.keys(mapped[0]), ['name'], 'a headerMap cannot name one either');
+  assert.equal({}.polluted, undefined);
+});
+
 test('VExcelSheetjs: without SheetJS the error says what to load; the statics work like the methods', async () => {
   await assert.rejects(VExcelSheetjs.exportRows({ rows: [] }), /load SheetJS first \(global XLSX\) or pass it as `lib`/);
   const X = mockXlsx();

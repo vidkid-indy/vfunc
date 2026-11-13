@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Excel files through the layer 3 class VExcelSheetjs. SheetJS 0.19.3 (a big library, a copy in
+// Excel files through the layer 3 class VExcelSheetjs. SheetJS 0.20.3 (a big library, a copy in
 // vendor/xlsx/) is loaded the first time a screen needs it, as a script with SRI, and handed to the
 // class as `lib`; nothing else of this sample waits for it.
 
 const SRC = new URL('../../vendor/xlsx/xlsx.full.min.js', import.meta.url).href;
-const SRI = 'sha384-QOLV4jDrHYFU/0mHkVIR8QkZgRISiTcaqHqMGcW7LZ5/DGKTJWGwVFCh5knANMvj';
+const SRI = 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT';
 
 let loading = null;
 

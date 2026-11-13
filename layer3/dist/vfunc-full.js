@@ -1826,7 +1826,7 @@
       const source = arguments[i];
       if (!source) continue;
       for (const key in source) {
-        if (Object.prototype.hasOwnProperty.call(source, key)) target2[key] = source[key];
+        if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(source, key)) target2[key] = source[key];
       }
     }
     return target2;
@@ -2350,7 +2350,7 @@
   function stateOf(p, prefix, extra) {
     const state = {};
     for (const key in p) {
-      if (Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
+      if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
     }
     state.id = present(p.id) ? String(p.id) : uid(prefix);
     return extend(state, extra);
@@ -3724,7 +3724,7 @@
         continue;
       }
       const copy2 = {};
-      for (const k in item) if (Object.prototype.hasOwnProperty.call(item, k)) copy2[k] = item[k];
+      for (const k in item) if (k !== "__proto__" && Object.prototype.hasOwnProperty.call(item, k)) copy2[k] = item[k];
       copy2[key] = "";
       out.push(copy2);
       childs.push({ targetId: idOf(i), component: item[key] });
@@ -5811,10 +5811,10 @@
     const attrs2 = this.rootAttrs(this.state) || {};
     root2.setAttribute("data-vf-class", this.constructor.meta && this.constructor.meta.name || "VClass");
     for (const name in attrs2) {
-      if (!hasOwn5.call(attrs2, name) || /^on/i.test(name)) continue;
+      if (!hasOwn5.call(attrs2, name) || /^on|^srcdoc$/i.test(name)) continue;
       const value = attrs2[name];
       if (value === null || value === void 0 || value === false) root2.removeAttribute(name);
-      else root2.setAttribute(name, value === true ? "" : String(value));
+      else root2.setAttribute(name, value === true ? "" : /^(href|src|action|formaction|poster|xlink:href)$/i.test(name) ? vfunc_default.safeUrl(value) : String(value));
     }
   };
   proto2._engineMounted = function() {

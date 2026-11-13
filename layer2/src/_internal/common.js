@@ -16,13 +16,17 @@ export function present(value) {
   return value != null && value !== '' && value !== false;
 }
 
-/** Copies the own properties of each source into `target` (Object.assign without the polyfill). */
+/**
+ * Copies the own properties of each source into `target` (Object.assign without the polyfill).
+ * A key named __proto__ is left out: props may come from JSON, and assigning it would swap the
+ * prototype of the copy (rule 20).
+ */
 export function extend(target) {
   for (let i = 1; i < arguments.length; i++) {
     const source = arguments[i];
     if (!source) continue;
     for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+      if (key !== '__proto__' && Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
     }
   }
   return target;

@@ -30,8 +30,10 @@ function clean(node, out, doc) {
       const value = child.getAttribute(name);
       if (value == null) return;
       if (name === 'href' || name === 'src') {
-        const url = vf.safeUrl(value);
-        if (!url) return;
+        // A picture pasted into the editor is a data: address: bitmaps only (never SVG, never text/html).
+        const picture = tag === 'img' && /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]+$/.test(value);
+        const url = picture ? value : vf.safeUrl(value);
+        if (!url || url === '#') return; // vf.safeUrl answers "#" for an address it refuses
         copy.setAttribute(name, url);
       } else {
         copy.setAttribute(name, value);

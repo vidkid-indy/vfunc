@@ -597,7 +597,7 @@ Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You 
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
 <!-- third-party wrappers (VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …): the vendor library, its layer 2 adapter, then this file -->
-<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js" integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.12/dist/suneditor.min.js" integrity="sha384-rtrBf5yTqCNsP2AdLoRVQYBZCwqwX5VF8dfITzV98wTXGGJ9cxv7h/6Plq8dsmB+" crossorigin="anonymous"></script>
 <script src="dist/vfunc-editor-sun.min.js"></script>
 <script src="dist/vfunc-app-thirdparty.min.js"></script>
 <!-- built-in Korean texts -->
@@ -773,7 +773,7 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 | `vf.vfGridTabulator` | `vfunc-grid-tabulator.js` | Tabulator 6.5.3 | MIT | no |
 | `vf.vfChartChartjs` | `vfunc-chart-chartjs.js` | Chart.js 4.5.1 | MIT | no |
 | `vf.vfChartEcharts` | `vfunc-chart-echarts.js` | Apache ECharts 6.1.0 | Apache-2.0 | no |
-| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.5 | MIT | no |
+| `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.12 | MIT | no |
 
 `vfEditorSun` is an HTML editor (the editor contract G-3: `value`, `onChange`, `setValue` without an event, `getValue`, `focus`, `setReadonly`; and `getText()` and `isEmpty()` to ask whether anything is written). SunEditor sets style attributes, so a page with a strict CSP needs `style-src-attr 'unsafe-inline'` (scripts and style elements stay without `unsafe-inline`). Its value is HTML typed by the user: clean it on the server before you show it to anyone. Layer 3 has wrappers for these adapters in `vfunc-app-thirdparty.js` (`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`; see [class apps](app.md)).
 

@@ -21,7 +21,7 @@ function extend(target) {
     const source = arguments[i];
     if (!source) continue;
     for (const key in source) {
-      if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+      if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
     }
   }
   return target;
@@ -40,7 +40,7 @@ __name(emit, "emit");
 function stateOf(p, prefix, extra) {
   const state = {};
   for (const key in p) {
-    if (Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
+    if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
   }
   state.id = present(p.id) ? String(p.id) : uid(prefix);
   return extend(state, extra);
@@ -158,7 +158,8 @@ function columnDefs(columns) {
   for (let i = 0; i < (columns || []).length; i++) {
     const c = columns[i];
     out.push({
-      title: textOf(c.label),
+      title: default2.esc(textOf(c.label)),
+      // Tabulator puts the title in as HTML: escaped here
       field: c.key,
       headerSort: !!c.sortable,
       hozAlign: ALIGN[c.align] || void 0,
@@ -249,7 +250,7 @@ function vfGridTabulator(props) {
         pagination: true,
         paginationSize: Math.max(1, Math.floor(Number(s.pageSize) || 10)),
         selectableRows: s.selectable === "multiple" ? true : s.selectable === "single" ? 1 : false,
-        placeholder: default2.t("emptyState.title")
+        placeholder: default2.esc(default2.t("emptyState.title"))
       }, p.options);
       table = new Lib(hostOf(self), options);
       self.state.instance = table;

@@ -24,7 +24,7 @@
       const source = arguments[i];
       if (!source) continue;
       for (const key in source) {
-        if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
+        if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key];
       }
     }
     return target;
@@ -43,7 +43,7 @@
   function stateOf(p, prefix, extra) {
     const state = {};
     for (const key in p) {
-      if (Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
+      if (key !== "__proto__" && Object.prototype.hasOwnProperty.call(p, key) && typeof p[key] !== "function") state[key] = p[key];
     }
     state.id = present(p.id) ? String(p.id) : uid(prefix);
     return extend(state, extra);
@@ -161,7 +161,8 @@
     for (let i = 0; i < (columns || []).length; i++) {
       const c = columns[i];
       out.push({
-        title: textOf(c.label),
+        title: vf_default.esc(textOf(c.label)),
+        // Tabulator puts the title in as HTML: escaped here
         field: c.key,
         headerSort: !!c.sortable,
         hozAlign: ALIGN[c.align] || void 0,
@@ -252,7 +253,7 @@
           pagination: true,
           paginationSize: Math.max(1, Math.floor(Number(s.pageSize) || 10)),
           selectableRows: s.selectable === "multiple" ? true : s.selectable === "single" ? 1 : false,
-          placeholder: vf_default.t("emptyState.title")
+          placeholder: vf_default.esc(vf_default.t("emptyState.title"))
         }, p.options);
         table = new Lib(hostOf(self), options);
         self.state.instance = table;

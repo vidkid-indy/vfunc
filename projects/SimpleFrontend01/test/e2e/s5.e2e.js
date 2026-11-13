@@ -108,7 +108,7 @@ test('the login page: the licenses notice lists the libraries, and the terms and
   await dialog().locator('button[aria-expanded]').first().waitFor();
   assert.equal(await dialog().locator('button[aria-expanded]').count(), 4);
   const first = dialog().locator('button[aria-expanded]').filter({ hasText: 'xlsx' });
-  assert.match(await first.innerText(), /xlsx 0\.19\.3 — Apache-2\.0/);
+  assert.match(await first.innerText(), /xlsx 0\.20\.3 — Apache-2\.0/);
   await first.click();
   assert.match(await dialog().innerText(), /SheetJS/);
   await dialog().getByRole('button', { name: 'Close', exact: true }).last().click();

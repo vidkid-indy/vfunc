@@ -16,7 +16,7 @@ layer3(`vfunc-app`)는 엔진과 layer2 위에 얹는 클래스입니다. 화면
 <script src="dist/vfunc-ui-data.min.js"></script>
 <script src="dist/vfunc-app-data.min.js"></script>
 <!-- 써드파티 래퍼(VGridAg, VChartEcharts, VEditorSun, VExcelSheetjs …): 벤더 라이브러리, 그 layer2 어댑터, 이 파일 순서 -->
-<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.5/dist/suneditor.min.js" integrity="sha384-moixAGEHEWdvXIowpOLJrUUMjrmxhi3fEHysEa1d1anbTW2+S8bXJLmbkOaGUmQe" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.12/dist/suneditor.min.js" integrity="sha384-rtrBf5yTqCNsP2AdLoRVQYBZCwqwX5VF8dfITzV98wTXGGJ9cxv7h/6Plq8dsmB+" crossorigin="anonymous"></script>
 <script src="dist/vfunc-editor-sun.min.js"></script>
 <script src="dist/vfunc-app-thirdparty.min.js"></script>
 <!-- 한국어 문구 -->

@@ -164,6 +164,16 @@ test('rootAttrs sets attributes now and after every draw; null and false remove 
   assert.equal(root.hasAttribute('data-on'), false);
 });
 
+test('rootAttrs: an address goes through vf.safeUrl and srcdoc is never set (rule 20)', () => {
+  const C = sub({ rootTag: () => 'a', rootAttrs: (s) => ({ href: s.to, srcdoc: '<script>x()</script>', title: s.to }) });
+  const bad = new C({ to: 'javascript:alert(1)' });
+  assert.equal(bad.$node.getAttribute('href'), '#', 'a script address is refused');
+  assert.equal(bad.$node.hasAttribute('srcdoc'), false);
+  assert.equal(bad.$node.getAttribute('title'), 'javascript:alert(1)', 'only address attributes are changed');
+  const good = new C({ to: 'https://example.test/a?b=1' });
+  assert.equal(good.$node.getAttribute('href'), 'https://example.test/a?b=1');
+});
+
 test('a class without template keeps the DOM built by hand through a draw', async () => {
   const C = sub({ makeLayout() { this.$node.appendChild(document.createElement('hr')); } });
   const inst = new C();

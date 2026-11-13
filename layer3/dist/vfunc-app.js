@@ -444,10 +444,10 @@
     const attrs = this.rootAttrs(this.state) || {};
     root.setAttribute("data-vf-class", this.constructor.meta && this.constructor.meta.name || "VClass");
     for (const name in attrs) {
-      if (!hasOwn2.call(attrs, name) || /^on/i.test(name)) continue;
+      if (!hasOwn2.call(attrs, name) || /^on|^srcdoc$/i.test(name)) continue;
       const value = attrs[name];
       if (value === null || value === void 0 || value === false) root.removeAttribute(name);
-      else root.setAttribute(name, value === true ? "" : String(value));
+      else root.setAttribute(name, value === true ? "" : /^(href|src|action|formaction|poster|xlink:href)$/i.test(name) ? vf_default.safeUrl(value) : String(value));
     }
   };
   proto._engineMounted = function() {

@@ -46,6 +46,7 @@ VEditorSun.prototype.applyProps = function(patch, fns) {
 
 // layer3/src/thirdparty/VExcelSheetjs.js
 var FORMULA = /^[=+\-@\t\r]/;
+var UNSAFE_KEY = /^(__proto__|constructor|prototype)$/;
 function xlsx(lib) {
   const found = lib || (typeof window !== "undefined" ? window.XLSX : null);
   if (!found) throw new Error("[vfunc-app-thirdparty] VExcelSheetjs: load SheetJS first (global XLSX) or pass it as `lib`.");
@@ -119,11 +120,13 @@ VExcelSheetjs.prototype.importRows = function(file, options) {
       const name = typeof o.sheet === "string" ? o.sheet : book.SheetNames[o.sheet || 0];
       if (!book.Sheets[name]) throw new Error('[vfunc-app-thirdparty] VExcelSheetjs: the file has no sheet "' + name + '".');
       const rows = X.utils.sheet_to_json(book.Sheets[name], { defval: "" });
-      if (!o.headerMap) return rows;
+      const map = o.headerMap || {};
       return rows.map(function(row) {
         const mapped = {};
         for (const key in row) {
-          if (Object.prototype.hasOwnProperty.call(row, key)) mapped[Object.prototype.hasOwnProperty.call(o.headerMap, key) ? o.headerMap[key] : key] = row[key];
+          if (!Object.prototype.hasOwnProperty.call(row, key)) continue;
+          const to = Object.prototype.hasOwnProperty.call(map, key) ? String(map[key]) : key;
+          if (!UNSAFE_KEY.test(to)) mapped[to] = row[key];
         }
         return mapped;
       });

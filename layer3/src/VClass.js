@@ -190,10 +190,11 @@ proto._applyRoot = function () {
   const attrs = this.rootAttrs(this.state) || {};
   root.setAttribute('data-vf-class', (this.constructor.meta && this.constructor.meta.name) || 'VClass');
   for (const name in attrs) {
-    if (!hasOwn.call(attrs, name) || /^on/i.test(name)) continue;
+    // Never an event attribute or a document in an attribute; an address goes through vf.safeUrl (rule 20).
+    if (!hasOwn.call(attrs, name) || /^on|^srcdoc$/i.test(name)) continue;
     const value = attrs[name];
     if (value === null || value === undefined || value === false) root.removeAttribute(name);
-    else root.setAttribute(name, value === true ? '' : String(value));
+    else root.setAttribute(name, value === true ? '' : (/^(href|src|action|formaction|poster|xlink:href)$/i.test(name) ? vf.safeUrl(value) : String(value)));
   }
 };
 

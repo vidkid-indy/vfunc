@@ -172,7 +172,7 @@
     },
     {
       "name": "suneditor",
-      "version": "2.47.5",
+      "version": "2.47.12",
       "license": "MIT",
       "copyright": "Copyright (c) 2017 JiHong Lee",
       "url": "https://github.com/JiHong88/SunEditor",
@@ -185,13 +185,13 @@
     },
     {
       "name": "xlsx",
-      "version": "0.19.3",
+      "version": "0.20.3",
       "license": "Apache-2.0",
       "copyright": "Copyright (C) 2012-present SheetJS LLC",
       "url": "https://git.sheetjs.com/sheetjs/sheetjs",
       "usedIn": [
         "layer3 VExcelSheetjs (loaded by the app; not bundled)",
-        "projects/SimpleFrontend01/vendor/xlsx (an unchanged copy of the 0.19.3 build from cdn.sheetjs.com, with its license; the npm package stops at 0.18.5)"
+        "projects/SimpleFrontend01/vendor/xlsx (an unchanged copy of the 0.20.3 build from cdn.sheetjs.com, with its license; the npm package stops at 0.18.5)"
       ],
       "bundled": false,
       "licenseFile": "projects/SimpleFrontend01/vendor/xlsx/LICENSE"
