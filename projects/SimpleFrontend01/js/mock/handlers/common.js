@@ -37,6 +37,13 @@ export function log(db, user, action, menu, detail) {
     [user ? user.id : null, user ? user.name : null, action, menu || null, detail || null, now()]);
 }
 
+/** What an administrator did to the personal data of users: one row for each user (the audit trail). */
+export function privacyLog(db, operator, targetIds, action, reason) {
+  targetIds.forEach((id) => {
+    db.run('INSERT INTO tb_privacy_access_logs (operator_id, target_user_id, action_type, action_reason, action_at) VALUES (?, ?, ?, ?, ?)', [operator.id, id, action, reason || null, now()]);
+  });
+}
+
 export function rolesOf(db, userId) {
   return db.query('SELECT role_id FROM tb_user_roles WHERE user_id = ?', [userId]).map((r) => r.role_id);
 }

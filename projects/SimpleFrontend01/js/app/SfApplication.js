@@ -17,10 +17,20 @@ import { NoticeForm } from '../forms/NoticeForm.js';
 import { BoardForm } from '../forms/BoardForm.js';
 import { FaqForm } from '../forms/FaqForm.js';
 import { QnaForm } from '../forms/QnaForm.js';
+import { SettingsForm } from '../forms/SettingsForm.js';
+import { SysMessageForm } from '../forms/SysMessageForm.js';
+import { DictionaryForm } from '../forms/DictionaryForm.js';
+import { LicenseManageForm } from '../forms/LicenseManageForm.js';
+import { ApiManageForm } from '../forms/ApiManageForm.js';
+import { BatchManageForm } from '../forms/BatchManageForm.js';
+import { DbMigrationForm } from '../forms/DbMigrationForm.js';
+import { AccessLogForm } from '../forms/AccessLogForm.js';
+import { MenuLogForm } from '../forms/MenuLogForm.js';
 import { placeholderFor, NotFoundForm, DeniedForm } from '../forms/PlaceholderForm.js';
 
 /** The screens built so far, by the class name of tb_menus.program_id. */
-const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm, NoticeForm, BoardForm, FaqForm, QnaForm };
+const BUILT = { DashboardForm, CodeManageForm, UserManageForm, RoleManageForm, RoleMenuMapForm, MenuManageForm, NoticeForm, BoardForm, FaqForm, QnaForm,
+  SettingsForm, SysMessageForm, DictionaryForm, LicenseManageForm, ApiManageForm, BatchManageForm, DbMigrationForm, AccessLogForm, MenuLogForm };
 
 /** The menu of the server as the shell takes it, with the routes of its screens. */
 function build(tree) {
@@ -54,10 +64,18 @@ export class SfApplication extends vf.VApplication {
   }
 
   /** The groups of the menu are open from the start: the menu is small and the screens are why one comes. */
-  onRoute() {
+  onRoute(ctx) {
+    this.visit(ctx);
     if (this._opened) return;
     this._opened = true;
     this.state.menu.forEach((item) => { if (item.children) this.nav.expand(item.id); });
+  }
+
+  /** Tells the server which menu was opened (the menu log adds it up). A failure is not the user's business. */
+  visit(ctx) {
+    const route = ctx && (ctx.route || ctx.path);
+    if (!route || !this.allowed[route]) return;
+    call('logs.visit', { menuId: route === '/' ? 'dashboard' : route.slice(1) }).catch(() => {});
   }
 
   canEnter(ctx) {

@@ -33,7 +33,7 @@ export class UserManageForm extends vf.VSearchGridForm {
       { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) },
       { key: 'approve', label: vf.t('users.approve'), disabled: true, onClick: () => this.setStatus('ACTIVE') },
       { key: 'unlock', label: vf.t('users.unlock'), disabled: true, onClick: () => this.unlock() },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.remove() }
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
     ]);
   }
 
@@ -123,7 +123,7 @@ export class UserManageForm extends vf.VSearchGridForm {
     await this.reload();
   }
 
-  async remove() {
+  async removeRows() {
     const ids = this.grid.getSelection().map((u) => u.user_id);
     if (!await confirmAction({ title: vf.t('common.deleteWhat', { what: ids.join(', ') }), message: vf.t('users.deleteHint'), confirmLabel: vf.t('common.delete'), danger: true })) return;
     try {

@@ -35,6 +35,31 @@ export const routes = {
   'menus.delete': ['POST', '/menus/delete'], // administrator
   'menus.move': ['POST', '/menus/move'], // administrator
   'config.all': ['GET', '/config'],
+  'config.save': ['POST', '/config/save'], // administrator
+  'sysmessages.list': ['GET', '/sysmessages'], // administrator
+  'sysmessages.save': ['POST', '/sysmessages/save'], // administrator
+  'sysmessages.delete': ['POST', '/sysmessages/delete'], // administrator
+  'dictionary.list': ['GET', '/dictionary/all'], // administrator
+  'dictionary.save': ['POST', '/dictionary/save'], // administrator
+  'dictionary.delete': ['POST', '/dictionary/delete'], // administrator
+  'licenses.list': ['GET', '/licenses'],
+  'licenses.save': ['POST', '/licenses/save'], // administrator
+  'licenses.delete': ['POST', '/licenses/delete'], // administrator
+  'apis.search': ['GET', '/apis'], // administrator, developer
+  'apis.groups': ['GET', '/apis/groups'], // administrator, developer
+  'apis.history': ['GET', '/apis/history'], // administrator, developer
+  'apis.save': ['POST', '/apis/save'], // administrator, developer
+  'apis.delete': ['POST', '/apis/delete'], // administrator
+  'apis.import': ['POST', '/apis/import'], // administrator, developer
+  'batch.jobs': ['GET', '/batch/jobs'], // administrator
+  'batch.run': ['POST', '/batch/run'], // administrator
+  'batch.logs': ['GET', '/batch/logs'], // administrator
+  'privacy.logs': ['GET', '/privacy/logs'], // administrator
+  'migration.tables': ['GET', '/migration/tables'], // administrator
+  'migration.run': ['POST', '/migration/run'], // administrator
+  'accesslogs.search': ['GET', '/accesslogs'], // administrator
+  'logs.visit': ['POST', '/logs/visit'],
+  'menulogs.summary': ['GET', '/menulogs'], // administrator
   'config.public': ['GET', '/config/public'], // public
   'dictionary.byLang': ['GET', '/dictionary'], // public
   'sysmessages.active': ['GET', '/sysmessages/active'], // public

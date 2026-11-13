@@ -28,7 +28,9 @@
     "no": "No",
     "saved": "Saved.",
     "deleted": "Deleted.",
-    "deleteWhat": "Delete {what}?"
+    "deleteWhat": "Delete {what}?",
+    "exportExcel": "Export to Excel",
+    "exportFailed": "The Excel file could not be made."
   },
   "login": {
     "title": "Sign in",
@@ -181,7 +183,8 @@
     "UNAUTHENTICATED": "Sign in again.",
     "default": "Something went wrong. Try again.",
     "BAD_DATE": "The dates of the popup are not right.",
-    "BAD_TARGET": "That popup target is not allowed."
+    "BAD_TARGET": "That popup target is not allowed.",
+    "BAD_VALUE": "That value is not allowed."
   },
   "roles": {
     "search": "Role",
@@ -288,5 +291,183 @@
     "faqAnswer": "Answer",
     "editorLabel": "Text of the post",
     "qnaHint": "Plain text. Line breaks are kept."
+  },
+  "settings": {
+    "key": "Setting",
+    "value": "Value",
+    "meaning": "Meaning",
+    "d": {
+      "AUTO_APPROVE_USER": "Approve a new account at once (no: it waits for an administrator).",
+      "MAX_TABS": "The most screens open at the same time (1 to 20).",
+      "LNB_DEFAULT_OPEN": "Whether the side menu starts open.",
+      "LOGIN_FAIL_LIMIT": "Wrong passwords before an account is locked (1 to 20).",
+      "LOGIN_LOCK_MINUTES": "Minutes an account stays locked (1 to 1440).",
+      "PW_MIN_LENGTH": "The shortest password (4 to 64).",
+      "PW_REQUIRE_NUMBER": "A password needs a number.",
+      "PW_REQUIRE_UPPER": "A password needs a capital letter.",
+      "PW_REQUIRE_SPECIAL": "A password needs a special character.",
+      "TERMS_MSG_KEY": "The system message with the terms of use.",
+      "PRIVACY_MSG_KEY": "The system message with the privacy policy.",
+      "PRIVACY_OFFICER_EMAIL": "Who answers privacy questions."
+    }
+  },
+  "sysmsg": {
+    "key": "Message key",
+    "lang": "Language",
+    "add": "Add a version",
+    "edit": "Change message",
+    "version": "Version",
+    "title": "Title",
+    "applyDate": "Applies from",
+    "content": "Text",
+    "keyHint": "Capital letters, digits and _ (MSG_TERMS).",
+    "versionHint": "Like 1.0 or 2.1.",
+    "deleteHint": "The version leaves the list. The last one of a message the settings use stays."
+  },
+  "dict": {
+    "query": "Search (key, text)",
+    "add": "Add a text",
+    "edit": "Change text",
+    "key": "Key",
+    "keyHint": "Lower case letters, digits, _ and . (menu.reports).",
+    "deleteHint": "A key that a menu, a code or a group uses cannot be deleted."
+  },
+  "license": {
+    "query": "Search (library, use)",
+    "add": "Add a library",
+    "edit": "Change library",
+    "library": "Library",
+    "version": "Version",
+    "type": "License",
+    "scope": "Used for",
+    "copyright": "Copyright",
+    "homepage": "Home page",
+    "text": "License text",
+    "active": "In use",
+    "deleteHint": "The libraries leave the list."
+  },
+  "api": {
+    "query": "Search (id, name, path)",
+    "group": "Group",
+    "status": "Status",
+    "add": "Add an API",
+    "edit": "Change API",
+    "id": "Id",
+    "idHint": "Capital letters, digits and _ (API_USERS_LIST).",
+    "name": "Name",
+    "method": "Method",
+    "url": "Path",
+    "version": "Version",
+    "devStatus": "Work",
+    "developer": "Developer",
+    "forms": "Used in",
+    "description": "Description",
+    "change": "Kind of change",
+    "changeLog": "Change note",
+    "changeHint": "Needed when the version changes.",
+    "by": "By",
+    "at": "When",
+    "deleteHint": "The API and its history are deleted.",
+    "importExcel": "Import from Excel",
+    "importHint": "An .xlsx file with the headers of the Excel export. New ids are added; known ids are left as they are.",
+    "fromRoutes": "Add the routes of the front end",
+    "fromRoutesDone": "{created} added, {skipped} already there.",
+    "s": {
+      "ACTIVE": "In use",
+      "DEPRECATED": "Deprecated",
+      "STOPPED": "Stopped"
+    },
+    "d": {
+      "READY": "Ready to build",
+      "DOING": "Building",
+      "DONE": "Done"
+    },
+    "c": {
+      "INITIAL": "First version",
+      "PARAM_CHANGED": "Parameters changed",
+      "URL_CHANGED": "Path changed",
+      "DEPRECATED": "Deprecated",
+      "FIX": "Fix"
+    }
+  },
+  "batch": {
+    "search": "Search (job, user)",
+    "run": "Run {name} ({schedule})",
+    "runTitle": "Run {name} now?",
+    "runHint": "The run is written to the log.",
+    "runNow": "Run now",
+    "refresh": "Refresh",
+    "key": "Job",
+    "name": "Name",
+    "status": "Result",
+    "count": "Count",
+    "message": "Message",
+    "at": "When",
+    "operator": "Administrator",
+    "target": "User",
+    "action": "Action",
+    "reason": "Reason",
+    "logTitle": "Runs of the jobs",
+    "privacyTitle": "What was done to personal data",
+    "s": {
+      "SUCCESS": "Success",
+      "FAIL": "Failed"
+    },
+    "a": {
+      "CREATE": "Created",
+      "UPDATE": "Changed",
+      "DELETE": "Deleted",
+      "STATUS": "Status changed"
+    },
+    "j": {
+      "DORMANT_CHECK": "Dormant account check",
+      "LOG_CLEANUP": "Log cleanup",
+      "BACKUP": "Database backup"
+    },
+    "done": {
+      "SUCCESS": "{name}: done ({count}).",
+      "FAIL": "{name}: failed."
+    }
+  },
+  "migration": {
+    "table": "Table",
+    "rows": "Rows",
+    "state": "State",
+    "note": "Note",
+    "runAll": "Move all tables",
+    "confirm": "Move {count} tables?",
+    "confirmHint": "The tables go one after the other, in the order a real database takes them.",
+    "warning": "The tables are moved in the order a real database takes them. With the mock server nothing is written anywhere: it counts the rows. A real backend writes them.",
+    "dryRun": "{count} rows counted (the mock server writes nothing)",
+    "moved": "{count} rows moved",
+    "done": "Done: {ok} tables, {failed} failed.",
+    "s": {
+      "PENDING": "Waiting",
+      "RUNNING": "Running",
+      "SUCCESS": "Done",
+      "FAIL": "Failed"
+    }
+  },
+  "accesslog": {
+    "from": "From",
+    "to": "To",
+    "user": "User",
+    "action": "Action",
+    "at": "When",
+    "menu": "Menu",
+    "detail": "Detail"
+  },
+  "menulog": {
+    "menuId": "Menu id",
+    "menu": "Menu",
+    "views": "Opened",
+    "visitors": "People",
+    "last": "Last opened"
+  },
+  "import": {
+    "file": "Excel file",
+    "result": "{created} added, {skipped} already there, {refused} refused.",
+    "row": "Row {row}",
+    "unreadable": "The file could not be read."
   }
 }

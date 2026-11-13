@@ -37,6 +37,7 @@ beforeEach(async () => {
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
   page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
   page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });

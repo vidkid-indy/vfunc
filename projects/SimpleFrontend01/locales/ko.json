@@ -28,7 +28,9 @@
     "no": "아니오",
     "saved": "저장했습니다.",
     "deleted": "삭제했습니다.",
-    "deleteWhat": "{what}을(를) 삭제할까요?"
+    "deleteWhat": "{what}을(를) 삭제할까요?",
+    "exportExcel": "엑셀로 내보내기",
+    "exportFailed": "엑셀 파일을 만들지 못했습니다."
   },
   "login": {
     "title": "로그인",
@@ -181,7 +183,8 @@
     "UNAUTHENTICATED": "다시 로그인해 주세요.",
     "default": "문제가 생겼습니다. 다시 시도해 주세요.",
     "BAD_DATE": "팝업 날짜가 올바르지 않습니다.",
-    "BAD_TARGET": "그 팝업 대상은 쓸 수 없습니다."
+    "BAD_TARGET": "그 팝업 대상은 쓸 수 없습니다.",
+    "BAD_VALUE": "그 값은 쓸 수 없습니다."
   },
   "roles": {
     "search": "역할",
@@ -288,5 +291,183 @@
     "faqAnswer": "답변",
     "editorLabel": "글 내용",
     "qnaHint": "일반 글자입니다. 줄 바꿈은 유지됩니다."
+  },
+  "settings": {
+    "key": "설정",
+    "value": "값",
+    "meaning": "설명",
+    "d": {
+      "AUTO_APPROVE_USER": "새 계정을 바로 승인합니다(아니오: 관리자를 기다립니다).",
+      "MAX_TABS": "동시에 열 수 있는 화면 수(1~20).",
+      "LNB_DEFAULT_OPEN": "옆 메뉴를 열어 둔 채로 시작할지.",
+      "LOGIN_FAIL_LIMIT": "계정이 잠기기까지 틀릴 수 있는 횟수(1~20).",
+      "LOGIN_LOCK_MINUTES": "계정이 잠겨 있는 시간(분, 1~1440).",
+      "PW_MIN_LENGTH": "가장 짧은 비밀번호 길이(4~64).",
+      "PW_REQUIRE_NUMBER": "비밀번호에 숫자가 있어야 합니다.",
+      "PW_REQUIRE_UPPER": "비밀번호에 대문자가 있어야 합니다.",
+      "PW_REQUIRE_SPECIAL": "비밀번호에 특수문자가 있어야 합니다.",
+      "TERMS_MSG_KEY": "이용약관이 들어 있는 시스템 문구.",
+      "PRIVACY_MSG_KEY": "개인정보 처리방침이 들어 있는 시스템 문구.",
+      "PRIVACY_OFFICER_EMAIL": "개인정보 문의에 답하는 사람의 이메일."
+    }
+  },
+  "sysmsg": {
+    "key": "문구 키",
+    "lang": "언어",
+    "add": "새 버전 추가",
+    "edit": "문구 수정",
+    "version": "버전",
+    "title": "제목",
+    "applyDate": "적용일",
+    "content": "내용",
+    "keyHint": "대문자, 숫자, _ (MSG_TERMS).",
+    "versionHint": "1.0이나 2.1처럼 씁니다.",
+    "deleteHint": "이 버전이 목록에서 사라집니다. 설정이 쓰는 문구의 마지막 버전은 남습니다."
+  },
+  "dict": {
+    "query": "검색 (키, 문구)",
+    "add": "문구 추가",
+    "edit": "문구 수정",
+    "key": "키",
+    "keyHint": "소문자, 숫자, _ 와 . (menu.reports).",
+    "deleteHint": "메뉴, 코드, 그룹이 쓰는 키는 지울 수 없습니다."
+  },
+  "license": {
+    "query": "검색 (라이브러리, 용도)",
+    "add": "라이브러리 추가",
+    "edit": "라이브러리 수정",
+    "library": "라이브러리",
+    "version": "버전",
+    "type": "라이선스",
+    "scope": "쓰이는 곳",
+    "copyright": "저작권",
+    "homepage": "홈페이지",
+    "text": "라이선스 본문",
+    "active": "사용 중",
+    "deleteHint": "라이브러리가 목록에서 사라집니다."
+  },
+  "api": {
+    "query": "검색 (아이디, 이름, 경로)",
+    "group": "그룹",
+    "status": "상태",
+    "add": "API 추가",
+    "edit": "API 수정",
+    "id": "아이디",
+    "idHint": "대문자, 숫자, _ (API_USERS_LIST).",
+    "name": "이름",
+    "method": "메서드",
+    "url": "경로",
+    "version": "버전",
+    "devStatus": "작업",
+    "developer": "개발자",
+    "forms": "쓰이는 화면",
+    "description": "설명",
+    "change": "변경 종류",
+    "changeLog": "변경 내용",
+    "changeHint": "버전을 바꿀 때 필요합니다.",
+    "by": "바꾼 사람",
+    "at": "시각",
+    "deleteHint": "API와 그 이력이 지워집니다.",
+    "importExcel": "엑셀에서 가져오기",
+    "importHint": "엑셀 내보내기와 같은 머리글의 .xlsx 파일. 새 아이디는 추가하고 이미 있는 아이디는 그대로 둡니다.",
+    "fromRoutes": "프런트의 라우트 추가",
+    "fromRoutesDone": "{created}개 추가, {skipped}개는 이미 있음.",
+    "s": {
+      "ACTIVE": "사용 중",
+      "DEPRECATED": "사용 중단 예정",
+      "STOPPED": "중지"
+    },
+    "d": {
+      "READY": "개발 대기",
+      "DOING": "개발 중",
+      "DONE": "완료"
+    },
+    "c": {
+      "INITIAL": "첫 버전",
+      "PARAM_CHANGED": "파라미터 변경",
+      "URL_CHANGED": "경로 변경",
+      "DEPRECATED": "사용 중단",
+      "FIX": "수정"
+    }
+  },
+  "batch": {
+    "search": "검색 (작업, 사용자)",
+    "run": "{name} 실행 ({schedule})",
+    "runTitle": "{name}을(를) 지금 실행할까요?",
+    "runHint": "실행은 이력에 기록됩니다.",
+    "runNow": "지금 실행",
+    "refresh": "새로 고침",
+    "key": "작업",
+    "name": "이름",
+    "status": "결과",
+    "count": "건수",
+    "message": "메시지",
+    "at": "시각",
+    "operator": "관리자",
+    "target": "사용자",
+    "action": "작업",
+    "reason": "사유",
+    "logTitle": "작업 실행 이력",
+    "privacyTitle": "개인정보에 한 일",
+    "s": {
+      "SUCCESS": "성공",
+      "FAIL": "실패"
+    },
+    "a": {
+      "CREATE": "추가",
+      "UPDATE": "수정",
+      "DELETE": "삭제",
+      "STATUS": "상태 변경"
+    },
+    "j": {
+      "DORMANT_CHECK": "휴면 계정 점검",
+      "LOG_CLEANUP": "로그 정리",
+      "BACKUP": "데이터베이스 백업"
+    },
+    "done": {
+      "SUCCESS": "{name}: 완료({count}건).",
+      "FAIL": "{name}: 실패했습니다."
+    }
+  },
+  "migration": {
+    "table": "테이블",
+    "rows": "행 수",
+    "state": "상태",
+    "note": "비고",
+    "runAll": "모든 테이블 이전",
+    "confirm": "테이블 {count}개를 이전할까요?",
+    "confirmHint": "실제 데이터베이스가 받는 순서대로 하나씩 옮깁니다.",
+    "warning": "테이블은 실제 데이터베이스가 받는 순서로 옮깁니다. 모의 서버는 어디에도 쓰지 않고 행 수만 셉니다. 실제 백엔드는 행을 씁니다.",
+    "dryRun": "{count}행을 셌습니다(모의 서버는 쓰지 않음)",
+    "moved": "{count}행을 옮겼습니다",
+    "done": "끝: {ok}개 완료, {failed}개 실패.",
+    "s": {
+      "PENDING": "대기",
+      "RUNNING": "진행 중",
+      "SUCCESS": "완료",
+      "FAIL": "실패"
+    }
+  },
+  "accesslog": {
+    "from": "시작일",
+    "to": "종료일",
+    "user": "사용자",
+    "action": "작업",
+    "at": "시각",
+    "menu": "메뉴",
+    "detail": "내용"
+  },
+  "menulog": {
+    "menuId": "메뉴 아이디",
+    "menu": "메뉴",
+    "views": "열린 횟수",
+    "visitors": "사람 수",
+    "last": "마지막으로 열림"
+  },
+  "import": {
+    "file": "엑셀 파일",
+    "result": "{created}개 추가, {skipped}개는 이미 있음, {refused}개 거부.",
+    "row": "{row}행",
+    "unreadable": "파일을 읽지 못했습니다."
   }
 }

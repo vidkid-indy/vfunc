@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // SimpleFrontend01, the mock server (S0, S1) in a real browser (VF_BROWSER, default Chromium), run by
-// `npm run test:examples`: the page starts under its strict CSP with the mock server (sql.js from the
-// CDN, with SRI) and the calls of the mock server behave like a server: sessions, locks, roles,
+// `npm run test:examples`: the page starts under its strict CSP with the mock server (sql.js from
+// vendor/; a request to another host fails every test) and the calls of the mock server behave like a server: sessions, locks, roles,
 // registration, one-time codes. The screens are in s1.e2e.js.
 // The calls run in the page with the app's own api client (a dynamic import, never a string of code:
 // the CSP has no unsafe-eval).
@@ -28,6 +28,7 @@ before(async () => {
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
   page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
   page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });

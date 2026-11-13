@@ -24,7 +24,7 @@ export class RoleManageForm extends vf.VSearchGridForm {
     this.bar = makeToolbar([
       { key: 'add', label: vf.t('roles.add'), variant: 'primary', onClick: () => this.edit(true) },
       { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.remove() }
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
     ]);
   }
 
@@ -81,7 +81,7 @@ export class RoleManageForm extends vf.VSearchGridForm {
     if (done) { notify(vf.t('common.saved'), 'success'); this.grid.clearSelection(); await this.refreshControls(); this.bar.buttons.edit.setDisabled(true); this.bar.buttons.del.setDisabled(true); }
   }
 
-  async remove() {
+  async removeRows() {
     const roles = this.grid.getSelection();
     if (!await confirmAction({ title: vf.t('common.deleteWhat', { what: roles.map((r) => r.role_id).join(', ') }), confirmLabel: vf.t('common.delete'), danger: true })) return;
     try {

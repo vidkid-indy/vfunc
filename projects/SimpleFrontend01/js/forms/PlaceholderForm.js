@@ -7,8 +7,6 @@ import { label } from '../i18n.js';
 
 /** The step of the sample that builds each screen. */
 const STEPS = {
-  SettingsForm: 'S4', SysMessageForm: 'S4', DictionaryForm: 'S4', LicenseManageForm: 'S4',
-  ApiManageForm: 'S4', BatchManageForm: 'S4', DbMigrationForm: 'S4', AccessLogForm: 'S4', MenuLogForm: 'S4'
 };
 
 /** @param {string} program - a class name of tb_menus.program_id; @param {string} menuName - its dictionary key */

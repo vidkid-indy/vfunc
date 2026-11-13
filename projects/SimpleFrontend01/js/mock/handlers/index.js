@@ -10,5 +10,7 @@ import { content } from './content.js';
 import { dashboard } from './dashboard.js';
 import { admin } from './admin.js';
 import { boards } from './boards.js';
+import { system } from './system.js';
+import { ops } from './ops.js';
 
-export const handlers = Object.assign({}, auth, otp, content, dashboard, admin, boards);
+export const handlers = Object.assign({}, auth, otp, content, dashboard, admin, boards, system, ops);

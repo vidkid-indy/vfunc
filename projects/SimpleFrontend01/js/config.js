@@ -15,6 +15,6 @@ export const config = {
   baseUrl: '/api',
   /** Milliseconds a mock answer waits, so a screen shows what it does while it loads. */
   mockDelay: 15,
-  /** Where sql.js finds its .wasm file (the script in index.html has the same version). */
-  sqlJsBase: 'https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/'
+  /** Where sql.js finds its .wasm file (next to the script that index.html loads). */
+  sqlJsBase: new URL('../vendor/sql.js/', import.meta.url).href
 };

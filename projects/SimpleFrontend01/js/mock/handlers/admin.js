@@ -8,7 +8,7 @@
 import { ApiError } from '../../api/client.js';
 import { checkPassword, policyOf, validUserId } from '../../common/passwordPolicy.js';
 import { hashPassword, newSalt } from '../crypto.js';
-import { now, settings, requireUser, requireRole, log } from './common.js';
+import { now, settings, requireUser, requireRole, log, privacyLog } from './common.js';
 
 const ADMIN = 'R_ADMIN';
 const BUILT_IN_ROLES = ['R_ADMIN', 'R_USER', 'R_DEV'];
@@ -206,6 +206,7 @@ export const admin = {
       });
     }
     log(db, user, 'USER_SAVE', 'user', id);
+    privacyLog(db, user, [id], p.isNew ? 'CREATE' : 'UPDATE');
     return { userId: id };
   },
 
@@ -221,6 +222,7 @@ export const admin = {
       });
     });
     log(db, user, 'USER_DELETE', 'user', ids.join(','));
+    privacyLog(db, user, ids, 'DELETE');
     return { deleted: ids.length };
   },
 
@@ -232,6 +234,7 @@ export const admin = {
     if (ids.indexOf(user.id) >= 0 && status !== 'ACTIVE') throw new ApiError('SELF', 'You cannot lock yourself out.', 409);
     const changed = db.transaction((tx) => ids.reduce((n, id) => n + tx.run('UPDATE tb_users SET status = ? WHERE user_id = ?', [String(status), id]), 0));
     log(db, user, 'USER_STATUS', 'user', ids.join(',') + ' → ' + status);
+    privacyLog(db, user, ids, 'STATUS', String(status));
     return { changed };
   },
 

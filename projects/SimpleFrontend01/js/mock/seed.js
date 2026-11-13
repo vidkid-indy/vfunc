@@ -178,7 +178,7 @@ const APIS = [
   ['API_AUTH_ME', 'auth', 'Who am I', 'GET', '/auth/me', 'Application', 'v1.0', 'ACTIVE', 'DONE', 'dev', 'The signed-in user and roles.'],
   ['API_MENUS_MINE', 'menus', 'My menus', 'GET', '/menus/mine', 'Application', 'v1.0', 'ACTIVE', 'DONE', 'dev', 'The menu tree of the roles of the user.'],
   ['API_CODES_LIST', 'codes', 'Codes of a group', 'GET', '/codes', 'CodeManageForm', 'v1.0', 'ACTIVE', 'DOING', 'dev', 'The codes of one group.'],
-  ['API_DICTIONARY', 'dictionary', 'Dictionary of a language', 'GET', '/dictionary', 'Application', 'v1.0', 'ACTIVE', 'READY', 'dev', 'Dynamic texts of one language.']
+  ['API_DICTIONARY_BYLANG', 'dictionary', 'Dictionary of a language', 'GET', '/dictionary', 'Application', 'v1.0', 'ACTIVE', 'READY', 'dev', 'Dynamic texts of one language.']
 ];
 
 const API_HISTORY = [
@@ -249,4 +249,7 @@ export async function seed(db) {
     BATCH_LOGS.map((b) => b.concat([NOW])));
   run('INSERT INTO tb_access_logs (user_id, user_name, action_type, target_menu, detail_msg, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     ACCESS_LOGS.map((l) => l.concat([NOW])));
+  // A log from long ago, so that the log cleanup job has something to remove.
+  run('INSERT INTO tb_access_logs (user_id, user_name, action_type, target_menu, detail_msg, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+    [['user', 'Una User', 'LOGIN', null, 'Signed in', '2025-01-15 10:00:00']]);
 }

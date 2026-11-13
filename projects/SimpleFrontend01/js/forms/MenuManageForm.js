@@ -37,7 +37,7 @@ export class MenuManageForm extends vf.VTreeMasterForm {
       { key: 'screen', label: vf.t('menus.newScreen'), variant: 'primary', onClick: () => this.startNew('screen') },
       { key: 'up', label: vf.t('menus.up'), disabled: true, onClick: () => this.move(-1) },
       { key: 'down', label: vf.t('menus.down'), disabled: true, onClick: () => this.move(1) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.remove() }
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
     ]);
   }
 
@@ -130,7 +130,7 @@ export class MenuManageForm extends vf.VTreeMasterForm {
     }
   }
 
-  async remove() {
+  async removeRows() {
     const menu = this.current;
     if (!await confirmAction({ title: vf.t('common.deleteWhat', { what: menu.menu_id }), message: vf.t('menus.deleteHint'), confirmLabel: vf.t('common.delete'), danger: true })) return;
     try {

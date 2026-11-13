@@ -177,22 +177,24 @@
       "copyright": "Copyright (c) 2017 JiHong Lee",
       "url": "https://github.com/JiHong88/SunEditor",
       "usedIn": [
-        "layer2 adapter vfEditorSun and layer3 VEditorSun (loaded by the app; not bundled)"
+        "layer2 adapter vfEditorSun and layer3 VEditorSun (loaded by the app; not bundled)",
+        "projects/SimpleFrontend01/vendor/suneditor (an unchanged copy, with its license)"
       ],
       "bundled": false,
-      "licenseFile": ""
+      "licenseFile": "projects/SimpleFrontend01/vendor/suneditor/LICENSE.txt"
     },
     {
       "name": "xlsx",
-      "version": "0.18.5",
+      "version": "0.19.3",
       "license": "Apache-2.0",
       "copyright": "Copyright (C) 2012-present SheetJS LLC",
-      "url": "https://github.com/SheetJS/sheetjs",
+      "url": "https://git.sheetjs.com/sheetjs/sheetjs",
       "usedIn": [
-        "layer3 VExcelSheetjs (loaded by the app; not bundled)"
+        "layer3 VExcelSheetjs (loaded by the app; not bundled)",
+        "projects/SimpleFrontend01/vendor/xlsx (an unchanged copy of the 0.19.3 build from cdn.sheetjs.com, with its license; the npm package stops at 0.18.5)"
       ],
       "bundled": false,
-      "licenseFile": ""
+      "licenseFile": "projects/SimpleFrontend01/vendor/xlsx/LICENSE"
     },
     {
       "name": "sql.js",
@@ -201,10 +203,10 @@
       "copyright": "Copyright (c) 2016 Alon Zakai, Ophir Lojkine and contributors",
       "url": "https://github.com/sql-js/sql.js",
       "usedIn": [
-        "projects/SimpleFrontend01 (the mock database; loaded from jsDelivr with SRI, not bundled)"
+        "projects/SimpleFrontend01/vendor/sql.js (the mock database; an unchanged copy, with its license)"
       ],
       "bundled": false,
-      "licenseFile": ""
+      "licenseFile": "projects/SimpleFrontend01/vendor/sql.js/LICENSE"
     }
   ]
 }
