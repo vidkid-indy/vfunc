@@ -47,7 +47,7 @@ export class PostListForm extends vf.VSearchGridForm {
     columns.push({ key: 'writer_name', label: vf.t('posts.writer') });
     if (kind.type === 'QNA') columns.push({ key: 'status_text', label: vf.t('posts.status') });
     else columns.push({ key: 'view_count', label: vf.t('posts.views') });
-    columns.push({ key: 'day', label: vf.t('posts.date') });
+    columns.push({ key: 'created_at', label: vf.t('posts.date'), format: 'date' });
     return columns;
   }
 
@@ -62,8 +62,7 @@ export class PostListForm extends vf.VSearchGridForm {
       id: row.board_id,
       category_name: names[row.category] || row.category || '',
       title_text: (row.is_secret ? '[' + vf.t('posts.secret') + '] ' : '') + (row.is_popup ? '[' + vf.t('posts.popup') + '] ' : '') + plainText(row.title),
-      status_text: vf.t(row.answered ? 'posts.answered' : 'posts.waiting'),
-      day: String(row.created_at).slice(0, 10)
+      status_text: vf.t(row.answered ? 'posts.answered' : 'posts.waiting')
     }, row));
   }
 

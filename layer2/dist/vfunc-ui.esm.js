@@ -116,6 +116,8 @@ var en_default = {
     target: "Selected",
     toTarget: "Move the checked items to the selected list",
     toSource: "Move the checked items back to the available list",
+    allToTarget: "Move all the items to the selected list",
+    allToSource: "Move all the items back to the available list",
     empty: "No items"
   },
   tree: {
@@ -1048,6 +1050,7 @@ function vfPasswordInput(props) {
     delegates: [
       { selector: idSelector(state.id), eventType: "input", onEvent: /* @__PURE__ */ __name(function(e) {
         e.sender.state.value = e.target.value;
+        emit(p.onInput, e.sender, e.event, { value: e.target.value });
       }, "onEvent") },
       {
         selector: idSelector(state.id),

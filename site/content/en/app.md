@@ -56,6 +56,8 @@ The hooks run in order: `onInit` → first draw (`template`) → `makeControls` 
 - `add(child, place, { keep: true })` **borrows** it: when the parent goes, the child is only taken out of the page and stays alive, so you can `mount` it elsewhere.
 - A child can be a `VClass`, a `vf.vfunc` instance or a DOM node (a node is always borrowed).
 - `listen(document, 'keydown', fn)` adds a listener outside the root; `destroy()` removes it.
+- An `onInit` that returns a promise does not hold back the first draw: `template(state)` runs at once with the state it has, so write it to cope with data that is not there yet (the state is merged when the promise settles, and the root draws again).
+- **Names you must not use for your own methods**: `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`. The engine and the templates call them; a class that defines one is not told by an error, it just breaks (an empty layout, a child that is never placed). A development build warns once per class; name yours `addPost`, `removeRows` …
 
 ## The V* controls
 
@@ -100,6 +102,7 @@ class Customers extends vf.VSearchBodyForm {
 
 - `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab).
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
+- The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
 
 ## The app shell and routes
 

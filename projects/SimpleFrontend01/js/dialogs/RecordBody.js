@@ -38,7 +38,7 @@ export class RecordBody extends vf.VClass {
           control = new vf.VEditorSun({ label: field.label, name: field.key, value: value || '', height: field.height || '14rem', lib: window.SUNEDITOR });
           break;
         case 'transfer':
-          control = new vf.VTransfer({ label: field.label, items: field.items, value: value || [], sourceTitle: field.sourceTitle, targetTitle: field.targetTitle });
+          control = new vf.VTransfer({ label: field.label, items: field.items, value: value || [], sourceTitle: field.sourceTitle, targetTitle: field.targetTitle, allButtons: true });
           break;
         default:
           control = new vf.VInput(Object.assign(common, { type: field.type === 'number' ? 'number' : field.type || 'text', value: value == null ? '' : String(value), maxlength: field.maxlength, placeholder: field.placeholder, autocomplete: 'off' }));
@@ -81,6 +81,9 @@ export class RecordBody extends vf.VClass {
   async onSubmit(e) {
     e.event.preventDefault();
     if (this.state.busy) return;
+    // An editor says whether anything is written (the server checks again).
+    const empty = this.props.fields.filter((f) => f.type === 'editor' && f.required && this.controls[f.key].isEmpty());
+    if (empty.length) { this.setState({ error: describe({ code: 'REQUIRED' }) }); return; }
     this.setState({ busy: true, error: '' });
     try {
       const result = await this.props.save(this.values());

@@ -13,7 +13,7 @@ import { makeToolbar } from '../common/toolbar.js';
 
 export class BatchManageForm extends vf.VSearchGridGridForm {
   onInit() {
-    return { title: label('menu.batch'), pageSize: 6, split: 'horizontal' };
+    return { title: label('menu.batch'), pageSize: 6, split: 'horizontal', bodyTitle: vf.t('batch.logTitle'), body2Title: vf.t('batch.privacyTitle') };
   }
 
   async makeControls() {
@@ -24,14 +24,10 @@ export class BatchManageForm extends vf.VSearchGridGridForm {
       label: vf.t('batch.run', { name: vf.t('batch.j.' + job.jobKey), schedule: job.schedule }),
       onClick: () => this.run(job)
     })));
-    this.logTitle = new vf.VBadge({ label: vf.t('batch.logTitle'), variant: 'info' });
-    this.privacyTitle = new vf.VBadge({ label: vf.t('batch.privacyTitle'), variant: 'info' });
     this.refreshButton = makeToolbar([{ key: 'refresh', label: vf.t('batch.refresh'), onClick: () => this.reload() }]);
   }
 
   getSearchFields() { return this.keyField; }
-  getBodyInfoLayout() { return this.logTitle; }
-  getBody2InfoLayout() { return this.privacyTitle; }
   getBodyButtonsLayout() { return this.bar.box; }
   getBody2ButtonsLayout() { return this.refreshButton.box; }
 

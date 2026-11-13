@@ -53,6 +53,9 @@ export function vfEditorSun(props) {
     render: function (s) { return hostMarkup(s, 'vf-editor-sun'); },
     methods: {
       getValue: function () { return editor ? editor.getContents() : this.state.value; },
+      // The text without the tags, and whether anything is written: a picture, a table or a rule counts as written.
+      getText: function () { return editor && typeof editor.getText === 'function' ? editor.getText() : String(this.state.value).replace(/<[^>]*>/g, ''); },
+      isEmpty: function () { return this.getText().replace(/\s+/g, '') === '' && !/<(img|table|hr|iframe|video)\b/i.test(this.getValue()); },
       setValue: function (html) {
         this.state.value = html == null ? '' : String(html);
         if (editor) silently(function () { editor.setContents(state.value); });

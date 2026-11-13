@@ -13,8 +13,13 @@ import type { VsContent, VsTableColumn, VfUiEvent } from './vfunc-ui';
 // Grid
 // ---------------------------------------------------------------------------------------------
 
+/** A column of the grid: `format` shows the value for the locale (a number aligns to the end); `render` wins when both are given. */
+export interface VfGridColumn<T = any> extends VsTableColumn<T> {
+  format?: 'number' | 'date' | 'datetime';
+}
+
 export interface VfGridProps<T = any> {
-  columns: Array<VsTableColumn<T>>;
+  columns: Array<VfGridColumn<T>>;
   data: T[];
   /** Default 10. */
   pageSize?: number;
@@ -52,7 +57,7 @@ export interface VfGridProps<T = any> {
 export interface VfGridMethods<T = any> {
   setData(data: T[]): void;
   getData(): T[];
-  setColumns(columns: Array<VsTableColumn<T>>): void;
+  setColumns(columns: Array<VfGridColumn<T>>): void;
   /** The selected rows. */
   getSelection(): T[];
   clearSelection(): void;
@@ -201,6 +206,8 @@ export interface VsTransferProps {
   sourceTitle?: VsContent;
   /** Title of the second list. Default: the `transfer.target` message. */
   targetTitle?: VsContent;
+  /** Two more buttons move every item of a list at once (`moveAll(to)` does it from code). */
+  allButtons?: boolean;
   /** The group's accessible name. */
   label?: string;
   id?: string;
@@ -222,6 +229,8 @@ export interface VfTransferMethods {
   setValue(keys: string[]): void;
   /** The checked keys. */
   getChecked(): string[];
+  /** Moves every item that can move to the chosen list (`to` 'target', the default) or back ('source'); no change event. */
+  moveAll(to?: 'target' | 'source'): void;
   setItems(items: VsTransferItem[]): void;
 }
 

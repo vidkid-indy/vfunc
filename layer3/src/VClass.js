@@ -11,7 +11,7 @@
 import vf from './_internal/vf.js';
 import { registry } from './_internal/registry.js';
 import { extendClass } from './_internal/subclass.js';
-import { missingMethod, badAction, noSlot, addAfterDestroy } from './_internal/dev.js';
+import { missingMethod, badAction, noSlot, addAfterDestroy, reservedNames } from './_internal/dev.js';
 import { metaOf } from './_internal/catalog.js';
 
 const hasOwn = Object.prototype.hasOwnProperty;
@@ -46,6 +46,7 @@ export function VClass(props) {
   this._outside = [];  // { target, type, fn, options } from listen()
   this._live = false;    // mounted: children get their onMount at once
   this._gone = false;
+  reservedNames(this, VClass.prototype);
 
   // onInit runs first, before anything is drawn. It may return an object (more initial state) or
   // a promise of one (merged when it settles; ready waits for it).

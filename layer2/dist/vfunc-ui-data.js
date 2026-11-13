@@ -185,6 +185,24 @@
     return { rows, total, page, size };
   }
   __name(view, "view");
+  var DATETIME = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" };
+  var DATE_ONLY = { year: "numeric", month: "2-digit", day: "2-digit" };
+  function formatted(col) {
+    if (!col.format || col.render) return col;
+    const kind = col.format;
+    return extend({}, col, {
+      align: col.align || (kind === "number" ? "end" : void 0),
+      render: /* @__PURE__ */ __name(function(row) {
+        const value = row[col.key];
+        if (value == null || value === "") return "";
+        if (kind === "number") return typeof value === "number" ? ui_default.fmt.number(value) : String(value);
+        const when = new Date(typeof value === "string" ? value.replace(" ", "T") : value);
+        if (isNaN(when.getTime())) return String(value);
+        return ui_default.fmt.date(when, kind === "datetime" ? DATETIME : DATE_ONLY);
+      }, "render")
+    });
+  }
+  __name(formatted, "formatted");
   function render(s) {
     const v = view(s);
     const multiple = s.selectable === "multiple";
@@ -216,7 +234,7 @@
         }, "render")
       });
     }
-    for (let c = 0; c < s.columns.length; c++) columns.push(s.columns[c]);
+    for (let c = 0; c < s.columns.length; c++) columns.push(formatted(s.columns[c]));
     const from = v.total ? (v.page - 1) * v.size + 1 : 0;
     const to = v.rows.length ? Math.min(v.total, from + v.rows.length - 1) : from;
     const pager = v.total > v.size ? ui_default.vsPagination({ total: v.total, page: v.page, pageSize: v.size, id: s.id + "-pages" }) : "";
@@ -981,9 +999,13 @@
     const sides = split(p.items, p.value);
     let toTarget = false;
     let toSource = false;
+    let anyToTarget = false;
+    let anyToSource = false;
+    for (let i = 0; i < sides.source.length; i++) if (!sides.source[i].item.disabled) anyToTarget = true;
+    for (let i = 0; i < sides.target.length; i++) if (!sides.target[i].item.disabled) anyToSource = true;
     for (let i = 0; i < sides.source.length; i++) if (hasValue(p.checked, keyOf2(sides.source[i].item))) toTarget = true;
     for (let i = 0; i < sides.target.length; i++) if (hasValue(p.checked, keyOf2(sides.target[i].item))) toSource = true;
-    return html4`<div ${attrs({ class: cls("vf-transfer", p.className), id: base, role: "group", "aria-label": p.label, "data-ref": p.ref })}>${panel(base, "source", sides.source, p)}<div class="vf-transfer__controls"><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-target", "aria-label": msg("transfer.toTarget"), id: base + "-to-target", disabled: !toTarget })}>&rsaquo;</button><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-source", "aria-label": msg("transfer.toSource"), id: base + "-to-source", disabled: !toSource })}>&lsaquo;</button></div>${panel(base, "target", sides.target, p)}</div>`;
+    return html4`<div ${attrs({ class: cls("vf-transfer", p.className), id: base, role: "group", "aria-label": p.label, "data-ref": p.ref })}>${panel(base, "source", sides.source, p)}<div class="vf-transfer__controls">${p.allButtons ? html4`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-target", "aria-label": msg("transfer.allToTarget"), id: base + "-all-to-target", disabled: !anyToTarget })}>&raquo;</button>` : ""}<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-target", "aria-label": msg("transfer.toTarget"), id: base + "-to-target", disabled: !toTarget })}>&rsaquo;</button><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-source", "aria-label": msg("transfer.toSource"), id: base + "-to-source", disabled: !toSource })}>&lsaquo;</button>${p.allButtons ? html4`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-source", "aria-label": msg("transfer.allToSource"), id: base + "-all-to-source", disabled: !anyToSource })}>&laquo;</button>` : ""}</div>${panel(base, "target", sides.target, p)}</div>`;
   }
   __name(vsTransfer, "vsTransfer");
   function vfTransfer(props) {
@@ -995,14 +1017,14 @@
       return out;
     }
     __name(ordered, "ordered");
-    function move(sender, event, to) {
+    function move(sender, event, to, all) {
       const s = sender.state;
       const sides = split(s.items, s.value);
       const from = to === "target" ? sides.source : sides.target;
       const moved = [];
       for (let i = 0; i < from.length; i++) {
         const key = keyOf2(from[i].item);
-        if (hasValue(s.checked, key) && !from[i].item.disabled) moved.push(key);
+        if ((all || hasValue(s.checked, key)) && !from[i].item.disabled) moved.push(key);
       }
       if (!moved.length) return;
       const next = [];
@@ -1046,6 +1068,12 @@
         }, "onEvent") },
         { selector: '[data-action="to-source"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
           move(e.sender, e.event, "source");
+        }, "onEvent") },
+        { selector: '[data-action="all-to-target"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+          move(e.sender, e.event, "target", true);
+        }, "onEvent") },
+        { selector: '[data-action="all-to-source"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+          move(e.sender, e.event, "source", true);
         }, "onEvent") }
       ],
       methods: {
@@ -1058,6 +1086,9 @@
         getChecked: /* @__PURE__ */ __name(function() {
           return this.state.checked.slice();
         }, "getChecked"),
+        moveAll: /* @__PURE__ */ __name(function(to) {
+          move(this, null, to === "source" ? "source" : "target", true);
+        }, "moveAll"),
         setItems: /* @__PURE__ */ __name(function(items) {
           this.setState({ items: items || [], value: ordered(items, this.state.value), checked: ordered(items, this.state.checked) });
         }, "setItems")

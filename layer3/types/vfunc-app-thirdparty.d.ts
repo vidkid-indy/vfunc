@@ -161,6 +161,10 @@ export declare class VEditorSun extends VControl<VEditorSunProps> {
   getValue(): string;
   /** Never fires an event. */
   setValue(value: string): void;
+  /** The text without the tags. */
+  getText(): string;
+  /** True when nothing is written (a picture, a table or a rule counts as written): a required field can ask this. */
+  isEmpty(): boolean;
   focus(): void;
 }
 

@@ -21,9 +21,9 @@ const EMPTY_CHART = { labels: [], series: [] };
  * method; chart, tree: the same without columns; frame: the hook that returns what it shows.
  */
 const ROLES = {
-  grid: { kind: 'grid', field: 'grid', cols: 'getGridColumns', data: 'getGridData', click: 'onGridRowClick', refresh: 'refreshGrid' },
-  masterGrid: { kind: 'grid', field: 'masterGrid', cols: 'getMasterGridColumns', data: 'getMasterGridData', click: 'onMasterRowClick', refresh: 'refreshMasterGrid' },
-  detailGrid: { kind: 'grid', field: 'detailGrid', cols: 'getDetailGridColumns', data: 'getDetailGridData', click: 'onDetailRowClick', refresh: 'refreshDetailGrid' },
+  grid: { kind: 'grid', field: 'grid', cols: 'getGridColumns', data: 'getGridData', click: 'onGridRowClick', select: 'onGridSelect', refresh: 'refreshGrid' },
+  masterGrid: { kind: 'grid', field: 'masterGrid', cols: 'getMasterGridColumns', data: 'getMasterGridData', click: 'onMasterRowClick', select: 'onMasterGridSelect', refresh: 'refreshMasterGrid' },
+  detailGrid: { kind: 'grid', field: 'detailGrid', cols: 'getDetailGridColumns', data: 'getDetailGridData', click: 'onDetailRowClick', select: 'onDetailGridSelect', refresh: 'refreshDetailGrid' },
   chart: { kind: 'chart', field: 'chart', data: 'getChartData', click: 'onChartClick', refresh: 'refreshChart' },
   masterChart: { kind: 'chart', field: 'masterChart', data: 'getMasterChartData', click: 'onMasterChartClick', refresh: 'refreshMasterChart' },
   detailChart: { kind: 'chart', field: 'detailChart', data: 'getDetailChartData', click: 'onDetailChartClick', refresh: 'refreshDetailChart' },
@@ -32,6 +32,11 @@ const ROLES = {
   tree: { kind: 'tree', field: 'tree', data: 'getTreeData', click: 'onTreeNodeClick', refresh: 'refreshTree' },
   treeDetail: { kind: 'frame', field: 'detailFrame', layout: 'getDetailLayout', title: 'detailTitle', refresh: 'refreshDetail' }
 };
+
+/** A small label above a body: the props bodyTitle and body2Title (nothing when they are empty). */
+function bodyLabel(text) {
+  return text ? new vf.VBadge({ label: text, variant: 'info' }) : null;
+}
 
 const cap = (name) => name.charAt(0).toUpperCase() + name.slice(1);
 const empty = () => [];
@@ -67,6 +72,7 @@ function makePane(form, role) {
     const selectable = role === 'detailGrid' ? state.detailSelectable : state.selectable;
     pane = new (form.constructor.Grid || VGrid)({ columns: form[spec.cols]() || [], pageSize: state.pageSize, selectable: selectable });
     pane.on('rowClick', function (e) { form[spec.click](e.data.row, e.data.index, e.event); });
+    pane.on('select', function (e) { form[spec.select](e.data.rows, e.data.keys, e.event); });
   } else if (spec.kind === 'chart') {
     const type = (role === 'detailChart' && state.detailChartType) || state.chartType;
     pane = new (form.constructor.Chart || VChart)({ type: type, data: EMPTY_CHART });
@@ -115,9 +121,12 @@ function defineForm(name, Parent, panes, statics, defaults) {
     if (spec.cols) members[spec.cols] = empty;
     if (spec.data) members[spec.data] = empty;
     if (spec.click) members[spec.click] = noop;
+    if (spec.select) members[spec.select] = noop;
     if (spec.layout) members[spec.layout] = nothing;
     if (spec.refresh) members[spec.refresh] = function () { return refresh(this, role); };
   });
+  if (panes.body) members.getBodyInfoLayout = function () { return bodyLabel(this.state.bodyTitle); };
+  if (panes.body2) members.getBody2InfoLayout = function () { return bodyLabel(this.state.body2Title); };
   members.refreshControls = function () {
     const self = this;
     return Promise.all(roles.map(function (role) { return refresh(self, role); })).then(function () {});

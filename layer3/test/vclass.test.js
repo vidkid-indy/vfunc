@@ -440,3 +440,16 @@ test('VClass registers itself, and a name is never taken twice', () => {
   assert.throws(() => VClass.register(VClass.extend({}, { meta: { name: 'VClass' } })), /already registered/);
   assert.throws(() => VClass.create('VNoSuchClass'), /No class is registered/);
 });
+
+test('a class of the user that defines a method of the engine (add, remove, slot …) is told so, once', () => {
+  class Mine extends VClass {
+    add() { return 'mine'; }
+    template() { return vf.html`<p>x</p>`; }
+  }
+  const warnings = captureWarnings(() => { new Mine(); new Mine(); });
+  assert.equal(warnings.length, 1, warnings.join('|'));
+  assert.match(warnings[0], /"add\(\)" is a method of the engine/);
+  // A class of the library defines such names itself (search of the search forms): no warning.
+  const quiet = captureWarnings(() => { new vf.VSearchBodyForm({}); });
+  assert.deepEqual(quiet, []);
+});

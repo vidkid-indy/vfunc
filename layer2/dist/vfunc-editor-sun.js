@@ -176,6 +176,13 @@
         getValue: /* @__PURE__ */ __name(function() {
           return editor ? editor.getContents() : this.state.value;
         }, "getValue"),
+        // The text without the tags, and whether anything is written: a picture, a table or a rule counts as written.
+        getText: /* @__PURE__ */ __name(function() {
+          return editor && typeof editor.getText === "function" ? editor.getText() : String(this.state.value).replace(/<[^>]*>/g, "");
+        }, "getText"),
+        isEmpty: /* @__PURE__ */ __name(function() {
+          return this.getText().replace(/\s+/g, "") === "" && !/<(img|table|hr|iframe|video)\b/i.test(this.getValue());
+        }, "isEmpty"),
         setValue: /* @__PURE__ */ __name(function(html2) {
           this.state.value = html2 == null ? "" : String(html2);
           if (editor) silently(function() {

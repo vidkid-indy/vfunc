@@ -1,15 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The base of the list screens that act on the rows chosen with the check boxes (VSearchGridForm):
-// it wires the grid's `select` event to follow(), which a screen uses to switch its buttons, and
-// reload() loads the rows again and forgets the choice.
+// the hook onGridSelect() calls follow(), which a screen uses to switch its buttons, and reload()
+// loads the rows again and forgets the choice.
 
 export class SelectGridForm extends vf.VSearchGridForm {
-  async refreshControls() {
-    await vf.VSearchGridForm.prototype.refreshControls.call(this);
-    if (this._wired) return;
-    this._wired = true;
-    this.grid.on('select', () => this.follow());
+  onGridSelect() {
+    this.follow();
   }
 
   /** The buttons follow what is chosen; a screen overrides this. */

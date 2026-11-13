@@ -16,7 +16,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Layer 3 `vfunc-app-thirdparty.js` (needs `vfunc-app.js`, the vendor library and its layer 2 adapter; no vendor inside): `VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs` (the props, methods and events of `VGrid` / `VChart`, so a form's `static Grid` / `Chart` can take them), `VEditorSun`, and `VExcelSheetjs` (`exportRows` / `importRows` of `.xlsx` on SheetJS; text that starts like a formula is written as text). Names are V + kind + vendor. `third-party.json` has suneditor 2.47.5 (MIT) and xlsx 0.18.5 (Apache-2.0). ES module: `vfunc/app/thirdparty`.
 - `vsTabs` / `vfTabs` (layer 2): `orientation: 'vertical'` puts the tabs in a column (`aria-orientation`, up and down arrow keys), and `panels: false` draws the tab list only, for a container that shows its own content. Both are optional; the markup and keys of existing tabs do not change.
 
+- Layer 3 forms of the data file: `bodyTitle` and `body2Title` (a small label above a body) and the hooks `onGridSelect(rows, keys, event)`, `onMasterGridSelect` and `onDetailGridSelect` for rows chosen with `selectable`.
+- `vfGrid` / `VGrid`: a column can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale (`render` wins).
+- `vfTransfer` / `VTransfer`: `allButtons: true` adds two buttons that move every item of a list; `moveAll(to)` does it from code.
+- `vfPasswordInput` / `VPasswordInput`: `onInput` / the `input` event at every keystroke.
+- `vfEditorSun` / `VEditorSun`: `getText()` and `isEmpty()`.
+- Development builds warn once per class when a `VClass` subclass defines a method the engine uses (`add`, `remove`, `slot`, `area` …); the list is in the docs of layer 3.
+
 ### Changed
+- Types: the `content` and `footer` of `VModal` and `VDrawer` take text, markup or an instance (they were declared as `string`).
 - Size budget of `vfunc-app-data.min.js`: 6 KB gzip, legacy 7 KB (was 2 KB and 3 KB); `vfunc-app-thirdparty.min.js`: 6 KB gzip (no legacy file: the vendors have none).
 - Size budget of `vfunc-ui.min.js`: 25 KB gzip (was 24 KB). The extra kilobyte is for fixes and accessibility only; new components go into optional files such as `vfunc-ui-data.js`, not the core file (`CONTRIBUTING.md`).
 - Docs: `vfunc-ui.js` contains the list plugin, so `vf.vfListView` is already keyed; load `plugins/list.min.js` only for lists you build yourself.

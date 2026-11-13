@@ -31,6 +31,10 @@ export interface VfEditorProps {
 
 export interface VfEditorMethods {
   getValue(): string;
+  /** The text without the tags. */
+  getText(): string;
+  /** True when nothing is written (a picture, a table or a rule counts as written). */
+  isEmpty(): boolean;
   /** Never fires onChange. */
   setValue(html: string): void;
   focus(): void;

@@ -67,12 +67,11 @@ export class CodeManageForm extends vf.VSearchGridGridForm {
 
   async refreshControls() {
     await vf.VSearchGridGridForm.prototype.refreshControls.call(this);
-    if (this._wired) return;
-    this._wired = true;
-    this.masterGrid.on('select', () => { this.chooseGroup(); });
-    this.detailGrid.on('select', () => { this.chooseCode(); });
     this.chooseGroup();
   }
+
+  onMasterGridSelect() { this.chooseGroup(); }
+  onDetailGridSelect() { this.chooseCode(); }
 
   chosenGroup() { return this.masterGrid ? this.masterGrid.getSelection()[0] : null; }
   chosenCode() { return this.detailGrid ? this.detailGrid.getSelection()[0] : null; }

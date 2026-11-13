@@ -75,7 +75,7 @@ export const VNumberInput = defineControl({ name: 'VNumberInput', tier: 'P', cal
 
 export const VSearchInput = defineControl({ name: 'VSearchInput', tier: 'P', callbacks: { search: 'onSearch', clear: 'onClear' } });
 
-export const VPasswordInput = defineControl({ name: 'VPasswordInput', tier: 'P', callbacks: { change: 'onChange', toggle: 'onToggle' } });
+export const VPasswordInput = defineControl({ name: 'VPasswordInput', tier: 'P', callbacks: { input: 'onInput', change: 'onChange', toggle: 'onToggle' } });
 
 // The instance has add(text) and remove(text); VClass already has add(child) and remove(child), so the control names them addChip and removeChip.
 export const VChipsInput = defineControl({ name: 'VChipsInput', tier: 'P', callbacks: { change: 'onChange' }, alias: { addChip: 'add', removeChip: 'remove' } });

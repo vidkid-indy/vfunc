@@ -56,6 +56,8 @@ new Hello({ name: 'vfunc' }).mount('#app');
 - `add(child, 자리, { keep: true })`는 **빌립니다**. 부모가 없어져도 자식은 화면에서만 빠지고 살아 있어, 다른 곳에 다시 `mount`할 수 있습니다.
 - 자식은 `VClass`, `vf.vfunc` 인스턴스, DOM 노드 어느 것이든 됩니다(노드는 늘 빌림).
 - `listen(document, 'keydown', fn)`은 루트 밖 리스너로, `destroy()`가 지웁니다.
+- Promise를 돌려주는 `onInit`은 첫 그리기를 막지 않습니다. `template(state)`는 지금 있는 상태로 바로 돌므로 아직 없는 데이터를 견디게 쓰세요(Promise가 끝나면 상태가 합쳐지고 루트가 다시 그려집니다).
+- **내 메서드 이름으로 쓰면 안 되는 이름**: `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`. 엔진과 템플릿이 부르는 이름이라서, 정의한 클래스는 오류 없이 그냥 깨집니다(레이아웃이 비거나 자식이 자리를 못 찾음). 개발용 빌드는 클래스마다 한 번 경고합니다. `addPost`, `removeRows`처럼 다른 이름을 쓰세요.
 
 ## V* 컨트롤
 
@@ -100,6 +102,7 @@ class Customers extends vf.VSearchBodyForm {
 
 - `VSingleBodyForm`(본문 하나), `VSearchBodyForm`(검색줄 + 검색·초기화 버튼, `onSearch()`), `VMultiBodyForm`(마스터-디테일, `masterSelected(item)`), `VDashboardForm`(카드 격자), `VTabFrameForm`(탭마다 패널).
 - 템플릿의 자리 훅은 Promise를 쓰지 않습니다. 비동기 준비는 `makeControls()` 안에서 합니다.
+- 데이터 파일의 폼(`VSearchGridForm` 등)에는 `bodyTitle`, `body2Title`(본문 위의 작은 이름표)이 있고, 체크박스·라디오(`selectable`)로 행을 고르면 불리는 훅이 있습니다: `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. 그리드 열은 `format: 'number' | 'date' | 'datetime'`으로 값을 로케일에 맞게 보여 줄 수 있습니다.
 
 ## 앱 쉘과 라우트
 

@@ -106,6 +106,8 @@ export default {
     target: '선택됨',
     toTarget: '체크한 항목을 선택됨 목록으로 옮기기',
     toSource: '체크한 항목을 선택 가능 목록으로 되돌리기',
+    allToTarget: '모든 항목을 선택됨 목록으로 옮기기',
+    allToSource: '모든 항목을 선택 가능 목록으로 되돌리기',
     empty: '항목 없음'
   },
   tree: {

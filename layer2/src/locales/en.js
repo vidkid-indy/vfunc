@@ -106,6 +106,8 @@ export default {
     target: 'Selected',
     toTarget: 'Move the checked items to the selected list',
     toSource: 'Move the checked items back to the available list',
+    allToTarget: 'Move all the items to the selected list',
+    allToSource: 'Move all the items back to the available list',
     empty: 'No items'
   },
   tree: {

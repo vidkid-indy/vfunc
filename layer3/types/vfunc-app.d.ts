@@ -687,6 +687,7 @@ export interface VPasswordInputProps {
 /** vfPasswordInput as a control. Events: "change", "toggle". */
 export declare class VPasswordInput extends VControl<VPasswordInputProps> {
   constructor(props?: VPasswordInputProps);
+  on(event: 'input', fn: (e: VEvent<{ value: string }, this>) => void): this;
   on(event: 'change', fn: (e: VEvent<{ value: string }, this>) => void): this;
   on(event: 'toggle', fn: (e: VEvent<{ visible: boolean }, this>) => void): this;
   getValue(): string;
@@ -991,8 +992,9 @@ export declare class VStepper extends VControl<VStepperProps> {
 export interface VModalProps {
   title?: string;
   label?: string;
-  content?: string;
-  footer?: string;
+  /** Text, markup (vf.html) or an instance; for a VClass give its `vfunc`. */
+  content?: string | SafeHtml | VfuncInstance;
+  footer?: string | SafeHtml | VfuncInstance;
   size?: 'md' | 'sm' | 'lg';
   dismissible?: boolean;
   initialFocus?: string;
@@ -1013,8 +1015,9 @@ export declare class VModal extends VControl<VModalProps> {
 export interface VDrawerProps {
   title?: string;
   label?: string;
-  content?: string;
-  footer?: string;
+  /** Text, markup (vf.html) or an instance; for a VClass give its `vfunc`. */
+  content?: string | SafeHtml | VfuncInstance;
+  footer?: string | SafeHtml | VfuncInstance;
   size?: 'md' | 'sm' | 'lg';
   dismissible?: boolean;
   initialFocus?: string;

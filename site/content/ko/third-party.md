@@ -24,7 +24,7 @@
 | `vf.vfChartEcharts` | `vfunc-chart-echarts.js` | Apache ECharts 6.1.0 | Apache-2.0 | 아니요 |
 | `vf.vfEditorSun` | `vfunc-editor-sun.js` | SunEditor 2.47.5 | MIT | 아니요 |
 
-`vfEditorSun`은 HTML 에디터입니다(에디터 계약 G-3: `value`, `onChange`, 이벤트 없는 `setValue`, `getValue`, `focus`, `setReadonly`). 값은 사용자가 쓴 HTML이므로 다른 사람에게 보여 주기 전에 서버에서 걸러야 합니다. layer3에는 이 어댑터들의 래퍼가 `vfunc-app-thirdparty.js`에 있습니다(`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`, [클래스 앱](app.md) 참고).
+`vfEditorSun`은 HTML 에디터입니다(에디터 계약 G-3: `value`, `onChange`, 이벤트 없는 `setValue`, `getValue`, `focus`, `setReadonly`, 그리고 뭔가 쓰였는지 묻는 `getText()`와 `isEmpty()`). SunEditor가 style 속성을 쓰므로 엄격한 CSP의 페이지는 `style-src-attr 'unsafe-inline'`이 필요합니다(스크립트와 style 요소는 `unsafe-inline` 없이 둡니다). 값은 사용자가 쓴 HTML이므로 다른 사람에게 보여 주기 전에 서버에서 걸러야 합니다. layer3에는 이 어댑터들의 래퍼가 `vfunc-app-thirdparty.js`에 있습니다(`VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs`, `VEditorSun`, [클래스 앱](app.md) 참고).
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"

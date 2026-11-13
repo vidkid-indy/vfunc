@@ -46,7 +46,7 @@ export class UserManageForm extends vf.VSearchGridForm {
       { key: 'user_name', label: vf.t('users.name') },
       { key: 'role_names', label: vf.t('users.role') },
       { key: 'status_name', label: vf.t('users.status') },
-      { key: 'last_login_at', label: vf.t('users.lastLogin') }
+      { key: 'last_login_at', label: vf.t('users.lastLogin'), format: 'datetime' }
     ];
   }
 
@@ -58,16 +58,11 @@ export class UserManageForm extends vf.VSearchGridForm {
       id: u.user_id,
       role_names: u.roles.map((r) => names[r] || r).join(', '),
       status_name: statusName(u.status) + (u.locked_until ? ' · ' + vf.t('users.locked') : ''),
-      last_login_at: u.last_login_at || '—'
+      last_login_at: u.last_login_at
     }, u));
   }
 
-  async refreshControls() {
-    await vf.VSearchGridForm.prototype.refreshControls.call(this);
-    if (this._wired) return;
-    this._wired = true;
-    this.grid.on('select', () => this.follow());
-  }
+  onGridSelect() { this.follow(); }
 
   /** The buttons follow what is checked. */
   follow() {

@@ -2799,6 +2799,10 @@
         ],
         "events": [
           {
+            "name": "input",
+            "data": "{ value: string }"
+          },
+          {
             "name": "change",
             "data": "{ value: string }"
           },
@@ -4512,6 +4516,11 @@
           "label": {
             "type": "string",
             "editor": "text"
+          },
+          "allButtons": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
           }
         },
         "methods": [
@@ -4522,6 +4531,10 @@
           {
             "name": "setItems",
             "signature": "setItems(items: unknown[]): void"
+          },
+          {
+            "name": "moveAll",
+            "signature": "moveAll(to?: \"target\" | \"source\"): void"
           }
         ],
         "events": [
@@ -4560,6 +4573,10 @@
             "type": "enum",
             "editor": "select",
             "options": ["none", "single", "multiple"]
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -4617,6 +4634,10 @@
           },
           {
             "name": "onGridRowClick",
+            "kind": "event"
+          },
+          {
+            "name": "onGridSelect",
             "kind": "event"
           }
         ],
@@ -4682,6 +4703,10 @@
             "editor": "select",
             "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
             "default": "bar"
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -4796,6 +4821,10 @@
             "editor": "text"
           },
           "frameTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "bodyTitle": {
             "type": "string",
             "editor": "text"
           }
@@ -4923,6 +4952,14 @@
             "type": "enum",
             "editor": "select",
             "options": ["none", "single", "multiple"]
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -5011,7 +5048,15 @@
             "kind": "event"
           },
           {
+            "name": "onMasterGridSelect",
+            "kind": "event"
+          },
+          {
             "name": "onDetailRowClick",
+            "kind": "event"
+          },
+          {
+            "name": "onDetailGridSelect",
             "kind": "event"
           }
         ],
@@ -5113,6 +5158,14 @@
             "type": "enum",
             "editor": "select",
             "options": ["none", "single", "multiple"]
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -5194,6 +5247,10 @@
           },
           {
             "name": "onMasterRowClick",
+            "kind": "event"
+          },
+          {
+            "name": "onMasterGridSelect",
             "kind": "event"
           },
           {
@@ -5299,6 +5356,14 @@
             "type": "enum",
             "editor": "select",
             "options": ["none", "single", "multiple"]
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -5384,6 +5449,10 @@
           },
           {
             "name": "onDetailRowClick",
+            "kind": "event"
+          },
+          {
+            "name": "onDetailGridSelect",
             "kind": "event"
           }
         ],
@@ -5481,6 +5550,14 @@
             "editor": "select",
             "options": ["bar", "line", "area", "pie", "donut", "sparkline"],
             "default": "bar"
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -5661,6 +5738,14 @@
             "type": "enum",
             "editor": "select",
             "options": ["none", "single", "multiple"]
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -5742,6 +5827,10 @@
           },
           {
             "name": "onMasterRowClick",
+            "kind": "event"
+          },
+          {
+            "name": "onMasterGridSelect",
             "kind": "event"
           }
         ],
@@ -5835,6 +5924,14 @@
             "default": "bar"
           },
           "detailTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
             "type": "string",
             "editor": "text"
           }
@@ -6003,6 +6100,14 @@
           "expanded": {
             "type": "array",
             "editor": "json"
+          },
+          "bodyTitle": {
+            "type": "string",
+            "editor": "text"
+          },
+          "body2Title": {
+            "type": "string",
+            "editor": "text"
           }
         },
         "hooks": [
@@ -6595,6 +6700,14 @@
           }
         },
         "methods": [
+          {
+            "name": "getText",
+            "signature": "getText(): string"
+          },
+          {
+            "name": "isEmpty",
+            "signature": "isEmpty(): boolean"
+          },
           {
             "name": "focus",
             "signature": "focus(): void"

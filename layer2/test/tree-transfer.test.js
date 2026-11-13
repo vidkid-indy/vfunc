@@ -192,6 +192,28 @@ test('vfTransfer: check, move to the chosen list and back, report the change', a
   t.destroy();
 });
 
+test('vfTransfer moveAll: two more buttons (only on request) move every item that can move, the method does it from code', async () => {
+  const items = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B', disabled: true }, { key: 'c', label: 'C' }];
+  assert.equal(parse(vsTransfer({ items })).querySelector('[data-action="all-to-target"]'), null, 'off by default');
+  const onChange = recorder();
+  const t = mounted(vfTransfer({ items, allButtons: true, onChange }));
+  assert.equal(t.$node.querySelector('[data-action="all-to-source"]').disabled, true, 'nothing to move back');
+  click(t.$node.querySelector('[data-action="all-to-target"]'));
+  await flush();
+  assert.deepEqual(t.getValue(), ['a', 'c'], 'the disabled item stays');
+  assert.deepEqual(onChange.calls[0].data, { value: ['a', 'c'], moved: ['a', 'c'], to: 'target' });
+  assert.equal(t.$node.querySelector('[data-action="all-to-target"]').disabled, true, 'nothing left to move');
+  click(t.$node.querySelector('[data-action="all-to-source"]'));
+  await flush();
+  assert.deepEqual(t.getValue(), []);
+  t.moveAll();
+  assert.deepEqual(t.getValue(), ['a', 'c'], 'from code, without a change event');
+  assert.equal(onChange.calls.length, 2);
+  t.moveAll('source');
+  assert.deepEqual(t.getValue(), []);
+  t.destroy();
+});
+
 test('vfTransfer: setValue, setItems; a disabled item is not moved', async () => {
   const items = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B', disabled: true }];
   const t = mounted(vfTransfer({ items, checked: ['b'] }));

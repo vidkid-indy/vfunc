@@ -932,6 +932,8 @@ export interface VsPasswordInputProps extends VsControlProps {
 export declare function vsPasswordInput(props: VsPasswordInputProps): SafeHtml;
 
 export interface VfPasswordInputProps extends VsPasswordInputProps {
+  /** At every keystroke. */
+  onInput?: (e: VfUiEvent<{ value: string }>) => void;
   /** On the native change (commit). */
   onChange?: (e: VfUiEvent<{ value: string }>) => void;
   onToggle?: (e: VfUiEvent<{ visible: boolean }>) => void;

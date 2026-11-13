@@ -93,12 +93,7 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
     return rows.map((r) => Object.assign({ id: r.history_id, change_text: vf.t('api.c.' + r.change_type) }, r));
   }
 
-  async refreshControls() {
-    await vf.VSearchGridGridForm.prototype.refreshControls.call(this);
-    if (this._wired) return;
-    this._wired = true;
-    this.masterGrid.on('select', () => this.follow());
-  }
+  onMasterGridSelect() { this.follow(); }
 
   chosen() { return this.masterGrid ? this.masterGrid.getSelection()[0] : null; }
 

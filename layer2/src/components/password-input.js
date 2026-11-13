@@ -51,6 +51,7 @@ export function vsPasswordInput(props) {
 /**
  * vsPasswordInput with behavior: the button shows and hides the text without re-rendering.
  * @param {Object} props - vsPasswordInput props, plus:
+ * @param {function} [props.onInput] - ({ sender, event, data: { value } }) at every keystroke (a live check of the rules)
  * @param {function} [props.onChange] - ({ sender, event, data: { value } }) on the native change
  * @param {function} [props.onToggle] - ({ sender, event, data: { visible } })
  * @returns {Object} instance with getValue(), setValue(), toggle(visible?)
@@ -74,7 +75,7 @@ export function vfPasswordInput(props) {
     state: state,
     render: function (s) { return vsPasswordInput(s); },
     delegates: [
-      { selector: idSelector(state.id), eventType: 'input', onEvent: function (e) { e.sender.state.value = e.target.value; } },
+      { selector: idSelector(state.id), eventType: 'input', onEvent: function (e) { e.sender.state.value = e.target.value; emit(p.onInput, e.sender, e.event, { value: e.target.value }); } },
       {
         selector: idSelector(state.id),
         eventType: 'change',

@@ -170,6 +170,16 @@ test('vfPasswordInput: the toggle changes the type in place and keeps the value'
   p.destroy();
 });
 
+test('vfPasswordInput: onInput reports every keystroke (the rules can be checked while typing)', () => {
+  const onInput = recorder();
+  const p = mounted(vfPasswordInput({ name: 'pw', onInput }));
+  type(p.$node.querySelector('input'), 'ab');
+  type(p.$node.querySelector('input'), 'abc');
+  assert.deepEqual(onInput.calls.map((e) => e.data.value), ['ab', 'abc']);
+  assert.equal(p.getValue(), 'abc');
+  p.destroy();
+});
+
 test('vsChipsInput: tags with remove buttons and one hidden input per chip', () => {
   const root = parse(vsChipsInput({ name: 'tags', value: ['a', 'b"c'] }));
   assert.equal(root.querySelectorAll('.vf-tag').length, 2);

@@ -954,6 +954,8 @@
       "file": "data",
       "css": "layer2/css/components/transfer.css",
       "messages": [
+        "transfer.allToSource",
+        "transfer.allToTarget",
         "transfer.empty",
         "transfer.source",
         "transfer.target",

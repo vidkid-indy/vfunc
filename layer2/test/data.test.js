@@ -96,6 +96,29 @@ test('geometry: round ticks from zero, arc paths', () => {
   assert.equal((arcPath(50, 50, 40, 20, 0, Math.PI * 2).match(/M /g) || []).length, 2, 'a full circle is two halves');
 });
 
+test('vfGrid column format: a number and a date are shown for the locale; render wins; empty and non-date text stay as they are', () => {
+  const grid = mounted(vfGrid({
+    columns: [
+      { key: 'n', label: 'N', format: 'number' },
+      { key: 'd', label: 'D', format: 'date' },
+      { key: 't', label: 'T', format: 'datetime' },
+      { key: 'r', label: 'R', format: 'number', render: () => 'mine' }
+    ],
+    data: [{ id: 1, n: 1234567.5, d: '2026-11-12', t: '2026-11-12 09:05:00', r: 5 }, { id: 2, n: null, d: 'soon', t: '', r: 6 }]
+  }));
+  const cells = (row) => Array.from(grid.$node.querySelectorAll('tbody tr')[row].querySelectorAll('td')).map((td) => td.textContent);
+  const first = cells(0);
+  assert.equal(first[0], vf.fmt.number(1234567.5));
+  assert.match(first[0], /1.234.567/);
+  for (const part of ['2026', '11', '12']) assert.ok(first[1].indexOf(part) >= 0, 'the date has ' + part + ': ' + first[1]);
+  for (const part of ['2026', '11', '12', '05']) assert.ok(first[2].indexOf(part) >= 0, 'the date and time has ' + part + ': ' + first[2]);
+  assert.ok(first[2].length > first[1].length, 'the time is more');
+  assert.equal(first[3], 'mine');
+  assert.equal(grid.$node.querySelectorAll('tbody tr')[0].querySelectorAll('td')[0].getAttribute('data-align'), 'end');
+  assert.deepEqual(cells(1), ['', 'soon', '', 'mine']);
+  grid.destroy();
+});
+
 test('vfGrid: pages the client data, sorts by a header, reports sort and page', async () => {
   const onSort = recorder();
   const onPage = recorder();

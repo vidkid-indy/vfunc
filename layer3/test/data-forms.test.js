@@ -242,3 +242,50 @@ test('selectable: the grids of a form can take check boxes or radios, the detail
   assert.equal(plain.masterGrid.$node.querySelectorAll('[data-action="select-row"]').length, 0);
   plain.destroy();
 });
+
+test('select hooks: a check box or radio click reaches onGridSelect, onMasterGridSelect and onDetailGridSelect with the rows and keys', async () => {
+  const seen = [];
+  const Single = data.VSearchGridForm.extend({
+    getGridColumns() { return COLUMNS; },
+    getGridData() { return ROWS; },
+    onGridSelect(selected, keys) { seen.push(['grid', selected.map((r) => r.name).join(), keys.join()]); }
+  }, { meta: { name: 'PgSelectHook', extends: 'VSearchGridForm' } });
+  const one = await mounted(new Single({ selectable: 'multiple' }));
+  click(one.$node.querySelectorAll('[data-action="select-row"]')[1]);
+  await flush();
+  assert.deepEqual(seen, [['grid', 'Linus', 'b']]);
+  one.destroy();
+  const Double = data.VSearchGridGridForm.extend({
+    getMasterGridColumns() { return COLUMNS; },
+    getMasterGridData() { return ROWS; },
+    getDetailGridColumns() { return COLUMNS; },
+    getDetailGridData() { return ROWS; },
+    onMasterGridSelect(selected) { seen.push(['master', selected.map((r) => r.name).join()]); },
+    onDetailGridSelect(selected) { seen.push(['detail', selected.map((r) => r.name).join()]); }
+  }, { meta: { name: 'PgSelectHook2', extends: 'VSearchGridGridForm' } });
+  const two = await mounted(new Double({ selectable: 'single', detailSelectable: 'single' }));
+  click(two.masterGrid.$node.querySelectorAll('[data-action="select-row"]')[0]);
+  click(two.detailGrid.$node.querySelectorAll('[data-action="select-row"]')[1]);
+  await flush();
+  assert.deepEqual(seen.slice(1), [['master', 'Ada'], ['detail', 'Linus']]);
+  two.destroy();
+});
+
+test('bodyTitle and body2Title: a small label above each body, nothing when they are empty', async () => {
+  const Form = data.VSearchGridGridForm.extend({
+    getMasterGridColumns() { return COLUMNS; },
+    getMasterGridData() { return ROWS; },
+    getDetailGridColumns() { return COLUMNS; },
+    getDetailGridData() { return ROWS; }
+  }, { meta: { name: 'PgBodyTitles', extends: 'VSearchGridGridForm' } });
+  const titled = await mounted(new Form({ bodyTitle: 'Runs', body2Title: 'History' }));
+  assert.match(titled.$node.querySelector('[data-ref="bodyInfo"]').textContent, /Runs/);
+  assert.match(titled.$node.querySelector('[data-ref="body2Info"]').textContent, /History/);
+  titled.destroy();
+  const plain = await mounted(new Form());
+  assert.equal(plain.$node.querySelector('[data-ref="bodyInfo"]').textContent.trim(), '');
+  plain.destroy();
+  const single = await mounted(new (data.VSearchGridForm.extend({ getGridColumns() { return COLUMNS; }, getGridData() { return ROWS; } }, { meta: { name: 'PgBodyTitle1', extends: 'VSearchGridForm' } }))({ bodyTitle: 'Rows' }));
+  assert.match(single.$node.querySelector('[data-ref="bodyInfo"]').textContent, /Rows/);
+  single.destroy();
+});

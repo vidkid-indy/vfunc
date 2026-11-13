@@ -240,6 +240,11 @@ test('VSearchInput and VPasswordInput: methods and events of the instance', asyn
   const toggles = listen(password, 'toggle');
   password.toggle(true);
   assert.deepEqual(toggles[0][1], { visible: true });
+  const typed = listen(password, 'input');
+  const field = password.$node.querySelector('input');
+  field.value = 'secret';
+  field.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.deepEqual(typed[0][1], { value: 'secret' }, 'the layer 3 control reports the keystrokes');
   search.destroy(); password.destroy();
 });
 

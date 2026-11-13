@@ -68,6 +68,26 @@ function view(s) {
   return { rows: rows, total: total, page: page, size: size };
 }
 
+const DATETIME = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
+const DATE_ONLY = { year: 'numeric', month: '2-digit', day: '2-digit' };
+
+/** A column with `format` gets a render that formats the value for the locale (an empty value stays empty, text that is no date stays as it is). */
+function formatted(col) {
+  if (!col.format || col.render) return col;
+  const kind = col.format;
+  return extend({}, col, {
+    align: col.align || (kind === 'number' ? 'end' : undefined),
+    render: function (row) {
+      const value = row[col.key];
+      if (value == null || value === '') return '';
+      if (kind === 'number') return typeof value === 'number' ? vf.fmt.number(value) : String(value);
+      const when = new Date(typeof value === 'string' ? value.replace(' ', 'T') : value);
+      if (isNaN(when.getTime())) return String(value);
+      return vf.fmt.date(when, kind === 'datetime' ? DATETIME : DATE_ONLY);
+    }
+  });
+}
+
 function render(s) {
   const v = view(s);
   const multiple = s.selectable === 'multiple';
@@ -102,7 +122,7 @@ function render(s) {
       }
     });
   }
-  for (let c = 0; c < s.columns.length; c++) columns.push(s.columns[c]);
+  for (let c = 0; c < s.columns.length; c++) columns.push(formatted(s.columns[c]));
   const from = v.total ? (v.page - 1) * v.size + 1 : 0;
   const to = v.rows.length ? Math.min(v.total, from + v.rows.length - 1) : from;
   const pager = v.total > v.size
@@ -127,7 +147,8 @@ function render(s) {
 /**
  * A data grid.
  * @param {Object} props
- * @param {Array<{key: string, label: *, align?: string, sortable?: boolean, render?: function(Object, number): *}>} props.columns
+ * @param {Array<{key: string, label: *, align?: string, sortable?: boolean, render?: function(Object, number): *, format?: 'number'|'date'|'datetime'}>} props.columns
+ *   `format` shows the value for the locale (numbers align to the end); `render` wins when both are given
  * @param {Array<Object>} props.data
  * @param {number} [props.pageSize=10]
  * @param {'none'|'single'|'multiple'|boolean} [props.selectable='none'] - true means 'multiple'

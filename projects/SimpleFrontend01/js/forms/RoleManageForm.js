@@ -47,15 +47,9 @@ export class RoleManageForm extends vf.VSearchGridForm {
     return rows.filter((r) => !q || (r.role_id + ' ' + r.role_name).toLowerCase().indexOf(q) >= 0).map((r) => Object.assign({ id: r.role_id }, r));
   }
 
-  async refreshControls() {
-    await vf.VSearchGridForm.prototype.refreshControls.call(this);
-    if (this._wired) return;
-    this._wired = true;
-    this.grid.on('select', () => {
-      const chosen = this.grid.getSelection().length;
-      this.bar.buttons.edit.setDisabled(chosen !== 1);
-      this.bar.buttons.del.setDisabled(chosen === 0);
-    });
+  onGridSelect(rows) {
+    this.bar.buttons.edit.setDisabled(rows.length !== 1);
+    this.bar.buttons.del.setDisabled(rows.length === 0);
   }
 
   async edit(isNew) {

@@ -203,6 +203,7 @@ const mockSun = {
     const editor = {
       o, shell, area, value: o.value || '', readonly: false, onChange: null, destroyed: false,
       getContents() { return this.value; },
+      getText() { return this.value.replace(/<[^>]*>/g, ''); },
       setContents(html) { this.value = html; if (this.onChange) this.onChange(html); }, // the real one reports it too
       readOnly(on) { this.readonly = !!on; },
       core: { focus: () => { editor.focused = true; } },
@@ -219,6 +220,19 @@ editorContract({
   vf, test, assert, window,
   isReadonly: (inst) => inst.instance.readonly,
   actions: { type: (inst, html) => { inst.instance.value = html; inst.instance.onChange(html); } }
+});
+
+test('vfEditorSun: getText gives the text without tags, isEmpty is true for nothing written (a picture counts as written)', async () => {
+  const inst = vfEditorSun({ lib: mockSun, value: '<p><br></p>' });
+  await inst.mount(document.body);
+  assert.equal(inst.getText(), '<br>'.replace(/<[^>]*>/g, ''));
+  assert.equal(inst.isEmpty(), true, 'an empty paragraph is empty');
+  inst.setValue('<p>Hello <b>there</b></p>');
+  assert.equal(inst.getText(), 'Hello there');
+  assert.equal(inst.isEmpty(), false);
+  inst.setValue('<p><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></p>');
+  assert.equal(inst.isEmpty(), false, 'a picture is something');
+  inst.destroy();
 });
 
 test('vfEditorSun: height, placeholder, buttons and options reach SunEditor; focus asks the vendor; the vendor DOM stays in the keep host', async () => {

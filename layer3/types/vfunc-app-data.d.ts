@@ -8,8 +8,18 @@
 
 import type { VControl, VEvent, VFrame, VLayoutChild, VLayoutFormProps, VMultiBodyFormProps, VSearchBodyForm, VMultiBodyForm } from './vfunc-app';
 
+/** A column: key, label, align, sortable, render, and `format` ('number', 'date' or 'datetime': shown for the locale). */
+export interface VGridColumn {
+  key: string;
+  label: unknown;
+  align?: 'start' | 'center' | 'end';
+  sortable?: boolean;
+  render?: (row: any, index: number) => unknown;
+  format?: 'number' | 'date' | 'datetime';
+}
+
 export interface VGridProps {
-  columns?: unknown[];
+  columns?: VGridColumn[];
   data?: unknown[];
   pageSize?: number;
   selectable?: 'none' | 'single' | 'multiple';
@@ -94,6 +104,8 @@ export declare class VTree extends VControl<VTreeProps> {
 }
 
 export interface VTransferProps {
+  /** Two more buttons move every item of a list at once. */
+  allButtons?: boolean;
   items?: unknown[];
   value?: unknown[];
   checked?: unknown[];
@@ -111,6 +123,7 @@ export declare class VTransfer extends VControl<VTransferProps> {
   /** Never fires an event. */
   setValue(value: string[]): void;
   getChecked(): string[];
+  moveAll(to?: "target" | "source"): void;
   setItems(items: unknown[]): void;
 }
 
@@ -131,6 +144,8 @@ export type VChartRows = { labels: Array<string | number>; series: Array<{ name:
 export interface VChartPoint { series: string | null; index: number; label: string | number; value: number | null }
 
 export interface VSearchGridFormProps extends VLayoutFormProps {
+  /** A small label above the body. */
+  bodyTitle?: string;
   /** Rows per page of the grid. Default 10. */
   pageSize?: number;
   /** Rows can be selected (check boxes or radios): `form.grid.getSelection()` gives them. Default none. */
@@ -147,10 +162,14 @@ export declare class VSearchGridForm extends VSearchBodyForm {
   getGridData(): unknown[] | Promise<unknown[]>;
   /** A row was clicked. */
   onGridRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   refreshGrid(): Promise<void>;
 }
 
 export interface VSearchChartFormProps extends VLayoutFormProps {
+  /** A small label above the body. */
+  bodyTitle?: string;
   chartType?: VChartType;
 }
 
@@ -166,6 +185,8 @@ export declare class VSearchChartForm extends VSearchBodyForm {
 }
 
 export interface VSearchFrameFormProps extends VLayoutFormProps {
+  /** A small label above the body. */
+  bodyTitle?: string;
   /** A title on the frame. */
   frameTitle?: string;
 }
@@ -179,6 +200,10 @@ export declare class VSearchFrameForm extends VSearchBodyForm {
 }
 
 export interface VSearchMasterDetailFormProps extends VMultiBodyFormProps {
+  /** A small label above the body. */
+  bodyTitle?: string;
+  /** A small label above the second body. */
+  body2Title?: string;
   /** Rows per page of the grids. Default 10. */
   pageSize?: number;
   /** The chart type of the master chart and, unless detailChartType is given, of the detail chart. */
@@ -204,7 +229,11 @@ export declare class VSearchGridGridForm extends VMultiBodyForm {
   /** Read what onMasterRowClick() kept. */
   getDetailGridData(): unknown[] | Promise<unknown[]>;
   onMasterRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   onDetailRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onDetailGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   refreshMasterGrid(): Promise<void>;
   refreshDetailGrid(): Promise<void>;
 }
@@ -220,6 +249,8 @@ export declare class VSearchGridChartForm extends VMultiBodyForm {
   getMasterGridData(): unknown[] | Promise<unknown[]>;
   getDetailChartData(): VChartRows | Promise<VChartRows>;
   onMasterRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   onDetailChartClick(point: VChartPoint, event: Event | null): void;
   refreshMasterGrid(): Promise<void>;
   refreshDetailChart(): Promise<void>;
@@ -237,6 +268,8 @@ export declare class VSearchChartGridForm extends VMultiBodyForm {
   getDetailGridData(): unknown[] | Promise<unknown[]>;
   onMasterChartClick(point: VChartPoint, event: Event | null): void;
   onDetailRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onDetailGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   refreshMasterChart(): Promise<void>;
   refreshDetailGrid(): Promise<void>;
 }
@@ -266,6 +299,8 @@ export declare class VSearchGridFrameForm extends VMultiBodyForm {
   /** What the detail frame shows; call refreshDetailFrame() to show it again. */
   getDetailFrameLayout(): VLayoutChild;
   onMasterRowClick(row: unknown, index: number, event: Event | null): void;
+  /** The rows chosen with the check boxes or radios changed (see `selectable`). */
+  onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void;
   refreshMasterGrid(): Promise<void>;
   refreshDetailFrame(): void;
 }
@@ -284,6 +319,10 @@ export declare class VSearchChartFrameForm extends VMultiBodyForm {
 }
 
 export interface VTreeMasterFormProps extends VMultiBodyFormProps {
+  /** A small label above the body. */
+  bodyTitle?: string;
+  /** A small label above the second body. */
+  body2Title?: string;
   /** Ids of the open parents of the tree. */
   expanded?: unknown[];
   detailTitle?: string;

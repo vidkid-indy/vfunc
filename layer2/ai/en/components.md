@@ -76,10 +76,13 @@ interface VsFieldControlArgs {
   invalid: boolean;
   required: boolean;
 }
+interface VfGridColumn<T = any> extends VsTableColumn<T> {
+  format?: 'number' | 'date' | 'datetime';
+}
 interface VfGridMethods<T = any> {
   setData(data: T[]): void;
   getData(): T[];
-  setColumns(columns: Array<VsTableColumn<T>>): void;
+  setColumns(columns: Array<VfGridColumn<T>>): void;
   getSelection(): T[];
   clearSelection(): void;
   setPage(page: number): void;
@@ -128,6 +131,7 @@ interface VfTransferMethods {
   getValue(): string[];
   setValue(keys: string[]): void;
   getChecked(): string[];
+  moveAll(to?: 'target' | 'source'): void;
   setItems(items: VsTransferItem[]): void;
 }
 ```
@@ -392,6 +396,7 @@ interface VsPasswordInputProps extends VsControlProps {
 // A password input with a toggle button (data-action "toggle-visibility", aria-pressed).
 function vsPasswordInput(props: VsPasswordInputProps): SafeHtml;
 interface VfPasswordInputProps extends VsPasswordInputProps {
+  onInput?: (e: VfUiEvent<{ value: string }>) => void;
   onChange?: (e: VfUiEvent<{ value: string }>) => void;
   onToggle?: (e: VfUiEvent<{ visible: boolean }>) => void;
 }
@@ -594,7 +599,7 @@ function vfDateRangePicker(props: VfDateRangePickerProps): VfValueInstance<{ sta
 
 Two lists with checkboxes and move buttons (data file): assign roles or rights; the second list is the value.
 
-File: `vfunc-ui-data.js` (load after `vfunc-ui.js`). Messages: `transfer.empty`, `transfer.source`, `transfer.target`, `transfer.toSource`, `transfer.toTarget`
+File: `vfunc-ui-data.js` (load after `vfunc-ui.js`). Messages: `transfer.allToSource`, `transfer.allToTarget`, `transfer.empty`, `transfer.source`, `transfer.target`, `transfer.toSource`, `transfer.toTarget`
 
 ```js
 vf.vfTransfer({ items: roles.map((r) => ({ key: r.id, label: r.name })), value: user.roleIds })
@@ -607,6 +612,7 @@ interface VsTransferProps {
   checked?: string[];
   sourceTitle?: VsContent;
   targetTitle?: VsContent;
+  allButtons?: boolean;
   label?: string;
   id?: string;
   ref?: string;
@@ -1388,7 +1394,7 @@ vf.vfGrid({ columns, data: users, pageSize: 20, selectable: 'multiple', onSelect
 
 ```ts
 interface VfGridProps<T = any> {
-  columns: Array<VsTableColumn<T>>;
+  columns: Array<VfGridColumn<T>>;
   data: T[];
   pageSize?: number;
   selectable?: 'none' | 'single' | 'multiple' | boolean;
@@ -1527,6 +1533,8 @@ interface VfEditorProps {
 }
 interface VfEditorMethods {
   getValue(): string;
+  getText(): string;
+  isEmpty(): boolean;
   setValue(html: string): void;
   focus(): void;
   setReadonly(readonly: boolean): void;
