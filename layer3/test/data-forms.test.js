@@ -40,6 +40,28 @@ test('VTree: items, select and toggle events, getValue and setValue', async () =
   tree.destroy();
 });
 
+test('VTree checkable: the check event, getChecked, setChecked, and setProps({ checked }) goes through setChecked', async () => {
+  const items = [{ id: 'a', label: 'Alpha', children: [{ id: 'a1', label: 'A1' }, { id: 'a2', label: 'A2' }] }, { id: 'b', label: 'Beta' }];
+  const seen = [];
+  const tree = new VTree({ items, expanded: ['a'], checkable: true, checked: ['a1'] });
+  tree.on('check', (e) => seen.push(e.data));
+  await mounted(tree);
+  assert.equal(tree.$node.querySelector('[role="tree"]').getAttribute('aria-multiselectable'), 'true');
+  assert.equal(tree.$node.querySelector('[role="treeitem"][data-value="a"]').getAttribute('aria-checked'), 'mixed');
+  click(tree.$node.querySelector('.vf-tree__check[data-value="b"]'));
+  await flush();
+  assert.deepEqual(seen, [{ id: 'b', checked: true, value: ['a1', 'b'] }]);
+  assert.deepEqual(tree.getChecked(), ['a1', 'b']);
+  tree.setProps({ checked: ['a'] });
+  await flush();
+  assert.deepEqual(tree.getChecked(), ['a', 'a1', 'a2'], 'a parent id stands for the items below it');
+  tree.uncheckAll();
+  await flush();
+  assert.deepEqual(tree.getChecked(), []);
+  assert.equal(seen.length, 1, 'nothing from code fires the event');
+  tree.destroy();
+});
+
 test('VTransfer: the second list is the value; a move fires change', async () => {
   const changes = [];
   const t = new VTransfer({ items: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }], value: ['b'] });

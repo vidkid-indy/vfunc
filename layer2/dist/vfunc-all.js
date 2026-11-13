@@ -6029,6 +6029,56 @@
     return out;
   }
   __name(ids, "ids");
+  function leaves(item, out) {
+    const kids = kidsOf(item);
+    if (!kids) {
+      if (!item.disabled) out.push(String(item.id));
+      return out;
+    }
+    for (let i = 0; i < kids.length; i++) leaves(kids[i], out);
+    return out;
+  }
+  __name(leaves, "leaves");
+  function checkState(item, p) {
+    if (p.cascade !== false && kidsOf(item)) {
+      const below = leaves(item, []);
+      if (below.length) {
+        let n = 0;
+        for (let i = 0; i < below.length; i++) if (hasValue(p.checked, below[i])) n++;
+        return n === below.length ? "true" : n ? "mixed" : "false";
+      }
+    }
+    return hasValue(p.checked, String(item.id)) ? "true" : "false";
+  }
+  __name(checkState, "checkState");
+  function checkedIds(items, p, out) {
+    const list3 = items || [];
+    for (let i = 0; i < list3.length; i++) {
+      if (checkState(list3[i], p) === "true") out.push(String(list3[i].id));
+      checkedIds(list3[i].children, p, out);
+    }
+    return out;
+  }
+  __name(checkedIds, "checkedIds");
+  function normalize2(items, keys, cascade) {
+    const out = [];
+    const add = /* @__PURE__ */ __name(function(id) {
+      if (!hasValue(out, id)) out.push(id);
+    }, "add");
+    for (let i = 0; i < (keys || []).length; i++) {
+      const id = String(keys[i]);
+      const item = find(items, id);
+      if (!item) continue;
+      if (cascade && kidsOf(item)) {
+        const below = leaves(item, []);
+        for (let j = 0; j < below.length; j++) add(below[j]);
+      } else {
+        add(id);
+      }
+    }
+    return out;
+  }
+  __name(normalize2, "normalize");
   function holder(p, rows) {
     const want = [p.active, p.selected];
     for (let w = 0; w < want.length; w++) {
@@ -6042,6 +6092,7 @@
     const id = String(item.id);
     const kids = kidsOf(item);
     const open = !!kids && hasValue(p.expanded, id);
+    const check = p.checkable ? checkState(item, p) : null;
     const inner = [];
     if (open) for (let i = 0; i < kids.length; i++) inner.push(node2(kids[i], level + 1, p, tab));
     return html50`<li ${attrs({
@@ -6049,22 +6100,24 @@
       role: "treeitem",
       "aria-level": level,
       "aria-expanded": kids ? open : null,
-      "aria-selected": present(p.selected) && String(p.selected) === id,
+      "aria-selected": p.checkable ? null : present(p.selected) && String(p.selected) === id,
+      "aria-checked": p.checkable ? check : null,
       "aria-disabled": item.disabled ? true : null,
       tabindex: id === tab ? 0 : -1,
       "data-value": id
-    })}><div class="vf-tree__row"><span ${attrs({ class: "vf-tree__toggle", "data-action": kids ? "toggle" : null, "data-value": id, "data-state": kids ? open ? "open" : "closed" : null })}></span><span ${attrs({ class: "vf-tree__label", "data-action": "select", "data-value": id })}>${item.label}</span></div>${open ? html50`<ul class="vf-tree__group" role="group">${inner}</ul>` : ""}</li>`;
+    })}><div class="vf-tree__row"><span ${attrs({ class: "vf-tree__toggle", "data-action": kids ? "toggle" : null, "data-value": id, "data-state": kids ? open ? "open" : "closed" : null })}></span>${p.checkable ? html50`<span ${attrs({ class: "vf-tree__check", "data-action": item.disabled ? null : "check", "data-value": id, "data-state": check, "aria-hidden": true })}></span>` : ""}<span ${attrs({ class: "vf-tree__label", "data-action": p.checkable ? item.disabled ? null : "check" : "select", "data-value": id })}>${item.label}</span></div>${open ? html50`<ul class="vf-tree__group" role="group">${inner}</ul>` : ""}</li>`;
   }
   __name(node2, "node");
   function vsTree(props) {
     const p = extend({}, props);
     if (p.expanded === "all") p.expanded = ids(p.items, []);
+    if (p.checkable) p.checked = normalize2(p.items, p.checked, p.cascade !== false);
     const rows = visible(p.items, p.expanded, null, 1, []);
     const tab = holder(p, rows);
     const items = [];
     const list3 = p.items || [];
     for (let i = 0; i < list3.length; i++) items.push(node2(list3[i], 1, p, tab));
-    return html50`<ul ${attrs({ class: cls("vf-tree", p.className), role: "tree", "aria-label": msg("tree.label", p.label), id: p.id, "data-ref": p.ref })}>${items}</ul>`;
+    return html50`<ul ${attrs({ class: cls("vf-tree", p.className), role: "tree", "aria-label": msg("tree.label", p.label), "aria-multiselectable": p.checkable ? true : null, id: p.id, "data-ref": p.ref })}>${items}</ul>`;
   }
   __name(vsTree, "vsTree");
   function vfTree(props) {
@@ -6073,6 +6126,8 @@
     state.expanded = p.expanded === "all" ? ids(p.items, []) : (p.expanded || []).map(String);
     state.selected = present(p.selected) ? String(p.selected) : null;
     state.active = present(p.active) ? String(p.active) : null;
+    state.checkable = !!p.checkable;
+    state.checked = normalize2(p.items, p.checked, p.cascade !== false);
     function focusOn(sender, id) {
       const list3 = sender.$node.querySelectorAll('[role="treeitem"]');
       for (let i = 0; i < list3.length; i++) {
@@ -6112,12 +6167,32 @@
       if (changed && event) emit(p.onSelect, sender, event, { id, item });
     }
     __name(choose, "choose");
+    function toggleCheck(sender, event, id) {
+      const s = sender.state;
+      const item = find(s.items, id);
+      if (!item || item.disabled) return;
+      const below = s.cascade !== false && kidsOf(item) ? leaves(item, []) : [];
+      const targets = below.length ? below : [id];
+      const on = checkState(item, s) !== "true";
+      const next = [];
+      for (let i = 0; i < s.checked.length; i++) if (!hasValue(targets, s.checked[i])) next.push(s.checked[i]);
+      if (on) for (let i = 0; i < targets.length; i++) next.push(targets[i]);
+      s.checked = next;
+      s.active = id;
+      sender.refresh();
+      focusOn(sender, id);
+      if (event) emit(p.onCheck, sender, event, { id, checked: on, value: checkedIds(s.items, s, []) });
+    }
+    __name(toggleCheck, "toggleCheck");
     return instance({
       state,
       render: /* @__PURE__ */ __name(function(s) {
         return vsTree(s);
       }, "render"),
       delegates: [
+        { selector: '[data-action="check"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
+          toggleCheck(e.sender, e.event, e.target.getAttribute("data-value"));
+        }, "onEvent") },
         { selector: '[data-action="select"]', eventType: "click", onEvent: /* @__PURE__ */ __name(function(e) {
           choose(e.sender, e.event, e.target.getAttribute("data-value"));
         }, "onEvent") },
@@ -6163,7 +6238,8 @@
               if (rows[at].parent) to = rows[at].parent;
             } else if (key === "Enter" || key === " " || key === "Spacebar") {
               e.event.preventDefault();
-              choose(e.sender, e.event, id);
+              if (s.checkable) toggleCheck(e.sender, e.event, id);
+              else choose(e.sender, e.event, id);
               return;
             }
             if (to == null) return;
@@ -6173,10 +6249,34 @@
         }
       ],
       methods: {
+        getChecked: /* @__PURE__ */ __name(function() {
+          return checkedIds(this.state.items, this.state, []);
+        }, "getChecked"),
+        setChecked: /* @__PURE__ */ __name(function(keys) {
+          this.setState({ checked: normalize2(this.state.items, keys, this.state.cascade !== false) });
+        }, "setChecked"),
+        checkAll: /* @__PURE__ */ __name(function() {
+          const all = [];
+          const walk = /* @__PURE__ */ __name(function(list3) {
+            for (let i = 0; i < (list3 || []).length; i++) {
+              if (!list3[i].disabled) all.push(String(list3[i].id));
+              walk(list3[i].children);
+            }
+          }, "walk");
+          walk(this.state.items);
+          this.setState({ checked: normalize2(this.state.items, all, this.state.cascade !== false) });
+        }, "checkAll"),
+        uncheckAll: /* @__PURE__ */ __name(function() {
+          this.setState({ checked: [] });
+        }, "uncheckAll"),
         getValue: /* @__PURE__ */ __name(function() {
-          return this.state.selected;
+          return this.state.checkable ? checkedIds(this.state.items, this.state, []) : this.state.selected;
         }, "getValue"),
         setValue: /* @__PURE__ */ __name(function(id) {
+          if (this.state.checkable) {
+            this.setChecked(id || []);
+            return;
+          }
           const item = present(id) ? find(this.state.items, String(id)) : null;
           this.setState({ selected: item && !item.disabled ? String(id) : null });
         }, "setValue"),

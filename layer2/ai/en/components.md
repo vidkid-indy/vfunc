@@ -113,7 +113,7 @@ interface VsTreeItem {
   disabled?: boolean;
 }
 interface VfTreeMethods {
-  getValue(): string | null;
+  getValue(): string | string[] | null;
   setValue(id: string | null): void;
   expand(id: string): void;
   collapse(id: string): void;
@@ -121,6 +121,10 @@ interface VfTreeMethods {
   expandAll(): void;
   collapseAll(): void;
   setItems(items: VsTreeItem[]): void;
+  getChecked(): string[];
+  setChecked(ids: string[]): void;
+  checkAll(): void;
+  uncheckAll(): void;
 }
 interface VsTransferItem {
   key: string;
@@ -1468,6 +1472,9 @@ vf.vfTree({ items: menuTree, expanded: 'all', onSelect: (e) => load(e.data.id) }
 
 ```ts
 interface VsTreeProps {
+  checkable?: boolean;
+  checked?: string[];
+  cascade?: boolean;
   items: VsTreeItem[];
   expanded?: string[] | 'all';
   selected?: string | null;
@@ -1480,6 +1487,7 @@ interface VsTreeProps {
 // `ul[role=tree]` with `li[role=treeitem]` (aria-level, aria-expanded on parents, aria-selected).
 function vsTree(props: VsTreeProps): SafeHtml;
 interface VfTreeProps extends VsTreeProps {
+  onCheck?: (e: VfUiEvent<{ id: string; checked: boolean; value: string[] }>) => void;
   onSelect?: (e: VfUiEvent<{ id: string; item: VsTreeItem }>) => void;
   onToggle?: (e: VfUiEvent<{ id: string; open: boolean; expanded: string[] }>) => void;
 }

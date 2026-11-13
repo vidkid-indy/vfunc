@@ -305,16 +305,17 @@ test('users: search, a new user, approve, the buttons follow the check boxes, de
   assert.deepEqual(problems, []);
 });
 
-test('roles: a new role with menus (a transfer), a built-in role cannot be deleted, an empty one can', async () => {
+test('roles: a new role with menus (a tree with check boxes), a built-in role cannot be deleted, an empty one can', async () => {
   await admin('Roles');
   await page.waitForSelector('main [data-action="row"]');
   assert.equal(await rows().count(), 3);
   await page.getByRole('button', { name: 'New role' }).click();
   await dialog().locator('input[name="roleId"]').fill('R_AUDIT');
   await dialog().locator('input[name="name"]').fill('Auditor');
-  await dialog().locator('[data-side="source"] label:has-text("Dashboard") input').check();
-  await dialog().getByRole('button', { name: 'Move the checked items to the selected list' }).click();
-  assert.equal(await dialog().locator('[data-side="target"] input').count(), 1);
+  await dialog().locator('[role="treeitem"][data-value="dashboard"] > .vf-tree__row .vf-tree__label').click();
+  assert.equal(await dialog().locator('[role="treeitem"][data-value="dashboard"]').getAttribute('aria-checked'), 'true');
+  assert.equal(await dialog().locator('[role="treeitem"][data-value="home"]').getAttribute('aria-checked'), 'true', 'its only screen is checked, so the folder is');
+  assert.equal(await dialog().locator('[role="treeitem"][data-value="user"]').getAttribute('aria-checked'), 'false');
   await dialog().getByRole('button', { name: 'Save' }).click();
   await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 4);
   assert.equal(await page.locator('main tr:has-text("R_AUDIT") td:has-text("2")').count() >= 1, true, 'the folder above the screen came with it: 2 menus');
@@ -330,17 +331,27 @@ test('roles: a new role with menus (a transfer), a built-in role cannot be delet
   assert.deepEqual(problems, []);
 });
 
-test('what a role may open: a role is chosen, its menus show in the transfer, a change is saved with the folders above it, the administrator role is read-only', async () => {
+test('what a role may open: a role is chosen, its menus are checked in the tree (a folder with some of its screens is mixed), a change is saved, the administrator role is read-only', async () => {
   await admin('Role and menu');
   await page.locator('main [role="option"]:has-text("User (R_USER)")').click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-side="target"] input').length === 7);
-  await page.locator('main [data-side="target"] label:has-text("Notices") input').check();
-  await page.getByRole('button', { name: 'Move the checked items back to the available list' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-side="target"] input').length === 6);
+  const item = (id) => page.locator('main [role="treeitem"][data-value="' + id + '"]');
+  await page.waitForFunction(() => document.querySelector('main [role="treeitem"][data-value="notice"]')?.getAttribute('aria-checked') === 'true');
+  assert.equal(await item('content').getAttribute('aria-checked'), 'true', 'the user has all four content screens, so the folder is checked');
+  assert.equal(await item('admin').getAttribute('aria-checked'), 'false', 'nothing of the administration is checked');
+  await item('notice').locator('> .vf-tree__row .vf-tree__label').click();
+  assert.equal(await item('notice').getAttribute('aria-checked'), 'false');
+  assert.equal(await item('content').getAttribute('aria-checked'), 'mixed', 'one screen less: the folder is mixed');
   await page.getByRole('button', { name: 'Save' }).click();
   await toast('Saved.').first().waitFor();
+  const saved = await page.evaluate(async () => (await (await import('./js/api/client.js')).call('rolemenus.get', { roleId: 'R_USER' })));
+  assert.ok(saved.indexOf('notice') < 0 && saved.indexOf('board') >= 0, 'Notices left, the rest stayed: ' + saved.join());
   await page.locator('main [role="option"]:has-text("Developer (R_DEV)")').click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-side="target"] input').length === 11);
+  await page.waitForFunction(() => document.querySelector('main [role="treeitem"][data-value="api"]')?.getAttribute('aria-checked') === 'true');
+  // Allow all and Allow none work on the tree.
+  await page.getByRole('button', { name: 'Allow none' }).click();
+  assert.equal(await item('api').getAttribute('aria-checked'), 'false');
+  await page.getByRole('button', { name: 'Allow all' }).click();
+  assert.equal(await item('user').getAttribute('aria-checked'), 'true');
   await page.locator('main [role="option"]:has-text("Administrator (R_ADMIN)")').click();
   await toast('keeps every menu').first().waitFor();
   assert.equal(await page.getByRole('button', { name: 'Save' }).isDisabled(), true);

@@ -9,6 +9,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { makeToolbar } from '../common/toolbar.js';
+import { nest, foldersOf, screensOf } from '../common/menuTree.js';
 
 const ADMIN = 'R_ADMIN';
 
@@ -27,29 +28,23 @@ export class RoleMenuMapForm extends vf.VMultiBodyForm {
       items: this.roles.map((r) => ({ id: r.role_id, name: r.role_name })),
       render: (item) => item.name + ' (' + item.id + ')'
     });
-    this.transfer = new vf.VTransfer({
-      label: vf.t('rolemenu.menus'),
-      items: this.menus.map((m) => ({ key: m.menu_id, label: (m.program_id ? '' : '▸ ') + label(m.menu_name) })),
-      value: [],
-      sourceTitle: vf.t('roles.unassigned'),
-      targetTitle: vf.t('roles.assigned')
-    });
+    this.tree = new vf.VTree({ label: vf.t('rolemenu.menus'), items: nest(this.menus), expanded: foldersOf(this.menus), checkable: true });
     this.bar = makeToolbar([
-      { key: 'all', label: vf.t('rolemenu.all'), disabled: true, onClick: () => this.transfer.setValue(this.menus.map((m) => m.menu_id)) },
-      { key: 'none', label: vf.t('rolemenu.none'), disabled: true, onClick: () => this.transfer.setValue([]) },
+      { key: 'all', label: vf.t('rolemenu.all'), disabled: true, onClick: () => this.tree.checkAll() },
+      { key: 'none', label: vf.t('rolemenu.none'), disabled: true, onClick: () => this.tree.uncheckAll() },
       { key: 'save', label: vf.t('common.save'), variant: 'primary', disabled: true, onClick: () => this.save() }
     ]);
     this.list.on('select', (e) => this.choose(e.data.value));
   }
 
   getBodyLayout() { return this.list; }
-  getBody2Layout() { return this.transfer; }
+  getBody2Layout() { return this.tree; }
   getBody2ButtonsLayout() { return this.bar.box; }
 
   async choose(roleId) {
     this.role = roleId;
     const own = await call('rolemenus.get', { roleId });
-    this.transfer.setValue(own);
+    this.tree.setChecked(screensOf(own, this.menus)); // a folder holds what it holds: only the screens are given
     const locked = roleId === ADMIN;
     this.bar.buttons.all.setDisabled(locked);
     this.bar.buttons.none.setDisabled(locked);
@@ -59,7 +54,7 @@ export class RoleMenuMapForm extends vf.VMultiBodyForm {
 
   async save() {
     try {
-      await call('rolemenus.save', { roleId: this.role, menuIds: this.transfer.getValue() });
+      await call('rolemenus.save', { roleId: this.role, menuIds: this.tree.getChecked() });
       notify(vf.t('common.saved'), 'success');
       await this.choose(this.role); // the folders above the chosen screens are in the list now
     } catch (error) {

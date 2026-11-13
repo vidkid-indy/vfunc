@@ -793,10 +793,10 @@ SVG charts (data file): bar, line, area, pie, donut, sparkline; colors from --vf
 A tree (data file): WAI-ARIA tree with open and close, selection, roving tabindex and arrow keys.
 
 - Extends: `VControl` · Wraps: `vfTree` · File: `vfunc-app-data.js`
-- Props: `items` (array), `expanded` (array), `selected` (string), `active` (string), `label` (string)
+- Props: `items` (array), `expanded` (array), `selected` (string), `active` (string), `label` (string), `checkable` (boolean, default `false`), `checked` (array), `cascade` (boolean, default `true`)
 - Value: `getValue()` / `setValue(v)`
-- Methods: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`
-- Events: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`
+- Methods: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`, `getChecked(): string[]`, `setChecked(ids: string[]): void`, `checkAll(): void`, `uncheckAll(): void`
+- Events: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`, `check` → `{ id: string; checked: boolean; value: string[] }`
 
 ### `VGridAg`
 

@@ -4440,6 +4440,20 @@
           "label": {
             "type": "string",
             "editor": "text"
+          },
+          "checkable": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "checked": {
+            "type": "array",
+            "editor": "json"
+          },
+          "cascade": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
           }
         },
         "methods": [
@@ -4466,6 +4480,22 @@
           {
             "name": "setItems",
             "signature": "setItems(items: unknown[]): void"
+          },
+          {
+            "name": "getChecked",
+            "signature": "getChecked(): string[]"
+          },
+          {
+            "name": "setChecked",
+            "signature": "setChecked(ids: string[]): void"
+          },
+          {
+            "name": "checkAll",
+            "signature": "checkAll(): void"
+          },
+          {
+            "name": "uncheckAll",
+            "signature": "uncheckAll(): void"
           }
         ],
         "events": [
@@ -4476,6 +4506,10 @@
           {
             "name": "toggle",
             "data": "{ id: string; open: boolean; expanded: string[] }"
+          },
+          {
+            "name": "check",
+            "data": "{ id: string; checked: boolean; value: string[] }"
           }
         ]
       }

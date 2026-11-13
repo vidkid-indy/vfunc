@@ -14,15 +14,7 @@ import { confirmAction } from '../common/confirm.js';
 import { makeToolbar } from '../common/toolbar.js';
 import { PROGRAMS } from '../app/programs.js';
 import { RecordBody } from '../dialogs/RecordBody.js';
-
-/** The flat list of the server as nested nodes for the tree. */
-function nest(rows) {
-  const nodes = {};
-  rows.forEach((m) => { nodes[m.menu_id] = { id: m.menu_id, label: label(m.menu_name) + (m.is_active ? '' : ' (' + vf.t('menus.off') + ')'), children: [] }; });
-  const roots = [];
-  rows.forEach((m) => { (m.parent_id && nodes[m.parent_id] ? nodes[m.parent_id].children : roots).push(nodes[m.menu_id]); });
-  return roots;
-}
+import { nest } from '../common/menuTree.js';
 
 export class MenuManageForm extends vf.VTreeMasterForm {
   onInit() {
@@ -45,7 +37,7 @@ export class MenuManageForm extends vf.VTreeMasterForm {
 
   async getTreeData() {
     this.rows = await call('menus.all');
-    return nest(this.rows);
+    return nest(this.rows, { off: true });
   }
 
   async refreshControls() {

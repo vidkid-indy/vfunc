@@ -11,6 +11,7 @@ import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
 import { makeToolbar } from '../common/toolbar.js';
 import { editRecord } from '../dialogs/RecordBody.js';
+import { nest, foldersOf, screensOf } from '../common/menuTree.js';
 
 const ADMIN = 'R_ADMIN';
 
@@ -63,13 +64,13 @@ export class RoleManageForm extends vf.VSearchGridForm {
     ];
     // The administrator role keeps every menu: its list is not offered (the server refuses it too).
     if (isNew || role.role_id !== ADMIN) {
-      fields.push({ key: 'menuIds', label: vf.t('roles.assign'), type: 'transfer', items: menus.map((m) => ({ key: m.menu_id, label: (m.program_id ? '' : '▸ ') + label(m.menu_name) })), sourceTitle: vf.t('roles.unassigned'), targetTitle: vf.t('roles.assigned') });
+      fields.push({ key: 'menuIds', label: vf.t('roles.assign'), type: 'tree', items: nest(menus), expanded: foldersOf(menus) });
     }
     const done = await editRecord({
       title: vf.t(isNew ? 'roles.add' : 'roles.edit'),
       size: 'lg',
       fields,
-      values: { roleId: role.role_id, name: role.role_name, description: role.description, menuIds: own },
+      values: { roleId: role.role_id, name: role.role_name, description: role.description, menuIds: screensOf(own, menus) },
       save: (values) => call('roles.save', Object.assign({ isNew }, values))
     });
     if (done) { notify(vf.t('common.saved'), 'success'); this.grid.clearSelection(); await this.refreshControls(); this.bar.buttons.edit.setDisabled(true); this.bar.buttons.del.setDisabled(true); }

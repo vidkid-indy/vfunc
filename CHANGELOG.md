@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Layer 3 forms of the data file: `bodyTitle` and `body2Title` (a small label above a body) and the hooks `onGridSelect(rows, keys, event)`, `onMasterGridSelect` and `onDetailGridSelect` for rows chosen with `selectable`.
 - `vfGrid` / `VGrid`: a column can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale (`render` wins).
+- `vsTree` / `vfTree` / `VTree`: `checkable: true` is the multi-select tree with check boxes of the WAI-ARIA pattern (`aria-checked` true, false or mixed on each item, `aria-multiselectable` on the tree; a click, Space or Enter checks). With `cascade` (the default) a parent shows what is below it (all, some, none) and checking it checks everything below it, except disabled items; `cascade: false` makes every item independent. `checked` / `setChecked(ids)` (a parent id stands for the items below it), `getChecked()`, `checkAll()`, `uncheckAll()` and the `onCheck` / `check` event with every checked id. In a checkable tree `getValue()` is the checked ids and the items are not "selected".
 - `vfTransfer` / `VTransfer`: `allButtons: true` adds two buttons that move every item of a list; `moveAll(to)` does it from code.
 - `vfPasswordInput` / `VPasswordInput`: `onInput` / the `input` event at every keystroke.
 - `vfEditorSun` / `VEditorSun`: `getText()` and `isEmpty()`.

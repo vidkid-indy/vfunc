@@ -793,10 +793,10 @@ SVG 차트(데이터 파일): 막대·선·영역·원·도넛·스파크라인,
 트리(데이터 파일): WAI-ARIA 트리. 열기·닫기, 선택, 하나만 tabindex 0, 방향키.
 
 - 상속: `VControl` · 감싸는 함수: `vfTree` · 파일: `vfunc-app-data.js`
-- Props: `items` (array), `expanded` (array), `selected` (string), `active` (string), `label` (string)
+- Props: `items` (array), `expanded` (array), `selected` (string), `active` (string), `label` (string), `checkable` (boolean, 기본값 `false`), `checked` (array), `cascade` (boolean, 기본값 `true`)
 - 값: `getValue()` / `setValue(v)`
-- 메서드: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`
-- 이벤트: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`
+- 메서드: `expand(id: string): void`, `collapse(id: string): void`, `toggle(id: string): void`, `expandAll(): void`, `collapseAll(): void`, `setItems(items: unknown[]): void`, `getChecked(): string[]`, `setChecked(ids: string[]): void`, `checkAll(): void`, `uncheckAll(): void`
+- 이벤트: `select` → `{ id: string; item: unknown }`, `toggle` → `{ id: string; open: boolean; expanded: string[] }`, `check` → `{ id: string; checked: boolean; value: string[] }`
 
 ### `VGridAg`
 

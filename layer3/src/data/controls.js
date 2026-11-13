@@ -24,8 +24,21 @@ export const VTree = define({
   meta: metaOf('VTree'),
   tier: 'P',
   valueProp: 'selected',
-  callbacks: { select: 'onSelect', toggle: 'onToggle' }
+  callbacks: { select: 'onSelect', toggle: 'onToggle', check: 'onCheck' }
 });
+
+// The checked ids of a checkable tree go through setChecked(): a parent id in the list stands for the items below it.
+const applyTreeProps = VTree.prototype.applyProps;
+VTree.prototype.applyProps = function (patch, fns) {
+  if (!this._inner || !Object.prototype.hasOwnProperty.call(patch, 'checked')) {
+    applyTreeProps.call(this, patch, fns);
+    return;
+  }
+  const rest = {};
+  for (const key in patch) if (Object.prototype.hasOwnProperty.call(patch, key) && key !== 'checked') rest[key] = patch[key];
+  applyTreeProps.call(this, rest, fns);
+  this._inner.setChecked(patch.checked || []);
+};
 
 export const VTransfer = define({
   meta: metaOf('VTransfer'),

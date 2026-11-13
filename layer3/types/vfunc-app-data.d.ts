@@ -81,20 +81,33 @@ export declare class VChart extends VControl<VChartProps> {
 export interface VTreeProps {
   items?: unknown[];
   expanded?: unknown[];
+  /** A check box for each item instead of a selected item. */
+  checkable?: boolean;
+  /** Ids of the checked items; with `cascade` a parent id stands for the items below it. */
+  checked?: string[];
+  /** A parent shows the state of the items below it (all, some, none) and checking it checks them. Default true. */
+  cascade?: boolean;
   selected?: string;
   active?: string;
   label?: string;
 }
 
-/** vfTree as a control. Events: "select", "toggle". */
+/** vfTree as a control. Events: "select", "toggle", "check" (a checkable tree). */
 export declare class VTree extends VControl<VTreeProps> {
   constructor(props?: VTreeProps);
   on(event: 'select', fn: (e: VEvent<{ id: string; item: unknown }, this>) => void): this;
   on(event: 'toggle', fn: (e: VEvent<{ id: string; open: boolean; expanded: string[] }, this>) => void): this;
-  /** The selected id, or null. */
+  on(event: 'check', fn: (e: VEvent<{ id: string; checked: boolean; value: string[] }, this>) => void): this;
+  /** The selected id, or null; a checkable tree: the checked ids. */
   getValue(): string | null;
   /** Never fires an event. */
   setValue(value: string | null): void;
+  /** Every checked id (a checkable tree; with cascade the fully checked parents too). */
+  getChecked(): string[];
+  /** Never fires an event. */
+  setChecked(ids: string[]): void;
+  checkAll(): void;
+  uncheckAll(): void;
   expand(id: string): void;
   collapse(id: string): void;
   toggle(id: string): void;

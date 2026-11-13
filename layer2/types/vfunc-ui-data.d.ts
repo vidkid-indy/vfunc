@@ -148,6 +148,12 @@ export interface VsTreeItem {
 }
 
 export interface VsTreeProps {
+  /** A check box for each item (`aria-checked` on the items, `aria-multiselectable` on the tree) instead of a selected item. */
+  checkable?: boolean;
+  /** Ids of the checked items. With `cascade` a parent id stands for all the items below it. */
+  checked?: string[];
+  /** A parent shows the state of the items below it (all, some: `mixed`, none) and checking it checks them. Default true. */
+  cascade?: boolean;
   items: VsTreeItem[];
   /** Ids of the open parents; 'all' opens every parent. */
   expanded?: string[] | 'all';
@@ -166,13 +172,15 @@ export interface VsTreeProps {
 export declare function vsTree(props: VsTreeProps): SafeHtml;
 
 export interface VfTreeProps extends VsTreeProps {
+  /** A check box was changed by the user. `value` is every checked id (with cascade the parents that are fully checked too). */
+  onCheck?: (e: VfUiEvent<{ id: string; checked: boolean; value: string[] }>) => void;
   onSelect?: (e: VfUiEvent<{ id: string; item: VsTreeItem }>) => void;
   onToggle?: (e: VfUiEvent<{ id: string; open: boolean; expanded: string[] }>) => void;
 }
 
 export interface VfTreeMethods {
-  /** The selected id, or null. */
-  getValue(): string | null;
+  /** The selected id, or null; a checkable tree: the checked ids (an array). */
+  getValue(): string | string[] | null;
   setValue(id: string | null): void;
   expand(id: string): void;
   collapse(id: string): void;
@@ -180,6 +188,12 @@ export interface VfTreeMethods {
   expandAll(): void;
   collapseAll(): void;
   setItems(items: VsTreeItem[]): void;
+  /** Every checked id (a checkable tree). */
+  getChecked(): string[];
+  /** Replaces the checked ids; no event. */
+  setChecked(ids: string[]): void;
+  checkAll(): void;
+  uncheckAll(): void;
 }
 
 /** Click a label to select, the arrow to open; Up, Down, Left, Right, Home, End, Enter and Space. */

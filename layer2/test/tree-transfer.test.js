@@ -152,6 +152,92 @@ test('vfTree: methods expand, collapse, toggle, expandAll, collapseAll, setValue
   tree.destroy();
 });
 
+test('vsTree checkable: aria-checked on every item, aria-multiselectable on the tree, a parent follows the items below it (all, some, none)', () => {
+  const root = parse(vsTree({ items: ITEMS, expanded: 'all', checkable: true, checked: ['a1', 'c'] }));
+  assert.equal(root.getAttribute('aria-multiselectable'), 'true');
+  const state = (id) => root.querySelector('[role="treeitem"][data-value="' + id + '"]').getAttribute('aria-checked');
+  assert.equal(state('a1'), 'true');
+  assert.equal(state('a'), 'true', 'its only item that can be checked is checked: the disabled one does not count');
+  assert.equal(state('a2'), 'false');
+  assert.equal(state('b'), 'false');
+  assert.equal(state('c'), 'true', 'a parent id in the list stands for the items below it');
+  assert.equal(state('c1'), 'true');
+  assert.equal(root.querySelector('[role="treeitem"]').hasAttribute('aria-selected'), false, 'checked replaces selected');
+  const some = parse(vsTree({ items: [{ id: 'p', label: 'P', children: [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }] }], expanded: 'all', checkable: true, checked: ['x'] }));
+  assert.equal(some.querySelector('[role="treeitem"][data-value="p"]').getAttribute('aria-checked'), 'mixed');
+  assert.equal(some.querySelector('.vf-tree__check[data-value="p"]').getAttribute('data-state'), 'mixed');
+  assert.equal(some.querySelector('.vf-tree__check').getAttribute('aria-hidden'), 'true', 'the picture is not read: the item has aria-checked');
+  const plain = parse(vsTree({ items: ITEMS, expanded: 'all' }));
+  assert.equal(plain.querySelector('.vf-tree__check'), null);
+  assert.equal(plain.hasAttribute('aria-multiselectable'), false);
+  assert.equal(plain.querySelector('[role="treeitem"]').hasAttribute('aria-checked'), false);
+});
+
+test('vfTree checkable: a click or Space checks; a parent checks and unchecks what is below; the event carries every checked id; getChecked, setChecked, checkAll, uncheckAll', async () => {
+  const onCheck = recorder();
+  const tree = mounted(vfTree({ items: ITEMS, expanded: 'all', checkable: true, onCheck }));
+  const state = (id) => item(tree, id).getAttribute('aria-checked');
+  click(tree.$node.querySelector('.vf-tree__check[data-value="c1"]'));
+  await flush();
+  assert.equal(state('c1'), 'true');
+  assert.equal(state('c'), 'true');
+  assert.deepEqual(onCheck.calls[0].data, { id: 'c1', checked: true, value: ['c', 'c1'] });
+  assert.deepEqual(tree.getChecked(), ['c', 'c1']);
+  assert.deepEqual(tree.getValue(), ['c', 'c1'], 'a checkable tree has the checked ids as its value');
+  click(tree.$node.querySelector('.vf-tree__label[data-value="a"]'));
+  await flush();
+  assert.equal(state('a1'), 'true', 'a parent checks what is below it');
+  assert.equal(state('a2'), 'false', 'but not a disabled item');
+  assert.equal(state('a'), 'true');
+  click(tree.$node.querySelector('.vf-tree__check[data-value="a"]'));
+  await flush();
+  assert.equal(state('a'), 'false');
+  assert.equal(state('a1'), 'false');
+  assert.deepEqual(onCheck.calls[2].data, { id: 'a', checked: false, value: ['c', 'c1'] });
+  // The keys: Space and Enter check the item that has the focus.
+  item(tree, 'b').focus();
+  key(item(tree, 'b'), ' ');
+  await flush();
+  assert.equal(state('b'), 'true');
+  key(item(tree, 'b'), 'Enter');
+  await flush();
+  assert.equal(state('b'), 'false');
+  // A disabled item cannot be checked by the user.
+  click(tree.$node.querySelector('[role="treeitem"][data-value="a2"] .vf-tree__label'));
+  await flush();
+  assert.equal(state('a2'), 'false');
+  // From code: no event.
+  const before = onCheck.calls.length;
+  tree.setChecked(['a']);
+  assert.deepEqual(tree.getChecked(), ['a', 'a1']);
+  tree.checkAll();
+  assert.deepEqual(tree.getChecked(), ['a', 'a1', 'b', 'c', 'c1'], 'the disabled item stays unchecked');
+  tree.uncheckAll();
+  assert.deepEqual(tree.getChecked(), []);
+  tree.setValue(['c1']);
+  assert.deepEqual(tree.getChecked(), ['c', 'c1']);
+  assert.equal(onCheck.calls.length, before);
+  tree.destroy();
+});
+
+test('vfTree checkable: a mixed parent becomes fully checked; without cascade every item is on its own', async () => {
+  const items = [{ id: 'p', label: 'P', children: [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }] }];
+  const tree = mounted(vfTree({ items, expanded: 'all', checkable: true, checked: ['x'] }));
+  assert.equal(item(tree, 'p').getAttribute('aria-checked'), 'mixed');
+  click(tree.$node.querySelector('.vf-tree__check[data-value="p"]'));
+  await flush();
+  assert.deepEqual(tree.getChecked(), ['p', 'x', 'y']);
+  tree.destroy();
+  const alone = mounted(vfTree({ items, expanded: 'all', checkable: true, cascade: false, checked: ['p'] }));
+  assert.equal(item(alone, 'p').getAttribute('aria-checked'), 'true');
+  assert.equal(item(alone, 'x').getAttribute('aria-checked'), 'false', 'nothing follows the parent');
+  click(alone.$node.querySelector('.vf-tree__check[data-value="x"]'));
+  await flush();
+  assert.deepEqual(alone.getChecked(), ['p', 'x']);
+  assert.equal(item(alone, 'p').getAttribute('aria-checked'), 'true', 'and the parent does not follow its items');
+  alone.destroy();
+});
+
 test('vsTransfer: two lists of checkboxes, buttons off until something is checked, escaped labels', () => {
   const items = [{ key: 'r1', label: 'Admin' }, { key: 'r2', label: EVIL }, { key: 'r3', label: 'Guest', disabled: true }];
   const root = parse(vsTransfer({ items, value: ['r2'], checked: ['r1'], label: 'Roles' }));

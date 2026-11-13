@@ -2,7 +2,7 @@
 //
 // A form for one record, described by its fields: the same body serves the administration screens,
 // in a dialog (`editRecord`) or inline in a panel (`new RecordBody({ ...props })`). A field is
-// { key, label, type: 'text' | 'password' | 'email' | 'number' | 'textarea' | 'select' | 'checkbox' | 'transfer' | 'editor' | 'date',
+// { key, label, type: 'text' | 'password' | 'email' | 'number' | 'textarea' | 'select' | 'checkbox' | 'transfer' | 'tree' | 'editor' | 'date',
 // options, items, required, readonly, hint, maxlength, placeholder }. The values are collected by
 // key and given to `save(values)`; when it throws, the message of the error is shown (the server
 // checked the values too) and the form stays; when it returns, `finish(result)` is called.
@@ -36,6 +36,9 @@ export class RecordBody extends vf.VClass {
           break;
         case 'editor': // the HTML editor on SunEditor (layer 3 VEditorSun); the server cleans what it gives
           control = new vf.VEditorSun({ label: field.label, name: field.key, value: value || '', height: field.height || '14rem', lib: window.SUNEDITOR });
+          break;
+        case 'tree': // a tree with check boxes (layer 3 VTree): the value is the checked ids
+          control = new vf.VTree({ label: field.label, items: field.items, expanded: field.expanded, checkable: true, checked: value || [] });
           break;
         case 'transfer':
           control = new vf.VTransfer({ label: field.label, items: field.items, value: value || [], sourceTitle: field.sourceTitle, targetTitle: field.targetTitle, allButtons: true });
@@ -72,7 +75,7 @@ export class RecordBody extends vf.VClass {
       const raw = this.controls[field.key].getValue();
       if (field.type === 'number') out[field.key] = raw === '' || raw == null ? null : Number(raw);
       else if (field.type === 'checkbox') out[field.key] = !!raw;
-      else if (field.type === 'transfer') out[field.key] = raw || [];
+      else if (field.type === 'transfer' || field.type === 'tree') out[field.key] = raw || [];
       else out[field.key] = typeof raw === 'string' ? raw.trim() : raw;
     });
     return out;
