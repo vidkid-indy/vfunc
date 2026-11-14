@@ -112,15 +112,20 @@
   },
   "forgot": {
     "title": "Forgot your password?",
-    "lead": "Type your user id. After a code check, a temporary password is issued.",
+    "lead": "Type your user id. After a code check, you choose a new password.",
+    "chooseLead": "The code is right. Choose a new password.",
+    "newPassword": "New password",
+    "passwordConfirm": "New password again",
+    "set": "Set new password",
     "userId": "User id",
-    "submit": "Verify and issue",
-    "done": "A temporary password was issued. Sign in with it and change it.",
-    "mockTemp": "Mock server: the temporary password is {password}. (A real server sends it to you and never shows it.)",
+    "submit": "Send a code",
+    "done": "Your password was changed. Sign in with the new one.",
     "error": {
       "NO_USER": "There is no such account.",
       "BAD_TICKET": "The verification has expired. Start again.",
-      "default": "Could not issue a password. Try again."
+      "BAD_PASSWORD": "The password does not follow the rules or the two are not the same.",
+      "TOO_MANY_REQUESTS": "Too many tries. Wait a minute.",
+      "default": "Could not change the password. Try again."
     }
   },
   "codes": {

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# The browser tests run the demo profile together with this one (SPRING_PROFILES_ACTIVE=demo,e2e):
+# the test helpers of E2eSupportController, and request limits that a test run does not trip.
+simplebackend:
+  limits:
+    auth-per-minute: 100000
+    otp-per-10-minutes: 100000

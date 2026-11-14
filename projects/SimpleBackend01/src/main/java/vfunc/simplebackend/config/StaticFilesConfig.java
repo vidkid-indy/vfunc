@@ -32,6 +32,7 @@ public class StaticFilesConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addRedirectViewController("/", "/projects/SimpleFrontend01/index.html");
+        registry.addRedirectViewController("/", "/projects/SimpleFrontend01/");
+        registry.addViewController("/projects/SimpleFrontend01/").setViewName("forward:/projects/SimpleFrontend01/index.html");
     }
 }

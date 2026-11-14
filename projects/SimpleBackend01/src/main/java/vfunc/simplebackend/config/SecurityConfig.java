@@ -25,6 +25,10 @@ import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.context.SecurityContextRepository;
 import vfunc.simplebackend.api.ApiErrors;
 import vfunc.simplebackend.api.ApiGuardFilter;
 import vfunc.simplebackend.api.Calls;
@@ -45,7 +49,7 @@ public class SecurityConfig {
 
     /** The files of the front end that are served (see StaticFilesConfig). Nothing else of the repository. */
     public static final String[] PUBLIC_FILES = {
-        "/", "/projects/SimpleFrontend01/index.html", "/projects/SimpleFrontend01/css/**",
+        "/", "/projects/SimpleFrontend01/", "/projects/SimpleFrontend01/index.html", "/projects/SimpleFrontend01/css/**",
         "/projects/SimpleFrontend01/js/**", "/projects/SimpleFrontend01/locales/**",
         "/projects/SimpleFrontend01/vendor/**",
         "/layer1/dist/**", "/layer1/css/**", "/layer2/dist/**", "/layer3/dist/**"
@@ -56,13 +60,20 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder(12);
     }
 
+    /** The security context lives in the HTTP session only (never in a request header or a parameter). */
+    @Bean
+    public SecurityContextRepository securityContextRepository() {
+        return new HttpSessionSecurityContextRepository();
+    }
+
     @Bean
     public ApiGuardFilter apiGuardFilter(AppProperties properties) {
         return new ApiGuardFilter(properties);
     }
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http, ApiGuardFilter guard, AppProperties properties)
+    public SecurityFilterChain filterChain(HttpSecurity http, ApiGuardFilter guard, AppProperties properties,
+                                           SecurityContextRepository contextRepository, Environment environment)
             throws Exception {
         http
             .csrf(csrf -> csrf.disable()) // replaced by ApiGuardFilter (header + JSON + origin), see there
@@ -70,6 +81,7 @@ public class SecurityConfig {
             .httpBasic(basic -> basic.disable())
             .logout(logout -> logout.disable())
             .requestCache(cache -> cache.disable())
+            .securityContext(context -> context.securityContextRepository(contextRepository))
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
                 .sessionFixation(fixation -> fixation.changeSessionId()))
@@ -94,10 +106,16 @@ public class SecurityConfig {
                         ApiErrors.write(response, HttpStatus.NOT_FOUND, "NOT_FOUND", "Not found.");
                     }
                 }))
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**").access(callAccess())
-                .requestMatchers(HttpMethod.GET, PUBLIC_FILES).permitAll()
-                .anyRequest().denyAll())
+            .authorizeHttpRequests(auth -> {
+                auth.requestMatchers("/api/**").access(callAccess());
+                auth.requestMatchers(HttpMethod.GET, PUBLIC_FILES).permitAll();
+                if (environment.acceptsProfiles(Profiles.of("e2e"))) {
+                    // Test helpers (read the mail box, reset the data) exist in the e2e profile only,
+                    // and answer to this computer only (the controller checks the address).
+                    auth.requestMatchers("/e2e/**").permitAll();
+                }
+                auth.anyRequest().denyAll();
+            })
             .addFilterBefore(guard, AuthorizationFilter.class);
         return http.build();
     }

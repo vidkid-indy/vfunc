@@ -212,6 +212,7 @@ CREATE TABLE IF NOT EXISTS tb_otp (
   code_hash VARCHAR(100) NOT NULL,
   try_count INT NOT NULL DEFAULT 0,
   verified TINYINT NOT NULL DEFAULT 0,
+  ticket_hash VARCHAR(100),
   expires_at DATETIME NOT NULL,
   created_at DATETIME NOT NULL
 );

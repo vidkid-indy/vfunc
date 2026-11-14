@@ -21,6 +21,7 @@ import vfunc.simplebackend.config.AppProperties;
  * <ul>
  *   <li>outside the demo profile the secret has to be set and at least 32 characters (there is no default);</li>
  *   <li>outside the demo profile a demo account with its public demo password must not exist;</li>
+ *   <li>outside the demo profile mail must not go to the demo outbox, and the e2e helpers must not run;</li>
  *   <li>the demo profile must not run on an address others can reach.</li>
  * </ul>
  * Then it creates the tables, fills an empty database with the base data and, in the demo profile only,
@@ -46,9 +47,13 @@ public class Bootstrap implements InitializingBean {
         this.environment = environment;
     }
 
+    private boolean demo() {
+        return environment.acceptsProfiles(Profiles.of("demo"));
+    }
+
     @Override
     public void afterPropertiesSet() {
-        boolean demo = environment.acceptsProfiles(Profiles.of("demo"));
+        boolean demo = demo();
         if (demo) {
             String address = environment.getProperty("server.address", "");
             if (!address.equals("127.0.0.1") && !address.equals("::1") && !address.equals("localhost")) {
@@ -60,24 +65,56 @@ public class Bootstrap implements InitializingBean {
             if (secret == null || secret.length() < 32) {
                 throw new IllegalStateException("SIMPLEBACKEND_SECRET is missing or shorter than 32 characters.");
             }
+            if ("outbox".equals(properties.mail().mode())) {
+                throw new IllegalStateException("simplebackend.mail.mode=outbox keeps mail in a table and the log: "
+                        + "it is for the demo profile only. Use smtp.");
+            }
+            if (environment.acceptsProfiles(Profiles.of("e2e"))) {
+                throw new IllegalStateException("The e2e profile (test helpers) runs together with the demo profile only.");
+            }
         }
 
-        run("schema.sql");
-        if (count("SELECT COUNT(*) FROM tb_roles") == 0) {
-            run("data-base.sql");
-        }
-        if (demo) {
-            if (count("SELECT COUNT(*) FROM tb_users") == 0) {
-                run("data-demo.sql");
-                DemoAccounts.create(jdbc, encoder);
-                log.warn("Demo profile: the demo accounts admin, user and dev exist with public passwords (see the README).");
-            }
-        } else {
+        seed();
+        if (!demo) {
             for (String id : DemoAccounts.demoUsersStillThere(jdbc, encoder)) {
                 throw new IllegalStateException("The demo account '" + id + "' exists with its public demo password. "
                         + "Delete it or change its password before starting outside the demo profile.");
             }
         }
+    }
+
+    /** Creates the tables and fills an empty database (base data; sample data and accounts in the demo profile). */
+    private void seed() {
+        run("schema.sql");
+        if (count("SELECT COUNT(*) FROM tb_roles") == 0) {
+            run("data-base.sql");
+        }
+        if (demo() && count("SELECT COUNT(*) FROM tb_users") == 0) {
+            run("data-demo.sql");
+            DemoAccounts.create(jdbc, encoder);
+            log.warn("Demo profile: the demo accounts admin, user and dev exist with public passwords (see the README).");
+        }
+    }
+
+    /** For the e2e profile: empties every table and fills it again, as at the first start. */
+    public void reseed() {
+        if (!demo() || !environment.acceptsProfiles(Profiles.of("e2e"))) {
+            throw new IllegalStateException("reseed is for the demo and e2e profiles only");
+        }
+        jdbc.execute("SET REFERENTIAL_INTEGRITY FALSE");
+        try {
+            List<String> tables = jdbc.queryForList(
+                    "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = SCHEMA() AND TABLE_TYPE = 'BASE TABLE'",
+                    String.class);
+            for (String table : tables) {
+                if (table.matches("[A-Za-z0-9_]+")) {
+                    jdbc.execute("DELETE FROM " + table);
+                }
+            }
+        } finally {
+            jdbc.execute("SET REFERENTIAL_INTEGRITY TRUE");
+        }
+        seed();
     }
 
     private void run(String script) {

@@ -28,7 +28,7 @@ class StartupChecksTest {
 
     @Test
     void prodWithoutASecretDoesNotStart() {
-        Exception e = assertThrows(Exception.class, () -> start("--spring.profiles.active=prod", "--server.port=0",
+        Exception e = assertThrows(Exception.class, () -> start("--spring.profiles.active=prod", "--server.port=0", "--spring.mail.host=localhost",
                 "--spring.datasource.url=jdbc:h2:mem:nosecret;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
                 "--spring.datasource.username=sa", "--spring.datasource.password="));
         assertTrue(rootOf(e).getMessage().contains("SIMPLEBACKEND_SECRET"), rootOf(e).getMessage());
@@ -37,7 +37,7 @@ class StartupChecksTest {
     @Test
     void aShortSecretDoesNotStart() {
         Exception e = assertThrows(Exception.class, () -> start("--spring.profiles.active=prod", "--server.port=0",
-                "--simplebackend.secret=short",
+                "--simplebackend.secret=short", "--spring.mail.host=localhost",
                 "--spring.datasource.url=jdbc:h2:mem:short;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
                 "--spring.datasource.username=sa", "--spring.datasource.password="));
         assertTrue(rootOf(e).getMessage().contains("SIMPLEBACKEND_SECRET"));
@@ -46,7 +46,7 @@ class StartupChecksTest {
     @Test
     void prodStartsEmptyAndWithoutDemoAccounts() {
         try (ConfigurableApplicationContext ctx = start("--spring.profiles.active=prod", "--server.port=0",
-                "--simplebackend.secret=" + SECRET,
+                "--simplebackend.secret=" + SECRET, "--spring.mail.host=localhost",
                 "--spring.datasource.url=jdbc:h2:mem:prodok;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
                 "--spring.datasource.username=sa", "--spring.datasource.password=")) {
             JdbcTemplate jdbc = ctx.getBean(JdbcTemplate.class);
@@ -68,7 +68,7 @@ class StartupChecksTest {
 
             // The same database, now started as prod: the demo account is still there.
             Exception e = assertThrows(Exception.class, () -> start("--spring.profiles.active=prod", "--server.port=0",
-                    "--simplebackend.secret=" + SECRET, url,
+                    "--simplebackend.secret=" + SECRET, "--spring.mail.host=localhost", url,
                     "--spring.datasource.username=sa", "--spring.datasource.password="));
             assertTrue(rootOf(e).getMessage().contains("demo account"), rootOf(e).getMessage());
         }

@@ -14,7 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 /** CSRF defence of the cookie session, the headers, and which files are served at all. */
-@SpringBootTest
+@SpringBootTest(properties = "simplebackend.limits.auth-per-minute=100000")
 @AutoConfigureMockMvc
 class GuardTest {
 
@@ -49,7 +49,7 @@ class GuardTest {
     void aChangeFromOurOwnPageGetsThrough() throws Exception {
         mvc.perform(login().header("X-Requested-With", "vfunc").header("Origin", "http://localhost")
                 .header("Host", "localhost").header("Sec-Fetch-Site", "same-origin"))
-                .andExpect(status().isNotImplemented());
+                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.error.code").value("BAD_LOGIN"));
     }
 
     @Test
@@ -68,6 +68,7 @@ class GuardTest {
         mvc.perform(MockMvcRequestBuilders.get("/projects/SimpleFrontend01/js/main.js")).andExpect(status().isOk());
         mvc.perform(MockMvcRequestBuilders.get("/layer1/dist/vfunc.js")).andExpect(status().isOk());
         mvc.perform(MockMvcRequestBuilders.get("/")).andExpect(status().is3xxRedirection());
+        mvc.perform(MockMvcRequestBuilders.get("/projects/SimpleFrontend01/")).andExpect(status().isOk());
         for (String path : new String[] {
             "/internal/CLAUDE.md", "/CLAUDE.md", "/.git/config", "/package.json",
             "/projects/SimpleFrontend01/README.md", "/projects/SimpleFrontend01/test/e2e/checks.mjs",

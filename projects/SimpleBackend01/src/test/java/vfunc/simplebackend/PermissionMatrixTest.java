@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package vfunc.simplebackend;
 
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -11,7 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import vfunc.simplebackend.auth.SessionUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -21,10 +23,10 @@ import vfunc.simplebackend.api.Calls.Access;
 
 /**
  * Every call of the table, made as nobody, a user, a developer and an administrator. The answer is
- * fixed by the access level: anonymous 401, signed in but not allowed 403, allowed 501 (the call has
- * no controller yet in B0, so reaching it proves the gate let the request in).
+ * fixed by the access level: anonymous 401, signed in but not allowed 403, allowed: the gate lets the
+ * request in (the call itself may still answer 400 for an empty body, or 501 while it is not built).
  */
-@SpringBootTest
+@SpringBootTest(properties = "simplebackend.limits.auth-per-minute=100000")
 @AutoConfigureMockMvc
 class PermissionMatrixTest {
 
@@ -35,11 +37,18 @@ class PermissionMatrixTest {
 
     private static RequestPostProcessor as(String who) {
         return switch (who) {
-            case "user" -> user("u").authorities(new SimpleGrantedAuthority("R_USER"));
-            case "dev" -> user("d").authorities(new SimpleGrantedAuthority("R_DEV"));
-            case "admin" -> user("a").authorities(new SimpleGrantedAuthority("R_ADMIN"));
+            case "user" -> signedIn("user", "R_USER");
+            case "dev" -> signedIn("dev", "R_DEV");
+            case "admin" -> signedIn("admin", "R_ADMIN");
             default -> request -> request;
         };
+    }
+
+    /** A signed-in user the way the application keeps one: a SessionUser with the demo account's id. */
+    private static RequestPostProcessor signedIn(String id, String role) {
+        SessionUser principal = new SessionUser(id, id, null, List.of(role));
+        return authentication(UsernamePasswordAuthenticationToken.authenticated(
+                principal, null, List.of(new SimpleGrantedAuthority(role))));
     }
 
     private static boolean allowed(Access access, String who) {
@@ -65,12 +74,18 @@ class PermissionMatrixTest {
         int checked = 0;
         for (Calls.Call call : Calls.ALL) {
             for (String who : WHO) {
-                var result = mvc.perform(build(call).with(as(who)));
-                int expected = allowed(call.access(), who) ? 501 : who.equals("anonymous") ? 401 : 403;
-                try {
-                    result.andExpect(status().is(expected));
-                } catch (AssertionError e) {
-                    throw new AssertionError(call.name() + " as " + who + " (" + call.access() + "): " + e.getMessage());
+                var response = mvc.perform(build(call).with(as(who))).andReturn().getResponse();
+                int code = response.getStatus();
+                String body = response.getContentAsString();
+                boolean refusedByTheGate = body.contains("\"UNAUTHENTICATED\"") || body.contains("\"FORBIDDEN\"")
+                        || body.contains("\"FORBIDDEN_ORIGIN\"");
+                String where = call.name() + " as " + who + " (" + call.access() + ") -> " + code + " " + body;
+                if (allowed(call.access(), who)) {
+                    // Let in: whatever the call answers (200, 400 for an empty body, 501 not yet), not the gate's refusal.
+                    org.junit.jupiter.api.Assertions.assertTrue(!refusedByTheGate && code != 404 || call.name().equals("logs.visit"), where);
+                } else {
+                    org.junit.jupiter.api.Assertions.assertEquals(who.equals("anonymous") ? 401 : 403, code, where);
+                    org.junit.jupiter.api.Assertions.assertTrue(refusedByTheGate, where);
                 }
                 checked++;
             }

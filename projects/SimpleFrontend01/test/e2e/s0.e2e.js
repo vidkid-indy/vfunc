@@ -154,23 +154,25 @@ test('register: the server checks the id, the password and the agreements again;
   });
 });
 
-test('one-time codes: no code, a wrong one, too many tries; a ticket is used once and only for its user id; the temporary password signs in', async () => {
+test('one-time codes: no code, a wrong one, too many tries; a ticket is used once and only for its user id; the new password signs in', async () => {
   await fresh();
   const result = await page.evaluate(async () => {
     const { call } = await import('./js/api/client.js');
     const out = {};
     const code = async (name, body) => { try { return await call(name, body); } catch (e) { return e.code; } };
+    const fresh = { newPassword: 'Fresh!23456', passwordConfirm: 'Fresh!23456' };
     out.none = await code('otp.verify', { target: 'user', code: '123456' });
-    out.noTicket = await code('auth.resetPassword', { userId: 'user', ticket: 'nope' });
+    out.noTicket = await code('auth.resetPassword', Object.assign({ userId: 'user', ticket: 'nope' }, fresh));
     let sent = await call('otp.send', { target: 'user' });
     out.digits = /^\d{6}$/.test(sent.mockCode);
     out.wrong = await code('otp.verify', { target: 'user', code: sent.mockCode === '111111' ? '222222' : '111111' });
     const verified = await call('otp.verify', { target: 'user', code: sent.mockCode });
     out.again = await code('otp.verify', { target: 'user', code: sent.mockCode });
-    out.otherUser = await code('auth.resetPassword', { userId: 'dev', ticket: verified.ticket });
-    const reset = await call('auth.resetPassword', { userId: 'user', ticket: verified.ticket });
-    out.reuse = await code('auth.resetPassword', { userId: 'user', ticket: verified.ticket });
-    out.loginNew = (await call('auth.login', { userId: 'user', password: reset.mockTempPassword })).id;
+    out.otherUser = await code('auth.resetPassword', Object.assign({ userId: 'dev', ticket: verified.ticket }, fresh));
+    out.weak = await code('auth.resetPassword', { userId: 'user', ticket: verified.ticket, newPassword: 'weak', passwordConfirm: 'weak' });
+    out.reset = await call('auth.resetPassword', Object.assign({ userId: 'user', ticket: verified.ticket }, fresh));
+    out.reuse = await code('auth.resetPassword', Object.assign({ userId: 'user', ticket: verified.ticket }, fresh));
+    out.loginNew = (await call('auth.login', { userId: 'user', password: 'Fresh!23456' })).id;
     await call('auth.logout');
     sent = await call('otp.send', { target: 'dev' });
     const tries = [];
@@ -184,6 +186,8 @@ test('one-time codes: no code, a wrong one, too many tries; a ticket is used onc
   assert.equal(result.wrong, 'OTP_WRONG');
   assert.equal(result.again, 'OTP_EXPIRED', 'a code is checked once');
   assert.equal(result.otherUser, 'BAD_TICKET', 'a ticket belongs to the user id it was made for');
+  assert.equal(result.weak, 'BAD_PASSWORD', 'a weak password is refused before the ticket is used up');
+  assert.deepEqual(result.reset, { ok: true }, 'and nothing secret comes back');
   assert.equal(result.reuse, 'BAD_TICKET', 'and is used once');
   assert.equal(result.loginNew, 'user');
   assert.deepEqual(result.tries, ['OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_WRONG', 'OTP_TOO_MANY']);

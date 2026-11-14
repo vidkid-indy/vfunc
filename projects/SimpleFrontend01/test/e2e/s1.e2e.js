@@ -177,11 +177,11 @@ test('register: the rules follow the typing, the terms can be read, errors come 
   assert.deepEqual(problems, []);
 });
 
-test('forgot password: the user id, a one-time code (a wrong one is refused), then a temporary password that signs in', async () => {
+test('forgot password: the user id, a one-time code (a wrong one is refused), then a new password the user types (the rules follow the typing) that signs in', async () => {
   await page.getByRole('button', { name: 'Forgot your password?' }).click();
   await dialog().waitFor();
   await page.getByLabel('User id').last().fill('user');
-  await page.getByRole('button', { name: 'Verify and issue' }).click();
+  await page.getByRole('button', { name: 'Send a code' }).click();
   const code = page.locator('[data-ref="mock"]:has-text("the code is")');
   await code.waitFor();
   const digits = /the code is (\d{6})/.exec(await code.innerText())[1];
@@ -191,12 +191,23 @@ test('forgot password: the user id, a one-time code (a wrong one is refused), th
   await page.waitForSelector('[data-ref="error"]:has-text("The code is wrong.")');
   await page.getByLabel('Code').fill(digits);
   await page.getByRole('button', { name: 'Verify', exact: true }).click();
-  const temp = page.locator('[data-ref="mock"]:has-text("temporary password is")');
-  await temp.waitFor();
-  const password = /temporary password is (\S+?)\. \(/.exec(await temp.innerText())[1];
+  await page.waitForSelector('form[data-action="forgot-set"]');
+  // A weak password is refused (and the code is not used up); the rules follow the typing.
+  await page.locator('input[name="newPassword"]').fill('weak');
+  await page.locator('input[name="newConfirm"]').fill('weak');
+  await page.waitForFunction(() => document.querySelector('[data-rule="upper"]').getAttribute('data-state') === 'todo');
+  await page.getByRole('button', { name: 'Set new password' }).click();
+  await page.waitForSelector('[data-ref="error"]:has-text("does not follow the rules")');
+  await page.locator('input[name="newPassword"]').fill('Fresh!23456');
+  await page.locator('input[name="newConfirm"]').fill('Fresh!23456');
+  await page.waitForFunction(() => document.querySelector('[data-rule="match"]').getAttribute('data-state') === 'ok');
+  await page.getByRole('button', { name: 'Set new password' }).click();
+  await page.waitForSelector('[data-ref="done"]');
   await page.getByRole('button', { name: 'Close', exact: true }).last().click();
   await dialog().waitFor({ state: 'detached' });
-  await signIn('user', password);
+  await signIn('user', 'User!2345');
+  await page.waitForSelector('[data-ref="error"]:has-text("The user id or the password is wrong.")');
+  await signIn('user', 'Fresh!23456');
   await page.waitForSelector('.v-app');
   assert.deepEqual(problems, []);
 });

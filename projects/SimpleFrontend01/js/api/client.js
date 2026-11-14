@@ -3,7 +3,7 @@
 // The one place where the app reaches its server (the boundary SimpleBackend01 will answer).
 //   call(name, params) → the data of the answer, or a thrown ApiError.
 // In mock mode the answer comes from js/mock/ (loaded only then, so http mode never loads sql.js);
-// in http mode it is a fetch to config.baseUrl with the session cookie (credentials: 'include').
+// in http mode it is a fetch to config.baseUrl, on the same origin, with the session cookie.
 // What the user may see is decided by the server; a screen that hides a button is only manners.
 
 import { config } from '../config.js';
@@ -26,10 +26,12 @@ export class ApiError extends Error {
 /** GET parameters go in the address, the others in a JSON body. */
 async function http(method, path, params) {
   const url = new URL(config.baseUrl + path, location.origin);
-  const init = { method, credentials: 'include', headers: { Accept: 'application/json' } };
+  const init = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
   if (method === 'GET') {
     Object.keys(params).forEach((key) => { if (params[key] != null) url.searchParams.set(key, String(params[key])); });
   } else {
+    // The server accepts a change only with this header and a JSON body (a page of another site cannot send both).
+    init.headers['X-Requested-With'] = 'vfunc';
     init.headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(params);
   }

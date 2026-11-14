@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: Apache-2.0
+package vfunc.simplebackend.common;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+
+/** Dates the way the screens read them: "2026-11-12 09:00:00" (the same on H2 and MySQL, formatted here, not in SQL). */
+public final class Dates {
+
+    private static final DateTimeFormatter PLAIN = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    private Dates() {
+    }
+
+    public static List<Map<String, Object>> plain(List<Map<String, Object>> rows) {
+        for (Map<String, Object> row : rows) {
+            for (Map.Entry<String, Object> e : row.entrySet()) {
+                if (e.getValue() instanceof LocalDateTime t) {
+                    e.setValue(t.format(PLAIN));
+                }
+            }
+        }
+        return rows;
+    }
+}

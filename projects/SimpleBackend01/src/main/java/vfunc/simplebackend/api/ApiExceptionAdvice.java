@@ -27,6 +27,11 @@ public class ApiExceptionAdvice {
                 .body(ApiErrors.body("BAD_REQUEST", "The request is not valid."));
     }
 
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<Map<String, Object>> refused(ApiException e) {
+        return ResponseEntity.status(e.status()).body(ApiErrors.body(e.code(), e.getMessage()));
+    }
+
     @ExceptionHandler({NoResourceFoundException.class, HttpRequestMethodNotSupportedException.class})
     public ResponseEntity<Map<String, Object>> notFound(Exception e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiErrors.body("NOT_FOUND", "Not found."));

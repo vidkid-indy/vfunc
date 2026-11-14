@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Accounts: sign in and out, who am I, register, and the temporary password after a lost one.
+// Accounts: sign in and out, who am I, register, and a new password after a lost one.
 
 import { ApiError } from '../../api/client.js';
 import { checkPassword, policyOf, validUserId } from '../../common/passwordPolicy.js';
@@ -71,19 +71,20 @@ export const auth = {
   },
 
   /**
-   * A new random password for an account, after a one-time ticket from otp.verify for that user id.
-   * A real server sends it to the e-mail or phone of the account; this mock hands it back as
-   * `mockTempPassword` so the sample can show it (a real answer never carries it).
+   * A new password the user typed, after a one-time ticket from otp.verify for that user id. The
+   * rules are checked first, so a weak password does not use the ticket up. Nothing secret is
+   * ever sent back.
    */
-  async 'auth.resetPassword'(db, { userId, ticket }) {
+  async 'auth.resetPassword'(db, { userId, ticket, newPassword, passwordConfirm }) {
     const id = String(userId || '');
+    const failed = checkPassword(newPassword, passwordConfirm, policyOf(settings(db))).filter((r) => !r.ok);
+    if (failed.length) throw new ApiError('BAD_PASSWORD', 'The password breaks: ' + failed.map((r) => r.rule).join(', ') + '.', 400);
     if (!tickets.take(id, ticket)) throw new ApiError('BAD_TICKET', 'The verification is missing or has expired.', 403);
     const user = db.one('SELECT user_id FROM tb_users WHERE user_id = ?', [id]);
     if (!user) throw new ApiError('NO_USER', 'There is no such account.', 404);
-    const temp = 'Tmp' + Math.random().toString(36).slice(2, 8) + '!9';
     const salt = newSalt();
-    db.run('UPDATE tb_users SET password_hash = ?, password_salt = ?, login_fail_count = 0, locked_until = NULL WHERE user_id = ?', [await hashPassword(temp, salt), salt, id]);
-    log(db, null, 'PASSWORD_RESET', null, 'Temporary password for ' + id);
-    return { ok: true, mockTempPassword: temp };
+    db.run('UPDATE tb_users SET password_hash = ?, password_salt = ?, login_fail_count = 0, locked_until = NULL WHERE user_id = ?', [await hashPassword(String(newPassword), salt), salt, id]);
+    log(db, null, 'PASSWORD_RESET', null, 'Password reset for ' + id);
+    return { ok: true };
   }
 };

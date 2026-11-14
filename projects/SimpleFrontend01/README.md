@@ -2,7 +2,7 @@
 
 A sample admin site built on vfunc.js layer 3, with a mock server in the page (SQLite compiled to WebAssembly). It is the front end of a pair: SimpleBackend01 will answer the same calls over HTTP. / vfunc.js layer3로 만든 관리자 사이트 예제입니다. 서버는 페이지 안의 모의 서버(WebAssembly로 컴파일한 SQLite)입니다. 짝이 되는 SimpleBackend01이 같은 호출을 HTTP로 받게 됩니다.
 
-> Status / 진행: **complete** for the front end (the pilot's screens are all here). The back end SimpleBackend01 comes later and will answer the same calls. / 프런트엔드는 완성입니다(파일럿의 화면이 모두 있습니다). 백엔드 SimpleBackend01은 나중에 같은 호출에 답합니다.
+> Status / 진행: **complete** for the front end (the pilot's screens are all here). The back end [SimpleBackend01](../SimpleBackend01/README.md) answers the same calls (so far sign-in, accounts, the one-time code and the public calls: open the page it serves, or add `?mode=http`). / 프런트엔드는 완성입니다(파일럿의 화면이 모두 있습니다). 백엔드 [SimpleBackend01](../SimpleBackend01/README.md)이 같은 호출에 답합니다(지금은 로그인·계정·인증번호·공개 호출까지, 백엔드가 서빙하는 주소로 열거나 `?mode=http`를 붙입니다).
 
 ## Run / 실행
 
