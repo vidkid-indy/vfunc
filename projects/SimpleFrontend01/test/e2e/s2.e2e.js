@@ -290,7 +290,7 @@ test('users: search, a new user, approve, the buttons follow the check boxes, de
   await page.locator('main [data-action="select-row"][data-value="newbie1"]').check();
   assert.equal(await approve.isDisabled(), false, 'something waiting is checked');
   await approve.click();
-  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 1 && document.querySelector('main td')); // the grid is drawn again
+  await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 0 && document.querySelector('main td')); // the approved user leaves the list of those who wait: the grid is drawn again
   await page.locator('main select[name="status"]').selectOption('');
   await page.getByRole('button', { name: 'Search' }).click();
   await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 4);

@@ -10,16 +10,16 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
-import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+import { startTarget, expectedHttpNoise, expectedHttpConsole } from './target.mjs';
 
 let browser;
-let server;
+let server; // the target: the mock page server, or the real back end
 let context;
 let page;
 const problems = [];
 
 before(async () => {
-  server = await startServer();
+  server = await startTarget();
   browser = await launchBrowser();
 });
 
@@ -31,17 +31,20 @@ after(async () => {
 
 beforeEach(async () => {
   if (context) await context.close();
+  await server.reset();
+  problems.length = 0;
   context = await browser.newContext({ locale: 'en-US', acceptDownloads: true });
   page = await context.newPage();
   page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+    if ((msg.type() === 'error' || msg.type() === 'warning') && !expectedHttpConsole(msg.text())) problems.push('console.' + msg.type() + ': ' + msg.text());
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url() + ' ' + (req.failure() ? req.failure().errorText : '')));
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
-  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
-  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
 const dialog = () => page.locator('[role="dialog"], [role="alertdialog"]').last();

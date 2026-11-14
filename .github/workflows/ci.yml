@@ -70,8 +70,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:backend
-      # The same test files as the mock server runs, now against the real back end (B2: s2 administration, B3: s3 posts).
-      - run: node --test --test-concurrency=1 projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js
+      # The same test files as the mock server runs, now against the real back end (B2: s2 administration, B3: s3 posts, B4: s4 system and operations).
+      - run: node --test --test-concurrency=1 projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js projects/SimpleFrontend01/test/e2e/s4.e2e.js
         env:
           VF_BACKEND: '1'
 

@@ -2,7 +2,7 @@
 
 **English / 한국어** — the back end of [SimpleFrontend01](../SimpleFrontend01/README.md), written for this sample (Spring Boot, MyBatis, H2 or MySQL). / [SimpleFrontend01](../SimpleFrontend01/README.md)의 백엔드입니다(Spring Boot, MyBatis, H2 또는 MySQL).
 
-> **Status: stage B3 (posts). / 상태: B3(게시물).** Done: B1 (sign-in, accounts, one-time codes, public calls), B2 (administration) and the posts: notices, board, FAQ and questions with secret questions, answers and popups; the HTML of the editor is cleaned on the server. The system and operations screens (B4) are guarded but still answer `501`. / 끝난 것: B1, B2와 게시물(공지·게시판·FAQ·질문, 비밀글·답변·팝업). 편집기 HTML은 서버가 정화합니다. 시스템·운영 화면(B4)은 막혀 있고 아직 `501`입니다.
+> **Status: stage B4, every call is built. / 상태: B4, 호출 67개를 모두 구현.** Sign-in, accounts and one-time codes (B1), administration (B2), posts (B3), and the system and operations screens (B4): settings, system messages, the dictionary, licenses, the API list, batch jobs, the audit log, the table counts of the "database move" (it only counts rows; it never writes to another database), the access log and the menu log. What is left is the final review and the documentation (B5). / B1~B4가 끝났습니다. "DB 이전"은 행 수만 세고 다른 DB에 쓰지 않습니다. 남은 것은 마지막 점검과 문서(B5)입니다.
 
 ## Run / 실행
 
@@ -20,7 +20,7 @@ Browser tests against this server (needs Node and the Playwright browsers of the
 
 ```bash
 npm run test:backend                                   # the tests written for this server
-VF_BACKEND=1 node --test projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js   # a test file of the front end, against this server (PowerShell: $env:VF_BACKEND='1')
+VF_BACKEND=1 node --test projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js projects/SimpleFrontend01/test/e2e/s4.e2e.js   # a test file of the front end, against this server (PowerShell: $env:VF_BACKEND='1')
 ```
 
 Demo accounts (public, demo profile only) / 데모 계정(공개, demo 프로필 전용): `admin` / `Admin!2345`, `user` / `User!2345`, `dev` / `Dev!23456`.
@@ -51,6 +51,7 @@ The server **refuses to start** when the secret is missing or shorter than 32 ch
 - **One-time codes / 인증번호.** six digits, 3 minutes, 5 tries, only a keyed hash is stored, the answer is the same for an id that does not exist, the ticket works once and only for its user; the lost-password flow lets the user type the new password (no password is ever mailed). / 6자리·3분·5회, 키 해시만 저장, 없는 아이디도 같은 답, 티켓은 한 번·본인에게만, 새 비밀번호는 사용자가 직접 입력합니다.
 - **Administration / 관리.** Every change is for the administrator, checked by the gate and again in the controller. Nobody locks, demotes or deletes themselves, and one active administrator always stays; a user whose roles, status or existence changes loses their sessions; every change is in the access log and a change of a user is in the privacy audit trail; texts longer than their columns are a `400`, not a `500`. / 모든 변경은 관리자 전용(문과 컨트롤러에서 두 번 확인). 자기 자신을 잠그거나 내리거나 지울 수 없고 활성 관리자는 항상 한 명 이상 남으며, 역할·상태가 바뀌거나 지워진 사용자는 세션을 잃고, 변경은 접속 로그와 개인정보 감사 기록에 남습니다.
 - **Posts / 게시물.** The HTML of a post is cleaned with an allow list (OWASP Java HTML Sanitizer) before it is stored, for administrators as well; no script, style, class, id, event attribute, form, frame, SVG or MathML, a link is http, https or mailto, a picture is a bitmap `data:` address or http(s). A question and an answer are plain text; a list never carries the text of a secret question; a post is changed or deleted only by its writer (a question until it is answered) or an administrator, and a delete of several posts is all or none. / 게시물 HTML은 허용 목록으로 정화한 뒤 저장(관리자 글도 마찬가지), 질문·답변은 일반 텍스트, 목록은 비밀글 본문을 싣지 않고, 수정·삭제는 작성자(질문은 답변 전까지)나 관리자만, 여러 글 삭제는 전부 아니면 전무입니다.
+- **System and operations / 시스템·운영.** Every setting is checked for its kind and range on the server; a message the settings use cannot lose its last version; a dictionary key that a menu or a code uses stays; a license address is http or https; the database move counts rows of a fixed list of tables (a name from a request is looked up in the list, never put into SQL) and never lists the tables of the one-time codes or the mail box; the batch job "dormant accounts" skips the administrator who runs it. / 설정은 종류·범위를 서버가 검사하고, 설정이 쓰는 문구의 마지막 버전과 메뉴·코드가 쓰는 사전 키는 지킵니다. DB 이전은 고정된 표 목록의 행 수만 세며 인증번호·메일함 표는 보이지 않습니다.
 - **SQL** uses `#{}` binding only (a test fails on `${}`); errors never show internals; no secret in any file.
 
 Libraries and their licenses: [THIRD_PARTY.md](THIRD_PARTY.md). Plan and decisions: D-052 (maintainers).
