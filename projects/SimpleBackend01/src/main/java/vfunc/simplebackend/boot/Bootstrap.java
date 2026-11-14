@@ -108,7 +108,7 @@ public class Bootstrap implements InitializingBean {
                     String.class);
             for (String table : tables) {
                 if (table.matches("[A-Za-z0-9_]+")) {
-                    jdbc.execute("DELETE FROM " + table);
+                    jdbc.execute("TRUNCATE TABLE " + table + " RESTART IDENTITY"); // ids start at 1 again, as in a new database
                 }
             }
         } finally {

@@ -10,6 +10,7 @@ Spring Boot manages (see `build.gradle`; Dependabot keeps them current).
 |---|---|---|
 | Spring Boot, Spring Framework, Spring Security | web server, security | Apache-2.0 |
 | MyBatis, MyBatis-Spring-Boot-Starter | database access | Apache-2.0 |
+| OWASP Java HTML Sanitizer | cleans the HTML of the posts | Apache-2.0 |
 | Jackson | JSON | Apache-2.0 |
 | HikariCP | connection pool | Apache-2.0 |
 | Hibernate Validator | request validation | Apache-2.0 |

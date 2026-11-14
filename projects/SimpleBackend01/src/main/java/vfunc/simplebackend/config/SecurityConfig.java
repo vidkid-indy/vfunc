@@ -55,6 +55,14 @@ public class SecurityConfig {
         "/layer1/dist/**", "/layer1/css/**", "/layer2/dist/**", "/layer3/dist/**"
     };
 
+    /** Nobody signs in through Spring's own user store (accounts are checked by AuthService): this one has no users. */
+    @Bean
+    public org.springframework.security.core.userdetails.UserDetailsService noUserStore() {
+        return username -> {
+            throw new org.springframework.security.core.userdetails.UsernameNotFoundException("no such user");
+        };
+    }
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(12);

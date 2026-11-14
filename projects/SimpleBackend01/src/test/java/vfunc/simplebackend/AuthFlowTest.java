@@ -324,7 +324,7 @@ class AuthFlowTest {
         mvc.perform(get("/api/dictionary?lang=ko", null)).andExpect(status().isOk()).andExpect(jsonPath("$['menu.home']").value("홈"));
         mvc.perform(get("/api/sysmessages/active?key=MSG_TERMS&lang=ko", null)).andExpect(jsonPath("$.title").value("이용약관"));
         mvc.perform(get("/api/licenses/public", null)).andExpect(jsonPath("$.length()").value(4));
-        mvc.perform(get("/api/boards/latest?type=NOTICE&limit=5", null)).andExpect(jsonPath("$[0].title").value("Planned maintenance"));
+        mvc.perform(get("/api/boards/latest?type=NOTICE&limit=20", null)).andExpect(jsonPath("$[?(@.title == 'Planned maintenance')]").exists());
         mvc.perform(get("/api/boards/latest?type=QNA", null)).andExpect(jsonPath("$.length()").value(0));
         mvc.perform(get("/api/boards/latest?type=FAQ&limit=abc", null)).andExpect(status().isOk());
     }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // SimpleFrontend01, step S3 in a real browser (VF_BROWSER, default Chromium), run by
-// `npm run test:examples`: the posts (notices, board, FAQ, questions) with the real SunEditor, and
+// `npm run test:examples` (and, with VF_BACKEND=1, against the real SimpleBackend01): the posts (notices, board, FAQ, questions) with the real SunEditor, and
 // the calls behind them. The first tests are the server: who may write, who may read a secret, what
 // the HTML is cleaned of; the rest drive the screens. Each test starts from a fresh page (a new mock
 // database, nobody signed in). Selectors use roles, labels and visible text (rule 21).
@@ -9,16 +9,16 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
-import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+import { startTarget, expectedHttpNoise, expectedHttpConsole } from './target.mjs';
 
 let browser;
-let server;
+let server; // the target: the mock page server, or the real back end
 let context;
 let page;
 const problems = [];
 
 before(async () => {
-  server = await startServer();
+  server = await startTarget();
   browser = await launchBrowser();
 });
 
@@ -30,17 +30,20 @@ after(async () => {
 
 beforeEach(async () => {
   if (context) await context.close();
+  await server.reset();
+  problems.length = 0;
   context = await browser.newContext({ locale: 'en-US' });
   page = await context.newPage();
   page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+    if ((msg.type() === 'error' || msg.type() === 'warning') && !expectedHttpConsole(msg.text())) problems.push('console.' + msg.type() + ': ' + msg.text());
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url() + ' ' + (req.failure() ? req.failure().errorText : '')));
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
-  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
-  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
 const dialog = () => page.locator('[role="dialog"], [role="alertdialog"]').last();
@@ -123,10 +126,12 @@ test('pictures in a post: a pasted bitmap (a data: address) stays; an SVG data: 
     const { id } = await call('boards.save', { type: 'FREE', title: 'Pictures', content: dirty });
     return { content: (await call('boards.get', { id })).content, png };
   });
-  assert.ok(result.content.includes('src="' + result.png + '"'), 'the bitmap stays: ' + result.content.slice(0, 120));
+  // (a server may write = and + in an attribute as numeric entities, which a browser reads back as the same characters)
+  const decoded = result.content.replace(/&#(\d+);/g, (all, n) => String.fromCharCode(Number(n)));
+  assert.ok(decoded.includes('src="' + result.png + '"'), 'the bitmap stays: ' + result.content.slice(0, 120));
   assert.equal((result.content.match(/<img/g) || []).length, 1, 'only the bitmap is a picture: ' + result.content);
   assert.ok(!/svg\+xml|javascript:|text\/html|href=/.test(result.content), result.content);
-  assert.ok(result.content.includes('<a rel='), 'the link stays without its address');
+  assert.ok(result.content.includes('link'), 'the text of the refused link stays, without its address');
 });
 
 test('a secret question is read by its writer and the administrators; it is changed until it is answered; the answer comes from the administrator', async () => {

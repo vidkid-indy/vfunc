@@ -2,7 +2,7 @@
 
 **English / 한국어** — the back end of [SimpleFrontend01](../SimpleFrontend01/README.md), written for this sample (Spring Boot, MyBatis, H2 or MySQL). / [SimpleFrontend01](../SimpleFrontend01/README.md)의 백엔드입니다(Spring Boot, MyBatis, H2 또는 MySQL).
 
-> **Status: stage B2 (administration). / 상태: B2(관리).** Done: B1 (sign-in, accounts, one-time codes, public calls) and the administration: common codes, roles, what a role may open, users, menus, and the dashboard numbers. The screens for posts (B3) and the system and operations screens (B4) are guarded but still answer `501`. / 끝난 것: B1과 공통 코드·역할·역할별 메뉴·사용자·메뉴 관리, 대시보드 수치. 게시물(B3)과 시스템·운영 화면(B4)은 막혀 있고 아직 `501`입니다.
+> **Status: stage B3 (posts). / 상태: B3(게시물).** Done: B1 (sign-in, accounts, one-time codes, public calls), B2 (administration) and the posts: notices, board, FAQ and questions with secret questions, answers and popups; the HTML of the editor is cleaned on the server. The system and operations screens (B4) are guarded but still answer `501`. / 끝난 것: B1, B2와 게시물(공지·게시판·FAQ·질문, 비밀글·답변·팝업). 편집기 HTML은 서버가 정화합니다. 시스템·운영 화면(B4)은 막혀 있고 아직 `501`입니다.
 
 ## Run / 실행
 
@@ -20,7 +20,7 @@ Browser tests against this server (needs Node and the Playwright browsers of the
 
 ```bash
 npm run test:backend                                   # the tests written for this server
-VF_BACKEND=1 node --test projects/SimpleFrontend01/test/e2e/s2.e2e.js   # a test file of the front end, against this server (PowerShell: $env:VF_BACKEND='1')
+VF_BACKEND=1 node --test projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js   # a test file of the front end, against this server (PowerShell: $env:VF_BACKEND='1')
 ```
 
 Demo accounts (public, demo profile only) / 데모 계정(공개, demo 프로필 전용): `admin` / `Admin!2345`, `user` / `User!2345`, `dev` / `Dev!23456`.
@@ -50,6 +50,7 @@ The server **refuses to start** when the secret is missing or shorter than 32 ch
 - **Sign-in / 로그인.** bcrypt (cost 12); a wrong id and a wrong password answer the same and take the same time; an unknown id is locked like a real one; a locked account stays locked for the right password; the state of an account (waiting for approval) is told only after the right password; a changed or reset password ends the other sessions. / 틀린 아이디와 틀린 비밀번호는 같은 답·같은 시간, 없는 아이디도 똑같이 잠기고, 잠긴 계정은 맞는 비밀번호도 거부하며, 비밀번호가 바뀌면 다른 세션이 끝납니다.
 - **One-time codes / 인증번호.** six digits, 3 minutes, 5 tries, only a keyed hash is stored, the answer is the same for an id that does not exist, the ticket works once and only for its user; the lost-password flow lets the user type the new password (no password is ever mailed). / 6자리·3분·5회, 키 해시만 저장, 없는 아이디도 같은 답, 티켓은 한 번·본인에게만, 새 비밀번호는 사용자가 직접 입력합니다.
 - **Administration / 관리.** Every change is for the administrator, checked by the gate and again in the controller. Nobody locks, demotes or deletes themselves, and one active administrator always stays; a user whose roles, status or existence changes loses their sessions; every change is in the access log and a change of a user is in the privacy audit trail; texts longer than their columns are a `400`, not a `500`. / 모든 변경은 관리자 전용(문과 컨트롤러에서 두 번 확인). 자기 자신을 잠그거나 내리거나 지울 수 없고 활성 관리자는 항상 한 명 이상 남으며, 역할·상태가 바뀌거나 지워진 사용자는 세션을 잃고, 변경은 접속 로그와 개인정보 감사 기록에 남습니다.
+- **Posts / 게시물.** The HTML of a post is cleaned with an allow list (OWASP Java HTML Sanitizer) before it is stored, for administrators as well; no script, style, class, id, event attribute, form, frame, SVG or MathML, a link is http, https or mailto, a picture is a bitmap `data:` address or http(s). A question and an answer are plain text; a list never carries the text of a secret question; a post is changed or deleted only by its writer (a question until it is answered) or an administrator, and a delete of several posts is all or none. / 게시물 HTML은 허용 목록으로 정화한 뒤 저장(관리자 글도 마찬가지), 질문·답변은 일반 텍스트, 목록은 비밀글 본문을 싣지 않고, 수정·삭제는 작성자(질문은 답변 전까지)나 관리자만, 여러 글 삭제는 전부 아니면 전무입니다.
 - **SQL** uses `#{}` binding only (a test fails on `${}`); errors never show internals; no secret in any file.
 
 Libraries and their licenses: [THIRD_PARTY.md](THIRD_PARTY.md). Plan and decisions: D-052 (maintainers).

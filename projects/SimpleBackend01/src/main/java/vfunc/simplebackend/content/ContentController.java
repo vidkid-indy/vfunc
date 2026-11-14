@@ -74,6 +74,9 @@ public class ContentController {
         if (row == null) {
             row = content.activeMessage(shortText(key, "", 100), "en");
         }
+        if (row != null) {
+            Dates.plain(List.of(row));
+        }
         return row;
     }
 
