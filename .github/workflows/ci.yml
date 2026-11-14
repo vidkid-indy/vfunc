@@ -70,6 +70,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:backend
+      # The same test files as the mock server runs, now against the real back end (stage B2: s2, the administration).
+      - run: node --test --test-concurrency=1 projects/SimpleFrontend01/test/e2e/s2.e2e.js
+        env:
+          VF_BACKEND: '1'
 
   secrets:
     runs-on: ubuntu-latest

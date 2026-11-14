@@ -82,7 +82,7 @@ class PermissionMatrixTest {
                 String where = call.name() + " as " + who + " (" + call.access() + ") -> " + code + " " + body;
                 if (allowed(call.access(), who)) {
                     // Let in: whatever the call answers (200, 400 for an empty body, 501 not yet), not the gate's refusal.
-                    org.junit.jupiter.api.Assertions.assertTrue(!refusedByTheGate && code != 404 || call.name().equals("logs.visit"), where);
+                    org.junit.jupiter.api.Assertions.assertTrue(!refusedByTheGate && !(code == 404 && body.contains("\"Not found.\"")), where);
                 } else {
                     org.junit.jupiter.api.Assertions.assertEquals(who.equals("anonymous") ? 401 : 403, code, where);
                     org.junit.jupiter.api.Assertions.assertTrue(refusedByTheGate, where);

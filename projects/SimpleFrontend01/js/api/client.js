@@ -36,7 +36,14 @@ async function http(method, path, params) {
     init.body = JSON.stringify(params);
   }
   const response = await fetch(url, init);
-  const body = response.status === 204 ? null : await response.json().catch(() => null);
+  // Always read the whole body (an answer without one too), so the browser can release the connection.
+  const raw = await response.text().catch(() => '');
+  let body = null;
+  try {
+    body = raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    body = null;
+  }
   if (!response.ok) {
     const error = body && body.error ? body.error : {};
     throw new ApiError(error.code || 'HTTP_' + response.status, error.message || response.statusText, response.status);

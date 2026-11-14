@@ -49,7 +49,11 @@ class GuardTest {
     void aChangeFromOurOwnPageGetsThrough() throws Exception {
         mvc.perform(login().header("X-Requested-With", "vfunc").header("Origin", "http://localhost")
                 .header("Host", "localhost").header("Sec-Fetch-Site", "same-origin"))
-                .andExpect(status().isUnauthorized()).andExpect(jsonPath("$.error.code").value("BAD_LOGIN"));
+                .andExpect(result -> {
+                    // Past the guard: the login itself answers (wrong, or locked after other tests tried an empty login).
+                    int code = result.getResponse().getStatus();
+                    org.junit.jupiter.api.Assertions.assertTrue(code == 401 || code == 423, "status " + code);
+                });
     }
 
     @Test

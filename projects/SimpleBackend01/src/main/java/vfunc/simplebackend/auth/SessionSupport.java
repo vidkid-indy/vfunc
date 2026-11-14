@@ -66,6 +66,17 @@ public class SessionSupport {
         throw new ApiException(401, "UNAUTHENTICATED", "Sign in first.");
     }
 
+    /** The signed-in user if one of the roles is theirs, or a 403 (a second check behind the gate of Calls.java). */
+    public SessionUser requireRole(String... roles) {
+        SessionUser user = require();
+        for (String role : roles) {
+            if (user.roles().contains(role)) {
+                return user;
+            }
+        }
+        throw new ApiException(403, "FORBIDDEN", "You may not do this.");
+    }
+
     public static String ip(HttpServletRequest request) {
         return request.getRemoteAddr();
     }

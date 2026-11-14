@@ -10,8 +10,6 @@ spring:
   web:
     resources:
       add-mappings: false          # files are served only by StaticFilesConfig
-  jackson:
-    default-property-inclusion: non_null
   sql:
     init:
       mode: never                  # Bootstrap runs the scripts itself (it must be safe to run twice)
@@ -38,6 +36,7 @@ server:
 mybatis:
   configuration:
     map-underscore-to-camel-case: true
+    call-setters-on-nulls: true      # a null column stays in a result map, as the screens expect (null, not missing)
 
 simplebackend:
   secret: ${SIMPLEBACKEND_SECRET:}
