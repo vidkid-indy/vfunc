@@ -45,6 +45,7 @@
   - 배포 전용: esbuild, Babel + es-check(legacy 빌드), postcss-custom-properties·postcss-logical(2단계 legacy CSS)
   - 테스트 전용: happy-dom, Playwright
 - 미니파이만 하고 난독화는 하지 않습니다. `keep_names`를 끄지 않습니다.
+- **예외:** `projects/SimpleBackend01/` 안에서만 Java 빌드·테스트 도구(Gradle, Spring Boot, JUnit)를 씁니다(D-052). layer1~3과 사이트, 루트 `package.json`에는 들어오지 않습니다.
 - `dist/`와 생성 파일(`THIRD_PARTY_LICENSES.txt` 등)은 손으로 고치지 않습니다.
 
 ### 16. 레이어 의존 방향
@@ -98,7 +99,7 @@
 
 ### 23. 서드파티와 라이선스
 - 서드파티를 도입하면 `third-party.json`에 항목을 추가합니다(`name, version, license, copyright, url, usedIn, bundled, licenseFile`). `THIRD_PARTY_LICENSES.txt`, 사이트 `/licenses`, `NOTICE`의 서드파티 섹션은 빌드 스크립트가 생성합니다.
-- 허용 라이선스: MIT, Apache-2.0, BSD, ISC, OFL. 매출 조건부·비OSI 라이선스(예: ApexCharts v5)는 채택하지 않습니다. CI에 쓰는 도구도 같습니다.
+- 허용 라이선스: MIT, Apache-2.0, BSD, ISC, OFL. 매출 조건부·비OSI 라이선스(예: ApexCharts v5)는 채택하지 않습니다. CI에 쓰는 도구도 같습니다. **예외(D-052):** `projects/SimpleBackend01/`의 실행·테스트 전용 의존성에는 약한 카피레프트(MPL-2.0, EPL-1.0/2.0: H2, JUnit)를 허용합니다. 우리 코드와 섞이지 않고(라이브러리로 링크만), layer1~3 산출물과 npm 패키지에 들어가지 않으며, 목록은 `projects/SimpleBackend01/THIRD_PARTY.md`에 둡니다. 강한 카피레프트(GPL, AGPL)는 여전히 금지입니다.
 - 어댑터는 벤더 라이브러리를 번들하거나 재배포하지 않습니다(`lib` 주입 또는 전역). 공식 어댑터는 `_template`에서 시작하고 `_contract` 계약 테스트를 통과해야 병합합니다. 벤더 DOM은 `data-vf-keep` 영역에만 둡니다.
 
 ### 24. 배포와 캐시

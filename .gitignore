@@ -7,6 +7,11 @@ playwright-report/
 coverage/
 *.tgz
 
+# SimpleBackend01 (Gradle) output
+projects/SimpleBackend01/build/
+projects/SimpleBackend01/.gradle/
+projects/SimpleBackend01/bin/
+
 # npm package staging (assembled by build/build.mjs; publish from there)
 build/out/
 

@@ -50,6 +50,19 @@ jobs:
         env:
           VF_BROWSER: ${{ matrix.engine }}
 
+  # SimpleBackend01 (Java, Gradle): contract, permission matrix, guards, start-up checks (decision D-052).
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: ./gradlew test --console=plain
+        working-directory: projects/SimpleBackend01
+
   secrets:
     runs-on: ubuntu-latest
     env:

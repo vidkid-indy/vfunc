@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# Without a profile the "demo" profile runs: an in-memory H2 database, the three demo accounts, a
+# generated secret. For a real server set SPRING_PROFILES_ACTIVE=prod and the environment variables
+# SIMPLEBACKEND_SECRET (32+ characters), SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD (see README).
+spring:
+  profiles:
+    default: demo
+  application:
+    name: simple-backend
+  web:
+    resources:
+      add-mappings: false          # files are served only by StaticFilesConfig
+  jackson:
+    default-property-inclusion: non_null
+  sql:
+    init:
+      mode: never                  # Bootstrap runs the scripts itself (it must be safe to run twice)
+
+server:
+  port: 8080
+  forward-headers-strategy: none   # set to "framework" only behind a proxy you control
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: never
+    whitelabel:
+      enabled: false
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: SBSESSION
+        http-only: true
+        same-site: strict
+        secure: true               # the demo profile turns this off for http://localhost
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+simplebackend:
+  secret: ${SIMPLEBACKEND_SECRET:}
+  static-root: ${SIMPLEBACKEND_STATIC_ROOT:../..}

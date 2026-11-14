@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# Production: the database comes from the environment (MySQL 8 or a file H2); no demo data, no demo accounts.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
