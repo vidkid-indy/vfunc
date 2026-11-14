@@ -10,27 +10,29 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
-import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+import { startTarget, expectedHttpNoise, expectedHttpConsole, installHelpers } from './target.mjs';
 
 let browser;
-let server;
+let server; // the target: the mock page server, or the real back end
 let page;
 let context;
 const problems = [];
 
 before(async () => {
-  server = await startServer();
+  server = await startTarget();
+  await server.reset();
   browser = await launchBrowser();
   context = await browser.newContext({ locale: 'en-US' });
   page = await context.newPage();
   page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+    if ((msg.type() === 'error' || msg.type() === 'warning') && !expectedHttpConsole(msg.text())) problems.push('console.' + msg.type() + ': ' + msg.text());
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url() + ' ' + (req.failure() ? req.failure().errorText : '')));
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
-  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
-  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await installHelpers(page);
+  await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
 });
 
@@ -42,6 +44,8 @@ after(async () => {
 
 /** A new page: the mock database starts again from its seed (an earlier test may have changed accounts). */
 async function fresh() {
+  await server.reset(); // (the real back end: empty tables filled again, every session ended)
+  await context.clearCookies();
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
 }
@@ -164,6 +168,7 @@ test('one-time codes: no code, a wrong one, too many tries; a ticket is used onc
     out.none = await code('otp.verify', { target: 'user', code: '123456' });
     out.noTicket = await code('auth.resetPassword', Object.assign({ userId: 'user', ticket: 'nope' }, fresh));
     let sent = await call('otp.send', { target: 'user' });
+    sent.mockCode = sent.mockCode || await window.__mailedCode('user@example.test');
     out.digits = /^\d{6}$/.test(sent.mockCode);
     out.wrong = await code('otp.verify', { target: 'user', code: sent.mockCode === '111111' ? '222222' : '111111' });
     const verified = await call('otp.verify', { target: 'user', code: sent.mockCode });
@@ -175,6 +180,7 @@ test('one-time codes: no code, a wrong one, too many tries; a ticket is used onc
     out.loginNew = (await call('auth.login', { userId: 'user', password: 'Fresh!23456' })).id;
     await call('auth.logout');
     sent = await call('otp.send', { target: 'dev' });
+    sent.mockCode = sent.mockCode || await window.__mailedCode('dev@example.test');
     const tries = [];
     for (let i = 0; i < 6; i += 1) tries.push(await code('otp.verify', { target: 'dev', code: sent.mockCode === '111111' ? '222222' : '111111' }));
     out.tries = tries;

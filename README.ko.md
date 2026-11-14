@@ -75,6 +75,7 @@ import vf from 'vfunc';
 - [웹사이트](https://vidkid-indy.github.io/vfunc/ko/) — 시작하기, 가이드, API 레퍼런스, AI 프롬프트.
 - [예제](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 빌드 없이 실행하는 샘플 21종([소스](layer1/examples/)). [layer2](https://vidkid-indy.github.io/vfunc/layer2/examples/)(컴포넌트 갤러리 등)와 [layer3](https://vidkid-indy.github.io/vfunc/layer3/examples/)(관리자 앱, 모든 클래스의 갤러리, 플레이그라운드) 예제도 있습니다.
 - [SimpleFrontend01](projects/SimpleFrontend01/) — layer3로 만든 완성형 관리자 사이트(로그인, 사용자, 역할, 메뉴, HTML 에디터가 있는 게시물, 설정, 로그, 엑셀)로 페이지 안에 모의 서버가 있습니다. 빌드도 네트워크도 없이 저장소에서 바로 실행됩니다.
+- [SimpleBackend01](projects/SimpleBackend01/) — 그 사이트의 백엔드(Java, Spring Boot, MyBatis, 내장 H2 또는 MySQL): 호출 67개 전부, 쿠키 세션, 호출표 기본 거부, CSRF 방어, 서버 쪽 HTML 정화. 프런트의 브라우저 시험 49개가 모의 서버와 이 서버 양쪽에서 통과합니다. JDK 17이 필요하고 Gradle로 빌드하며, 저장소의 다른 곳은 빌드가 필요 없습니다.
 - [스타터](layer1/starter/) — 라우터, 스토어, 다국어, 테마, 버전 폴더 배포가 들어 있는 프로젝트 뼈대.
 - [AI 킷](layer1/ai/) — `llms.txt`와 `AGENTS.template.md`를 AI 어시스턴트에게 주세요.
 - [확장](EXTENDING.md) — vfunc를 고치지 않고 `vf.use`로 플러그인을 붙이는 방법.

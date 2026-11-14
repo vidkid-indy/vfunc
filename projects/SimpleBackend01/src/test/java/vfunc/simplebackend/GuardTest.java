@@ -90,6 +90,22 @@ class GuardTest {
     }
 
     @Test
+    void aHugeBodyIsRefusedBeforeItIsRead() throws Exception {
+        byte[] big = new byte[9 * 1024 * 1024];
+        java.util.Arrays.fill(big, (byte) 'a');
+        mvc.perform(login().header("X-Requested-With", "vfunc").content(big))
+                .andExpect(status().isContentTooLarge());
+    }
+
+    @Test
+    void aBrokenOrOddBodyIsA400NotACrash() throws Exception {
+        for (String body : new String[] {"{", "[]", "\"text\"", "null", "{\"userId\":{\"a\":[1,2]},\"password\":[1]}"}) {
+            int code = mvc.perform(login().header("X-Requested-With", "vfunc").content(body)).andReturn().getResponse().getStatus();
+            org.junit.jupiter.api.Assertions.assertTrue(code == 400 || code == 401 || code == 423, "status " + code + " for " + body);
+        }
+    }
+
+    @Test
     void onlyGetReadsFiles() throws Exception {
         mvc.perform(MockMvcRequestBuilders.post("/projects/SimpleFrontend01/index.html")).andExpect(status().isNotFound());
     }

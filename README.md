@@ -75,6 +75,7 @@ The other layers are optional files that load after it:
 - [Website](https://vidkid-indy.github.io/vfunc/en/) — getting started, guides, API reference, AI prompts.
 - [Examples](https://vidkid-indy.github.io/vfunc/layer1/examples/) — 21 runnable samples, no build ([source](layer1/examples/)); [layer 2](https://vidkid-indy.github.io/vfunc/layer2/examples/) (a component gallery and more) and [layer 3](https://vidkid-indy.github.io/vfunc/layer3/examples/) (an admin app, a gallery of all the classes, a playground).
 - [SimpleFrontend01](projects/SimpleFrontend01/) — a complete admin site on layer 3 (sign-in, users, roles, menus, posts with an HTML editor, settings, logs, Excel files) with a mock server in the page. It runs from the repository without a build or a network.
+- [SimpleBackend01](projects/SimpleBackend01/) — the back end of that site (Java, Spring Boot, MyBatis; an embedded H2 database or MySQL): all 67 calls, cookie sessions, a default-deny call table, a CSRF guard, server-side HTML cleaning. The 49 browser tests of the front end pass against both the mock server and this server. It needs a JDK 17 and builds with Gradle; nothing else in the repository does.
 - [Starter](layer1/starter/) — a project skeleton with router, store, i18n, theme and version-folder deployment.
 - [AI kit](layer1/ai/) — give `llms.txt` and `AGENTS.template.md` to your AI assistant.
 - [Extending](EXTENDING.md) — plugins through `vf.use`, without modifying vfunc.

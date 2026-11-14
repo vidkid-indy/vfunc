@@ -2,7 +2,7 @@
 
 **English / 한국어** — the back end of [SimpleFrontend01](../SimpleFrontend01/README.md), written for this sample (Spring Boot, MyBatis, H2 or MySQL). / [SimpleFrontend01](../SimpleFrontend01/README.md)의 백엔드입니다(Spring Boot, MyBatis, H2 또는 MySQL).
 
-> **Status: stage B4, every call is built. / 상태: B4, 호출 67개를 모두 구현.** Sign-in, accounts and one-time codes (B1), administration (B2), posts (B3), and the system and operations screens (B4): settings, system messages, the dictionary, licenses, the API list, batch jobs, the audit log, the table counts of the "database move" (it only counts rows; it never writes to another database), the access log and the menu log. What is left is the final review and the documentation (B5). / B1~B4가 끝났습니다. "DB 이전"은 행 수만 세고 다른 DB에 쓰지 않습니다. 남은 것은 마지막 점검과 문서(B5)입니다.
+> **Status: complete for the sample (B5). / 상태: 샘플로서 완성(B5).** All 67 calls of the front end are built and the 49 browser tests of [SimpleFrontend01](../SimpleFrontend01/README.md) pass against the mock server and against this server (Chromium, Firefox and WebKit). The "database move" screen only counts rows. / 프런트의 호출 67개를 모두 구현했고, SimpleFrontend01의 브라우저 시험 49개가 모의 서버와 이 서버에서 통과합니다(Chromium, Firefox, WebKit). "DB 이전" 화면은 행 수만 셉니다.
 
 ## Run / 실행
 
@@ -20,7 +20,7 @@ Browser tests against this server (needs Node and the Playwright browsers of the
 
 ```bash
 npm run test:backend                                   # the tests written for this server
-VF_BACKEND=1 node --test projects/SimpleFrontend01/test/e2e/s2.e2e.js projects/SimpleFrontend01/test/e2e/s3.e2e.js projects/SimpleFrontend01/test/e2e/s4.e2e.js   # a test file of the front end, against this server (PowerShell: $env:VF_BACKEND='1')
+VF_BACKEND=1 node --test --test-concurrency=1 "projects/SimpleFrontend01/test/e2e/*.e2e.js"   # the 49 tests of the front end, against this server (PowerShell: $env:VF_BACKEND='1' first)
 ```
 
 Demo accounts (public, demo profile only) / 데모 계정(공개, demo 프로필 전용): `admin` / `Admin!2345`, `user` / `User!2345`, `dev` / `Dev!23456`.
@@ -55,3 +55,12 @@ The server **refuses to start** when the secret is missing or shorter than 32 ch
 - **SQL** uses `#{}` binding only (a test fails on `${}`); errors never show internals; no secret in any file.
 
 Libraries and their licenses: [THIRD_PARTY.md](THIRD_PARTY.md). Plan and decisions: D-052 (maintainers).
+
+## Limits you should know / 알아 둘 한계
+
+- **One process. / 프로세스 하나.** Sessions, the request limits and the locks of ids that do not exist live in the memory of the process: a restart signs everybody out, and two servers behind a balancer do not share them. A cluster needs a shared session store and a shared limiter. / 세션, 요청 제한, 없는 아이디의 잠금은 프로세스 메모리에 있습니다. 재시작하면 모두 로그아웃되고, 서버를 여러 대 두려면 세션 저장소와 제한기를 공유해야 합니다.
+- **Behind a proxy. / 프록시 뒤.** The client address is the address of the connection. Behind a reverse proxy set `server.forward-headers-strategy=framework` only if you control the proxy, or every request looks like it comes from the proxy and shares one limit; set `simplebackend.allowed-origins` for the public origin. / 연결 주소를 클라이언트 주소로 씁니다. 프록시 뒤에서는 프록시를 직접 관리할 때만 `server.forward-headers-strategy=framework`를 켜고, 공개 출처는 `simplebackend.allowed-origins`에 적습니다.
+- **Locks can be used against someone. / 잠금은 남을 괴롭히는 데 쓰일 수 있습니다.** Five wrong passwords lock an account for ten minutes (settings `LOGIN_FAIL_LIMIT`, `LOGIN_LOCK_MINUTES`), so a stranger can keep a known id locked. The trade-off is the usual one; an administrator can unlock. / 틀린 비밀번호 5번이면 10분 잠기므로 남의 아이디를 계속 잠글 수 있습니다. 관리자가 풀 수 있습니다.
+- **Mail. / 메일.** The SMTP path is tested against a small SMTP server of the tests, not against a real provider (TLS, login). Try it with your provider before you rely on it. / SMTP 경로는 시험용 작은 SMTP 서버로만 확인했고 실제 업체(TLS, 로그인)로는 확인하지 못했습니다.
+- **Backups and the move. / 백업과 이전.** The backup job says it does not back up, and the "database move" only counts rows. Use the backup and migration tools of your database. / 백업 작업은 백업하지 않는다고 답하고, "DB 이전"은 행 수만 셉니다. DB의 백업·이전 도구를 쓰세요.
+- **Size. / 크기.** A request body is at most 8 MB, the text of a post 1,000,000 letters. / 요청 본문은 최대 8MB, 게시물 본문은 1,000,000자입니다.

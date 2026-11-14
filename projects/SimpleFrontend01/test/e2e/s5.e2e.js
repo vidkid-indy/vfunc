@@ -10,16 +10,16 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
-import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+import { startTarget, expectedHttpNoise, expectedHttpConsole, installHelpers, otpCode, pressAndSettle } from './target.mjs';
 
 let browser;
-let server;
+let server; // the target: the mock page server, or the real back end
 let context;
 let page;
 const problems = [];
 
 before(async () => {
-  server = await startServer();
+  server = await startTarget();
   browser = await launchBrowser();
 });
 
@@ -31,17 +31,21 @@ after(async () => {
 
 beforeEach(async () => {
   if (context) await context.close();
+  await server.reset();
+  problems.length = 0;
   context = await browser.newContext({ locale: 'en-US' });
   page = await context.newPage();
   page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+    if ((msg.type() === 'error' || msg.type() === 'warning') && !expectedHttpConsole(msg.text())) problems.push('console.' + msg.type() + ': ' + msg.text());
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url() + ' ' + (req.failure() ? req.failure().errorText : '')));
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
-  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
-  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await installHelpers(page);
+  await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
 const dialog = () => page.locator('[role="dialog"], [role="alertdialog"]').last();
@@ -80,7 +84,7 @@ test('my account: the name and the e-mail are checked; a new password needs the 
     out.noTicket = await code('me.save', Object.assign({ name: 'Una U.' }, next));
     out.badTicket = await code('me.save', Object.assign({ name: 'Una U.', ticket: 'forged' }, next));
     const sent = await call('otp.send', { target: 'user' });
-    const ticket = (await call('otp.verify', { target: 'user', code: sent.mockCode })).ticket;
+    const ticket = (await call('otp.verify', { target: 'user', code: sent.mockCode || await window.__mailedCode('una@example.test') })).ticket;
     out.changed = await code('me.save', Object.assign({ name: 'Una U.', ticket }, next));
     out.ticketOnce = await code('me.save', Object.assign({ name: 'Una U.', ticket }, { currentPassword: 'Brand!2345a', newPassword: 'Other!23456b', passwordConfirm: 'Other!23456b' }));
     await call('auth.logout');
@@ -152,18 +156,14 @@ test('my page: the name changes in the header, a mismatch and a wrong current pa
   await dialog().locator('input[name="passwordConfirm"]').fill('Brand!2345a');
   await dialog().locator('input[name="currentPassword"]').fill('wrong');
   await dialog().getByRole('button', { name: 'Save' }).click();
-  const proof = page.locator('[data-ref="mock"]:has-text("the code is")');
-  await proof.waitFor();
-  const digits = /the code is (\d{6})/.exec(await proof.innerText())[1];
+  const digits = await otpCode(page, server, 'user@example.test');
   await page.getByLabel('Code').fill(digits);
   await page.getByRole('button', { name: 'Verify', exact: true }).click();
   await page.locator('[data-ref="error"]:has-text("current password is wrong")').waitFor();
   // The right one, and a new code.
   await dialog().locator('input[name="currentPassword"]').fill('User!2345');
   await dialog().getByRole('button', { name: 'Save' }).click();
-  const proof2 = page.locator('[data-ref="mock"]:has-text("the code is")');
-  await proof2.waitFor();
-  const digits2 = /the code is (\d{6})/.exec(await proof2.innerText())[1];
+  const digits2 = await otpCode(page, server, 'user@example.test');
   await page.getByLabel('Code').fill(digits2);
   await page.getByRole('button', { name: 'Verify', exact: true }).click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });

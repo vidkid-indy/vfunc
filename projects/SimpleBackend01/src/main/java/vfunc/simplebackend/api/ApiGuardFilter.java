@@ -17,6 +17,7 @@ import vfunc.simplebackend.config.AppProperties;
  * <ol>
  *   <li>a method and path that are not a call of {@link Calls} get 404 (no 405: the answer does not
  *       tell which paths exist);</li>
+ *   <li>a body over 8 MB is refused (413) before anything reads it;</li>
  *   <li>a change (anything but GET) must look like it comes from our page: the header
  *       "X-Requested-With: vfunc" (a cross-site form or image cannot add it), a JSON body, an Origin that
  *       is this host, and no "cross-site" Sec-Fetch-Site. This is the CSRF defence of the cookie session.</li>
@@ -27,6 +28,8 @@ public class ApiGuardFilter extends OncePerRequestFilter {
     public static final String HEADER = "X-Requested-With";
     public static final String HEADER_VALUE = "vfunc";
     private static final Set<String> SAFE = Set.of("GET", "HEAD", "OPTIONS");
+    /** The biggest body of a call (a post of 2,000,000 letters with pictures fits): bigger is refused before it is read. */
+    static final long MAX_BODY = 8L * 1024 * 1024;
 
     private final AppProperties properties;
 
@@ -46,6 +49,10 @@ public class ApiGuardFilter extends OncePerRequestFilter {
         String method = request.getMethod();
         if (Calls.find(method, request.getRequestURI()).isEmpty()) {
             ApiErrors.write(response, HttpStatus.NOT_FOUND, "NOT_FOUND", "Not found.");
+            return;
+        }
+        if (request.getContentLengthLong() > MAX_BODY) {
+            ApiErrors.write(response, HttpStatus.CONTENT_TOO_LARGE, "TOO_LONG", "The request is too big.");
             return;
         }
         if (!SAFE.contains(method) && !looksSameSite(request)) {

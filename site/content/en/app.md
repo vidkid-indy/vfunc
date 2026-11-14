@@ -160,7 +160,7 @@ What changes when you move a pilot `VClass` family.
 
 ## The sample project
 
-`projects/SimpleFrontend01` is a complete admin site on layer 3: every screen of the pilot, written anew. It runs from the repository root (`python -m http.server 8080`, then `/projects/SimpleFrontend01/`) with a mock server in the page (SQLite compiled to WebAssembly) and no network: its third-party code is in `vendor/` with the licenses. All calls to the server go through one file, `js/api/client.js`, and `js/api/routes.js` lists them with their method and path; a back end that answers those paths can replace the mock server (`?mode=http`). Its README has the table from the pilot screens to the layer 3 classes.
+`projects/SimpleFrontend01` is a complete admin site on layer 3: every screen of the pilot, written anew. It runs from the repository root (`python -m http.server 8080`, then `/projects/SimpleFrontend01/`) with a mock server in the page (SQLite compiled to WebAssembly) and no network: its third-party code is in `vendor/` with the licenses. All calls to the server go through one file, `js/api/client.js`, and `js/api/routes.js` lists them with their method and path; a back end that answers those paths can replace the mock server (`?mode=http`). Its README has the table from the pilot screens to the layer 3 classes. Its pair, `projects/SimpleBackend01` (Spring Boot, MyBatis, an embedded H2 database by default), answers all 67 calls, serves the front end from the same origin and keeps the cookie session, the default-deny call table, the CSRF guard and the server-side HTML cleaning described in its README; the 49 browser tests of the front end pass against the mock server and against this one.
 
 ## All classes
 

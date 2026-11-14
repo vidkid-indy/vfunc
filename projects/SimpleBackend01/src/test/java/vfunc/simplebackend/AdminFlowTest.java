@@ -135,9 +135,9 @@ class AdminFlowTest {
         JsonNode admin = json.readTree(mvc.perform(get("/api/dashboard/stats", signIn("admin", "Admin!2345"))).andReturn().getResponse().getContentAsString());
         JsonNode user = json.readTree(mvc.perform(get("/api/dashboard/stats", signIn("user", "User!2345"))).andReturn().getResponse().getContentAsString());
         JsonNode dev = json.readTree(mvc.perform(get("/api/dashboard/stats", signIn("dev", "Dev!23456"))).andReturn().getResponse().getContentAsString());
-        assertTrue(admin.has("users") && admin.has("apis") && admin.has("qnaWaiting"));
-        assertFalse(user.has("users") || user.has("apis") || user.has("qnaWaiting"));
-        assertTrue(dev.has("apis") && !dev.has("users"));
+        assertTrue(!admin.path("users").isNull() && !admin.path("apis").isNull() && !admin.path("qnaWaiting").isNull());
+        assertTrue(user.path("users").isNull() && user.path("apis").isNull() && user.path("qnaWaiting").isNull());
+        assertTrue(!dev.path("apis").isNull() && dev.path("users").isNull());
         assertEquals(5, admin.path("apis").path("total").asInt());
     }
 }

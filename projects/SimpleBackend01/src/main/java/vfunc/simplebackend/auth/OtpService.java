@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package vfunc.simplebackend.auth;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Map;
@@ -23,6 +25,7 @@ import vfunc.simplebackend.mail.Mailer;
 @Service
 public class OtpService {
 
+    private static final Logger log = LoggerFactory.getLogger(OtpService.class);
     static final int LIFETIME_SECONDS = 180;
     private static final int MAX_TRIES = 5;
 
@@ -61,9 +64,14 @@ public class OtpService {
             String code = secrets.code();
             otps.clear(target);
             otps.insert(target, secrets.hmac("otp:" + target, code), now.plusSeconds(LIFETIME_SECONDS), now);
-            mailer.send(user.email, "Your verification code / 인증 코드",
-                    "Your code is " + code + ". It is valid for 3 minutes. If you did not ask for it, ignore this mail.\n"
-                    + "인증 코드는 " + code + " 입니다. 3분 동안 유효합니다. 요청하지 않았다면 무시하세요.");
+            try {
+                mailer.send(user.email, "Your verification code / 인증 코드",
+                        "Your code is " + code + ". It is valid for 3 minutes. If you did not ask for it, ignore this mail.\n"
+                        + "인증 코드는 " + code + " 입니다. 3분 동안 유효합니다. 요청하지 않았다면 무시하세요.");
+            } catch (RuntimeException failed) {
+                // A mail server that is down must not show which ids exist: the answer stays the same, the failure is logged.
+                log.error("The one-time code could not be mailed", failed);
+            }
         }
         return Map.of("expiresIn", LIFETIME_SECONDS);
     }

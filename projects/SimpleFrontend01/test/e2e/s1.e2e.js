@@ -9,16 +9,16 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { launchBrowser } from '../../../../layer1/test/e2e/browser.mjs';
-import { startServer } from '../../../../layer1/test/e2e/serve.mjs';
+import { startTarget, expectedHttpNoise, expectedHttpConsole, installHelpers, otpCode, pressAndSettle } from './target.mjs';
 
 let browser;
-let server;
+let server; // the target: the mock page server, or the real back end
 let context;
 let page;
 const problems = [];
 
 before(async () => {
-  server = await startServer();
+  server = await startTarget();
   browser = await launchBrowser();
 });
 
@@ -30,17 +30,21 @@ after(async () => {
 
 beforeEach(async () => {
   if (context) await context.close();
+  await server.reset();
+  problems.length = 0;
   context = await browser.newContext({ locale: 'en-US' });
   page = await context.newPage();
   page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text());
+    if ((msg.type() === 'error' || msg.type() === 'warning') && !expectedHttpConsole(msg.text())) problems.push('console.' + msg.type() + ': ' + msg.text());
   });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url() + ' ' + (req.failure() ? req.failure().errorText : '')));
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
-  page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
-  await page.goto(server.origin + '/projects/SimpleFrontend01/', { waitUntil: 'load' });
+  page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
+  await installHelpers(page);
+  await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
   await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
 const dialog = () => page.locator('[role="dialog"]');
@@ -66,19 +70,18 @@ test('the login page: the form, the latest notices and questions, the demo accou
   assert.equal(await page.isVisible('[data-ref="notices"] li:has-text("Welcome to SimpleFrontend01")'), true);
   assert.equal(await page.isVisible('[data-ref="faq"] li:has-text("How do I sign in?")'), true);
   assert.equal(await page.locator('[data-ref="notices"] li:has-text("A private")').count(), 0);
-  await page.getByRole('button', { name: /^user · User$/ }).click();
-  assert.equal(await page.getByLabel('User id').inputValue(), 'user');
-  assert.equal(await page.locator('input[name="password"]').first().inputValue(), 'User!2345');
+  if (!server.http) { // (the demo accounts are offered by the mock page only; a real server has its own accounts)
+    await page.getByRole('button', { name: /^user · User$/ }).click();
+    assert.equal(await page.getByLabel('User id').inputValue(), 'user');
+    assert.equal(await page.locator('input[name="password"]').first().inputValue(), 'User!2345');
+  }
   assert.deepEqual(problems, []);
 });
 
 test('a wrong password shows the message and signs nobody in; five of them lock the account', async () => {
   await signIn('user', 'nope');
   await page.waitForSelector('[data-ref="error"]:has-text("The user id or the password is wrong.")');
-  for (let i = 0; i < 5; i += 1) {
-    await page.getByRole('button', { name: 'Sign in' }).click();
-    await page.waitForTimeout(40);
-  }
+  for (let i = 0; i < 5; i += 1) await pressAndSettle(page, page.getByRole('button', { name: 'Sign in' }));
   await page.waitForSelector('[data-ref="error"]:has-text("locked")');
   assert.equal(await page.locator('.v-app').count(), 0);
 });
@@ -182,9 +185,7 @@ test('forgot password: the user id, a one-time code (a wrong one is refused), th
   await dialog().waitFor();
   await page.getByLabel('User id').last().fill('user');
   await page.getByRole('button', { name: 'Send a code' }).click();
-  const code = page.locator('[data-ref="mock"]:has-text("the code is")');
-  await code.waitFor();
-  const digits = /the code is (\d{6})/.exec(await code.innerText())[1];
+  const digits = await otpCode(page, server, 'user@example.test');
   assert.match(await page.locator('[data-ref="timer"]').innerText(), /Valid for 2:5\d|Valid for 3:00/);
   await page.getByLabel('Code').fill(digits === '000000' ? '111111' : '000000');
   await page.getByRole('button', { name: 'Verify', exact: true }).click();

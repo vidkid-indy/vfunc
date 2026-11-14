@@ -116,7 +116,12 @@ test('the user signs in: the shell shows who, the menu of the role; the cookie i
   const cookies = (await context.cookies()).filter((c) => c.name === 'SBSESSION');
   assert.equal(cookies.length, 1);
   assert.equal(cookies[0].httpOnly, true);
-  assert.equal(cookies[0].sameSite, 'Strict');
+  // (WebKit reports SameSite wrongly through Playwright, so the attribute is read from the header the server sends)
+  const answer = await fetch(origin + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'vfunc' }, body: JSON.stringify({ userId: 'dev', password: 'Dev!23456' }) });
+  const header = answer.headers.get('set-cookie') || '';
+  assert.match(header, /SBSESSION=/);
+  assert.match(header, /HttpOnly/i);
+  assert.match(header, /SameSite=Strict/i);
   assert.equal(await page.evaluate(() => document.cookie.indexOf('SBSESSION')), -1, 'script cannot read the session cookie');
   // A reload keeps the session (auth.me knows the cookie) ...
   await page.reload({ waitUntil: 'load' });

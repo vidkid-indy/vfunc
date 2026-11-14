@@ -62,8 +62,12 @@ public class UserSessions implements HttpSessionListener, Resettable {
         }
     }
 
+    /** For the e2e profile: every session ends (the data under them was replaced). */
     @Override
     public void reset() {
+        for (String userId : new ArrayList<>(byUser.keySet())) {
+            invalidateOthers(userId, null);
+        }
         byUser.clear();
     }
 }

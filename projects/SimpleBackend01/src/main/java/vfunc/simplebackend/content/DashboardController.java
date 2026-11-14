@@ -72,6 +72,10 @@ public class DashboardController {
         mine.put("total", mapper.myQuestions(me.id()));
         mine.put("answered", mapper.myAnswered(me.id()));
         out.put("myQna", mine);
+        // The parts a role does not see are null, as the mock server answers (the screens test for null).
+        out.put("users", null);
+        out.put("qnaWaiting", null);
+        out.put("apis", null);
         if (admin) {
             Map<String, Object> users = new LinkedHashMap<>();
             users.put("total", mapper.users());
