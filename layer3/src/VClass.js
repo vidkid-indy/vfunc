@@ -11,7 +11,8 @@
 import vf from './_internal/vf.js';
 import { registry } from './_internal/registry.js';
 import { extendClass } from './_internal/subclass.js';
-import { missingMethod, badAction, noSlot, addAfterDestroy, reservedNames } from './_internal/dev.js';
+import { missingMethod, badAction, noSlot, addAfterDestroy } from './_internal/dev.js';
+import { reservedNames } from './_internal/reserved.js';
 import { metaOf } from './_internal/catalog.js';
 
 const hasOwn = Object.prototype.hasOwnProperty;

@@ -19,6 +19,8 @@ public final class Dates {
             for (Map.Entry<String, Object> e : row.entrySet()) {
                 if (e.getValue() instanceof LocalDateTime t) {
                     e.setValue(t.format(PLAIN));
+                } else if (e.getValue() instanceof java.sql.Timestamp t) { // a log's time (MySQL / H2 give a Timestamp)
+                    e.setValue(t.toLocalDateTime().format(PLAIN));
                 } else if (e.getValue() instanceof java.sql.Date d) {
                     e.setValue(d.toLocalDate().toString()); // a day: "2026-11-12"
                 } else if (e.getValue() instanceof java.time.LocalDate d) {

@@ -451,15 +451,24 @@ test('VClass registers itself, and a name is never taken twice', () => {
   assert.throws(() => VClass.create('VNoSuchClass'), /No class is registered/);
 });
 
-test('a class of the user that defines a method of the engine (add, remove, slot …) is told so, once', () => {
+test('a frame and a box change their props like a control (getProp, setProp, setProps)', () => {
+  const frame = new vf.VFrame({ title: 'A' });
+  frame.setProps({ title: 'B' });
+  assert.equal(frame.getProp('title'), 'B');
+  frame.setProp('title', 'C');
+  assert.equal(frame.getProp('title'), 'C');
+  const box = new vf.VHBox({ gap: 'sm' });
+  box.setProp('gap', 'lg');
+  assert.equal(box.getProp('gap'), 'lg');
+});
+
+test('a class of the user that defines a method of the engine (add, remove, slot …) fails at once, in the production file too', () => {
   class Mine extends VClass {
     add() { return 'mine'; }
     template() { return vf.html`<p>x</p>`; }
   }
-  const warnings = captureWarnings(() => { new Mine(); new Mine(); });
-  assert.equal(warnings.length, 1, warnings.join('|'));
-  assert.match(warnings[0], /"add\(\)" is a method of the engine/);
-  // A class of the library defines such names itself (search of the search forms): no warning.
-  const quiet = captureWarnings(() => { new vf.VSearchBodyForm({}); });
-  assert.deepEqual(quiet, []);
+  assert.throws(() => new Mine(), /"add\(\)" is a method of the engine/);
+  assert.throws(() => new Mine(), /"add\(\)" is a method of the engine/, 'every time, not only the first');
+  // A class of the library defines such names itself (search of the search forms): no error.
+  assert.doesNotThrow(() => { new vf.VSearchBodyForm({}); });
 });

@@ -318,7 +318,7 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 - 상속: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', 기본값 `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, 기본값 `false`)
 - 메서드: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- 훅: `canEnter` (data), `onDenied` (event), `onRoute` (event)
+- 훅: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
 - 자리: `header`, `sidebar`, `main`, `footer`
 
 ## 컨트롤: 입력

@@ -10,7 +10,7 @@ You need JDK 17 or later. No database to install: the default **demo** profile u
 
 ```bash
 cd projects/SimpleBackend01
-./gradlew bootRun        # http://127.0.0.1:8080/ serves SimpleFrontend01 from the same origin
+./gradlew bootRun        # http://127.0.0.1:8080/ opens SimpleFrontend01 from the same origin, talking to this server (the address is redirected to ...?mode=http)
 ./gradlew test           # contract, permission matrix, accounts, guards, start-up checks
 ```
 

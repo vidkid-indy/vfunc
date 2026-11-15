@@ -60,8 +60,10 @@ public class ConfigService {
         Map<String, Object> policy = passwordPolicy(all());
         String text = password == null ? "" : password;
         List<String> broken = new ArrayList<>();
-        // bcrypt reads 72 bytes only, and a huge password is a cheap way to burn CPU: 64 letters at most.
-        if (text.length() < (Integer) policy.get("minLength") || text.length() > 64) {
+        // bcrypt reads 72 bytes only (the rest would be ignored), and a huge password is a cheap way to burn CPU:
+        // 64 letters and 72 bytes (UTF-8) at most.
+        if (text.length() < (Integer) policy.get("minLength") || text.length() > 64
+                || text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72) {
             broken.add("length");
         }
         if (!text.matches(".*[a-z].*")) {

@@ -5,7 +5,10 @@
 
 export default {
   app: {
-    toggleMenu: 'Toggle menu'
+    toggleMenu: 'Toggle menu',
+    loadError: 'This screen could not be opened.',
+    loadErrorHint: 'You may not be allowed to see it, or the server did not answer. Try again.',
+    retry: 'Try again'
   },
   nav: {
     label: 'Main menu'

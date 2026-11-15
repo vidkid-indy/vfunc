@@ -48,11 +48,36 @@ export function VApplication(props) {
 inherit(VApplication, VClass);
 const proto = VApplication.prototype;
 
+/** A narrow screen (a phone): the menu starts closed and closes again after a link was followed. */
+function narrow() {
+  return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 48rem)').matches;
+}
+
+/** The view that takes the place of a form that could not be loaded. Not a public class. */
+function LoadError(props) {
+  VClass.call(this, props);
+}
+inherit(LoadError, VClass);
+LoadError.meta = { name: 'LoadError', props: {}, events: {} }; // (a class of the library, not of the user: no reserved-name warning)
+LoadError.prototype.rootAttrs = function () {
+  return { class: 'v-app__error', role: 'alert' };
+};
+LoadError.prototype.template = function () {
+  return vf.html`${vf.vsAlert({ variant: 'danger', title: msg('app.loadError'), message: msg('app.loadErrorHint') + (this.props.status ? ' (' + this.props.status + ')' : '') })}${vf.vsButton({ label: msg('app.retry'), action: 'retry' })}`;
+};
+LoadError.prototype.delegates = function () {
+  return { 'click retry': 'onRetry' };
+};
+LoadError.prototype.onRetry = function () {
+  this.props.retry();
+};
+
 proto.onInit = function () {
   counter += 1;
   this._mainId = 'v-app-main-' + counter;
   this._visit = 0;
-  return { collapsed: !!(this.props && this.props.collapsed) };
+  const given = this.props && this.props.collapsed;
+  return { collapsed: given === undefined ? narrow() : !!given };
 };
 
 proto.rootAttrs = function (state) {
@@ -137,12 +162,28 @@ proto._enter = function (ctx, target) {
       self.onDenied(ctx);
       return undefined;
     }
+    if (narrow() && !self.state.collapsed) self.toggleMenu(true);
     const props = { params: ctx.params, query: ctx.query, path: ctx.path, route: ctx.route };
     return self.container.load(target, props).then(function (form) {
       if (visit === self._visit) return self.onRoute(ctx, form);
       return undefined;
+    }, function (err) {
+      if (visit !== self._visit) return undefined;
+      self._fail(err);
+      return self.onLoadError(err, ctx, target);
     });
   }).then(null, function (err) { self._fail(err); });
+};
+
+/**
+ * A form could not be loaded (its makeControls or a hook was rejected, for example by a 403 of the server).
+ * The default replaces the half-drawn form with a message and a "Try again" button; override it to do
+ * something else (go to a login page on a 401, for example).
+ */
+proto.onLoadError = function (err, ctx, target) {
+  const self = this;
+  this.container._put(new LoadError({ status: err && err.status, retry: function () { self._enter(ctx, target); } }));
+  return undefined;
 };
 
 /** Before a form is loaded: true to go on, false to refuse, a path to go to instead. May return a promise. */

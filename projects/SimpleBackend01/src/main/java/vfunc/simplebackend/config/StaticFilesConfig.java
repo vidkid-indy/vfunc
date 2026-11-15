@@ -32,7 +32,8 @@ public class StaticFilesConfig implements WebMvcConfigurer {
 
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        registry.addRedirectViewController("/", "/projects/SimpleFrontend01/");
+        // "?mode=http": the page talks to this server (without it the page would use its mock server)
+        registry.addRedirectViewController("/", "/projects/SimpleFrontend01/?mode=http");
         registry.addViewController("/projects/SimpleFrontend01/").setViewName("forward:/projects/SimpleFrontend01/index.html");
     }
 }

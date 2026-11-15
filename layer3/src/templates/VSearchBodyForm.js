@@ -34,7 +34,7 @@ proto.getSearchFields = function () {
 /** The search bar: the fields, a Search button and a Reset button. */
 proto.getSearchLayout = function () {
   const self = this;
-  const bar = new VHBox({ gap: 'sm', align: 'center' });
+  const bar = new VHBox({ gap: 'sm', align: 'center', wrap: true });
   const fields = this.getSearchFields();
   if (fields) bar.add(fields);
   this._searchButton = new VButton({ label: msg('layoutForm.search'), variant: 'primary' });
@@ -50,7 +50,9 @@ proto.getSearchLayout = function () {
 proto.search = function () {
   const self = this;
   const button = this._searchButton;
-  const done = function () { if (button) button.setProps({ loading: false }); };
+  // Only the latest search counts: a slow answer of an earlier one must not end the busy state of the newer one.
+  const seq = (this._searchSeq = (this._searchSeq || 0) + 1);
+  const done = function () { if (button && seq === self._searchSeq) button.setProps({ loading: false }); };
   if (button) button.setProps({ loading: true });
   return new Promise(function (resolve) { resolve(self.onSearch()); }).then(done, function (err) {
     done();

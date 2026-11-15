@@ -142,7 +142,7 @@ public class ContentController {
 
     @GetMapping("/api/config")
     public List<Map<String, Object>> configAll() {
-        session.require();
+        session.requireRole("R_ADMIN");
         return content.configAll();
     }
 

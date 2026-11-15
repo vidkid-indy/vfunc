@@ -31,6 +31,15 @@ class SystemFlowTest {
     @Autowired MockMvc mvc;
     @Autowired JdbcTemplate jdbc;
     @Autowired ObjectMapper json;
+    @Autowired vfunc.simplebackend.content.ConfigService config;
+
+    @Test
+    void aPasswordOver72BytesIsRefusedBecauseBcryptWouldIgnoreTheRest() {
+        // 28 letters, but 4 + 24 x 3 = 76 bytes in UTF-8
+        assertTrue(config.brokenRules("Aa1!" + "가".repeat(24), null, false).contains("length"));
+        // 4 + 20 x 3 = 64 bytes is fine
+        assertFalse(config.brokenRules("Aa1!" + "가".repeat(20), null, false).contains("length"));
+    }
 
     private MockHttpServletRequestBuilder post(String path, Map<String, ?> body, MockHttpSession session) throws Exception {
         MockHttpServletRequestBuilder b = MockMvcRequestBuilders.post(path).header("X-Requested-With", "vfunc")

@@ -144,6 +144,31 @@ test('the server refuses a change that does not look like our page, whoever send
   assert.equal((await fetch(origin + '/internal/CLAUDE.md')).status, 404);
 });
 
+test('a body of unknown length (chunked) is refused for a change, and the logs give their times the way the mock server does', async () => {
+  const stream = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"userId":"user","password":"User!2345"}')); c.close(); } });
+  const chunked = await fetch(origin + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'vfunc' }, body: stream, duplex: 'half' });
+  assert.equal(chunked.status, 411, 'a chunked change');
+  const signedIn = await fetch(origin + '/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'vfunc' }, body: JSON.stringify({ userId: 'admin', password: 'Admin!2345' }) });
+  assert.equal(signedIn.status, 200);
+  const cookie = (signedIn.headers.get('set-cookie') || '').split(';')[0];
+  const logs = await (await fetch(origin + '/api/accesslogs', { headers: { Cookie: cookie } })).json();
+  assert.ok(logs.items.length > 0);
+  for (const row of logs.items) assert.match(row.created_at, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
+});
+
+test('every error code the screens know has words in both languages, and the server\'s codes are among them', async () => {
+  const { readFileSync } = await import('node:fs');
+  const root = new URL('../../../', import.meta.url);
+  const source = readFileSync(new URL('SimpleFrontend01/js/common/errors.js', root), 'utf8');
+  const known = [...source.match(/KNOWN = \[([\s\S]*?)\];/)[1].matchAll(/'([A-Z_]+)'/g)].map((m) => m[1]);
+  for (const lang of ['en', 'ko']) {
+    const words = JSON.parse(readFileSync(new URL(`SimpleFrontend01/locales/${lang}.json`, root), 'utf8')).error;
+    for (const code of known) assert.ok(words[code], `${lang}: error.${code}`);
+  }
+  // the codes of the answers the page can meet that are about the person's input or the server's state
+  for (const code of ['TOO_LONG', 'BAD_REQUEST', 'LAST_ADMIN', 'TARGET_REQUIRED', 'TOO_MANY_REQUESTS', 'INTERNAL_ERROR']) assert.ok(known.includes(code), code);
+});
+
 test('register: errors come from the server, a new account waits for approval and is told so only with the right password', async () => {
   await page.getByRole('button', { name: 'Create an account' }).click();
   await dialog().waitFor();

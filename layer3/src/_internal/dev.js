@@ -49,28 +49,3 @@ export function badValue(owner, name, value, allowed) {
 export function layoutOverridden(owner) {
   warn(nameOf(owner) + ': makeLayout() is sealed (D-049) in this class; fill the place hooks or use makeControls() instead.');
 }
-
-/** The methods that the engine of VClass (and its templates) call themselves: a class that defines one breaks. */
-const RESERVED = ['add', 'remove', 'slot', 'area', 'children', 'place', 'listen', 'mount', 'destroy', 'setState', 'refresh', 'search', 'rootTag', 'rootAttrs'];
-const checked = [];
-
-/**
- * Warns, once per class, when a class of the user defines a method with one of the reserved names.
- * Without this the mistake shows far from its cause (an empty layout, a child that is never placed).
- * The classes of the library have their own `meta` without the `ext.` prefix and are left alone.
- * @param {Object} owner - the new instance @param {Object} base - VClass.prototype, where the walk stops
- */
-export function reservedNames(owner, base) {
-  const own = Object.prototype.hasOwnProperty;
-  for (let p = Object.getPrototypeOf(owner); p && p !== base && p !== Object.prototype; p = Object.getPrototypeOf(p)) {
-    const ctor = p.constructor;
-    if (!ctor || checked.indexOf(ctor) >= 0) continue;
-    checked.push(ctor);
-    if (own.call(ctor, 'meta') && ctor.meta && String(ctor.meta.name || '').indexOf('ext.') !== 0) continue;
-    RESERVED.forEach(function (name) {
-      if (own.call(p, name) && typeof p[name] === 'function') {
-        warn(nameOf(owner) + ': "' + name + '()" is a method of the engine (VClass and its templates call it); defining it in your class breaks the class. Use another name (addPost, removeRows …).');
-      }
-    });
-  }
-}

@@ -55,7 +55,7 @@ const USER_MENUS = ['home', 'dashboard', 'content', 'notice', 'board', 'faq', 'q
 const ROLE_MENUS = {
   R_ADMIN: MENUS.map((m) => m[0]),
   R_USER: USER_MENUS,
-  R_DEV: USER_MENUS.concat(['ops', 'api', 'batch', 'accesslog'])
+  R_DEV: USER_MENUS.concat(['ops', 'api'])
 };
 
 /** key, English, Korean. Menus and code names are dictionary keys: the screens translate them. */

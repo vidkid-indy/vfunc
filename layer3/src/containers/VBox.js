@@ -50,6 +50,15 @@ VBox.prototype.rootAttrs = function (state) {
   };
 };
 
+// The props of a box are read and changed like those of a control (getProp, setProp, setProps).
+VBox.prototype.getProp = function (name) { return this.state[name]; };
+VBox.prototype.setProps = function (patch) { this.setState(patch); };
+VBox.prototype.setProp = function (name, value) {
+  const patch = {};
+  patch[name] = value;
+  this.setState(patch);
+};
+
 /** A box that lays its children out in a column. */
 export function VVBox(props) {
   VBox.call(this, props);

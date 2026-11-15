@@ -91,6 +91,13 @@ test('vsAlert: role by variant, dismiss button', () => {
   assert.equal(button.getAttribute('aria-label'), 'Dismiss');
 });
 
+test('vsAlert: nothing to say draws no coloured bar (the box is hidden)', () => {
+  assert.equal(parse(vsAlert({ message: '' })).hasAttribute('hidden'), true);
+  assert.equal(parse(vsAlert({})).hasAttribute('hidden'), true);
+  assert.equal(parse(vsAlert({ title: 'T' })).hasAttribute('hidden'), false);
+  assert.equal(parse(vsAlert({ message: 'x' })).hasAttribute('hidden'), false);
+});
+
 test('vsCard: heading level, slots with markup and instances', () => {
   const child = vf.vfunc({ tag: 'span', innerHTML: 'inner' });
   const card = parse(vsCard({ title: 'Sales', headingLevel: 2, body: child, footer: vf.html`<button>ok</button>` }));

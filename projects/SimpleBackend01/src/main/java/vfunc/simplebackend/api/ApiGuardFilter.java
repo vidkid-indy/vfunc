@@ -55,6 +55,11 @@ public class ApiGuardFilter extends OncePerRequestFilter {
             ApiErrors.write(response, HttpStatus.CONTENT_TOO_LARGE, "TOO_LONG", "The request is too big.");
             return;
         }
+        // A chunked body has no length to check up front; our page always sends one, so a change without it is refused.
+        if (!SAFE.contains(method) && request.getContentLengthLong() < 0) {
+            ApiErrors.write(response, HttpStatus.LENGTH_REQUIRED, "LENGTH_REQUIRED", "The request needs a length.");
+            return;
+        }
         if (!SAFE.contains(method) && !looksSameSite(request)) {
             ApiErrors.write(response, HttpStatus.FORBIDDEN, "FORBIDDEN_ORIGIN", "The request was refused.");
             return;

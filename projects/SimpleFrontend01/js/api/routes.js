@@ -36,7 +36,7 @@ export const routes = {
   'menus.move': ['POST', '/menus/move'], // administrator
   'me.save': ['POST', '/me/save'], // the signed-in user: name, e-mail, password (with a one-time code)
   'licenses.public': ['GET', '/licenses/public'], // public
-  'config.all': ['GET', '/config'],
+  'config.all': ['GET', '/config'], // administrator
   'config.save': ['POST', '/config/save'], // administrator
   'sysmessages.list': ['GET', '/sysmessages'], // administrator
   'sysmessages.save': ['POST', '/sysmessages/save'], // administrator

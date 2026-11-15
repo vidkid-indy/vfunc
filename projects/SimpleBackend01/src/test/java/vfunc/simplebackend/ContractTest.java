@@ -73,8 +73,8 @@ class ContractTest {
         // A change of these numbers means a call became more or less open: review it on purpose.
         assertEquals(11, Calls.withAccess(Calls.Access.PUBLIC).size());
         assertEquals(5, Calls.withAccess(Calls.Access.ADMIN_OR_DEV).size());
-        assertEquals(35, Calls.withAccess(Calls.Access.ADMIN).size());
-        assertEquals(16, Calls.withAccess(Calls.Access.USER).size());
+        assertEquals(36, Calls.withAccess(Calls.Access.ADMIN).size());
+        assertEquals(15, Calls.withAccess(Calls.Access.USER).size());
     }
 
     @Test

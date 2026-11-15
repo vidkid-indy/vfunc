@@ -55,7 +55,7 @@ public final class Calls {
         new Call("menus.move", HttpMethod.POST, "/api/menus/move", Access.ADMIN),
         new Call("me.save", HttpMethod.POST, "/api/me/save", Access.USER),
         new Call("licenses.public", HttpMethod.GET, "/api/licenses/public", Access.PUBLIC),
-        new Call("config.all", HttpMethod.GET, "/api/config", Access.USER),
+        new Call("config.all", HttpMethod.GET, "/api/config", Access.ADMIN),
         new Call("config.save", HttpMethod.POST, "/api/config/save", Access.ADMIN),
         new Call("sysmessages.list", HttpMethod.GET, "/api/sysmessages", Access.ADMIN),
         new Call("sysmessages.save", HttpMethod.POST, "/api/sysmessages/save", Access.ADMIN),

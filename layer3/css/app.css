@@ -114,9 +114,10 @@
 .v-layout-form[data-columns="2"] > .v-layout-form__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .v-layout-form[data-columns="4"] > .v-layout-form__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* Two bodies (master and detail) are stacked; data-split="horizontal" puts them side by side. */
-.v-layout-form__split { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--vf-space-3); min-block-size: 0; }
+.v-layout-form__split { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--vf-space-3); min-block-size: 0; }
 .v-layout-form[data-split="horizontal"] > .v-layout-form__split { flex-direction: row; }
-.v-layout-form__split > .v-layout-form__section { min-inline-size: 0; }
+/* The two bodies keep a height of their own when no ancestor gives one (flex-basis 0 would collapse them to nothing). */
+.v-layout-form__split > .v-layout-form__section { min-inline-size: 0; min-block-size: 10rem; }
 
 /* VNavTree: the menu */
 .v-nav { font-family: var(--vf-font-body); font-size: var(--vf-font-size-md); color: var(--vf-color-text); }
@@ -199,6 +200,8 @@
 .v-app__main-slot { display: flex; flex: 1 1 auto; flex-direction: column; min-block-size: 0; }
 .v-app__main:focus { outline: none; }
 .v-app__footer:empty { display: none; }
+/* A form that could not be loaded (VApplication.onLoadError). */
+.v-app__error { display: grid; gap: var(--vf-space-3); justify-items: start; max-inline-size: 40rem; }
 .v-app__footer { flex: none; padding: var(--vf-space-2) var(--vf-space-4); border-block-start: 1px solid var(--vf-color-border); }
 
 /* VContainer */
@@ -210,3 +213,11 @@
   min-block-size: 0;
 }
 .v-container__main { display: flex; flex: 1 1 auto; flex-direction: column; min-block-size: 0; }
+
+/* A narrow screen: the header wraps, the menu opens over the main area instead of squeezing it. */
+@media (max-width: 48rem) {
+  .v-app__header, .v-app__header-end { flex-wrap: wrap; }
+  .v-app__body { position: relative; }
+  .v-app__sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 2; max-inline-size: 85%; box-shadow: var(--vf-shadow-2); }
+  .v-app__main { padding: var(--vf-space-2); }
+}

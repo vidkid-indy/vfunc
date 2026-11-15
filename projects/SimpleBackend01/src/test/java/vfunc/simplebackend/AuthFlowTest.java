@@ -345,6 +345,6 @@ class AuthFlowTest {
         mvc.perform(get("/api/boards/popups", user)).andExpect(jsonPath("$[0].title").value("Welcome to SimpleFrontend01"));
         mvc.perform(post("/api/logs/visit", Map.of("menuId", "dashboard"), user)).andExpect(status().isOk());
         assertEquals(404, mvc.perform(post("/api/logs/visit", Map.of("menuId", "nope"), user)).andReturn().getResponse().getStatus());
-        mvc.perform(get("/api/config", user)).andExpect(status().isOk());
+        mvc.perform(get("/api/config", user)).andExpect(status().isForbidden());
     }
 }

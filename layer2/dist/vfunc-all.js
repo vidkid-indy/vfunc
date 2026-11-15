@@ -2212,6 +2212,8 @@
       class: cls("vf-alert", p.className),
       id: p.id,
       "data-ref": p.ref,
+      hidden: !present(p.title) && !present(p.message),
+      // nothing to say: no empty coloured bar
       "data-variant": variant,
       role: variant === "danger" || variant === "warning" ? "alert" : "status"
     })}><div class="vf-alert__body">${title}${message}</div>${dismiss}</div>`;

@@ -318,7 +318,7 @@ The shell of an app: header, menu, main area with a router, footer. canEnter(ctx
 - Extends: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`)
 - Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- Hooks: `canEnter` (data), `onDenied` (event), `onRoute` (event)
+- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
 - Places: `header`, `sidebar`, `main`, `footer`
 
 ## Controls: input

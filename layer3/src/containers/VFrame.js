@@ -24,5 +24,14 @@ VFrame.prototype.template = function (state) {
   return vf.html`${title}${this.slot('body', 'v-frame__body')}`;
 };
 
+// The props of a container are read and changed like those of a control (getProp, setProp, setProps).
+VFrame.prototype.getProp = function (name) { return this.state[name]; };
+VFrame.prototype.setProps = function (patch) { this.setState(patch); };
+VFrame.prototype.setProp = function (name, value) {
+  const patch = {};
+  patch[name] = value;
+  this.setState(patch);
+};
+
 VFrame.meta = metaOf('VFrame');
 registry.register(VFrame);

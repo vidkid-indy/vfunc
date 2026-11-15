@@ -45,6 +45,13 @@ proto.load = function (Form, props) {
   return form.ready.then(function () { return form; });
 };
 
+/** Puts an instance in as the content (the shell's load-error view): load() and clear() replace it like a form. Internal. */
+proto._put = function (instance) {
+  this.clear();
+  this._form = instance;
+  this.add(instance, 'main');
+};
+
 /** Destroys the form with the container; current() is null afterwards. */
 proto.destroy = function () {
   this._form = null;

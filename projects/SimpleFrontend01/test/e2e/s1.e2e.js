@@ -212,3 +212,36 @@ test('forgot password: the user id, a one-time code (a wrong one is refused), th
   await page.waitForSelector('.v-app');
   assert.deepEqual(problems, []);
 });
+
+// A review found a menu entry that opened an empty screen (a role was given a menu its server calls refuse).
+// This walks every menu entry of every role: each one must open a screen, without a refused call.
+for (const [userId, password] of [['admin', 'Admin!2345'], ['user', 'User!2345'], ['dev', 'Dev!23456']]) {
+  test('every menu entry of ' + userId + ' opens a screen with content and no refused call', async () => {
+    await enter(userId, password);
+    const links = await page.locator('.v-app nav a[data-link]').evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')));
+    assert.ok(links.length >= 5, 'the menu has screens: ' + links.length);
+    for (const href of links) {
+      problems.length = 0;
+      await page.evaluate((h) => { location.hash = h; }, href);
+      await page.waitForSelector('main h2');
+      await page.waitForTimeout(150);
+      assert.equal(await page.locator('main .v-app__error').count(), 0, userId + ' ' + href + ' shows the load error');
+      assert.ok((await page.locator('main').innerText()).trim().length > 10, userId + ' ' + href + ' is empty');
+      assert.deepEqual(problems.filter((p) => !/401 \(Unauthorized\)/.test(p)), [], userId + ' ' + href);
+    }
+  });
+}
+
+test('a phone-sized screen: the shell has no sideways scroll, the menu starts closed', async () => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.reload({ waitUntil: 'load' });
+  await page.waitForSelector('form[data-action="login"]');
+  await signIn('user', 'User!2345');
+  await page.waitForSelector('.v-app');
+  const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');
+  await popup.waitFor();
+  await popup.getByRole('button', { name: 'Close', exact: true }).last().click();
+  await page.waitForSelector('[role="dialog"]', { state: 'detached' });
+  assert.equal(await page.getAttribute('.v-app', 'data-state'), 'collapsed', 'the menu starts closed on a phone');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 360, 'no sideways scroll: ' + await page.evaluate(() => document.documentElement.scrollWidth));
+});

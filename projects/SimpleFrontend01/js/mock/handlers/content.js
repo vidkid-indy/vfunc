@@ -4,7 +4,7 @@
 // system messages (terms, privacy), posts for the login page and the notice popup.
 
 import { policyOf } from '../../common/passwordPolicy.js';
-import { settings, requireUser } from './common.js';
+import { settings, requireUser, requireRole } from './common.js';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -29,7 +29,7 @@ export const content = {
   },
 
   async 'config.all'(db, params, session) {
-    requireUser(session);
+    requireRole(session, 'R_ADMIN');
     return db.query('SELECT config_key, config_value, description FROM tb_config ORDER BY config_key');
   },
 

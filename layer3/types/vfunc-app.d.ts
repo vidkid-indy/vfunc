@@ -1010,6 +1010,11 @@ export declare class VModal extends VControl<VModalProps> {
   open(): void;
   close(reason?: string): void;
   isOpen(): boolean;
+  /**
+   * Opens a VClass in a modal and resolves with what it gives to `finish(value)` (its props get `finish`), or
+   * undefined when the dialog was dismissed. Modal and class are destroyed after the closing.
+   */
+  static open<R = unknown>(Content: new (props: any) => VClass<any>, props?: object, options?: { title?: string; size?: 'sm' | 'md' | 'lg'; dismissible?: boolean }): Promise<R | undefined>;
 }
 
 export interface VDrawerProps {
@@ -1065,6 +1070,11 @@ export declare class VToast extends VControl<VToastProps> {
   show(options: object): string;
   dismiss(id: string): void;
   clear(): void;
+  /**
+   * A short message that goes away by itself, in one region for the whole app (made on the first call).
+   * variant: 'info' (default), 'success', 'warning', 'danger'. Plain text only.
+   */
+  static notify(message: string, variant?: 'info' | 'success' | 'warning' | 'danger', options?: { duration?: number; position?: string }): Promise<unknown>;
 }
 
 export interface VDropdownProps {
@@ -1458,6 +1468,11 @@ export declare class VApplication extends VClass<VApplicationProps> {
   canEnter(ctx: RouteContext): boolean | string | void | Promise<boolean | string | void>;
   /** canEnter refused. The default empties the main area and goes to `deniedRoute`. */
   onDenied(ctx: RouteContext): void;
+  /**
+   * A form could not be loaded (rejected by its own makeControls or hooks, for example by a 403). The default shows a
+   * message with a "Try again" button instead of the half-drawn form; override it to do something else.
+   */
+  onLoadError(err: unknown, ctx: RouteContext, target: unknown): void | Promise<unknown>;
   /** The form of a route is loaded and ready. */
   onRoute(ctx: RouteContext, form: VClass): void | Promise<unknown>;
   go(path: string): void;

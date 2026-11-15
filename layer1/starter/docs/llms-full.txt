@@ -608,6 +608,8 @@ Layer 3 (`vfunc-app`) is a set of classes on top of the engine and layer 2. You 
 - The third-party file has no vendor library in it (rule 23): load the library (a CDN `<script>` with an exact version, SRI and `crossorigin`) and the layer 2 adapter file (`vfunc-grid-ag.js`, `vfunc-grid-tabulator.js`, `vfunc-chart-echarts.js`, `vfunc-chart-chartjs.js`, `vfunc-editor-sun.js`), or pass the library to the control as `lib`. SheetJS (`VExcelSheetjs`) needs no adapter. The wrappers take the place of `VGrid` / `VChart` with the same props, methods and events (a form's `static Grid` / `Chart`).
 - IE11 uses `vfunc-app.legacy.min.js` and `vfunc-app.legacy.css`, or `vfunc-full.legacy.min.js`. The source has no `class` keyword, so you can subclass in ES5 too (`VClass.extend`).
 - A missing file before it gives an error that says which one.
+- The paths above are those of the npm package. Straight from the repository they are `layer1/css/vfunc.tokens.css`, `layer2/dist/vfunc-ui.css`, `layer3/dist/vfunc-app.css` and the JS files in `layer1/dist/`, `layer2/dist/`, `layer3/dist/` (`projects/SimpleFrontend01/index.html` is an example).
+- The Korean file only **registers** the texts. To use them set the locale before you make the app, `await vf.i18n.set('ko')`; otherwise `Search`, `Reset` and the rest stay in English.
 
 ### A first class
 
@@ -638,7 +640,7 @@ The hooks run in order: `onInit` → first draw (`template`) → `makeControls` 
 - A child can be a `VClass`, a `vf.vfunc` instance or a DOM node (a node is always borrowed).
 - `listen(document, 'keydown', fn)` adds a listener outside the root; `destroy()` removes it.
 - An `onInit` that returns a promise does not hold back the first draw: `template(state)` runs at once with the state it has, so write it to cope with data that is not there yet (the state is merged when the promise settles, and the root draws again).
-- **Names you must not use for your own methods**: `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`. The engine and the templates call them; a class that defines one is not told by an error, it just breaks (an empty layout, a child that is never placed). A development build warns once per class; name yours `addPost`, `removeRows` …
+- **Names you must not use for your own methods**: `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`. The engine and the templates call them; a class that defines one fails at once with a `TypeError` when it is made (in the production `.min.js` too). Name yours `addPost`, `removeRows` …
 
 ### The V* controls
 
@@ -651,15 +653,18 @@ date.setProps({ min: '2026-01-01' });                  // draws again
 date.setValue('2026-12-01');                           // fires no event
 ```
 
+- `VFrame` and the boxes (`VBox`, `VVBox`, `VHBox`), which are not controls, also take `getProp` / `setProp` / `setProps`. Your own class (`VClass`) uses `setState`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
 - A prop or event the class does not list is reported by development builds.
 - Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.
+- To put a class of your own in a dialog, `VModal.open(YourClass, props, { title, size })`. The class closes it by calling the `finish(value)` it gets in its props, and the promise ends with that value (`undefined` when the dialog was just closed). For a short message, `VToast.notify('Saved', 'success')` uses one message region for the whole app (plain text).
 - To wrap a layer 2 style function of your own the same way, use `vf.VControl.define({ meta, tier })`.
 
 ### Containers and tabs
 
 - `VVBox` / `VHBox` (both extend `VBox`) lay children out in a column or a row (`gap`, `align`, `justify`, `wrap`, `fill`). `VFrame` is an area with a title; `VSplitter` is two areas with a bar that moves by drag or arrow keys.
 - `VContainer.load(Form or name, props)` destroys the form that is in and puts the new one in.
+- Several tab classes are easy to mix up. `VTabBar` (`VHTabBar` / `VVTabBar`) is **only the bar**: you switch the panels yourself. `VTab` has the bar **and the panels**, and `VSideTab` is a `VTab` with the bar at the side. `VTabs` is the control around layer 2 `vfTabs`, and `VTabFrameForm` is the screen template with tabs (`static Tab` may be `VSideTab`).
 - `VTab` is a tab bar above one panel per tab. The places are the tab ids: `tab.add(child, 'profile')`. Children of hidden tabs stay alive. With the bar at the side it is `VSideTab`.
 
 ### Layout templates
@@ -684,6 +689,18 @@ class Customers extends vf.VSearchBodyForm {
 - `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab).
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
 - The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
+- The data forms are named `VSearch<Master><Detail>Form`. The first word is the **master** (the first body under the search bar), the second the **detail** (the second body, which shows what was chosen in the master). For a master-detail screen use this table, or `VMultiBodyForm` (two bodies you fill yourself).
+
+  | Bodies | Master → detail | Class |
+  |---|---|---|
+  | one | grid / chart / frame | `VSearchGridForm` / `VSearchChartForm` / `VSearchFrameForm` |
+  | two | grid → grid | `VSearchGridGridForm` |
+  | two | grid → chart | `VSearchGridChartForm` |
+  | two | chart → grid | `VSearchChartGridForm` |
+  | two | chart → chart | `VSearchChartChartForm` |
+  | two | grid → frame | `VSearchGridFrameForm` |
+  | two | chart → frame | `VSearchChartFrameForm` |
+  | tree + detail | tree → detail | `VTreeMasterForm` |
 
 ### The app shell and routes
 
@@ -700,7 +717,10 @@ new Admin({
 }).mount('#app');
 ```
 
-- A header, a sidebar menu (`VNavTree`), the main area (`VContainer`) and a footer. The menu button closes the sidebar. A form gets `{ params, query, path, route }` as props.
+- A header, a sidebar menu (`VNavTree`), the main area (`VContainer`) and a footer. The menu button closes the sidebar. On a narrow screen (48rem or less) the menu starts closed, opens over the main area, and closes again when a link is followed. A form gets `{ params, query, path, route }` as props.
+- When a form cannot be loaded (its `makeControls` is rejected, a 403 of the server …) the shell shows a message with a "Try again" button instead of the half-drawn form. Override `onLoadError(err, ctx, target)` to do something else (send a 401 to the login page, for example).
+- To let the app use the whole screen with only the main area scrolling, give `html, body, #app { block-size: 100%; }`. Without it the layouts are drawn at the height of their content.
+- Do not define methods named `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag` or `rootAttrs` in a class. The engine calls them, so making the class fails at once with a `TypeError` (in the development and the production file). Use other names such as `addPost`, `removeRow`.
 - The router is `vf.router`, in hash mode by default. Keep one shell on a page.
 - `canEnter(ctx)` is asked before a form is loaded (`true`, `false`, a path to go to, or a promise of one). **A client-side check is not access control.** Authorize on the server and keep the login in an HttpOnly cookie. The shell stores no login.
 - `VNavTree` is a native list of links and buttons. One item is in the tab order and the arrow keys move between items.
@@ -3606,7 +3626,7 @@ The shell of an app: header, menu, main area with a router, footer. canEnter(ctx
 - Extends: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`)
 - Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- Hooks: `canEnter` (data), `onDenied` (event), `onRoute` (event)
+- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
 - Places: `header`, `sidebar`, `main`, `footer`
 
 ### Controls: input

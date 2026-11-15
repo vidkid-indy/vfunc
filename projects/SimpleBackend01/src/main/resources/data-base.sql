@@ -75,9 +75,7 @@ INSERT INTO tb_role_menus (role_id, menu_id, can_read, can_write, can_delete) VA
   ('R_DEV', 'faq', 1, 0, 0),
   ('R_DEV', 'qna', 1, 0, 0),
   ('R_DEV', 'ops', 1, 0, 0),
-  ('R_DEV', 'api', 1, 0, 0),
-  ('R_DEV', 'batch', 1, 0, 0),
-  ('R_DEV', 'accesslog', 1, 0, 0);
+  ('R_DEV', 'api', 1, 0, 0);
 
 INSERT INTO tb_dictionaries (dict_key, lang_code, dict_value) VALUES
   ('menu.home', 'en', 'Home'),
