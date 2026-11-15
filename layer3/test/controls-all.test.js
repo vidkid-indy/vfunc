@@ -20,9 +20,10 @@ const DETACHED = ['VModal', 'VDrawer', 'VConfirm', 'VToast'];
 
 test('there is a control for every entry of the layer 2 catalog, named after it', () => {
   const layer2 = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
-  assert.equal(controls.length, layer2.components.length);
+  // (VFileInput is the one control of layer 3 alone, D-054: it wraps nothing)
+  assert.equal(controls.filter((c) => c.meta.layer2).length, layer2.components.length);
   for (const c of layer2.components) {
-    const entry = controls.find((x) => x.id === c.id);
+    const entry = controls.find((x) => x.id === c.id && x.meta.layer2);
     assert.ok(entry, c.id);
     assert.equal(entry.category, c.category, c.id + ' category');
     assert.equal(entry.file, c.file, c.id + ' file');

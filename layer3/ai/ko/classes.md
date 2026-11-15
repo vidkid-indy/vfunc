@@ -448,6 +448,16 @@ fieldset과 legend로 묶은 라디오 버튼.
 - 값: `getValue()` / `setValue(v)`
 - 이벤트: `change` → `{ value: number }`
 
+### `VFileInput`
+
+파일을 하나 또는 여럿 고릅니다. 버튼이 파일 창을 열고 주변 영역은 끌어다 놓은 파일을 받으며, 고른 파일은 목록에 보이고 하나씩 뺄 수 있습니다. 종류(accept), 크기(maxSize), 개수(maxFiles)를 검사할 뿐 읽거나 보내지 않습니다.
+
+- 상속: `VControl`
+- Props: `value` (array), `label` (string), `hint` (string), `error` (string), `accept` (string), `multiple` (boolean, 기본값 `false`), `maxSize` (number), `maxFiles` (number), `required` (boolean, 기본값 `false`), `name` (string), `buttonLabel` (string), `emptyText` (string), `disabled` (boolean, 기본값 `false`), `readonly` (boolean, 기본값 `false`)
+- 값: `getValue()` / `setValue(v)`
+- 메서드: `open(): void`, `clear(): void`, `focus(): void`
+- 이벤트: `change` → `{ files: File[] }`, `remove` → `{ file: File }`, `reject` → `{ file: File, reason: 'type' | 'size' | 'count', message: string }`
+
 ### `VSelectButton`
 
 aria-pressed 토글 버튼으로 고르는 옵션. 하나 또는 multiple로 여럿.

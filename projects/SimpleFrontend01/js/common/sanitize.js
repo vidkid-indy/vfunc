@@ -32,6 +32,8 @@ function clean(node, out, doc) {
       if (name === 'href' || name === 'src') {
         // A picture pasted into the editor is a data: address: bitmaps only (never SVG, never text/html).
         const picture = tag === 'img' && /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=\s]+$/.test(value);
+        // (an http(s) picture is dropped too: the page's CSP is img-src 'self' data:, so it could not be shown anyway)
+        if (tag === 'img' && !picture) return;
         const url = picture ? value : vf.safeUrl(value);
         if (!url || url === '#') return; // vf.safeUrl answers "#" for an address it refuses
         copy.setAttribute(name, url);

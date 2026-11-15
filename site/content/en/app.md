@@ -73,6 +73,7 @@ date.setValue('2026-12-01');                           // fires no event
 ```
 
 - `VFrame` and the boxes (`VBox`, `VVBox`, `VHBox`), which are not controls, also take `getProp` / `setProp` / `setProps`. Your own class (`VClass`) uses `setState`.
+- **Choosing files:** `VFileInput` (the one control with no layer 2 function behind it) opens the file dialog with a button and also takes files dropped on the area around it. `accept` (`".xlsx,image/*"`), `maxSize` (bytes), `maxFiles` and `multiple` filter what is taken; a refused file is told by the `reject` event and an error text. `getValue()` is an array of `File`s; reading or sending them is the app's job: `file.on('change', (e) => upload(e.data.files))`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
 - A prop or event the class does not list is reported by development builds.
 - Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.

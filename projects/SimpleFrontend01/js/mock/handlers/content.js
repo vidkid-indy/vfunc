@@ -61,10 +61,11 @@ export const content = {
     return row;
   },
 
-  /** The newest posts of a kind (notices, FAQ) for the login page: public, the secret ones left out. */
-  async 'boards.latest'(db, { type, limit }) {
+  /** The newest posts of a kind: notices and FAQ are public (the login page), the free board needs a sign-in, the secret ones are left out. */
+  async 'boards.latest'(db, { type, limit }, session) {
     const kind = String(type);
     if (['NOTICE', 'FAQ', 'FREE'].indexOf(kind) < 0) return []; // the questions are not public
+    if (kind === 'FREE') requireUser(session);
     return db.query('SELECT board_id, board_type, category, title, writer_name, created_at FROM tb_boards WHERE board_type = ? AND is_deleted = 0 AND is_secret = 0 ORDER BY board_id DESC LIMIT ?',
       [kind, Math.max(1, Math.min(20, Number(limit) || 5))]);
   },

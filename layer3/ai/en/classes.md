@@ -448,6 +448,16 @@ Stars on native radios (keyboard works); readonly shows an image with a text alt
 - Value: `getValue()` / `setValue(v)`
 - Events: `change` → `{ value: number }`
 
+### `VFileInput`
+
+Choose one file or several: a button opens the file dialog and the area around it takes dropped files; the chosen ones are listed with a button to remove each. It checks the kind (accept), size (maxSize) and number (maxFiles) and reads and sends nothing.
+
+- Extends: `VControl`
+- Props: `value` (array), `label` (string), `hint` (string), `error` (string), `accept` (string), `multiple` (boolean, default `false`), `maxSize` (number), `maxFiles` (number), `required` (boolean, default `false`), `name` (string), `buttonLabel` (string), `emptyText` (string), `disabled` (boolean, default `false`), `readonly` (boolean, default `false`)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `open(): void`, `clear(): void`, `focus(): void`
+- Events: `change` → `{ files: File[] }`, `remove` → `{ file: File }`, `reject` → `{ file: File, reason: 'type' | 'size' | 'count', message: string }`
+
 ### `VSelectButton`
 
 Options as aria-pressed toggle buttons; one choice or several with multiple.

@@ -333,3 +333,72 @@ test('VGrid and VChart from the data file: they draw, take calls and fire events
   assert.ok(Array.isArray(log));
   grid.destroy(); chart.destroy();
 });
+
+test('VFileInput: takes files by kind and size, one or several, from a drop; lists them; removes one; clear', async () => {
+  const file = (name, size, type) => {
+    const f = new window.File(['x'], name, { type: type || '' });
+    Object.defineProperty(f, 'size', { value: size });
+    return f;
+  };
+  const input = await make('VFileInput', { multiple: true, maxFiles: 2, accept: '.xlsx,image/*', maxSize: 1000 });
+  const changes = listen(input, 'change');
+  const rejects = listen(input, 'reject');
+  const drop = (files) => {
+    const e = new window.Event('drop', { bubbles: true, cancelable: true });
+    e.dataTransfer = { files };
+    input.$node.querySelector('[data-action="zone"]').dispatchEvent(e);
+    return e;
+  };
+
+  assert.equal(drop([file('a.xlsx', 10), file('b.txt', 10), file('c.png', 5000, 'image/png'), file('d.png', 10, 'image/png'), file('e.xlsx', 10)]).defaultPrevented, true);
+  await flush();
+  assert.deepEqual(input.getValue().map((f) => f.name), ['a.xlsx', 'd.png'], 'the good ones, up to maxFiles');
+  assert.deepEqual(rejects.map((r) => r[1].reason), ['type', 'size', 'count']);
+  assert.equal(changes.length, 1);
+  assert.match(input.$node.textContent, /a\.xlsx/);
+  assert.match(input.$node.textContent, /is not a kind of file/, 'the first reason is told');
+  assert.equal(input.$node.querySelectorAll('.v-fileinput__item').length, 2);
+
+  drop([file('a.xlsx', 10)]); // the same file twice: once, no change
+  await flush();
+  assert.equal(input.getValue().length, 2);
+  assert.equal(changes.length, 1);
+
+  const removeEvents = listen(input, 'remove');
+  click(input.$node.querySelector('[data-action="remove"]'));
+  await flush();
+  assert.deepEqual(input.getValue().map((f) => f.name), ['d.png']);
+  assert.equal(removeEvents.length, 1);
+  assert.equal(changes.length, 2);
+
+  input.clear();
+  await flush();
+  assert.deepEqual(input.getValue(), []);
+  assert.equal(changes.length, 3);
+
+  input.setValue(file('z.xlsx', 1)); // never fires an event
+  await flush();
+  assert.equal(input.getValue().length, 1);
+  assert.equal(changes.length, 3);
+
+  input.setDisabled(true);
+  await flush();
+  drop([file('q.xlsx', 1)]);
+  await flush();
+  assert.equal(input.getValue().length, 1, 'a disabled control takes nothing');
+  assert.equal(input.$node.querySelector('[data-action="remove"]'), null, 'and has nothing to remove');
+  input.destroy();
+});
+
+test('VFileInput: a single file replaces the one before; two at once are one too many', async () => {
+  const file = (name) => new window.File(['x'], name);
+  const input = await make('VFileInput', { accept: undefined, maxSize: undefined });
+  const rejects = listen(input, 'reject');
+  input._take([file('one.txt')]);
+  input._take([file('two.txt')]);
+  assert.deepEqual(input.getValue().map((f) => f.name), ['two.txt'], 'a new choice replaces the old');
+  input._take([file('a.txt'), file('b.txt')]);
+  assert.deepEqual(input.getValue().map((f) => f.name), ['a.txt']);
+  assert.deepEqual(rejects.map((r) => r[1].reason), ['count']);
+  input.destroy();
+});

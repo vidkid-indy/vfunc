@@ -126,6 +126,50 @@ test('VModal.open resolves with what the class gives to finish(); VToast.notify 
   await page.waitForSelector('text=Saved for now');
 });
 
+test('VFileInput: a file chosen in the dialog and one dropped on the area are listed, a refused kind is told, one is removed with the keyboard', async () => {
+  await open(1100, 800);
+  await page.evaluate(() => {
+    const box = document.createElement('div');
+    box.id = 'files-here';
+    document.body.appendChild(box);
+    window.chosen = [];
+    const input = new vf.VFileInput({ label: 'Attachments', multiple: true, accept: '.txt,.csv', maxSize: 2000 });
+    input.on('change', (e) => { window.chosen = e.data.files.map((f) => f.name); });
+    window.refused = [];
+    input.on('reject', (e) => window.refused.push(e.data.reason));
+    input.mount(box);
+  });
+  await page.waitForSelector('#files-here .v-fileinput');
+  // the dialog: the hidden native input takes files like the dialog would hand them over
+  await page.locator('#files-here input[type="file"]').setInputFiles([
+    { name: 'a.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') },
+    { name: 'b.png', mimeType: 'image/png', buffer: Buffer.from('x') }
+  ]);
+  await page.waitForSelector('#files-here .v-fileinput__item');
+  assert.deepEqual(await page.evaluate(() => window.chosen), ['a.txt']);
+  assert.deepEqual(await page.evaluate(() => window.refused), ['type']);
+  assert.match(await page.locator('#files-here [role="alert"], #files-here .vf-field__error').first().innerText(), /b\.png/);
+  // a drop on the area
+  await page.evaluate(() => {
+    const data = new DataTransfer();
+    data.items.add(new File(['1,2'], 'c.csv', { type: 'text/csv' }));
+    const zone = document.querySelector('#files-here [data-action="zone"]');
+    zone.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: data }));
+    window.dragging = document.querySelector('#files-here .v-fileinput').hasAttribute('data-dragging');
+    zone.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }));
+  });
+  await page.waitForFunction(() => window.chosen.length === 2);
+  assert.equal(await page.evaluate(() => window.dragging), true, 'the area shows that it takes the drop');
+  assert.equal(await page.locator('#files-here .v-fileinput__item').count(), 2);
+  // remove the first with the keyboard
+  await page.locator('#files-here .v-fileinput__remove').first().focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.chosen.length === 1);
+  assert.deepEqual(await page.evaluate(() => window.chosen), ['c.csv']);
+  const zone = await page.locator('#files-here [data-action="zone"]').boundingBox();
+  assert.ok(zone.width > 100 && zone.height > 20, 'the area is drawn');
+});
+
 test('no console problems in the whole run (except the failures the tests caused on purpose)', async () => {
   assert.deepEqual(problems.filter((p) => !/403|Your roles|500|VApplication|Refused|Flaky|dev/.test(p)), []);
 });

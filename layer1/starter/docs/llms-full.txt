@@ -654,6 +654,7 @@ date.setValue('2026-12-01');                           // fires no event
 ```
 
 - `VFrame` and the boxes (`VBox`, `VVBox`, `VHBox`), which are not controls, also take `getProp` / `setProp` / `setProps`. Your own class (`VClass`) uses `setState`.
+- **Choosing files:** `VFileInput` (the one control with no layer 2 function behind it) opens the file dialog with a button and also takes files dropped on the area around it. `accept` (`".xlsx,image/*"`), `maxSize` (bytes), `maxFiles` and `multiple` filter what is taken; a refused file is told by the `reject` event and an error text. `getValue()` is an array of `File`s; reading or sending them is the app's job: `file.on('change', (e) => upload(e.data.files))`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
 - A prop or event the class does not list is reported by development builds.
 - Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.
@@ -3755,6 +3756,16 @@ Stars on native radios (keyboard works); readonly shows an image with a text alt
 - Props: `value` (number, default `0`), `max` (number, default `5`), `readonly` (boolean, default `false`), `label` (string), `name` (string), `disabled` (boolean, default `false`), `required` (boolean, default `false`), `hint` (string), `error` (string)
 - Value: `getValue()` / `setValue(v)`
 - Events: `change` → `{ value: number }`
+
+#### `VFileInput`
+
+Choose one file or several: a button opens the file dialog and the area around it takes dropped files; the chosen ones are listed with a button to remove each. It checks the kind (accept), size (maxSize) and number (maxFiles) and reads and sends nothing.
+
+- Extends: `VControl`
+- Props: `value` (array), `label` (string), `hint` (string), `error` (string), `accept` (string), `multiple` (boolean, default `false`), `maxSize` (number), `maxFiles` (number), `required` (boolean, default `false`), `name` (string), `buttonLabel` (string), `emptyText` (string), `disabled` (boolean, default `false`), `readonly` (boolean, default `false`)
+- Value: `getValue()` / `setValue(v)`
+- Methods: `open(): void`, `clear(): void`, `focus(): void`
+- Events: `change` → `{ files: File[] }`, `remove` → `{ file: File }`, `reject` → `{ file: File, reason: 'type' | 'size' | 'count', message: string }`
 
 #### `VSelectButton`
 

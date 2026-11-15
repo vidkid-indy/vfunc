@@ -2954,6 +2954,112 @@
       }
     },
     {
+      "id": "file-input",
+      "name": "VFileInput",
+      "kind": "control",
+      "category": "input",
+      "summary": {
+        "en": "Choose one file or several: a button opens the file dialog and the area around it takes dropped files; the chosen ones are listed with a button to remove each. It checks the kind (accept), size (maxSize) and number (maxFiles) and reads and sends nothing.",
+        "ko": "파일을 하나 또는 여럿 고릅니다. 버튼이 파일 창을 열고 주변 영역은 끌어다 놓은 파일을 받으며, 고른 파일은 목록에 보이고 하나씩 뺄 수 있습니다. 종류(accept), 크기(maxSize), 개수(maxFiles)를 검사할 뿐 읽거나 보내지 않습니다."
+      },
+      "meta": {
+        "name": "VFileInput",
+        "extends": "VControl",
+        "category": "input",
+        "value": true,
+        "props": {
+          "value": {
+            "type": "array",
+            "editor": "json"
+          },
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "hint": {
+            "type": "string",
+            "editor": "text"
+          },
+          "error": {
+            "type": "string",
+            "editor": "text"
+          },
+          "accept": {
+            "type": "string",
+            "editor": "text"
+          },
+          "multiple": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "maxSize": {
+            "type": "number",
+            "editor": "number"
+          },
+          "maxFiles": {
+            "type": "number",
+            "editor": "number"
+          },
+          "required": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "name": {
+            "type": "string",
+            "editor": "text"
+          },
+          "buttonLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "emptyText": {
+            "type": "string",
+            "editor": "text"
+          },
+          "disabled": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          },
+          "readonly": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
+          }
+        },
+        "methods": [
+          {
+            "name": "open",
+            "signature": "open(): void"
+          },
+          {
+            "name": "clear",
+            "signature": "clear(): void"
+          },
+          {
+            "name": "focus",
+            "signature": "focus(): void"
+          }
+        ],
+        "events": [
+          {
+            "name": "change",
+            "data": "{ files: File[] }"
+          },
+          {
+            "name": "remove",
+            "data": "{ file: File }"
+          },
+          {
+            "name": "reject",
+            "data": "{ file: File, reason: 'type' | 'size' | 'count', message: string }"
+          }
+        ]
+      }
+    },
+    {
       "id": "select-button",
       "name": "VSelectButton",
       "kind": "control",

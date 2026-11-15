@@ -14,6 +14,15 @@ var en_default = {
     loadErrorHint: "You may not be allowed to see it, or the server did not answer. Try again.",
     retry: "Try again"
   },
+  fileInput: {
+    choose: "Choose a file",
+    chooseMany: "Choose files",
+    empty: "No file chosen. You can drop one here.",
+    remove: "Remove {name}",
+    type: "{name} is not a kind of file that is allowed here.",
+    size: "{name} is too big (at most {max}).",
+    count: "You can choose {max} at most."
+  },
   nav: {
     label: "Main menu"
   },
@@ -269,7 +278,7 @@ function reservedNames(owner, base) {
 __name(reservedNames, "reservedNames");
 
 // layer3/src/_internal/catalog.js
-var list = [{ "name": "VClass", "meta": { "name": "VClass", "extends": null, "category": "base", "methods": [{ "name": "add", "signature": "add(child, ref?, options?: { keep?: boolean }): child" }, { "name": "remove", "signature": "remove(child): boolean" }, { "name": "children", "signature": "children(): child[]" }, { "name": "setState", "signature": "setState(patch): void" }, { "name": "refresh", "signature": "refresh(): void" }, { "name": "listen", "signature": "listen(target, type, fn, options?): () => void" }, { "name": "mount", "signature": "mount(parent): Promise<this>" }, { "name": "destroy", "signature": "destroy(): void" }, { "name": "toJSON", "signature": "toJSON(): { name, props, regions }" }], "hooks": [{ "name": "onInit", "kind": "lifecycle" }, { "name": "template", "kind": "render" }, { "name": "delegates", "kind": "data" }, { "name": "rootTag", "kind": "render" }, { "name": "rootAttrs", "kind": "render" }, { "name": "place", "kind": "render" }, { "name": "makeControls", "kind": "lifecycle" }, { "name": "makeLayout", "kind": "lifecycle" }, { "name": "refreshControls", "kind": "data" }, { "name": "onMount", "kind": "lifecycle" }, { "name": "onUpdate", "kind": "lifecycle" }, { "name": "onDestroy", "kind": "lifecycle" }, { "name": "onError", "kind": "lifecycle" }] } }, { "name": "VControl", "meta": { "name": "VControl", "extends": "VClass", "category": "base", "props": { "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getProp", "signature": "getProp(name): any" }, { "name": "setProp", "signature": "setProp(name, value): void" }, { "name": "setProps", "signature": "setProps(patch): void" }, { "name": "on", "signature": "on(event, fn): this" }, { "name": "off", "signature": "off(event, fn?): this" }, { "name": "isDisabled", "signature": "isDisabled(): boolean" }, { "name": "setDisabled", "signature": "setDisabled(disabled): void" }, { "name": "isReadonly", "signature": "isReadonly(): boolean" }, { "name": "setReadonly", "signature": "setReadonly(readonly): void" }], "hooks": [{ "name": "applyProps", "kind": "lifecycle" }] } }, { "name": "VBox", "meta": { "name": "VBox", "extends": "VClass", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VVBox", "meta": { "name": "VVBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VHBox", "meta": { "name": "VHBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VFrame", "meta": { "name": "VFrame", "extends": "VClass", "category": "layout", "props": { "title": { "type": "string", "editor": "text", "default": "" }, "scroll": { "type": "boolean", "editor": "boolean", "default": true } }, "regions": [{ "name": "body" }] } }, { "name": "VSplitter", "meta": { "name": "VSplitter", "extends": "VClass", "category": "layout", "props": { "orientation": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" }, "ratio": { "type": "number", "editor": "number", "default": 0.5 }, "min": { "type": "number", "editor": "number", "default": 0.1 }, "label": { "type": "string", "editor": "text", "default": "" } }, "methods": [{ "name": "setRatio", "signature": "setRatio(ratio: number): void" }], "regions": [{ "name": "first" }, { "name": "second" }] } }, { "name": "VContainer", "meta": { "name": "VContainer", "extends": "VClass", "category": "layout", "methods": [{ "name": "load", "signature": "load(FormClass | name, props?): Promise<instance>" }, { "name": "current", "signature": "current(): instance | null" }, { "name": "clear", "signature": "clear(): void" }], "regions": [{ "name": "main" }] } }, { "name": "VTabBar", "meta": { "name": "VTabBar", "extends": "VControl", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VHTabBar", "meta": { "name": "VHTabBar", "extends": "VTabBar", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VVTabBar", "meta": { "name": "VVTabBar", "extends": "VTabBar", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VTab", "meta": { "name": "VTab", "extends": "VVBox", "category": "navigation", "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }, { "name": "getValue", "signature": "getValue(): string | null" }], "hooks": [{ "name": "onSelect", "kind": "event" }, { "name": "place", "kind": "render" }], "regionsFrom": "tabs" } }, { "name": "VSideTab", "meta": { "name": "VSideTab", "extends": "VTab", "category": "navigation", "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }, { "name": "getValue", "signature": "getValue(): string | null" }], "hooks": [{ "name": "onSelect", "kind": "event" }, { "name": "place", "kind": "render" }], "regionsFrom": "tabs" } }, { "name": "VLayoutForm", "meta": { "name": "VLayoutForm", "extends": "VClass", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getBody2InfoLayout", "kind": "render" }, { "name": "getBody2InfoButtonsLayout", "kind": "render" }, { "name": "getBody2Layout", "kind": "render" }, { "name": "getBody2ButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "body2Info" }, { "name": "body2InfoButtons" }, { "name": "body2" }, { "name": "body2Buttons" }, { "name": "globalButtons" }, { "name": "footer" }] } }, { "name": "VSingleBodyForm", "meta": { "name": "VSingleBodyForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "globalButtons" }, { "name": "footer" }] } }, { "name": "VSearchBodyForm", "meta": { "name": "VSearchBodyForm", "extends": "VSingleBodyForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "getSearchFields", "kind": "render" }, { "name": "onSearch", "kind": "event" }, { "name": "onReset", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "globalButtons" }, { "name": "footer" }], "methods": [{ "name": "search", "signature": "search(): Promise<void>" }] } }, { "name": "VMultiBodyForm", "meta": { "name": "VMultiBodyForm", "extends": "VSearchBodyForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "split": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getBody2InfoLayout", "kind": "render" }, { "name": "getBody2InfoButtonsLayout", "kind": "render" }, { "name": "getBody2Layout", "kind": "render" }, { "name": "getBody2ButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "getSearchFields", "kind": "render" }, { "name": "onSearch", "kind": "event" }, { "name": "onReset", "kind": "event" }, { "name": "onMasterSelect", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "body2Info" }, { "name": "body2InfoButtons" }, { "name": "body2" }, { "name": "body2Buttons" }, { "name": "globalButtons" }, { "name": "footer" }], "methods": [{ "name": "search", "signature": "search(): Promise<void>" }, { "name": "masterSelected", "signature": "masterSelected(item: unknown): unknown" }] } }, { "name": "VDashboardForm", "meta": { "name": "VDashboardForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "columns": { "type": "enum", "editor": "select", "options": [1, 2, 3, 4], "default": 3 } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getCardsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "cards" }, { "name": "footer" }] } }, { "name": "VTabFrameForm", "meta": { "name": "VTabFrameForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "onTabSelect", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "tabs" }, { "name": "footer" }], "methods": [{ "name": "select", "signature": "select(id: string): void" }], "regionsFrom": "tabs" } }, { "name": "VNavTree", "meta": { "name": "VNavTree", "extends": "VControl", "category": "navigation", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "current": { "type": "string", "editor": "text" }, "expanded": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "expand", "signature": "expand(id: string): void" }, { "name": "collapse", "signature": "collapse(id: string): void" }, { "name": "toggle", "signature": "toggle(id: string, open?: boolean): void" }], "events": [{ "name": "select", "data": "{ id: string; href: string | null }" }] } }, { "name": "VApplication", "meta": { "name": "VApplication", "extends": "VClass", "category": "shell", "props": { "title": { "type": "string", "editor": "text" }, "menu": { "type": "array", "editor": "json" }, "routes": { "type": "object", "editor": "json" }, "notFound": { "type": "string", "editor": "text" }, "mode": { "type": "enum", "editor": "select", "options": ["hash", "history"], "default": "hash" }, "base": { "type": "string", "editor": "text" }, "deniedRoute": { "type": "string", "editor": "text" }, "collapsed": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "go", "signature": "go(path: string): void" }, { "name": "toggleMenu", "signature": "toggleMenu(collapsed?: boolean): void" }, { "name": "current", "signature": "current(): object" }], "hooks": [{ "name": "canEnter", "kind": "data" }, { "name": "onDenied", "kind": "event" }, { "name": "onLoadError", "kind": "event" }, { "name": "onRoute", "kind": "event" }], "regions": [{ "name": "header" }, { "name": "sidebar" }, { "name": "main" }, { "name": "footer" }] } }, { "name": "VButton", "meta": { "name": "VButton", "extends": "VControl", "category": "display", "layer2": "vsButton", "props": { "label": { "type": "string", "editor": "text", "default": "" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "type": { "type": "enum", "editor": "select", "options": ["button", "submit", "reset"], "default": "button" }, "action": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "loadingText": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "click", "data": "{}" }] } }, { "name": "VField", "meta": { "name": "VField", "extends": "VControl", "category": "input", "layer2": "vsField", "props": { "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "control": { "type": "function", "editor": "code" } } } }, { "name": "VInput", "meta": { "name": "VInput", "extends": "VControl", "category": "input", "layer2": "vsInput", "value": true, "props": { "type": { "type": "enum", "editor": "select", "options": ["text", "email", "tel", "url", "number", "search", "password", "date", "time", "datetime-local", "month", "week"], "default": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "inputmode": { "type": "string", "editor": "text" }, "pattern": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VTextarea", "meta": { "name": "VTextarea", "extends": "VControl", "category": "input", "layer2": "vsTextarea", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "rows": { "type": "number", "editor": "number", "default": 3 }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VSelect", "meta": { "name": "VSelect", "extends": "VControl", "category": "input", "layer2": "vsSelect", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VCheckbox", "meta": { "name": "VCheckbox", "extends": "VControl", "category": "input", "layer2": "vsCheckbox", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VRadioGroup", "meta": { "name": "VRadioGroup", "extends": "VControl", "category": "input", "layer2": "vsRadioGroup", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "direction": { "type": "enum", "editor": "select", "options": ["vertical", "horizontal"], "default": "vertical" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VSwitch", "meta": { "name": "VSwitch", "extends": "VControl", "category": "input", "layer2": "vsSwitch", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VSlider", "meta": { "name": "VSlider", "extends": "VControl", "category": "input", "layer2": "vsSlider", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 100 }, "step": { "type": "number", "editor": "number", "default": 1 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: number }" }, { "name": "change", "data": "{ value: number }" }] } }, { "name": "VProgress", "meta": { "name": "VProgress", "extends": "VControl", "category": "input", "layer2": "vsProgress", "props": { "value": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number", "default": 100 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "showValue": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VButtonGroup", "meta": { "name": "VButtonGroup", "extends": "VControl", "category": "display", "layer2": "vsButtonGroup", "props": { "buttons": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "attached": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "click", "data": "{ action: string }" }] } }, { "name": "VBadge", "meta": { "name": "VBadge", "extends": "VControl", "category": "display", "layer2": "vsBadge", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "dot": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VTag", "meta": { "name": "VTag", "extends": "VControl", "category": "display", "layer2": "vsTag", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "value": { "type": "string", "editor": "text" }, "removable": { "type": "boolean", "editor": "boolean", "default": false }, "removeLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "remove", "data": "{ value: string }" }] } }, { "name": "VAvatar", "meta": { "name": "VAvatar", "extends": "VControl", "category": "display", "layer2": "vsAvatar", "props": { "name": { "type": "string", "editor": "text" }, "src": { "type": "string", "editor": "text" }, "alt": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VAlert", "meta": { "name": "VAlert", "extends": "VControl", "category": "display", "layer2": "vsAlert", "props": { "message": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["info", "success", "warning", "danger"] }, "dismissible": { "type": "boolean", "editor": "boolean", "default": false }, "dismissLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "dismiss", "data": "{}" }] } }, { "name": "VCard", "meta": { "name": "VCard", "extends": "VControl", "category": "display", "layer2": "vsCard", "props": { "title": { "type": "string", "editor": "text" }, "subtitle": { "type": "string", "editor": "text" }, "actions": { "type": "string", "editor": "text" }, "body": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6] } } } }, { "name": "VDescriptions", "meta": { "name": "VDescriptions", "extends": "VControl", "category": "display", "layer2": "vsDescriptions", "props": { "items": { "type": "array", "editor": "json" }, "columns": { "type": "enum", "editor": "select", "options": [1, 2, 3, 4] }, "title": { "type": "string", "editor": "text" } } } }, { "name": "VStatCard", "meta": { "name": "VStatCard", "extends": "VControl", "category": "display", "layer2": "vsStatCard", "props": { "label": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" }, "delta": { "type": "number", "editor": "number" }, "deltaLabel": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" } } } }, { "name": "VTimeline", "meta": { "name": "VTimeline", "extends": "VControl", "category": "display", "layer2": "vsTimeline", "props": { "items": { "type": "array", "editor": "json" }, "timeFormat": { "type": "object", "editor": "json" } } } }, { "name": "VEmptyState", "meta": { "name": "VEmptyState", "extends": "VControl", "category": "display", "layer2": "vsEmptyState", "props": { "title": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" } } } }, { "name": "VSkeleton", "meta": { "name": "VSkeleton", "extends": "VControl", "category": "display", "layer2": "vsSkeleton", "props": { "variant": { "type": "enum", "editor": "select", "options": ["text", "rect", "circle"] }, "lines": { "type": "number", "editor": "number" } } } }, { "name": "VSpinner", "meta": { "name": "VSpinner", "extends": "VControl", "category": "display", "layer2": "vsSpinner", "props": { "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VTooltip", "meta": { "name": "VTooltip", "extends": "VControl", "category": "display", "layer2": "vsTooltip", "props": { "text": { "type": "string", "editor": "text" }, "trigger": { "type": "function", "editor": "code" }, "placement": { "type": "enum", "editor": "select", "options": ["top", "bottom", "start", "end"] } } } }, { "name": "VNumberInput", "meta": { "name": "VNumberInput", "extends": "VControl", "category": "input", "layer2": "vfNumberInput", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "decrementLabel": { "type": "string", "editor": "text" }, "incrementLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: number | null }" }] } }, { "name": "VSearchInput", "meta": { "name": "VSearchInput", "extends": "VControl", "category": "input", "layer2": "vfSearchInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "clearLabel": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "debounce": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "clear", "signature": "clear(): void" }, { "name": "focus", "signature": "focus(): void" }], "events": [{ "name": "search", "data": "{ value: string }" }, { "name": "clear", "data": "{}" }] } }, { "name": "VPasswordInput", "meta": { "name": "VPasswordInput", "extends": "VControl", "category": "input", "layer2": "vfPasswordInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "visible": { "type": "boolean", "editor": "boolean", "default": false }, "autocomplete": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "showLabel": { "type": "string", "editor": "text" }, "hideLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "toggle", "signature": "toggle(visible?: boolean): void" }], "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }, { "name": "toggle", "data": "{ visible: boolean }" }] } }, { "name": "VChipsInput", "meta": { "name": "VChipsInput", "extends": "VControl", "category": "input", "layer2": "vfChipsInput", "value": true, "props": { "value": { "type": "array", "editor": "json" }, "placeholder": { "type": "string", "editor": "text" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "addChip", "signature": "addChip(text: string): boolean" }, { "name": "removeChip", "signature": "removeChip(text: string): void" }], "events": [{ "name": "change", "data": "{ value: string[] }" }] } }, { "name": "VRating", "meta": { "name": "VRating", "extends": "VControl", "category": "input", "layer2": "vfRating", "value": true, "props": { "value": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 5 }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ value: number }" }] } }, { "name": "VSelectButton", "meta": { "name": "VSelectButton", "extends": "VControl", "category": "input", "layer2": "vfSelectButton", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VMaskedInput", "meta": { "name": "VMaskedInput", "extends": "VControl", "category": "input", "layer2": "vfMaskedInput", "value": true, "props": { "mask": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getRawValue", "signature": "getRawValue(): string" }], "events": [{ "name": "input", "data": "{ value: string; raw: string }" }, { "name": "change", "data": "{ value: string; raw: string }" }] } }, { "name": "VDatePicker", "meta": { "name": "VDatePicker", "extends": "VControl", "category": "input", "layer2": "vfDatePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getDate", "signature": "getDate(): Date | null" }], "events": [{ "name": "change", "data": "{ value: string; date: Date | null }" }] } }, { "name": "VTimePicker", "meta": { "name": "VTimePicker", "extends": "VControl", "category": "input", "layer2": "vfTimePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VDateRangePicker", "meta": { "name": "VDateRangePicker", "extends": "VControl", "category": "input", "layer2": "vfDateRangePicker", "value": true, "props": { "start": { "type": "string", "editor": "text" }, "end": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "names": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "startLabel": { "type": "string", "editor": "text" }, "endLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ start: string; end: string; startDate: Date | null; endDate: Date | null }" }] } }, { "name": "VListView", "meta": { "name": "VListView", "extends": "VControl", "category": "display", "layer2": "vfListView", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "render": { "type": "function", "editor": "code" }, "itemKey": { "type": "string", "editor": "text" }, "selectable": { "type": "enum", "editor": "select", "options": ["none", "single", "multiple"] }, "selected": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setItems", "signature": "setItems(items: unknown[]): void" }], "events": [{ "name": "select", "data": "{ value: string | string[]; items: unknown[] }" }] } }, { "name": "VCarousel", "meta": { "name": "VCarousel", "extends": "VControl", "category": "display", "layer2": "vfCarousel", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "index": { "type": "number", "editor": "number", "default": 0 }, "loop": { "type": "boolean", "editor": "boolean", "default": false }, "autoplay": { "type": "number", "editor": "number" }, "showDots": { "type": "boolean", "editor": "boolean", "default": true } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }, { "name": "play", "signature": "play(): void" }, { "name": "pause", "signature": "pause(): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VBreadcrumb", "meta": { "name": "VBreadcrumb", "extends": "VControl", "category": "navigation", "layer2": "vsBreadcrumb", "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" } } } }, { "name": "VPagination", "meta": { "name": "VPagination", "extends": "VControl", "category": "navigation", "layer2": "vfPagination", "value": true, "props": { "total": { "type": "number", "editor": "number" }, "page": { "type": "number", "editor": "number", "default": 1 }, "pageSize": { "type": "number", "editor": "number" }, "siblings": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setTotal", "signature": "setTotal(total: number): void" }], "events": [{ "name": "change", "data": "{ page: number }" }] } }, { "name": "VTabs", "meta": { "name": "VTabs", "extends": "VControl", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VAccordion", "meta": { "name": "VAccordion", "extends": "VControl", "category": "navigation", "layer2": "vfAccordion", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "open": { "type": "array", "editor": "json" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6], "default": 3 }, "multiple": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "open", "signature": "open(id: string): void" }, { "name": "close", "signature": "close(id: string): void" }, { "name": "toggle", "signature": "toggle(id: string): void" }], "events": [{ "name": "toggle", "data": "{ id: string; open: boolean; openIds: string[] }" }] } }, { "name": "VStepper", "meta": { "name": "VStepper", "extends": "VControl", "category": "navigation", "layer2": "vfStepper", "value": true, "props": { "steps": { "type": "array", "editor": "json" }, "active": { "type": "number", "editor": "number", "default": 0 }, "clickable": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VModal", "meta": { "name": "VModal", "extends": "VControl", "category": "overlay", "layer2": "vfModal", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VDrawer", "meta": { "name": "VDrawer", "extends": "VControl", "category": "overlay", "layer2": "vfDrawer", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" }, "side": { "type": "enum", "editor": "select", "options": ["end", "start", "bottom"], "default": "end" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VConfirm", "meta": { "name": "VConfirm", "extends": "VControl", "category": "overlay", "layer2": "vfConfirm", "props": { "title": { "type": "string", "editor": "text" }, "message": { "type": "string", "editor": "text" }, "confirmLabel": { "type": "string", "editor": "text" }, "cancelLabel": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["primary", "danger"], "default": "primary" } }, "methods": [{ "name": "open", "signature": "open(): Promise<boolean>" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }] } }, { "name": "VToast", "meta": { "name": "VToast", "extends": "VControl", "category": "overlay", "layer2": "vfToast", "props": { "position": { "type": "enum", "editor": "select", "options": ["bottom-end", "bottom-start", "bottom-center", "top-end", "top-start", "top-center"] }, "duration": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "show", "signature": "show(options: object): string" }, { "name": "dismiss", "signature": "dismiss(id: string): void" }, { "name": "clear", "signature": "clear(): void" }] } }, { "name": "VDropdown", "meta": { "name": "VDropdown", "extends": "VControl", "category": "overlay", "layer2": "vfDropdown", "props": { "trigger": { "type": "object", "editor": "json" }, "items": { "type": "array", "editor": "json" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VPopover", "meta": { "name": "VPopover", "extends": "VControl", "category": "overlay", "layer2": "vfPopover", "props": { "trigger": { "type": "object", "editor": "json" }, "content": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }] } }, { "name": "VSplitButton", "meta": { "name": "VSplitButton", "extends": "VControl", "category": "navigation", "layer2": "vfSplitButton", "props": { "label": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" }, "items": { "type": "array", "editor": "json" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "menuLabel": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "click", "data": "{ action: string | undefined }" }, { "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VTable", "meta": { "name": "VTable", "extends": "VControl", "category": "data", "layer2": "vsTable", "props": { "columns": { "type": "array", "editor": "json" }, "data": { "type": "array", "editor": "json" }, "sort": { "type": "object", "editor": "json" }, "rowKey": { "type": "string", "editor": "text", "default": "id" }, "selected": { "type": "array", "editor": "json" }, "caption": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "indexBase": { "type": "number", "editor": "number" } }, "events": [{ "name": "sort", "data": "{ key: string }" }, { "name": "rowClick", "data": "{ key: string }" }] } }, { "name": "VSparkline", "meta": { "name": "VSparkline", "extends": "VControl", "category": "data", "layer2": "vsSparkline", "props": { "data": { "type": "array", "editor": "json" }, "type": { "type": "enum", "editor": "select", "options": ["line", "bar"], "default": "line" }, "label": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" } } } }];
+var list = [{ "name": "VClass", "meta": { "name": "VClass", "extends": null, "category": "base", "methods": [{ "name": "add", "signature": "add(child, ref?, options?: { keep?: boolean }): child" }, { "name": "remove", "signature": "remove(child): boolean" }, { "name": "children", "signature": "children(): child[]" }, { "name": "setState", "signature": "setState(patch): void" }, { "name": "refresh", "signature": "refresh(): void" }, { "name": "listen", "signature": "listen(target, type, fn, options?): () => void" }, { "name": "mount", "signature": "mount(parent): Promise<this>" }, { "name": "destroy", "signature": "destroy(): void" }, { "name": "toJSON", "signature": "toJSON(): { name, props, regions }" }], "hooks": [{ "name": "onInit", "kind": "lifecycle" }, { "name": "template", "kind": "render" }, { "name": "delegates", "kind": "data" }, { "name": "rootTag", "kind": "render" }, { "name": "rootAttrs", "kind": "render" }, { "name": "place", "kind": "render" }, { "name": "makeControls", "kind": "lifecycle" }, { "name": "makeLayout", "kind": "lifecycle" }, { "name": "refreshControls", "kind": "data" }, { "name": "onMount", "kind": "lifecycle" }, { "name": "onUpdate", "kind": "lifecycle" }, { "name": "onDestroy", "kind": "lifecycle" }, { "name": "onError", "kind": "lifecycle" }] } }, { "name": "VControl", "meta": { "name": "VControl", "extends": "VClass", "category": "base", "props": { "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getProp", "signature": "getProp(name): any" }, { "name": "setProp", "signature": "setProp(name, value): void" }, { "name": "setProps", "signature": "setProps(patch): void" }, { "name": "on", "signature": "on(event, fn): this" }, { "name": "off", "signature": "off(event, fn?): this" }, { "name": "isDisabled", "signature": "isDisabled(): boolean" }, { "name": "setDisabled", "signature": "setDisabled(disabled): void" }, { "name": "isReadonly", "signature": "isReadonly(): boolean" }, { "name": "setReadonly", "signature": "setReadonly(readonly): void" }], "hooks": [{ "name": "applyProps", "kind": "lifecycle" }] } }, { "name": "VBox", "meta": { "name": "VBox", "extends": "VClass", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VVBox", "meta": { "name": "VVBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VHBox", "meta": { "name": "VHBox", "extends": "VBox", "category": "layout", "props": { "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "regions": [{ "name": "items" }] } }, { "name": "VFrame", "meta": { "name": "VFrame", "extends": "VClass", "category": "layout", "props": { "title": { "type": "string", "editor": "text", "default": "" }, "scroll": { "type": "boolean", "editor": "boolean", "default": true } }, "regions": [{ "name": "body" }] } }, { "name": "VSplitter", "meta": { "name": "VSplitter", "extends": "VClass", "category": "layout", "props": { "orientation": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" }, "ratio": { "type": "number", "editor": "number", "default": 0.5 }, "min": { "type": "number", "editor": "number", "default": 0.1 }, "label": { "type": "string", "editor": "text", "default": "" } }, "methods": [{ "name": "setRatio", "signature": "setRatio(ratio: number): void" }], "regions": [{ "name": "first" }, { "name": "second" }] } }, { "name": "VContainer", "meta": { "name": "VContainer", "extends": "VClass", "category": "layout", "methods": [{ "name": "load", "signature": "load(FormClass | name, props?): Promise<instance>" }, { "name": "current", "signature": "current(): instance | null" }, { "name": "clear", "signature": "clear(): void" }], "regions": [{ "name": "main" }] } }, { "name": "VTabBar", "meta": { "name": "VTabBar", "extends": "VControl", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VHTabBar", "meta": { "name": "VHTabBar", "extends": "VTabBar", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VVTabBar", "meta": { "name": "VVTabBar", "extends": "VTabBar", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "id": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VTab", "meta": { "name": "VTab", "extends": "VVBox", "category": "navigation", "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }, { "name": "getValue", "signature": "getValue(): string | null" }], "hooks": [{ "name": "onSelect", "kind": "event" }, { "name": "place", "kind": "render" }], "regionsFrom": "tabs" } }, { "name": "VSideTab", "meta": { "name": "VSideTab", "extends": "VTab", "category": "navigation", "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "gap": { "type": "enum", "editor": "select", "options": ["none", "sm", "md", "lg"], "default": "md" }, "align": { "type": "enum", "editor": "select", "options": ["stretch", "start", "center", "end"], "default": "stretch" }, "justify": { "type": "enum", "editor": "select", "options": ["start", "center", "end", "between"], "default": "start" }, "wrap": { "type": "boolean", "editor": "boolean", "default": false }, "fill": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }, { "name": "getValue", "signature": "getValue(): string | null" }], "hooks": [{ "name": "onSelect", "kind": "event" }, { "name": "place", "kind": "render" }], "regionsFrom": "tabs" } }, { "name": "VLayoutForm", "meta": { "name": "VLayoutForm", "extends": "VClass", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getBody2InfoLayout", "kind": "render" }, { "name": "getBody2InfoButtonsLayout", "kind": "render" }, { "name": "getBody2Layout", "kind": "render" }, { "name": "getBody2ButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "body2Info" }, { "name": "body2InfoButtons" }, { "name": "body2" }, { "name": "body2Buttons" }, { "name": "globalButtons" }, { "name": "footer" }] } }, { "name": "VSingleBodyForm", "meta": { "name": "VSingleBodyForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "globalButtons" }, { "name": "footer" }] } }, { "name": "VSearchBodyForm", "meta": { "name": "VSearchBodyForm", "extends": "VSingleBodyForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "getSearchFields", "kind": "render" }, { "name": "onSearch", "kind": "event" }, { "name": "onReset", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "globalButtons" }, { "name": "footer" }], "methods": [{ "name": "search", "signature": "search(): Promise<void>" }] } }, { "name": "VMultiBodyForm", "meta": { "name": "VMultiBodyForm", "extends": "VSearchBodyForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "split": { "type": "enum", "editor": "select", "options": ["horizontal", "vertical"], "default": "horizontal" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getSearchLayout", "kind": "render" }, { "name": "getBodyInfoLayout", "kind": "render" }, { "name": "getBodyInfoButtonsLayout", "kind": "render" }, { "name": "getBodyLayout", "kind": "render" }, { "name": "getBodyButtonsLayout", "kind": "render" }, { "name": "getBody2InfoLayout", "kind": "render" }, { "name": "getBody2InfoButtonsLayout", "kind": "render" }, { "name": "getBody2Layout", "kind": "render" }, { "name": "getBody2ButtonsLayout", "kind": "render" }, { "name": "getGlobalButtonsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "getSearchFields", "kind": "render" }, { "name": "onSearch", "kind": "event" }, { "name": "onReset", "kind": "event" }, { "name": "onMasterSelect", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "search" }, { "name": "bodyInfo" }, { "name": "bodyInfoButtons" }, { "name": "body" }, { "name": "bodyButtons" }, { "name": "body2Info" }, { "name": "body2InfoButtons" }, { "name": "body2" }, { "name": "body2Buttons" }, { "name": "globalButtons" }, { "name": "footer" }], "methods": [{ "name": "search", "signature": "search(): Promise<void>" }, { "name": "masterSelected", "signature": "masterSelected(item: unknown): unknown" }] } }, { "name": "VDashboardForm", "meta": { "name": "VDashboardForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "columns": { "type": "enum", "editor": "select", "options": [1, 2, 3, 4], "default": 3 } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getCardsLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }], "regions": [{ "name": "title" }, { "name": "cards" }, { "name": "footer" }] } }, { "name": "VTabFrameForm", "meta": { "name": "VTabFrameForm", "extends": "VLayoutForm", "category": "template", "props": { "title": { "type": "string", "editor": "text" }, "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "hooks": [{ "name": "getTitleLayout", "kind": "render" }, { "name": "getFooterLayout", "kind": "render" }, { "name": "onTabSelect", "kind": "event" }], "regions": [{ "name": "title" }, { "name": "tabs" }, { "name": "footer" }], "methods": [{ "name": "select", "signature": "select(id: string): void" }], "regionsFrom": "tabs" } }, { "name": "VNavTree", "meta": { "name": "VNavTree", "extends": "VControl", "category": "navigation", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "current": { "type": "string", "editor": "text" }, "expanded": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "expand", "signature": "expand(id: string): void" }, { "name": "collapse", "signature": "collapse(id: string): void" }, { "name": "toggle", "signature": "toggle(id: string, open?: boolean): void" }], "events": [{ "name": "select", "data": "{ id: string; href: string | null }" }] } }, { "name": "VApplication", "meta": { "name": "VApplication", "extends": "VClass", "category": "shell", "props": { "title": { "type": "string", "editor": "text" }, "menu": { "type": "array", "editor": "json" }, "routes": { "type": "object", "editor": "json" }, "notFound": { "type": "string", "editor": "text" }, "mode": { "type": "enum", "editor": "select", "options": ["hash", "history"], "default": "hash" }, "base": { "type": "string", "editor": "text" }, "deniedRoute": { "type": "string", "editor": "text" }, "collapsed": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "go", "signature": "go(path: string): void" }, { "name": "toggleMenu", "signature": "toggleMenu(collapsed?: boolean): void" }, { "name": "current", "signature": "current(): object" }], "hooks": [{ "name": "canEnter", "kind": "data" }, { "name": "onDenied", "kind": "event" }, { "name": "onLoadError", "kind": "event" }, { "name": "onRoute", "kind": "event" }], "regions": [{ "name": "header" }, { "name": "sidebar" }, { "name": "main" }, { "name": "footer" }] } }, { "name": "VButton", "meta": { "name": "VButton", "extends": "VControl", "category": "display", "layer2": "vsButton", "props": { "label": { "type": "string", "editor": "text", "default": "" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "type": { "type": "enum", "editor": "select", "options": ["button", "submit", "reset"], "default": "button" }, "action": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "loadingText": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "click", "data": "{}" }] } }, { "name": "VField", "meta": { "name": "VField", "extends": "VControl", "category": "input", "layer2": "vsField", "props": { "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "control": { "type": "function", "editor": "code" } } } }, { "name": "VInput", "meta": { "name": "VInput", "extends": "VControl", "category": "input", "layer2": "vsInput", "value": true, "props": { "type": { "type": "enum", "editor": "select", "options": ["text", "email", "tel", "url", "number", "search", "password", "date", "time", "datetime-local", "month", "week"], "default": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "inputmode": { "type": "string", "editor": "text" }, "pattern": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VTextarea", "meta": { "name": "VTextarea", "extends": "VControl", "category": "input", "layer2": "vsTextarea", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "rows": { "type": "number", "editor": "number", "default": 3 }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }] } }, { "name": "VSelect", "meta": { "name": "VSelect", "extends": "VControl", "category": "input", "layer2": "vsSelect", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VCheckbox", "meta": { "name": "VCheckbox", "extends": "VControl", "category": "input", "layer2": "vsCheckbox", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VRadioGroup", "meta": { "name": "VRadioGroup", "extends": "VControl", "category": "input", "layer2": "vsRadioGroup", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "direction": { "type": "enum", "editor": "select", "options": ["vertical", "horizontal"], "default": "vertical" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VSwitch", "meta": { "name": "VSwitch", "extends": "VControl", "category": "input", "layer2": "vsSwitch", "value": true, "props": { "checked": { "type": "boolean", "editor": "boolean", "default": false }, "value": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ checked: boolean; value: string }" }] } }, { "name": "VSlider", "meta": { "name": "VSlider", "extends": "VControl", "category": "input", "layer2": "vsSlider", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 100 }, "step": { "type": "number", "editor": "number", "default": 1 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "input", "data": "{ value: number }" }, { "name": "change", "data": "{ value: number }" }] } }, { "name": "VProgress", "meta": { "name": "VProgress", "extends": "VControl", "category": "input", "layer2": "vsProgress", "props": { "value": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number", "default": 100 }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "showValue": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VButtonGroup", "meta": { "name": "VButtonGroup", "extends": "VControl", "category": "display", "layer2": "vsButtonGroup", "props": { "buttons": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "attached": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "click", "data": "{ action: string }" }] } }, { "name": "VBadge", "meta": { "name": "VBadge", "extends": "VControl", "category": "display", "layer2": "vsBadge", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "dot": { "type": "boolean", "editor": "boolean", "default": false } } } }, { "name": "VTag", "meta": { "name": "VTag", "extends": "VControl", "category": "display", "layer2": "vsTag", "props": { "label": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["neutral", "primary", "success", "warning", "danger", "info"] }, "value": { "type": "string", "editor": "text" }, "removable": { "type": "boolean", "editor": "boolean", "default": false }, "removeLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "remove", "data": "{ value: string }" }] } }, { "name": "VAvatar", "meta": { "name": "VAvatar", "extends": "VControl", "category": "display", "layer2": "vsAvatar", "props": { "name": { "type": "string", "editor": "text" }, "src": { "type": "string", "editor": "text" }, "alt": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VAlert", "meta": { "name": "VAlert", "extends": "VControl", "category": "display", "layer2": "vsAlert", "props": { "message": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["info", "success", "warning", "danger"] }, "dismissible": { "type": "boolean", "editor": "boolean", "default": false }, "dismissLabel": { "type": "string", "editor": "text" } }, "events": [{ "name": "dismiss", "data": "{}" }] } }, { "name": "VCard", "meta": { "name": "VCard", "extends": "VControl", "category": "display", "layer2": "vsCard", "props": { "title": { "type": "string", "editor": "text" }, "subtitle": { "type": "string", "editor": "text" }, "actions": { "type": "string", "editor": "text" }, "body": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6] } } } }, { "name": "VDescriptions", "meta": { "name": "VDescriptions", "extends": "VControl", "category": "display", "layer2": "vsDescriptions", "props": { "items": { "type": "array", "editor": "json" }, "columns": { "type": "enum", "editor": "select", "options": [1, 2, 3, 4] }, "title": { "type": "string", "editor": "text" } } } }, { "name": "VStatCard", "meta": { "name": "VStatCard", "extends": "VControl", "category": "display", "layer2": "vsStatCard", "props": { "label": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" }, "delta": { "type": "number", "editor": "number" }, "deltaLabel": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" } } } }, { "name": "VTimeline", "meta": { "name": "VTimeline", "extends": "VControl", "category": "display", "layer2": "vsTimeline", "props": { "items": { "type": "array", "editor": "json" }, "timeFormat": { "type": "object", "editor": "json" } } } }, { "name": "VEmptyState", "meta": { "name": "VEmptyState", "extends": "VControl", "category": "display", "layer2": "vsEmptyState", "props": { "title": { "type": "string", "editor": "text" }, "description": { "type": "string", "editor": "text" }, "icon": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" } } } }, { "name": "VSkeleton", "meta": { "name": "VSkeleton", "extends": "VControl", "category": "display", "layer2": "vsSkeleton", "props": { "variant": { "type": "enum", "editor": "select", "options": ["text", "rect", "circle"] }, "lines": { "type": "number", "editor": "number" } } } }, { "name": "VSpinner", "meta": { "name": "VSpinner", "extends": "VControl", "category": "display", "layer2": "vsSpinner", "props": { "label": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } } } }, { "name": "VTooltip", "meta": { "name": "VTooltip", "extends": "VControl", "category": "display", "layer2": "vsTooltip", "props": { "text": { "type": "string", "editor": "text" }, "trigger": { "type": "function", "editor": "code" }, "placement": { "type": "enum", "editor": "select", "options": ["top", "bottom", "start", "end"] } } } }, { "name": "VNumberInput", "meta": { "name": "VNumberInput", "extends": "VControl", "category": "input", "layer2": "vfNumberInput", "value": true, "props": { "value": { "type": "number", "editor": "number" }, "min": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "decrementLabel": { "type": "string", "editor": "text" }, "incrementLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: number | null }" }] } }, { "name": "VSearchInput", "meta": { "name": "VSearchInput", "extends": "VControl", "category": "input", "layer2": "vfSearchInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "clearLabel": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "debounce": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "clear", "signature": "clear(): void" }, { "name": "focus", "signature": "focus(): void" }], "events": [{ "name": "search", "data": "{ value: string }" }, { "name": "clear", "data": "{}" }] } }, { "name": "VPasswordInput", "meta": { "name": "VPasswordInput", "extends": "VControl", "category": "input", "layer2": "vfPasswordInput", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "visible": { "type": "boolean", "editor": "boolean", "default": false }, "autocomplete": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "minlength": { "type": "number", "editor": "number" }, "maxlength": { "type": "number", "editor": "number" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "showLabel": { "type": "string", "editor": "text" }, "hideLabel": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "toggle", "signature": "toggle(visible?: boolean): void" }], "events": [{ "name": "input", "data": "{ value: string }" }, { "name": "change", "data": "{ value: string }" }, { "name": "toggle", "data": "{ visible: boolean }" }] } }, { "name": "VChipsInput", "meta": { "name": "VChipsInput", "extends": "VControl", "category": "input", "layer2": "vfChipsInput", "value": true, "props": { "value": { "type": "array", "editor": "json" }, "placeholder": { "type": "string", "editor": "text" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "addChip", "signature": "addChip(text: string): boolean" }, { "name": "removeChip", "signature": "removeChip(text: string): void" }], "events": [{ "name": "change", "data": "{ value: string[] }" }] } }, { "name": "VRating", "meta": { "name": "VRating", "extends": "VControl", "category": "input", "layer2": "vfRating", "value": true, "props": { "value": { "type": "number", "editor": "number", "default": 0 }, "max": { "type": "number", "editor": "number", "default": 5 }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ value: number }" }] } }, { "name": "VFileInput", "meta": { "name": "VFileInput", "extends": "VControl", "category": "input", "value": true, "props": { "value": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "accept": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "maxSize": { "type": "number", "editor": "number" }, "maxFiles": { "type": "number", "editor": "number" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "buttonLabel": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "clear", "signature": "clear(): void" }, { "name": "focus", "signature": "focus(): void" }], "events": [{ "name": "change", "data": "{ files: File[] }" }, { "name": "remove", "data": "{ file: File }" }, { "name": "reject", "data": "{ file: File, reason: 'type' | 'size' | 'count', message: string }" }] } }, { "name": "VSelectButton", "meta": { "name": "VSelectButton", "extends": "VControl", "category": "input", "layer2": "vfSelectButton", "value": true, "props": { "options": { "type": "array", "editor": "json" }, "value": { "type": "string", "editor": "text" }, "multiple": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" }, "ariaLabel": { "type": "string", "editor": "text" }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" } }, "events": [{ "name": "change", "data": "{ value: string | string[] }" }] } }, { "name": "VMaskedInput", "meta": { "name": "VMaskedInput", "extends": "VControl", "category": "input", "layer2": "vfMaskedInput", "value": true, "props": { "mask": { "type": "string", "editor": "text" }, "value": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "autocomplete": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getRawValue", "signature": "getRawValue(): string" }], "events": [{ "name": "input", "data": "{ value: string; raw: string }" }, { "name": "change", "data": "{ value: string; raw: string }" }] } }, { "name": "VDatePicker", "meta": { "name": "VDatePicker", "extends": "VControl", "category": "input", "layer2": "vfDatePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "getDate", "signature": "getDate(): Date | null" }], "events": [{ "name": "change", "data": "{ value: string; date: Date | null }" }] } }, { "name": "VTimePicker", "meta": { "name": "VTimePicker", "extends": "VControl", "category": "input", "layer2": "vfTimePicker", "value": true, "props": { "value": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "step": { "type": "number", "editor": "number" }, "placeholder": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "label": { "type": "string", "editor": "text" }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "name": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false } }, "events": [{ "name": "change", "data": "{ value: string }" }] } }, { "name": "VDateRangePicker", "meta": { "name": "VDateRangePicker", "extends": "VControl", "category": "input", "layer2": "vfDateRangePicker", "value": true, "props": { "start": { "type": "string", "editor": "text" }, "end": { "type": "string", "editor": "text" }, "min": { "type": "string", "editor": "text" }, "max": { "type": "string", "editor": "text" }, "names": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "startLabel": { "type": "string", "editor": "text" }, "endLabel": { "type": "string", "editor": "text" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "readonly": { "type": "boolean", "editor": "boolean", "default": false }, "required": { "type": "boolean", "editor": "boolean", "default": false }, "hint": { "type": "string", "editor": "text" }, "error": { "type": "string", "editor": "text" } }, "events": [{ "name": "change", "data": "{ start: string; end: string; startDate: Date | null; endDate: Date | null }" }] } }, { "name": "VListView", "meta": { "name": "VListView", "extends": "VControl", "category": "display", "layer2": "vfListView", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "render": { "type": "function", "editor": "code" }, "itemKey": { "type": "string", "editor": "text" }, "selectable": { "type": "enum", "editor": "select", "options": ["none", "single", "multiple"] }, "selected": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setItems", "signature": "setItems(items: unknown[]): void" }], "events": [{ "name": "select", "data": "{ value: string | string[]; items: unknown[] }" }] } }, { "name": "VCarousel", "meta": { "name": "VCarousel", "extends": "VControl", "category": "display", "layer2": "vfCarousel", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" }, "index": { "type": "number", "editor": "number", "default": 0 }, "loop": { "type": "boolean", "editor": "boolean", "default": false }, "autoplay": { "type": "number", "editor": "number" }, "showDots": { "type": "boolean", "editor": "boolean", "default": true } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }, { "name": "play", "signature": "play(): void" }, { "name": "pause", "signature": "pause(): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VBreadcrumb", "meta": { "name": "VBreadcrumb", "extends": "VControl", "category": "navigation", "layer2": "vsBreadcrumb", "props": { "items": { "type": "array", "editor": "json" }, "label": { "type": "string", "editor": "text" } } } }, { "name": "VPagination", "meta": { "name": "VPagination", "extends": "VControl", "category": "navigation", "layer2": "vfPagination", "value": true, "props": { "total": { "type": "number", "editor": "number" }, "page": { "type": "number", "editor": "number", "default": 1 }, "pageSize": { "type": "number", "editor": "number" }, "siblings": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "setTotal", "signature": "setTotal(total: number): void" }], "events": [{ "name": "change", "data": "{ page: number }" }] } }, { "name": "VTabs", "meta": { "name": "VTabs", "extends": "VControl", "category": "navigation", "layer2": "vfTabs", "value": true, "props": { "tabs": { "type": "array", "editor": "json" }, "active": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "select", "signature": "select(id: string): void" }], "events": [{ "name": "change", "data": "{ id: string; index: number }" }] } }, { "name": "VAccordion", "meta": { "name": "VAccordion", "extends": "VControl", "category": "navigation", "layer2": "vfAccordion", "value": true, "props": { "items": { "type": "array", "editor": "json" }, "open": { "type": "array", "editor": "json" }, "headingLevel": { "type": "enum", "editor": "select", "options": [2, 3, 4, 5, 6], "default": 3 }, "multiple": { "type": "boolean", "editor": "boolean", "default": false } }, "methods": [{ "name": "open", "signature": "open(id: string): void" }, { "name": "close", "signature": "close(id: string): void" }, { "name": "toggle", "signature": "toggle(id: string): void" }], "events": [{ "name": "toggle", "data": "{ id: string; open: boolean; openIds: string[] }" }] } }, { "name": "VStepper", "meta": { "name": "VStepper", "extends": "VControl", "category": "navigation", "layer2": "vfStepper", "value": true, "props": { "steps": { "type": "array", "editor": "json" }, "active": { "type": "number", "editor": "number", "default": 0 }, "clickable": { "type": "boolean", "editor": "boolean", "default": false }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "next", "signature": "next(): void" }, { "name": "prev", "signature": "prev(): void" }, { "name": "goTo", "signature": "goTo(index: number): void" }], "events": [{ "name": "change", "data": "{ index: number }" }] } }, { "name": "VModal", "meta": { "name": "VModal", "extends": "VControl", "category": "overlay", "layer2": "vfModal", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VDrawer", "meta": { "name": "VDrawer", "extends": "VControl", "category": "overlay", "layer2": "vfDrawer", "props": { "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "content": { "type": "string", "editor": "text" }, "footer": { "type": "string", "editor": "text" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "dismissible": { "type": "boolean", "editor": "boolean", "default": true }, "initialFocus": { "type": "string", "editor": "text" }, "closeLabel": { "type": "string", "editor": "text" }, "side": { "type": "enum", "editor": "select", "options": ["end", "start", "bottom"], "default": "end" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }, { "name": "action", "data": "{ action: string }" }] } }, { "name": "VConfirm", "meta": { "name": "VConfirm", "extends": "VControl", "category": "overlay", "layer2": "vfConfirm", "props": { "title": { "type": "string", "editor": "text" }, "message": { "type": "string", "editor": "text" }, "confirmLabel": { "type": "string", "editor": "text" }, "cancelLabel": { "type": "string", "editor": "text" }, "variant": { "type": "enum", "editor": "select", "options": ["primary", "danger"], "default": "primary" } }, "methods": [{ "name": "open", "signature": "open(): Promise<boolean>" }, { "name": "close", "signature": "close(reason?: string): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }] } }, { "name": "VToast", "meta": { "name": "VToast", "extends": "VControl", "category": "overlay", "layer2": "vfToast", "props": { "position": { "type": "enum", "editor": "select", "options": ["bottom-end", "bottom-start", "bottom-center", "top-end", "top-start", "top-center"] }, "duration": { "type": "number", "editor": "number" }, "max": { "type": "number", "editor": "number" }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "show", "signature": "show(options: object): string" }, { "name": "dismiss", "signature": "dismiss(id: string): void" }, { "name": "clear", "signature": "clear(): void" }] } }, { "name": "VDropdown", "meta": { "name": "VDropdown", "extends": "VControl", "category": "overlay", "layer2": "vfDropdown", "props": { "trigger": { "type": "object", "editor": "json" }, "items": { "type": "array", "editor": "json" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] }, "label": { "type": "string", "editor": "text" } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VPopover", "meta": { "name": "VPopover", "extends": "VControl", "category": "overlay", "layer2": "vfPopover", "props": { "trigger": { "type": "object", "editor": "json" }, "content": { "type": "string", "editor": "text" }, "title": { "type": "string", "editor": "text" }, "label": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "open", "data": "{}" }, { "name": "close", "data": "{ reason: string }" }] } }, { "name": "VSplitButton", "meta": { "name": "VSplitButton", "extends": "VControl", "category": "navigation", "layer2": "vfSplitButton", "props": { "label": { "type": "string", "editor": "text" }, "action": { "type": "string", "editor": "text" }, "items": { "type": "array", "editor": "json" }, "variant": { "type": "enum", "editor": "select", "options": ["secondary", "primary", "danger", "ghost"], "default": "secondary" }, "size": { "type": "enum", "editor": "select", "options": ["md", "sm", "lg"], "default": "md" }, "disabled": { "type": "boolean", "editor": "boolean", "default": false }, "menuLabel": { "type": "string", "editor": "text" }, "placement": { "type": "enum", "editor": "select", "options": ["bottom-start", "bottom-end", "top-start", "top-end"] } }, "methods": [{ "name": "open", "signature": "open(): void" }, { "name": "close", "signature": "close(): void" }, { "name": "isOpen", "signature": "isOpen(): boolean" }], "events": [{ "name": "click", "data": "{ action: string | undefined }" }, { "name": "select", "data": "{ action: string | undefined; item: unknown }" }] } }, { "name": "VTable", "meta": { "name": "VTable", "extends": "VControl", "category": "data", "layer2": "vsTable", "props": { "columns": { "type": "array", "editor": "json" }, "data": { "type": "array", "editor": "json" }, "sort": { "type": "object", "editor": "json" }, "rowKey": { "type": "string", "editor": "text", "default": "id" }, "selected": { "type": "array", "editor": "json" }, "caption": { "type": "string", "editor": "text" }, "emptyText": { "type": "string", "editor": "text" }, "loading": { "type": "boolean", "editor": "boolean", "default": false }, "indexBase": { "type": "number", "editor": "number" } }, "events": [{ "name": "sort", "data": "{ key: string }" }, { "name": "rowClick", "data": "{ key: string }" }] } }, { "name": "VSparkline", "meta": { "name": "VSparkline", "extends": "VControl", "category": "data", "layer2": "vsSparkline", "props": { "data": { "type": "array", "editor": "json" }, "type": { "type": "enum", "editor": "select", "options": ["line", "bar"], "default": "line" }, "label": { "type": "string", "editor": "text" }, "format": { "type": "object", "editor": "json" } } } }];
 function metaOf(name) {
   for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i].meta;
   throw new Error("layer3/catalog.json has no class " + name + ".");
@@ -722,19 +731,19 @@ function defineControl(spec) {
   }
   __name(Control, "Control");
   inherit(Control, Parent);
-  const proto11 = Control.prototype;
-  proto11.rootTag = function() {
+  const proto12 = Control.prototype;
+  proto12.rootTag = function() {
     return "span";
   };
-  proto11.rootAttrs = function() {
+  proto12.rootAttrs = function() {
     return { class: "v-control" };
   };
   if (spec.tier === "S") {
     const events = spec.events || [];
-    proto11.template = function(state) {
+    proto12.template = function(state) {
       return default2[layer2](layer2Props(meta, state, functionProps(this, meta), spec.force));
     };
-    proto11.delegates = function() {
+    proto12.delegates = function() {
       const map = {};
       events.forEach(function(item, i) {
         map[item.action ? item.dom + " " + item.action : item.dom] = "_ev" + i;
@@ -742,7 +751,7 @@ function defineControl(spec) {
       return map;
     };
     events.forEach(function(item, i) {
-      proto11["_ev" + i] = function(e) {
+      proto12["_ev" + i] = function(e) {
         const data = item.read ? item.read.call(this, e) : {};
         if (data === null) return;
         if (item.sync) for (let k = 0; k < item.sync.length; k++) this.state[item.sync[k]] = data[item.sync[k]];
@@ -750,10 +759,10 @@ function defineControl(spec) {
       };
     });
   } else {
-    if (!spec.detached) proto11.template = function() {
+    if (!spec.detached) proto12.template = function() {
       return this.slot("inner");
     };
-    proto11.makeControls = function() {
+    proto12.makeControls = function() {
       const self = this;
       const props = layer2Props(meta, this.state, functionProps(this, meta), spec.force);
       if (spec.lib && this.props.lib != null) props.lib = this.props.lib;
@@ -767,15 +776,15 @@ function defineControl(spec) {
       this._inner = spec.detached ? inner : this.add(inner, "inner");
     };
     if (spec.detached) {
-      proto11.onDestroy = function() {
+      proto12.onDestroy = function() {
         if (this._inner) this._inner.destroy();
       };
     }
-    proto11.applyProps = function(patch, fns) {
+    proto12.applyProps = function(patch, fns) {
       this.setState(patch);
       if (this._inner) this._inner.setState(layer2Props(meta, patch, fns || {}, spec.force));
     };
-    proto11.toJSON = function() {
+    proto12.toJSON = function() {
       const json = VClass.prototype.toJSON.call(this);
       if (meta.value && this._inner && hasOwn4.call(meta.props, valueProp)) json.props[valueProp] = this._inner.getValue();
       return json;
@@ -783,7 +792,7 @@ function defineControl(spec) {
     const alias = spec.alias || {};
     (meta.methods || []).forEach(function(method) {
       const target2 = hasOwn4.call(alias, method.name) ? alias[method.name] : method.name;
-      proto11[method.name] = function() {
+      proto12[method.name] = function() {
         const args = arguments;
         const self = this;
         if (!this._inner) return this.ready.then(function() {
@@ -795,19 +804,19 @@ function defineControl(spec) {
   }
   if (meta.value) {
     if (spec.tier === "S") {
-      proto11.getValue = function() {
+      proto12.getValue = function() {
         return this.state[valueProp];
       };
-      proto11.setValue = function(value) {
+      proto12.setValue = function(value) {
         const patch = {};
         patch[valueProp] = value;
         this.setProps(patch);
       };
     } else {
-      proto11.getValue = function() {
+      proto12.getValue = function() {
         return this._inner ? this._inner.getValue() : this.state[valueProp];
       };
-      proto11.setValue = function(value) {
+      proto12.setValue = function(value) {
         this.state[valueProp] = value;
         if (this._inner) this._inner.setValue(value);
       };
@@ -1070,6 +1079,168 @@ var VRating = defineControl({
   callbacks: { change: "onChange" }
 });
 
+// layer3/src/controls/VFileInput.js
+var html = default2.html;
+function VFileInput(props) {
+  VControl.call(this, props);
+}
+__name(VFileInput, "VFileInput");
+inherit(VFileInput, VControl);
+var proto5 = VFileInput.prototype;
+function sizeText(n) {
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return Math.round(n / 102.4) / 10 + " KB";
+  return Math.round(n / 104857.6) / 10 + " MB";
+}
+__name(sizeText, "sizeText");
+function accepts(file, accept) {
+  if (!accept) return true;
+  const name = String(file.name || "").toLowerCase();
+  const type = String(file.type || "").toLowerCase();
+  const tokens = String(accept).toLowerCase().split(",");
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i].trim();
+    if (!token) continue;
+    if (token.charAt(0) === "." ? name.slice(-token.length) === token : token.slice(-2) === "/*" ? type.indexOf(token.slice(0, -1)) === 0 : type === token) return true;
+  }
+  return false;
+}
+__name(accepts, "accepts");
+function same(a, b) {
+  return a.name === b.name && a.size === b.size && a.lastModified === b.lastModified;
+}
+__name(same, "same");
+proto5.rootAttrs = function(state) {
+  return { class: "v-fileinput", "data-disabled": !!(state.disabled || state.readonly) };
+};
+proto5.template = function(state) {
+  const self = this;
+  const files = Array.isArray(state.value) ? state.value : [];
+  const locked = !!(state.disabled || state.readonly);
+  return default2.vsField({
+    label: state.label,
+    hint: state.hint,
+    error: state.error || this._problem || "",
+    required: !!state.required,
+    control: /* @__PURE__ */ __name(function(a) {
+      const button = default2.vsButton({
+        id: a.id,
+        ref: "open",
+        action: "open",
+        label: state.multiple ? msg("fileInput.chooseMany", state.buttonLabel) : msg("fileInput.choose", state.buttonLabel),
+        disabled: locked,
+        describedBy: a.describedBy
+      });
+      const accept = state.accept ? html` accept="${state.accept}"` : "";
+      const multiple = state.multiple ? html` multiple` : "";
+      const name = state.name ? html` name="${state.name}"` : "";
+      const empty = files.length ? "" : html`<span class="v-fileinput__empty">${msg("fileInput.empty", state.emptyText)}</span>`;
+      const list2 = files.length ? html`<ul class="v-fileinput__list">${files.map(function(file, i) {
+        const remove = locked ? "" : html`<button type="button" class="v-fileinput__remove" data-action="remove" data-index="${i}" aria-label="${msg("fileInput.remove", null, { name: file.name })}">&times;</button>`;
+        return html`<li class="v-fileinput__item"><span class="v-fileinput__name">${file.name}</span><span class="v-fileinput__size">${sizeText(file.size)}</span>${remove}</li>`;
+      })}</ul>` : "";
+      return html`<div class="v-fileinput__zone" data-action="zone">${button}${empty}<input type="file" hidden data-ref="native" data-action="pick" tabindex="-1"${accept}${multiple}${name}></div>${list2}`;
+    }, "control")
+  });
+};
+proto5.delegates = function() {
+  return {
+    "click open": "_open",
+    "change pick": "_pick",
+    "click remove": "_remove",
+    "dragover zone": "_dragover",
+    "dragleave zone": "_dragleave",
+    "drop zone": "_drop"
+  };
+};
+proto5._locked = function() {
+  return !!(this.state.disabled || this.state.readonly);
+};
+proto5.open = function() {
+  if (!this._locked() && this.refs.native) this.refs.native.click();
+};
+proto5.clear = function() {
+  if (this._locked() || !(this.state.value || []).length) return;
+  this._problem = "";
+  this.setState({ value: [] });
+  this.emit("change", null, { files: [] });
+};
+proto5.focus = function() {
+  if (this.refs.open) this.refs.open.focus();
+};
+proto5.setValue = function(value) {
+  this._problem = "";
+  this.setState({ value: Array.isArray(value) ? value.slice() : value ? [value] : [] });
+};
+proto5._open = function() {
+  this.open();
+};
+proto5._pick = function(e) {
+  const input = e.event.target;
+  this._take(Array.prototype.slice.call(input.files || []));
+  input.value = "";
+};
+proto5._remove = function(e) {
+  if (this._locked()) return;
+  const list2 = (this.state.value || []).slice();
+  const at = Number(e.event.target.closest('[data-action="remove"]').getAttribute("data-index"));
+  if (!(at >= 0 && at < list2.length)) return;
+  const gone = list2.splice(at, 1)[0];
+  this._problem = "";
+  this.setState({ value: list2 });
+  this.emit("remove", e.event, { file: gone });
+  this.emit("change", e.event, { files: list2 });
+};
+proto5._dragover = function(e) {
+  if (this._locked()) return;
+  e.event.preventDefault();
+  this.$node.setAttribute("data-dragging", "");
+};
+proto5._dragleave = function() {
+  this.$node.removeAttribute("data-dragging");
+};
+proto5._drop = function(e) {
+  e.event.preventDefault();
+  this.$node.removeAttribute("data-dragging");
+  if (this._locked()) return;
+  const dropped = e.event.dataTransfer && e.event.dataTransfer.files;
+  this._take(Array.prototype.slice.call(dropped || []));
+};
+proto5._take = function(incoming) {
+  const state = this.state;
+  const multiple = !!state.multiple;
+  const max = multiple ? state.maxFiles > 0 ? state.maxFiles : Infinity : 1;
+  let next = multiple ? (state.value || []).slice() : [];
+  const before = (state.value || []).slice();
+  let problem = "";
+  const self = this;
+  incoming.forEach(function(file) {
+    let reason = null;
+    if (!accepts(file, state.accept)) reason = "type";
+    else if (state.maxSize > 0 && file.size > state.maxSize) reason = "size";
+    else if (next.some(function(taken) {
+      return same(taken, file);
+    })) return;
+    else if (next.length >= max) reason = "count";
+    if (reason) {
+      const params = { name: file.name, max: reason === "size" ? sizeText(state.maxSize) : max };
+      const text = reason === "type" ? msg("fileInput.type", null, params) : reason === "size" ? msg("fileInput.size", null, params) : msg("fileInput.count", null, params);
+      problem = problem || text;
+      self.emit("reject", null, { file, reason, message: text });
+    } else {
+      next.push(file);
+    }
+  });
+  this._problem = problem;
+  const changed = next.length !== before.length || next.some(function(file, i) {
+    return file !== before[i];
+  });
+  this.setState({ value: next });
+  if (changed) this.emit("change", null, { files: next });
+};
+VFileInput.meta = metaOf("VFileInput");
+registry.register(VFileInput);
+
 // layer3/src/controls/input.js
 var target = /* @__PURE__ */ __name((e) => e.event.target, "target");
 var textValue = /* @__PURE__ */ __name((e) => ({ value: target(e).value }), "textValue");
@@ -1292,17 +1463,17 @@ function VTab(props) {
 __name(VTab, "VTab");
 inherit(VTab, VVBox);
 VTab.TabBar = VHTabBar;
-var proto5 = VTab.prototype;
-proto5.onInit = function(props) {
+var proto6 = VTab.prototype;
+proto6.onInit = function(props) {
   const tabs = props && props.tabs || [];
   return { tabs, active: pickActive(tabs, props && props.active) };
 };
-proto5.rootAttrs = function(state) {
+proto6.rootAttrs = function(state) {
   const attrs = VBox.prototype.rootAttrs.call(this, state);
   attrs.class = "v-box v-tab";
   return attrs;
 };
-proto5.ensure = function() {
+proto6.ensure = function() {
   if (this._bar) return;
   const self = this;
   counter += 1;
@@ -1317,13 +1488,13 @@ proto5.ensure = function() {
   this.add(this._bar, null, { internal: true });
   this._sync();
 };
-proto5.makeControls = function() {
+proto6.makeControls = function() {
   this.ensure();
 };
-proto5.onUpdate = function() {
+proto6.onUpdate = function() {
   if (this._bar) this._sync();
 };
-proto5._sync = function() {
+proto6._sync = function() {
   const tabs = this.state.tabs || [];
   const active = this.state.active;
   const seen = {};
@@ -1358,11 +1529,11 @@ proto5._sync = function() {
   }
   if (this._bar.getValue() !== active) this._bar.setValue(active);
 };
-proto5.place = function(ref) {
+proto6.place = function(ref) {
   this.ensure();
   return hasOwn5.call(this._panels, ref) ? this._panels[ref] : VBox.prototype.place.call(this, ref);
 };
-proto5._show = function(id) {
+proto6._show = function(id) {
   const tabs = this.state.tabs || [];
   for (let i = 0; i < tabs.length; i++) {
     if (String(tabs[i].id) !== String(id)) continue;
@@ -1372,12 +1543,12 @@ proto5._show = function(id) {
     return;
   }
 };
-proto5.select = function(id) {
+proto6.select = function(id) {
   this._show(id);
 };
-proto5.onSelect = function() {
+proto6.onSelect = function() {
 };
-proto5.getValue = function() {
+proto6.getValue = function() {
   return this.state.active;
 };
 function VSideTab(props) {
@@ -1421,14 +1592,14 @@ function VLayoutForm(props) {
 __name(VLayoutForm, "VLayoutForm");
 inherit(VLayoutForm, VClass);
 VLayoutForm.areas = AREAS;
-var proto6 = VLayoutForm.prototype;
-proto6.rootAttrs = function() {
+var proto7 = VLayoutForm.prototype;
+proto7.rootAttrs = function() {
   return { class: "v-layout-form" };
 };
-proto6.area = function(area) {
+proto7.area = function(area) {
   return this.constructor.areas.indexOf(area) >= 0 ? this.slot(area, "v-layout-form__area v-layout-form__" + kebab(area)) : "";
 };
-proto6.template = function(state) {
+proto7.template = function(state) {
   const has = /* @__PURE__ */ __name((area) => this.constructor.areas.indexOf(area) >= 0, "has");
   if (this.makeLayout !== VLayoutForm.prototype.makeLayout) layoutOverridden(this);
   const heading = state.title ? default3.html`<h2 class="v-layout-form__heading">${state.title}</h2>` : "";
@@ -1438,7 +1609,7 @@ proto6.template = function(state) {
   const bodies = second ? default3.html`<div class="v-layout-form__split">${main}${second}</div>` : main;
   return default3.html`${heading}${this.area("title")}${this.area("search")}${bodies}${this.area("cards")}${this.area("tabs")}${this.area("globalButtons")}${this.area("footer")}`;
 };
-proto6.makeLayout = function() {
+proto7.makeLayout = function() {
   const areas = this.constructor.areas;
   for (let i = 0; i < areas.length; i++) {
     const hook = this[hookName(areas[i])];
@@ -1447,7 +1618,7 @@ proto6.makeLayout = function() {
   }
 };
 [].concat(AREAS, ["cards", "tabs"]).forEach(function(area) {
-  proto6[hookName(area)] = function() {
+  proto7[hookName(area)] = function() {
     return null;
   };
 });
@@ -1469,14 +1640,14 @@ function VSearchBodyForm(props) {
 __name(VSearchBodyForm, "VSearchBodyForm");
 inherit(VSearchBodyForm, VSingleBodyForm);
 VSearchBodyForm.areas = ["title", "search", "bodyInfo", "bodyInfoButtons", "body", "bodyButtons", "globalButtons", "footer"];
-var proto7 = VSearchBodyForm.prototype;
-proto7.delegates = function() {
+var proto8 = VSearchBodyForm.prototype;
+proto8.delegates = function() {
   return { keydown: "onKey" };
 };
-proto7.getSearchFields = function() {
+proto8.getSearchFields = function() {
   return null;
 };
-proto7.getSearchLayout = function() {
+proto8.getSearchLayout = function() {
   const self = this;
   const bar = new VHBox({ gap: "sm", align: "center", wrap: true });
   const fields = this.getSearchFields();
@@ -1493,7 +1664,7 @@ proto7.getSearchLayout = function() {
   bar.add(reset);
   return bar;
 };
-proto7.search = function() {
+proto8.search = function() {
   const self = this;
   const button = this._searchButton;
   const seq = this._searchSeq = (this._searchSeq || 0) + 1;
@@ -1508,12 +1679,12 @@ proto7.search = function() {
     self._fail(err);
   });
 };
-proto7.onSearch = function() {
+proto8.onSearch = function() {
   return this.refreshControls();
 };
-proto7.onReset = function() {
+proto8.onReset = function() {
 };
-proto7.onKey = function(e) {
+proto8.onKey = function(e) {
   const target2 = e.event.target;
   if (e.event.key !== "Enter" || !target2 || target2.tagName !== "INPUT") return;
   if (!this.refs.search || !this.refs.search.contains(target2)) return;
@@ -1575,8 +1746,8 @@ __name(VTabFrameForm, "VTabFrameForm");
 inherit(VTabFrameForm, VLayoutForm);
 VTabFrameForm.areas = ["title", "tabs", "footer"];
 VTabFrameForm.Tab = VTab;
-var proto8 = VTabFrameForm.prototype;
-proto8.ensureTab = function() {
+var proto9 = VTabFrameForm.prototype;
+proto9.ensureTab = function() {
   if (this._tab) return;
   const self = this;
   const Tab = this.constructor.Tab;
@@ -1586,21 +1757,21 @@ proto8.ensureTab = function() {
   };
   this.add(this._tab, "tabs");
 };
-proto8.getTabsLayout = function() {
+proto9.getTabsLayout = function() {
   this.ensureTab();
   return null;
 };
-proto8.place = function(ref) {
+proto9.place = function(ref) {
   const own = VLayoutForm.prototype.place.call(this, ref);
   if (own) return own;
   this.ensureTab();
   return this._tab.place(ref);
 };
-proto8.select = function(id) {
+proto9.select = function(id) {
   this.ensureTab();
   this._tab.select(id);
 };
-proto8.onTabSelect = function() {
+proto9.onTabSelect = function() {
 };
 VTabFrameForm.meta = metaOf("VTabFrameForm");
 registry.register(VTabFrameForm);
@@ -1642,26 +1813,26 @@ function VNavTree(props) {
 }
 __name(VNavTree, "VNavTree");
 inherit(VNavTree, VControl);
-var proto9 = VNavTree.prototype;
-proto9.onInit = function(props) {
+var proto10 = VNavTree.prototype;
+proto10.onInit = function(props) {
   counter2 += 1;
   this._base = "v-nav-" + counter2;
   const p = props || {};
   const reveal = p.current !== void 0 && p.current !== null ? ancestors(p.items, p.current) : null;
   return { expanded: union(p.expanded, reveal || []) };
 };
-proto9.rootTag = function() {
+proto10.rootTag = function() {
   return "nav";
 };
-proto9.rootAttrs = function(state) {
+proto10.rootAttrs = function(state) {
   return { class: "v-nav", "aria-label": msg("nav.label", state.label) };
 };
-proto9._tabId = function(state) {
+proto10._tabId = function(state) {
   if (this._focusId) return this._focusId;
   if (state.current !== void 0 && state.current !== null && ancestors(state.items, state.current)) return String(state.current);
   return firstId(state.items);
 };
-proto9.template = function(state) {
+proto10.template = function(state) {
   const self = this;
   const open = (state.expanded || []).map(String);
   const tabId = this._tabId(state);
@@ -1685,7 +1856,7 @@ proto9.template = function(state) {
     return node(item, String(i), 0);
   })}</ul>`;
 };
-proto9.delegates = function() {
+proto10.delegates = function() {
   return {
     "click toggle": "onToggle",
     "click go": "onGo",
@@ -1695,7 +1866,7 @@ proto9.delegates = function() {
     "focusin go": "onFocus"
   };
 };
-proto9.applyProps = function(patch) {
+proto10.applyProps = function(patch) {
   const next = patch;
   if (patch.current !== void 0 && patch.current !== null) {
     const items = patch.items !== void 0 ? patch.items : this.state.items;
@@ -1704,26 +1875,26 @@ proto9.applyProps = function(patch) {
   }
   this.setState(next);
 };
-proto9._element = function(id) {
+proto10._element = function(id) {
   const all = this.$node.querySelectorAll("[data-id]");
   for (let i = 0; i < all.length; i++) if (all[i].getAttribute("data-id") === String(id)) return all[i];
   return null;
 };
-proto9._visible = function() {
+proto10._visible = function() {
   const all = this.$node.querySelectorAll("[data-id]");
   const out = [];
   for (let i = 0; i < all.length; i++) if (!all[i].disabled && !hiddenInside(all[i], this.$node)) out.push(all[i]);
   return out;
 };
-proto9._setTab = function(id) {
+proto10._setTab = function(id) {
   this._focusId = String(id);
   const all = this.$node.querySelectorAll("[data-id]");
   for (let i = 0; i < all.length; i++) all[i].setAttribute("tabindex", all[i].getAttribute("data-id") === this._focusId ? "0" : "-1");
 };
-proto9.onFocus = function(e) {
+proto10.onFocus = function(e) {
   this._setTab(e.target.getAttribute("data-id"));
 };
-proto9.toggle = function(id, open) {
+proto10.toggle = function(id, open) {
   const key = String(id);
   const list2 = (this.state.expanded || []).map(String);
   const isOpen = list2.indexOf(key) >= 0;
@@ -1733,23 +1904,23 @@ proto9.toggle = function(id, open) {
     return x !== key;
   }) });
 };
-proto9.expand = function(id) {
+proto10.expand = function(id) {
   this.toggle(id, true);
 };
-proto9.collapse = function(id) {
+proto10.collapse = function(id) {
   this.toggle(id, false);
 };
-proto9.onToggle = function(e) {
+proto10.onToggle = function(e) {
   this.toggle(e.target.getAttribute("data-id"));
 };
-proto9.onGo = function(e) {
+proto10.onGo = function(e) {
   const id = e.target.getAttribute("data-id");
   if (e.target.disabled) return;
   this._setTab(id);
   this.emit("select", e.event, { id, href: e.target.getAttribute("href") });
   this.setProps({ current: id });
 };
-proto9.onKey = function(e) {
+proto10.onKey = function(e) {
   const el = e.target;
   const key = e.event.key;
   const list2 = this._visible();
@@ -1778,7 +1949,7 @@ proto9.onKey = function(e) {
     to.focus();
   }
 };
-proto9.getValue = function() {
+proto10.getValue = function() {
   return this.state.current;
 };
 VNavTree.meta = metaOf("VNavTree");
@@ -1806,7 +1977,7 @@ function VApplication(props) {
 }
 __name(VApplication, "VApplication");
 inherit(VApplication, VClass);
-var proto10 = VApplication.prototype;
+var proto11 = VApplication.prototype;
 function narrow() {
   return typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 48rem)").matches;
 }
@@ -1829,31 +2000,31 @@ LoadError.prototype.delegates = function() {
 LoadError.prototype.onRetry = function() {
   this.props.retry();
 };
-proto10.onInit = function() {
+proto11.onInit = function() {
   counter3 += 1;
   this._mainId = "v-app-main-" + counter3;
   this._visit = 0;
   const given = this.props && this.props.collapsed;
   return { collapsed: given === void 0 ? narrow() : !!given };
 };
-proto10.rootAttrs = function(state) {
+proto11.rootAttrs = function(state) {
   return { class: "v-app", "data-state": state.collapsed ? "collapsed" : null };
 };
-proto10.template = function(state) {
+proto11.template = function(state) {
   if (this.makeLayout !== VApplication.prototype.makeLayout) layoutOverridden(this);
   const label = msg("app.toggleMenu");
   return default3.html`<header class="v-app__header"><button type="button" class="v-app__toggle" data-action="toggle-menu" aria-expanded="${state.collapsed ? "false" : "true"}" aria-label="${label}"><span class="v-app__toggle-icon" aria-hidden="true"></span></button><span class="v-app__title">${state.title}</span>${this.slot("header", "v-app__header-end")}</header><div class="v-app__body"><div class="v-app__sidebar">${this.slot("sidebar", "v-app__sidebar-slot")}</div><main class="v-app__main" id="${this._mainId}">${this.slot("main", "v-app__main-slot")}</main></div>${this.slot("footer", "v-app__footer")}`;
 };
-proto10.delegates = function() {
+proto11.delegates = function() {
   return { "click toggle-menu": "onToggleMenu" };
 };
-proto10.onToggleMenu = function() {
+proto11.onToggleMenu = function() {
   this.toggleMenu();
 };
-proto10.toggleMenu = function(collapsed) {
+proto11.toggleMenu = function(collapsed) {
   this.setState({ collapsed: collapsed === void 0 ? !this.state.collapsed : !!collapsed });
 };
-proto10.makeLayout = function() {
+proto11.makeLayout = function() {
   const self = this;
   const routes = {};
   const given = this.props.routes || {};
@@ -1889,15 +2060,15 @@ proto10.makeLayout = function() {
   this.add(this.nav, "sidebar");
   this.router.start();
 };
-proto10.destroy = function() {
+proto11.destroy = function() {
   if (this.router) this.router.stop();
   VClass.prototype.destroy.call(this);
 };
-proto10._markCurrent = function(ctx) {
+proto11._markCurrent = function(ctx) {
   const item = itemFor(this.state.menu, ctx);
   if (this.nav && item) this.nav.setProps({ current: item.id });
 };
-proto10._enter = function(ctx, target2) {
+proto11._enter = function(ctx, target2) {
   const self = this;
   const visit = ++this._visit;
   new Promise(function(resolve) {
@@ -1926,27 +2097,27 @@ proto10._enter = function(ctx, target2) {
     self._fail(err);
   });
 };
-proto10.onLoadError = function(err, ctx, target2) {
+proto11.onLoadError = function(err, ctx, target2) {
   const self = this;
   this.container._put(new LoadError({ status: err && err.status, retry: /* @__PURE__ */ __name(function() {
     self._enter(ctx, target2);
   }, "retry") }));
   return void 0;
 };
-proto10.canEnter = function() {
+proto11.canEnter = function() {
   return true;
 };
-proto10.onDenied = function(ctx) {
+proto11.onDenied = function(ctx) {
   this.container.clear();
   const to = this.state.deniedRoute;
   if (to && to !== ctx.path) this.router.replace(to);
 };
-proto10.onRoute = function() {
+proto11.onRoute = function() {
 };
-proto10.go = function(path) {
+proto11.go = function(path) {
   this.router.go(path);
 };
-proto10.current = function() {
+proto11.current = function() {
   return this.router.current();
 };
 VApplication.meta = metaOf("VApplication");
@@ -1979,6 +2150,7 @@ var members = {
   VApplication,
   VButton,
   VRating,
+  VFileInput,
   VField,
   VInput,
   VTextarea,
@@ -2059,6 +2231,7 @@ export {
   VDropdown,
   VEmptyState,
   VField,
+  VFileInput,
   VFrame,
   VHBox,
   VHTabBar,

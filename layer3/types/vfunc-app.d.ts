@@ -741,6 +741,47 @@ export declare class VRating extends VControl<VRatingProps> {
   setValue(value: number): void;
 }
 
+export interface VFileInputProps {
+  /** The chosen files. */
+  value?: File[];
+  label?: string;
+  hint?: string;
+  error?: string;
+  /** What the file dialog offers and what is taken: ".xlsx,image/*,application/pdf". Every file when absent. */
+  accept?: string;
+  multiple?: boolean;
+  /** The biggest file in bytes. */
+  maxSize?: number;
+  /** The most files when `multiple`. */
+  maxFiles?: number;
+  required?: boolean;
+  name?: string;
+  buttonLabel?: string;
+  emptyText?: string;
+  disabled?: boolean;
+  readonly?: boolean;
+}
+
+/**
+ * Choose one file or several: a button opens the file dialog, the area around it takes dropped files, and the
+ * chosen ones are listed with a button to remove each. It checks `accept`, `maxSize` and `maxFiles`, reads and sends
+ * nothing: use the File objects of `getValue()`. Events: "change", "remove", "reject".
+ */
+export declare class VFileInput extends VControl<VFileInputProps> {
+  constructor(props?: VFileInputProps);
+  on(event: 'change', fn: (e: VEvent<{ files: File[] }, this>) => void): this;
+  on(event: 'remove', fn: (e: VEvent<{ file: File }, this>) => void): this;
+  on(event: 'reject', fn: (e: VEvent<{ file: File; reason: 'type' | 'size' | 'count'; message: string }, this>) => void): this;
+  getValue(): File[];
+  /** Never fires an event. Takes File objects, one File, or null (nothing). */
+  setValue(value: File[] | File | null): void;
+  /** Opens the file dialog. */
+  open(): void;
+  /** Removes every chosen file (fires "change"). */
+  clear(): void;
+  focus(): void;
+}
+
 export interface VSelectButtonProps {
   options?: unknown[];
   value?: string;
@@ -1534,6 +1575,7 @@ declare const app: {
   readonly VPasswordInput: typeof VPasswordInput;
   readonly VChipsInput: typeof VChipsInput;
   readonly VRating: typeof VRating;
+  readonly VFileInput: typeof VFileInput;
   readonly VSelectButton: typeof VSelectButton;
   readonly VMaskedInput: typeof VMaskedInput;
   readonly VDatePicker: typeof VDatePicker;
@@ -1609,6 +1651,7 @@ declare module '../../layer1/types/vfunc' {
     readonly VPasswordInput: typeof VPasswordInput;
     readonly VChipsInput: typeof VChipsInput;
     readonly VRating: typeof VRating;
+    readonly VFileInput: typeof VFileInput;
     readonly VSelectButton: typeof VSelectButton;
     readonly VMaskedInput: typeof VMaskedInput;
     readonly VDatePicker: typeof VDatePicker;

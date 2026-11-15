@@ -10,6 +10,15 @@ export default {
     loadErrorHint: 'You may not be allowed to see it, or the server did not answer. Try again.',
     retry: 'Try again'
   },
+  fileInput: {
+    choose: 'Choose a file',
+    chooseMany: 'Choose files',
+    empty: 'No file chosen. You can drop one here.',
+    remove: 'Remove {name}',
+    type: '{name} is not a kind of file that is allowed here.',
+    size: '{name} is too big (at most {max}).',
+    count: 'You can choose {max} at most.'
+  },
   nav: {
     label: 'Main menu'
   },

@@ -326,6 +326,7 @@ class AuthFlowTest {
         mvc.perform(get("/api/licenses/public", null)).andExpect(jsonPath("$.length()").value(4));
         mvc.perform(get("/api/boards/latest?type=NOTICE&limit=20", null)).andExpect(jsonPath("$[?(@.title == 'Planned maintenance')]").exists());
         mvc.perform(get("/api/boards/latest?type=QNA", null)).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/boards/latest?type=FREE", null)).andExpect(status().isUnauthorized()); // the free board is for the members
         mvc.perform(get("/api/boards/latest?type=FAQ&limit=abc", null)).andExpect(status().isOk());
     }
 

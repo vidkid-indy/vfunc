@@ -16,6 +16,7 @@ export function makeSamples(vf) {
     VVTabBar: { label: 'Sections', tabs: [{ id: 'one', label: 'One' }, { id: 'two', label: 'Two' }] },
     VButton: { label: 'Save', variant: 'primary' },
     VRating: { value: 2, label: 'Quality' },
+    VFileInput: { label: 'Attachment', hint: 'A spreadsheet, 1 MB at most', accept: '.xlsx', maxSize: 1048576 },
     VField: { label: 'Color', hint: 'Pick one', control: (a) => vf.html`<input type="color" id="${a.id}" aria-describedby="${a.describedBy}">` },
     VInput: { label: 'Name', name: 'name', value: 'Ada', placeholder: 'Your name' },
     VTextarea: { label: 'Memo', name: 'memo', value: 'Hello', rows: 3 },

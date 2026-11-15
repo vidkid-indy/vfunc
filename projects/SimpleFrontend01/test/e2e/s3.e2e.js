@@ -122,7 +122,7 @@ test('pictures in a post: a pasted bitmap (a data: address) stays; an SVG data: 
     await call('auth.login', { userId: 'user', password: 'User!2345' });
     const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
     const dirty = '<p>pic <img src="' + png + '" alt="dot"></p><img src="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+" alt="svg">'
-      + '<img src="javascript:alert(1)" alt="js"><img src="data:text/html;base64,PHNjcmlwdD4=" alt="html"><a href="javascript:alert(2)">link</a>';
+      + '<img src="https://example.test/far.png" alt="far"><img src="javascript:alert(1)" alt="js"><img src="data:text/html;base64,PHNjcmlwdD4=" alt="html"><a href="javascript:alert(2)">link</a>';
     const { id } = await call('boards.save', { type: 'FREE', title: 'Pictures', content: dirty });
     return { content: (await call('boards.get', { id })).content, png };
   });
@@ -130,7 +130,7 @@ test('pictures in a post: a pasted bitmap (a data: address) stays; an SVG data: 
   const decoded = result.content.replace(/&#(\d+);/g, (all, n) => String.fromCharCode(Number(n)));
   assert.ok(decoded.includes('src="' + result.png + '"'), 'the bitmap stays: ' + result.content.slice(0, 120));
   assert.equal((result.content.match(/<img/g) || []).length, 1, 'only the bitmap is a picture: ' + result.content);
-  assert.ok(!/svg\+xml|javascript:|text\/html|href=/.test(result.content), result.content);
+  assert.ok(!/svg\+xml|javascript:|text\/html|href=|example\.test/.test(result.content), result.content);
   assert.ok(result.content.includes('link'), 'the text of the refused link stays, without its address');
 });
 

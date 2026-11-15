@@ -119,10 +119,11 @@ class HtmlCleanerTest {
 
         String png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
         String pic = HtmlCleaner.clean("<img src=\"" + png + "\" alt=\"dot\" width=\"10\" height=\"10\"><img src=\"https://example.test/a.png\" alt=\"far\">");
-        assertEquals(2, pic.split("<img", -1).length - 1, pic);
-        assertTrue(pic.contains("alt=\"dot\"") && pic.contains("https://example.test/a.png"), pic);
+        assertEquals(1, pic.split("<img", -1).length - 1, "only the pasted bitmap is a picture: " + pic);
+        assertTrue(pic.contains("alt=\"dot\"") && !pic.contains("example.test"), pic);
+        assertFalse(HtmlCleaner.clean("<img src=\"https://example.test/a.png\">").contains("<img"), "a picture from another site is dropped (the CSP would not show it)");
         assertFalse(HtmlCleaner.clean("<img src=\"data:image/svg+xml;base64,PHN2Zz4=\">").contains("<img"), "an SVG picture is dropped");
-        assertFalse(HtmlCleaner.clean("<img width=\"100px;x\" src=\"https://example.test/a.png\">").contains("100px"), "a size is a number");
+        assertFalse(HtmlCleaner.clean("<img width=\"100px;x\" src=\"" + png + "\">").contains("100px"), "a size is a number");
     }
 
     @Test
@@ -136,6 +137,7 @@ class HtmlCleanerTest {
         assertFalse(HtmlCleaner.hasContent(HtmlCleaner.clean("<p></p><p>&nbsp;</p>")));
         assertFalse(HtmlCleaner.hasContent(HtmlCleaner.clean("<script>alert(1)</script>")));
         assertTrue(HtmlCleaner.hasContent(HtmlCleaner.clean("<p>x</p>")));
-        assertTrue(HtmlCleaner.hasContent(HtmlCleaner.clean("<img src=\"https://example.test/a.png\">")));
+        assertTrue(HtmlCleaner.hasContent(HtmlCleaner.clean("<img src=\"data:image/png;base64,iVBORw0KGgo=\">")));
+        assertFalse(HtmlCleaner.hasContent(HtmlCleaner.clean("<img src=\"https://example.test/a.png\">")));
     }
 }

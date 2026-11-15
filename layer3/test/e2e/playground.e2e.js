@@ -50,8 +50,8 @@ async function choose(name) {
   }, name);
 }
 
-test('the list has all 90 classes in six groups', async () => {
-  assert.equal(await page.locator('[data-action="pick"]').count(), 90);
+test('the list has all 91 classes in six groups', async () => {
+  assert.equal(await page.locator('[data-action="pick"]').count(), 91);
   assert.equal(await page.locator('h3.playground__group').count(), 6);
   assert.deepEqual(problems, []);
 });
@@ -150,7 +150,7 @@ test('the finder narrows the list and the summary shows English with the Korean 
   await page.fill('#find', 'splitter');
   await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 1);
   await page.fill('#find', '');
-  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 90);
+  await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 91);
   await choose('VButton');
   const summary = await page.locator('.playground__summary').innerText();
   assert.match(summary, /^A button/);

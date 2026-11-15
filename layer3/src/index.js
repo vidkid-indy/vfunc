@@ -16,6 +16,7 @@ import { VSplitter } from './containers/VSplitter.js';
 import { VContainer } from './containers/VContainer.js';
 import { VButton } from './controls/VButton.js';
 import { VRating } from './controls/VRating.js';
+import { VFileInput } from './controls/VFileInput.js';
 import {
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
@@ -47,7 +48,7 @@ const members = {
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
   VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
   VNavTree, VApplication,
-  VButton, VRating,
+  VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
   VDatePicker, VTimePicker, VDateRangePicker,
@@ -68,7 +69,7 @@ export {
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
   VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
   VNavTree, VApplication,
-  VButton, VRating,
+  VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
   VNumberInput, VSearchInput, VPasswordInput, VChipsInput, VSelectButton, VMaskedInput,
   VDatePicker, VTimePicker, VDateRangePicker,

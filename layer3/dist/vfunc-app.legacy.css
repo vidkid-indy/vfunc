@@ -3,7 +3,6 @@
 
 .v-control { display: contents; }
 
-
 .v-box {
   display: flex;
   box-sizing: border-box;
@@ -23,7 +22,6 @@
 .v-box[data-justify="between"] { justify-content: space-between; }
 .v-box[data-wrap] { flex-wrap: wrap; }
 .v-box[data-fill] { flex: 1 1 auto; min-height: 0; }
-
 
 .v-frame {
   display: flex;
@@ -51,7 +49,6 @@
 }
 .v-frame[data-scroll] > .v-frame__body { overflow: auto; }
 
-
 .v-splitter {
   display: flex;
   min-width: 0;
@@ -75,12 +72,10 @@
 .v-splitter__bar:hover { background: #cbd5e1; }
 .v-splitter__bar:focus-visible { outline: none; background: #2563eb; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); }
 
-
 .v-tab__panel { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; }
 .v-tab__panel[hidden] { display: none; }
 .v-tab__panel:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); border-radius: 4px; }
 .v-tab[data-direction="row"] > .vf-tabs { flex: none; }
-
 
 .v-layout-form {
   display: flex;
@@ -116,7 +111,6 @@
 
 .v-layout-form__split > .v-layout-form__section { min-width: 0; min-height: 10rem; }
 
-
 .v-nav { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 14px; color: #0f172a; }
 .v-nav__list { margin: 0; padding: 0; list-style: none; }
 .v-nav__list[hidden] { display: none; }
@@ -143,7 +137,6 @@
 .v-nav__group { font-weight: 600; }
 .v-nav__group::after { content: ""; display: inline-block; margin-left: 8px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid currentColor; }
 .v-nav__group[aria-expanded="true"]::after { border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; border-bottom: 0; }
-
 
 .v-app {
   display: flex;
@@ -201,7 +194,6 @@
 .v-app__error { display: grid; gap: 12px; justify-items: start; max-width: 40rem; }
 .v-app__footer { flex: none; padding: 8px 16px; border-top: 1px solid #e2e8f0; }
 
-
 .v-container {
   display: flex;
   flex: 1 1 auto;
@@ -211,6 +203,33 @@
 }
 .v-container__main { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
 
+.v-fileinput__zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+}
+.v-fileinput[data-dragging] .v-fileinput__zone { border-color: #2563eb; background: #eff6ff; }
+.v-fileinput[data-disabled] .v-fileinput__zone { border-color: #e2e8f0; }
+.v-fileinput__empty { font-size: 13px; }
+.v-fileinput__list { display: grid; gap: 4px; margin: 0; margin-top: 8px; padding: 0; list-style: none; }
+.v-fileinput__item { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.v-fileinput__name { overflow-wrap: anywhere; }
+.v-fileinput__size { flex: none; font-size: 13px; }
+.v-fileinput__remove {
+  flex: none;
+  padding-left: 8px; padding-right: 8px;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.v-fileinput__remove:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35); }
 
 @media (max-width: 48rem) {
   .v-app__header, .v-app__header-end { flex-wrap: wrap; }

@@ -65,7 +65,7 @@ export const routes = {
   'config.public': ['GET', '/config/public'], // public
   'dictionary.byLang': ['GET', '/dictionary'], // public
   'sysmessages.active': ['GET', '/sysmessages/active'], // public
-  'boards.latest': ['GET', '/boards/latest'], // public
+  'boards.latest': ['GET', '/boards/latest'], // public for notices and FAQ; the free board needs a sign-in
   'boards.popups': ['GET', '/boards/popups'],
   'boards.search': ['GET', '/boards'],
   'boards.get': ['GET', '/boards/item'],

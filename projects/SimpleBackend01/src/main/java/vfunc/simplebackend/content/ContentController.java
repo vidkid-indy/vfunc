@@ -28,7 +28,8 @@ import vfunc.simplebackend.data.ContentMapper;
 @RestController
 public class ContentController {
 
-    private static final Set<String> PUBLIC_KINDS = Set.of("NOTICE", "FAQ", "FREE");
+    private static final Set<String> PUBLIC_KINDS = Set.of("NOTICE", "FAQ");
+    private static final Set<String> MEMBER_KINDS = Set.of("FREE");
 
     private final ContentMapper content;
     private final ConfigService config;
@@ -85,13 +86,19 @@ public class ContentController {
         return content.publicLicenses();
     }
 
-    /** The newest posts of a kind for the login page; the questions are not public. */
+    /**
+     * The newest posts of a kind: notices and FAQ are public (the login page shows them); the free board needs a
+     * sign-in (its titles and writers are for the members); the questions are for nobody here.
+     */
     @GetMapping("/api/boards/latest")
     public List<Map<String, Object>> latest(@RequestParam(name = "type", required = false) String type,
                                             @RequestParam(name = "limit", required = false) String limit) {
         String kind = shortText(type, "", 20);
-        if (!PUBLIC_KINDS.contains(kind)) {
+        if (!PUBLIC_KINDS.contains(kind) && !MEMBER_KINDS.contains(kind)) {
             return List.of();
+        }
+        if (MEMBER_KINDS.contains(kind)) {
+            session.require();
         }
         int n = 5;
         try {

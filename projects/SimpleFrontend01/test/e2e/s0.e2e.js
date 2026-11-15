@@ -204,7 +204,11 @@ test('the dashboard numbers depend on the role; the latest posts leave out the s
   const result = await page.evaluate(async () => {
     const { call } = await import('./js/api/client.js');
     const out = {};
+    try { await call('boards.latest', { type: 'FREE', limit: 5 }); out.freeAnon = 'no error'; } catch (e) { out.freeAnon = e.code; }
+    out.noticesAnon = (await call('boards.latest', { type: 'NOTICE', limit: 5 })).length;
+    await call('auth.login', { userId: 'user', password: 'User!2345' });
     out.latest = (await call('boards.latest', { type: 'FREE', limit: 5 })).length;
+    await call('auth.logout');
     out.qnaPublic = (await call('boards.latest', { type: 'QNA' })).length;
     try { await call('boards.popups'); out.popupsAnon = 'no error'; } catch (e) { out.popupsAnon = e.code; }
     try { await call('dashboard.stats'); out.statsAnon = 'no error'; } catch (e) { out.statsAnon = e.code; }
@@ -220,6 +224,8 @@ test('the dashboard numbers depend on the role; the latest posts leave out the s
     out.dev = await shape('dev', 'Dev!23456');
     return out;
   });
+  assert.equal(result.freeAnon, 'UNAUTHENTICATED', 'the titles of the free board are for the members');
+  assert.ok(result.noticesAnon > 0, 'the notices are public');
   assert.equal(result.latest, 2);
   assert.equal(result.qnaPublic, 0, 'the questions are not on the public page');
   assert.equal(result.popupsAnon, 'UNAUTHENTICATED');

@@ -218,6 +218,35 @@
 }
 .v-container__main { display: flex; flex: 1 1 auto; flex-direction: column; min-block-size: 0; }
 
+/* VFileInput. The area around the button takes dropped files. */
+.v-fileinput__zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vf-space-3);
+  padding: var(--vf-space-3);
+  border: 1px dashed var(--vf-color-border-strong);
+  border-radius: var(--vf-radius-md);
+}
+.v-fileinput[data-dragging] .v-fileinput__zone { border-color: var(--vf-color-primary); background: var(--vf-color-info-soft); }
+.v-fileinput[data-disabled] .v-fileinput__zone { border-color: var(--vf-color-border); }
+.v-fileinput__empty { font-size: var(--vf-font-size-sm); }
+.v-fileinput__list { display: grid; gap: var(--vf-space-1); margin: 0; margin-block-start: var(--vf-space-2); padding: 0; list-style: none; }
+.v-fileinput__item { display: flex; align-items: center; gap: var(--vf-space-2); min-inline-size: 0; }
+.v-fileinput__name { overflow-wrap: anywhere; }
+.v-fileinput__size { flex: none; font-size: var(--vf-font-size-sm); }
+.v-fileinput__remove {
+  flex: none;
+  padding-inline: var(--vf-space-2);
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--vf-radius-sm);
+  cursor: pointer;
+}
+.v-fileinput__remove:focus-visible { outline: none; box-shadow: var(--vf-focus-ring); }
+
 /* A narrow screen: the header wraps, the menu opens over the main area instead of squeezing it. */
 @media (max-width: 48rem) {
   .v-app__header, .v-app__header-end { flex-wrap: wrap; }
