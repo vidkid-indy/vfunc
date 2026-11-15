@@ -44,6 +44,11 @@ Five wrong passwords lock an account for ten minutes (`LOGIN_FAIL_LIMIT`, `LOGIN
 - Statements are prepared and bound, markup is built with `vf.html`, CSS uses the `--vf-*` tokens. / 문장은 준비·바인딩하고, 마크업은 `vf.html`, CSS는 `--vf-*` 토큰만 씁니다.
 - Origin: the screens and the data model follow the pilot (`SamplePrototype01`) and are written anew for layer 3. / 화면과 데이터 모델은 파일럿(`SamplePrototype01`)을 따르되 layer3로 새로 썼습니다.
 
+## Limits you should know / 알아 둘 한계
+
+- The mock server is not a security boundary: it only imitates the answers so the screens can be tried, and the browser user can change anything in it. Real checks run in SimpleBackend01. / 모의 서버는 보안 경계가 아닙니다. 화면을 써 보도록 응답을 흉내 낼 뿐이고 브라우저 사용자가 얼마든지 바꿀 수 있습니다. 실제 검사는 SimpleBackend01에서 이루어집니다.
+- In Korean, the x-axis labels of the menu-log chart can overlap when there are many menus. / 한국어 화면에서 메뉴가 많으면 메뉴 로그 차트의 x축 글자가 겹칠 수 있습니다.
+
 ## From the pilot / 파일럿에서
 
 Every screen of the pilot `SamplePrototype01` is here, written anew for layer 3 (not copied). The layout templates keep the names of the pilot. / 파일럿 `SamplePrototype01`의 화면은 모두 layer3로 새로 써서 들어 있습니다(복사하지 않았습니다). 레이아웃 템플릿은 파일럿의 이름을 그대로 씁니다.
