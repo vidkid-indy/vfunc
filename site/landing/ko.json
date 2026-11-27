@@ -21,7 +21,7 @@
     "title": "파일은 세 개",
     "engine": { "name": "vfunc.js", "text": "컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어. 의존성이 없습니다.", "size": "gzip {engine}KB" },
     "ui": { "name": "vfunc-ui (선택)", "text": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개. 필요한 페이지에서만 불러옵니다.", "size": "gzip {ui}KB" },
-    "app": { "name": "vfunc-app (선택)", "text": "업무 앱용 클래스 {classes}개: `VClass`, `V*` 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘. 위의 두 파일이 먼저 필요합니다.", "size": "gzip {app}KB" }
+    "app": { "name": "vfunc-class (선택)", "text": "업무 앱용 클래스 {classes}개: `VClass`, `V*` 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘. 위의 두 파일이 먼저 필요합니다.", "size": "gzip {app}KB" }
   },
   "features": {
     "title": "무엇이 다른가",
@@ -59,8 +59,8 @@
       "프런트엔드는 서버를 파일 하나(`js/api/client.js`)로만 부릅니다. 진짜 백엔드가 생기기 전에는 페이지 안의 SQLite 모의 서버가 답합니다.",
       "vfunc 밖의 라이브러리(SunEditor, SheetJS, sql.js)는 밖에 둡니다. 샘플은 이를 라이선스와 함께 `vendor/` 폴더에 가지고 있습니다."
     ],
-    "link": { "label": "layer3 사용법", "href": "app.md" },
-    "sample": { "label": "샘플 프로젝트", "href": "app.md#샘플-프로젝트" },
+    "link": { "label": "layer3 사용법", "href": "class.md" },
+    "sample": { "label": "샘플 프로젝트", "href": "class.md#샘플-프로젝트" },
     "source": { "label": "GitHub에서 소스 보기", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {

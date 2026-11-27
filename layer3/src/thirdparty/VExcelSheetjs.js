@@ -16,7 +16,7 @@ const UNSAFE_KEY = /^(__proto__|constructor|prototype)$/;
 
 function xlsx(lib) {
   const found = lib || (typeof window !== 'undefined' ? window.XLSX : null);
-  if (!found) throw new Error('[vfunc-app-thirdparty] VExcelSheetjs: load SheetJS first (global XLSX) or pass it as `lib`.');
+  if (!found) throw new Error('[vfunc-class-thirdparty] VExcelSheetjs: load SheetJS first (global XLSX) or pass it as `lib`.');
   return found;
 }
 
@@ -78,7 +78,7 @@ VExcelSheetjs.prototype.exportRows = function (options) {
   const o = options || {};
   const self = this;
   return new Promise(function (resolve) {
-    if (!Array.isArray(o.rows)) throw new TypeError('[vfunc-app-thirdparty] VExcelSheetjs.exportRows needs `rows` (an array).');
+    if (!Array.isArray(o.rows)) throw new TypeError('[vfunc-class-thirdparty] VExcelSheetjs.exportRows needs `rows` (an array).');
     const X = xlsx(o.lib || self.props.lib);
     const sheet = X.utils.json_to_sheet(sheetRows(o.rows, o.columns, o.safe !== false));
     const book = X.utils.book_new();
@@ -102,13 +102,13 @@ VExcelSheetjs.prototype.importRows = function (file, options) {
   const o = options || {};
   const self = this;
   return new Promise(function (resolve) {
-    if (!file) throw new TypeError('[vfunc-app-thirdparty] VExcelSheetjs.importRows needs a file.');
+    if (!file) throw new TypeError('[vfunc-class-thirdparty] VExcelSheetjs.importRows needs a file.');
     resolve(xlsx(o.lib || self.props.lib));
   }).then(function (X) {
     return bufferOf(file).then(function (buffer) {
       const book = X.read(new Uint8Array(buffer), { type: 'array' });
       const name = typeof o.sheet === 'string' ? o.sheet : book.SheetNames[o.sheet || 0];
-      if (!book.Sheets[name]) throw new Error('[vfunc-app-thirdparty] VExcelSheetjs: the file has no sheet "' + name + '".');
+      if (!book.Sheets[name]) throw new Error('[vfunc-class-thirdparty] VExcelSheetjs: the file has no sheet "' + name + '".');
       const rows = X.utils.sheet_to_json(book.Sheets[name], { defval: '' });
       const map = o.headerMap || {};
       return rows.map(function (row) {

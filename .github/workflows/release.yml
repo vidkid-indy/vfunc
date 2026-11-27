@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-# Publishes the npm package from build/out/npm with npm trusted publishing (OIDC) and provenance.
+# Publishes one npm package with npm trusted publishing (OIDC) and provenance: vfunc (layers 1 and 2,
+# from build/out/npm) or vfunc-class (layer 3, from build/out/npm-class). They have their own versions (D-055).
 # No npm token is stored. Run by hand from main; the "npm" environment asks the maintainer to approve.
-# npmjs.com → vfunc → Settings → Trusted publishing: GitHub Actions, vidkid-indy/vfunc, release.yml, environment npm,
+# npmjs.com → vfunc (and vfunc-class, each) → Settings → Trusted publishing: GitHub Actions, vidkid-indy/vfunc, release.yml, environment npm,
 # and under "Allowed actions" tick npm publish (a new trusted publisher allows only staged publishing).
 # Actions are pinned to commit SHAs; the comment shows the tag.
 name: Release to npm
@@ -9,6 +10,11 @@ name: Release to npm
 on:
   workflow_dispatch:
     inputs:
+      package:
+        description: Which package (publish vfunc first when vfunc-class needs a newer one)
+        type: choice
+        options: [vfunc, vfunc-class]
+        default: vfunc
       tag:
         description: npm dist-tag (a prerelease must use next)
         type: choice
@@ -42,10 +48,19 @@ jobs:
       - name: Check version and tag
         env:
           TAG: ${{ inputs.tag }}
+          PACKAGE: ${{ inputs.package }}
         run: |
-          version=$(node -p "require('./build/out/npm/package.json').version")
-          echo "Publishing vfunc@$version with tag $TAG"
+          case "$PACKAGE" in vfunc) dir=build/out/npm ;; vfunc-class) dir=build/out/npm-class ;; *) echo "Unknown package"; exit 1 ;; esac
+          version=$(node -p "require('./$dir/package.json').version")
+          echo "PACKAGE_DIR=$dir" >> "$GITHUB_ENV"
+          echo "Publishing $PACKAGE@$version with tag $TAG"
           case "$version" in *-*) [ "$TAG" = "next" ] || { echo "A prerelease must use the next tag"; exit 1; } ;; esac
-          if npm view "vfunc@$version" version >/dev/null 2>&1; then echo "vfunc@$version is already published"; exit 1; fi
+          if npm view "$PACKAGE@$version" version >/dev/null 2>&1; then echo "$PACKAGE@$version is already published"; exit 1; fi
+          if [ "$PACKAGE" = "vfunc-class" ]; then
+            range=$(node -p "require('./$dir/package.json').peerDependencies.vfunc")
+            if [ -z "$(npm view "vfunc@$range" version 2>/dev/null)" ]; then echo "No published vfunc satisfies $range: publish vfunc first"; exit 1; fi
+          fi
       - name: Publish
-        run: npm publish ./build/out/npm --provenance --access public --tag "${{ inputs.tag }}"
+        env:
+          TAG: ${{ inputs.tag }}
+        run: npm publish "./$PACKAGE_DIR" --provenance --access public --tag "$TAG"

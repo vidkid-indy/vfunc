@@ -20,7 +20,7 @@ function wrap(name, spec) {
   const adapter = Control.meta.layer2;
   Control.prototype.makeControls = function () {
     if (typeof vf[adapter] !== 'function') {
-      throw new Error('[vfunc-app-thirdparty] ' + name + ' needs ' + adapter + ': load the vendor library, then its adapter file of layer 2 (vfunc-*.js), before this control is made.');
+      throw new Error('[vfunc-class-thirdparty] ' + name + ' needs ' + adapter + ': load the vendor library, then its adapter file of layer 2 (vfunc-*.js), before this control is made.');
     }
     return make.apply(this, arguments);
   };

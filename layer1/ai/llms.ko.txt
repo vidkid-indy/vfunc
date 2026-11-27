@@ -122,17 +122,9 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 - 어댑터(벤더 미포함. 벤더를 먼저 로드하고 `dist/vfunc-<kind>-<vendor>.js`): vfGridAg(AG Grid), vfGridTabulator, vfChartChartjs, vfChartEcharts — vfGrid / vfChart와 같은 props·메서드 + `lib`, `options`. `.instance`는 벤더 객체. 그리고 vfEditorSun(SunEditor: `value`, `onChange`, `setValue`, `focus`, `setReadonly`를 가진 HTML 에디터. 값은 사용자가 쓴 HTML이므로 서버에서 걸러야 합니다). 다른 라이브러리를 직접 감쌀 때는 ai/ko/prompt-integrate-third-party.md.
 - 문구는 메시지 키(`emptyState.title`, `confirm.ok` 등)에서 옵니다. props나 `vf.i18n.add(locale, { … })`로 바꿉니다. 어댑터는 IE11을 지원하지 않고, 코어와 데이터 파일에는 `.legacy.min.js`가 있습니다.
 
-## 클래스 (layer3: vfunc-app)
+## 클래스 (별도 패키지: vfunc-class)
 
-엔진과 layer2 위의 선택 클래스입니다. `vfunc.js` → `dist/vfunc-ui.js`(+ `vfunc-ui-data.js`) → `dist/vfunc-app.js`(+ VGrid·VChart·VTree·VTransfer와 그리드·차트·트리 폼용 `vfunc-app-data.js`, + `vfunc-app.locale.ko.js`)를 불러오고 `css/vfunc-app.css`를 `vfunc-ui.css` 뒤에 둡니다. `dist/vfunc-full.js`는 1~3단계를 한 파일로 담고, ESM은 `import 'vfunc/app'`입니다. 모든 클래스·prop·메서드·이벤트·자리는 ai/ko/classes.md(생성)에 있고, `dist/vfunc-app.meta.json`은 편집기용 같은 내용의 JSON입니다.
-
-- `vf.VClass`는 `vf.vfunc` 위의 얇은 클래스입니다. `class X extends vf.VClass` 또는 `vf.VClass.extend({ … }, { meta })`로 상속합니다. 훅 순서: `onInit` → 첫 그리기(`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`; `onMount`, `onUpdate`, `onDestroy`, `onError`.
-- 자식: `this.add(child, 자리)`는 자식을 소유(부모와 함께 destroy)하고 `{ keep: true }`는 빌립니다. `template()` 안의 `this.slot('이름')`이 자리를 만듭니다. `delegates()`는 `'click save'`를 `[data-action="save"]`에 걸 메서드로 잇습니다.
-- `V*` 컨트롤(layer2 컴포넌트마다 하나. VInput, VTabs, VModal …, VGrid·VChart·VTree·VTransfer는 데이터 파일)은 모두 `getProp` / `setProp` / `setProps`, `on` / `off`(핸들러는 `{ sender, event, data }`), `getValue` / `setValue`(이벤트 없음), 컴포넌트의 메서드를 가집니다.
-- 컨테이너: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer(`load(Form)`), 탭: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab(자리는 탭 id), 템플릿: VLayoutForm, VSingleBodyForm, VSearchBodyForm(검색줄, `onSearch`), VMultiBodyForm(마스터-디테일), VDashboardForm, VTabFrameForm, 데이터 파일에는 본문이 그리드·차트·프레임·트리인 폼: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm(폼마다 훅 이름이 같습니다. 예: `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`. 칸의 클래스는 `static Grid` / `Chart` / `Tree`). 써드파티 래퍼는 `vfunc-app-thirdparty.js`에 있습니다(벤더 라이브러리와 layer2 어댑터 파일 뒤에 불러오고, 벤더는 `lib`나 전역으로 줍니다): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs(VGrid / VChart와 같은 props·메서드·이벤트라서 폼의 `static Grid` / `Chart`에 넣을 수 있음), VEditorSun(HTML 에디터, 값은 서버에서 거르기), VExcelSheetjs(.xlsx의 `exportRows` / `importRows`, 수식처럼 시작하는 글은 글자로 기록). 템플릿의 `makeLayout`은 봉인이므로 컨트롤은 자리 훅(`getBodyLayout()` …)에서 돌려줍니다.
-- 앱 쉘: `menu`와 `routes`(폼 클래스나 등록된 이름)를 받는 `vf.VApplication`은 `vf.router`를 쓰고, 폼을 불러오기 전에 `canEnter(ctx)`를 부릅니다. 사이드바 메뉴는 VNavTree(네이티브 링크, 방향키)입니다. 화면 편의일 뿐이므로 권한은 서버에서 확인하고, 로그인을 쉘이나 localStorage에 두지 않습니다.
-- 편집기용 등록부: `vf.VClass.register / get / list / create`, `instance.toJSON()`은 `{ name, props, regions }`. layer2 함수를 감싸는 내 래퍼: `vf.VControl.define({ meta, tier })`.
-- 프롬프트: ai/ko/prompt-build-app.md.
+클래스 방식의 화면(레이아웃 템플릿, 앱 쉘)은 선택하는 세 번째 레이어이고, 버전이 따로인 npm 패키지 `vfunc-class`으로 게시합니다. 이 파일은 그 내용을 설명하지 않습니다. 사용하는 코드를 쓰기 전에 `llms-class.ko.txt`(영어: `llms-class.txt`)를 읽으세요. 둘 다 패키지 `vfunc-class`의 `ai/` 폴더와 사이트에 있고, 전체 레퍼런스는 `llms-class-full.txt`입니다.
 
 ## 흔한 실수
 

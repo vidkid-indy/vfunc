@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md) · [Website](https://vidkid-indy.github.io/vfunc/en/) · [Discussions](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **Status: 1.3.0.** The engine (layer 1), the components (layer 2) and the class layer (layer 3, new in 1.3.0) follow semantic versioning.
+> **Status: vfunc 1.3.0, vfunc-class 0.8.0.** Two npm packages with their own versions under semantic versioning (`vfunc-class` is before 1.0, so a new minor version may still change its API): `vfunc` (the engine, layer 1, and the components, layer 2) and `vfunc-class` (the class layer, layer 3).
 
 vfunc.js is a small vanilla JavaScript library for building interactive pages and single-page apps.
 Its core idea: **keep your HTML as it is, and turn only the parts you need to control into vfunc components.**
@@ -65,9 +65,14 @@ The other layers are optional files that load after it:
 | `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | Layer 2: the components |
 | `dist/vfunc-ui-data.min.js` | Layer 2: grid, chart, tree and transfer list |
 | `dist/vfunc-all.min.js` | Layers 1 and 2 in one file |
-| `dist/vfunc-app.min.js`, `dist/vfunc-app.css` | Layer 3: `VClass`, the `V*` controls, layout templates, an app shell with routes and a menu |
-| `dist/vfunc-app-data.min.js` | Layer 3: `VGrid`, `VChart`, `VTree`, `VTransfer` and the search-and-grid forms |
-| `dist/vfunc-app-thirdparty.min.js` | Layer 3: wrappers for AG Grid, Tabulator, Chart.js, ECharts, SunEditor and SheetJS (the vendor library is not included) |
+
+Layer 3 is a package of its own with its own version (`npm install vfunc vfunc-class`); its files load after those of `vfunc` ([details](layer3/README.md)):
+
+| File in `vfunc-class` | Use |
+|---|---|
+| `dist/vfunc-class.min.js`, `css/vfunc-class.css` | Layer 3: `VClass`, the `V*` controls, layout templates, an app shell with routes and a menu |
+| `dist/vfunc-class-data.min.js` | Layer 3: `VGrid`, `VChart`, `VTree`, `VTransfer` and the search-and-grid forms |
+| `dist/vfunc-class-thirdparty.min.js` | Layer 3: wrappers for AG Grid, Tabulator, Chart.js, ECharts, SunEditor and SheetJS (the vendor library is not included) |
 | `dist/vfunc-full.min.js` | Layers 1 to 3 in one file |
 
 ## Learn
@@ -89,11 +94,11 @@ The other layers are optional files that load after it:
 
 ## Layers
 
-| Layer | Contents | Status |
-|---|---|---|
-| layer1 | The engine `vf.vfunc` and helpers (`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | 1.0 |
-| layer2 | Class-free components (`vs*` returns markup, `vf*` returns an instance), grid, chart, tree, third-party adapters (`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
-| layer3 | Class-based layer: `VClass`, the `V*` controls, layout templates, an app shell, forms with a grid, chart or tree, wrappers for third-party libraries (`vfunc/app`, `vfunc/app/data`, `vfunc/app/thirdparty`). The editor tools come later | 1.3 |
+| Layer | Contents | Package | Since |
+|---|---|---|---|
+| layer1 | The engine `vf.vfunc` and helpers (`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | `vfunc` | 1.0 |
+| layer2 | Class-free components (`vs*` returns markup, `vf*` returns an instance), grid, chart, tree, third-party adapters (`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | `vfunc` | 1.0 |
+| layer3 | Class-based layer: `VClass`, the `V*` controls, layout templates, an app shell, forms with a grid, chart or tree, wrappers for third-party libraries (`vfunc-class`, `vfunc-class/data`, `vfunc-class/thirdparty`). The editor tools come later | `vfunc-class` | 0.8 |
 
 ## Contributing and security
 

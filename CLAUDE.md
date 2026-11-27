@@ -20,7 +20,7 @@
 |---|---|---|---|
 | layer1 | 엔진 `vf.vfunc` + 헬퍼(attach, html, router, store, i18n 등) | `vfunc.js` 단일 파일 (+ IE용 `vfunc.legacy.min.js`) | 1단계 |
 | layer2 | 클래스를 쓰지 않는 `vs*`/`vf*` 컴포넌트, 기본 그리드·차트, 서드파티 어댑터 | `vfunc-ui.js`, `vfunc-ui.css`, 어댑터 파일 | 2단계 |
-| layer3 | VClass 계열, `V*` 컨트롤, 템플릿, VApplication, 클래스 등록부(1차). 도구는 2차 | `vfunc-app.js` (미공개, 진행 중) | 3단계 |
+| layer3 | VClass 계열, `V*` 컨트롤, 템플릿, VApplication, 클래스 등록부(1차). 도구는 2차 | `vfunc-class.js` (npm 패키지 `vfunc-class`, 아직 미게시) | 3단계 |
 
 ## 저장소 구조
 
@@ -28,7 +28,7 @@
 |---|---|
 | `layer1/` | `src/vfunc.js`(단일 소스), `types/`, `dist/`(생성물), `examples/`, `ai/`(LLM 레퍼런스와 프롬프트), `css/`, `starter/`, `plugins/`, `test/`, `bench/`(성능 벤치마크, 배포 제외) |
 | `layer2/` | `src/`(단일 진입 `index.js`, `components/`, `locales/`, `_internal/`은 비공개), `css/`, `types/vfunc-ui.d.ts`, `catalog.json`(컴포넌트 목록 단일 원본), `dist/`(생성물), `test/` |
-| `layer3/` | `src/`(단일 진입 `index.js`, 데이터 파일 `data.js`, `_internal/`은 비공개), `catalog.json`(클래스 목록·메타데이터 단일 원본), `css/`, `types/vfunc-app.d.ts`·`vfunc-app-data.d.ts`, `ai/{en,ko}/`(킷), `examples/`(admin-app, gallery), `dist/`(생성물), `test/` |
+| `layer3/` | `src/`(단일 진입 `index.js`, 데이터 파일 `data.js`, `_internal/`은 비공개), `catalog.json`(클래스 목록·메타데이터 단일 원본), `css/`, `types/vfunc-class.d.ts`·`vfunc-class-data.d.ts`, `ai/{en,ko}/`(킷), `examples/`(admin-app, gallery), `dist/`(생성물), `test/` |
 | `projects/` | 샘플 프로젝트(`SimpleFrontend01` 등, 앞으로 `SimpleBackend01`). 라이브러리 `dist/`를 상대 경로로 쓰는 완성형 앱. README는 한국어·영어 병기, e2e는 `projects/<이름>/test/e2e/`(`npm run test:examples`에 포함), 디자인 규칙 검사 대상 |
 | `site/` | 홈페이지와 문서(정적 페이지 + vfunc 섬, GitHub Pages). **사용자용 API 레퍼런스는 `site/content/*/api.md`** |
 | `build/` | 배포 전용 빌드 스크립트 |
@@ -49,6 +49,7 @@
 - `dist/`와 생성 파일(`THIRD_PARTY_LICENSES.txt` 등)은 손으로 고치지 않습니다.
 
 ### 16. 레이어 의존 방향
+- **버전 단위(D-055):** npm `vfunc`(layer1+2, 루트 `package.json`의 `version`)와 npm `vfunc-class`(layer3, `layer3/package.json`)은 버전이 따로이고, 샘플(`projects/<이름>`)도 각자 버전을 가집니다. layer3만 고칠 때는 `layer3/`의 버전과 `layer3/CHANGELOG.md`를 올리며 루트 버전은 올리지 않습니다.
 - layer1은 아무것도 import하지 않습니다. layer2는 layer1만, layer3는 layer1과 layer2만 import합니다. 역방향은 금지입니다.
 - layer2 이상은 layer1의 **공개 API만** 사용합니다(`types/vfunc.d.ts`에 있는 것). `_`로 시작하는 멤버는 내부용입니다.
 
@@ -65,8 +66,9 @@
 ### 18. 공개 API 변경
 - 공개 API(`d.ts`, CSS 토큰 이름 포함)는 semver를 따릅니다.
 - 변경 시 `CHANGELOG.md`, `types/vfunc.d.ts`, `layer1/ai/llms.txt`(두 언어), `EXTENDING.md`, 사이트 문서(두 언어의 `api.md`와 관련 가이드)를 **함께** 갱신합니다.
+- layer3(`vfunc-class`)의 변경은 `layer3/CHANGELOG.md`, `layer3/types/*.d.ts`, `layer3/ai/llms-class.txt`(두 언어), 사이트 `class.md`(두 언어)를 함께 갱신합니다. `vfunc` 패키지의 파일(`layer1/ai/llms*.txt`, 스타터)에는 layer3 내용을 쓰지 않습니다. 새 `vfunc` 기능이 필요해지면 `layer3/package.json`의 `peerDependencies`를 올립니다.
 - 제거는 최소 한 번의 MINOR 동안 deprecated 경고를 거친 뒤 MAJOR에서만 합니다.
-- 크기 예산: `vfunc.min.js` gzip 10KB 이하, `vfunc.legacy.min.js` 14KB 이하. layer2는 `vfunc-ui.min.js` 25KB, `vfunc-ui.legacy.min.js` 30KB, `vfunc-ui.css` 12KB 이하. `vfunc-ui.min.js`의 24KB를 넘는 1KB는 버그 수정·접근성 보완에만 쓰고, 새 컴포넌트는 코어 ui가 아니라 선택 파일(`vfunc-ui-data.*` 같은)에 넣습니다. layer3는 `vfunc-app.min.js` 20KB, `vfunc-app.legacy.min.js` 22KB, `vfunc-app.css` 4KB 이하입니다(D-050). `vfunc-app-data.min.js`는 6KB, legacy 7KB이고 그리드·차트·트리 폼은 이 데이터 파일에 둡니다. 써드파티 래퍼(`VGridAg`, `VEditorSun` 등)는 `vfunc-app-thirdparty.min.js` 6KB 이하의 별도 선택 파일(legacy 없음)에 두고, 벤더 라이브러리는 번들하지 않습니다(D-051).
+- 크기 예산: `vfunc.min.js` gzip 10KB 이하, `vfunc.legacy.min.js` 14KB 이하. layer2는 `vfunc-ui.min.js` 25KB, `vfunc-ui.legacy.min.js` 30KB, `vfunc-ui.css` 12KB 이하. `vfunc-ui.min.js`의 24KB를 넘는 1KB는 버그 수정·접근성 보완에만 쓰고, 새 컴포넌트는 코어 ui가 아니라 선택 파일(`vfunc-ui-data.*` 같은)에 넣습니다. layer3는 `vfunc-class.min.js` 20KB, `vfunc-class.legacy.min.js` 22KB, `vfunc-class.css` 4KB 이하입니다(D-050). `vfunc-class-data.min.js`는 6KB, legacy 7KB이고 그리드·차트·트리 폼은 이 데이터 파일에 둡니다. 써드파티 래퍼(`VGridAg`, `VEditorSun` 등)는 `vfunc-class-thirdparty.min.js` 6KB 이하의 별도 선택 파일(legacy 없음)에 두고, 벤더 라이브러리는 번들하지 않습니다(D-051).
 
 ### 19. IE 호환
 - 엔진 소스는 하나이고 배포 파일만 나눕니다(`vfunc.min.js` / `vfunc.legacy.min.js`).
@@ -105,6 +107,7 @@
 ### 24. 배포와 캐시
 - `index.html`과 `version.json`은 캐시하지 않습니다(`Cache-Control: no-cache`).
 - 릴리스할 때마다 `version.json`을 올립니다. 버전 폴더 배포를 권장합니다.
+- git 태그: `vfunc`는 `vX.Y.Z`, `vfunc-class`은 `class-vX.Y.Z`, 샘플은 필요할 때 `<이름>-vX.Y.Z`.
 - Service Worker는 명시적으로 결정한 경우에만 씁니다.
 - 공개 설치 예시는 운영용으로 정확한 버전을 안내합니다(`vfunc@1.0.3`).
 
@@ -123,10 +126,10 @@ python -m http.server 8080
 ```bash
 npm install        # devDependencies (빌드용 esbuild, 테스트용 happy-dom)
 npm test           # layer1·layer2 단위·dist·타입 테스트 + 빌드 스크립트 테스트 (node --test + happy-dom)
-npm run build      # layer1/dist·layer2/dist + 소스맵, 라이선스 파일, llms-full, 스타터 사본, npm 패키지 조립(build/out/npm/)
+npm run build      # layer1/dist·layer2/dist + 소스맵, 라이선스 파일, llms-full, 스타터 사본, npm 패키지 조립(build/out/npm/, build/out/npm-class/)
 npm run build:check  # 메모리에서 빌드해 커밋된 생성 파일이 최신인지 검사 (CI용)
 npm run licenses   # third-party.json → THIRD_PARTY_LICENSES.txt, NOTICE 서드파티 절, site/data/licenses.json
-npm run pack:dry   # 게시될 npm 패키지 내용 확인 (실제 publish는 메인테이너만)
+npm run pack:dry   # 게시될 npm 패키지 두 개(vfunc, vfunc-class)의 내용 확인 (실제 publish는 메인테이너만)
 npx playwright install chromium firefox webkit   # 처음 한 번: 브라우저 테스트용 엔진 3종
 npm run test:examples             # 예제·스타터·사이트 브라우저 테스트 (Playwright, 콘솔 에러·경고 0 + 핵심 동작)
 # 다른 엔진: PowerShell은 $env:VF_BROWSER='firefox' (또는 'webkit') 후 실행. CI는 세 엔진 모두 실행
@@ -138,7 +141,7 @@ node layer1/bench/run.mjs                          # 성능 벤치마크(세 엔
 ```
 
 - CI(`.github/workflows/ci.yml`): `npm test`, `build:check`, `npm audit --omit=dev`, 세 엔진의 `test:examples`, gitleaks(실행 파일, 버전·체크섬 고정). 새 브라우저 테스트는 세 엔진에서 모두 통과해야 합니다. 엔진 차이로 실패하면 사용자 관점의 조작(키보드 등)으로 검사하고 제품 코드를 엔진별로 분기하지 않습니다.
-- 버전을 올리면 `npm run build` 뒤 `npm test`를 실행합니다. `build/versions.test.js`가 CDN 예시의 버전과 SRI가 어긋난 파일을 모두 알려 줍니다.
+- 버전(루트 또는 `layer3/package.json`)을 올리면 `npm run build` 뒤 `npm test`를 실행합니다. `build/versions.test.js`가 CDN 예시의 버전과 SRI가 어긋난 파일을 모두 알려 줍니다.
 - 예제를 추가하면 `layer1/examples/index.html`에 링크하고 `layer1/test/e2e/checks.mjs`에 검사를 추가합니다(없으면 테스트가 실패). 예제는 CSP 메타 태그, 외부 스크립트, `data-action`/`data-ref`, 토큰만 쓰는 CSS를 지킵니다.
 - 토큰 이름(`css/vfunc.tokens.css`)은 공개 API입니다. 바꾸면 `layer1/test/tokens.test.js`의 목록, llms.txt, `DESIGN.template.md`의 `tokens` 블록(두 언어), 사이트 `design.md`를 함께 고칩니다.
 - AI 프롬프트 킷(`layer1/ai/en`, `layer1/ai/ko`)은 같은 이름의 파일 쌍으로 두고, 한쪽을 고치면 다른 쪽도 같은 절 구성으로 고칩니다(`ai-kit.test.js`가 검사). `llms-full.txt`는 `llms.txt` + 사이트 영어 문서 + d.ts로 빌드가 생성합니다.
@@ -152,10 +155,10 @@ node layer1/bench/run.mjs                          # 성능 벤치마크(세 엔
 - 엔진 소스(`layer1/src/`)를 고치면 `npm run build`로 `dist/`를 다시 만들어 함께 커밋합니다. `dist/` 테스트는 커밋된 파일을 검사합니다.
 - layer2 컴포넌트를 추가하면 `layer2/src/index.js`, `layer2/catalog.json`, `layer2/types/vfunc-ui.d.ts`, 메시지(`locales/en.js`·`ko.js`)를 함께 고칩니다(`catalog.test.js`). 선택 속성은 `_internal/attrs.js`로만 만들고, `rules.test.js`가 클래스 셀렉터·JS 속 디자인 값·토큰 밖 CSS·물리 방향 속성을 막습니다. legacy CSS는 `build/ui-css.mjs`가 변환합니다. 슬롯을 가진 `vf*`는 `_internal/slots.js`로 인스턴스를 `childs`에 붙입니다(`slots.test.js`). `layer2/ai/{en,ko}/components.md`는 catalog와 d.ts에서 빌드가 생성하므로 손으로 고치지 않고, `llms.txt` 두 언어의 컴포넌트 목록과 사이트 `components` 표는 `build/components.test.js`가 검사합니다.
 - layer2 킷(`layer2/ai/{en,ko}`)은 npm 패키지와 사이트에서 layer1 킷과 같은 `ai/<언어>/` 폴더에 합쳐지므로 파일 이름이 layer1과 겹치면 안 됩니다(`layer2/test/ai-kit.test.js`).
-- layer3 클래스를 추가하면 `layer3/catalog.json`(메타데이터 단일 원본, 컨트롤이 아닌 항목은 `summary` en·ko), 클래스 소스, `layer3/src/index.js`(또는 `data.js`), `layer3/types/vfunc-app.d.ts`를 함께 고칩니다(`layer3/test/catalog.test.js`가 클래스·카탈로그·d.ts를 대조). `layer3/ai/{en,ko}/classes.md`와 `layer3/dist/vfunc-app.meta.json`은 `build/classes.mjs`가 생성하므로 손으로 고치지 않고, `llms.txt` 두 언어의 layer3 절과 사이트 `app` 페이지는 `build/classes.test.js`가 검사합니다. 소스에는 `class` 키워드, `async/await`, 개발 메시지의 `if (DEV)` 문구를 쓰지 않습니다(개발 메시지는 `_internal/dev.js` 함수로, 빌드가 운영 파일에서 비움). layer3 킷 파일 이름도 layer1·layer2와 겹치면 안 됩니다(`layer3/test/ai-kit.test.js`).
+- layer3 클래스를 추가하면 `layer3/catalog.json`(메타데이터 단일 원본, 컨트롤이 아닌 항목은 `summary` en·ko), 클래스 소스, `layer3/src/index.js`(또는 `data.js`), `layer3/types/vfunc-class.d.ts`를 함께 고칩니다(`layer3/test/catalog.test.js`가 클래스·카탈로그·d.ts를 대조). `layer3/ai/{en,ko}/classes.md`와 `layer3/dist/vfunc-class.meta.json`은 `build/classes.mjs`가 생성하므로 손으로 고치지 않고, `layer3/ai/llms-class.txt` 두 언어와 사이트 `class` 페이지는 `build/classes.test.js`가 검사합니다(`vfunc`의 llms 파일에 클래스 이름이 없는지도 검사). `layer3/ai/llms-class-full.txt`는 빌드가 생성합니다. CDN 예시의 버전 자리표시는 `@VERSION@`(vfunc)과 `@CLASS_VERSION@`(vfunc-class)입니다. 소스에는 `class` 키워드, `async/await`, 개발 메시지의 `if (DEV)` 문구를 쓰지 않습니다(개발 메시지는 `_internal/dev.js` 함수로, 빌드가 운영 파일에서 비움). layer3 킷 파일 이름도 layer1·layer2와 겹치면 안 됩니다(`layer3/test/ai-kit.test.js`).
 - layer2 예제(`layer2/examples/<이름>/`)는 README(첫 설명 줄 "영어 / 한국어", 사이트 목록에 쓰임), `layer2/examples/index.html` 링크, `layer2/test/e2e/examples.e2e.js` 검사를 함께 둡니다. `design-check`도 통과해야 합니다(`layer1/test/design-check.test.js`).
 - 빌드는 `vfunc.min.js` gzip 10KB 초과, min 파일에 남은 개발 경고, `third-party.json`에 없는 번들 모듈이 있으면 실패합니다.
-- npm 패키지는 `build/out/npm/`에서 조립합니다. 루트 `package.json`은 개발용이라 `"private": true`를 유지합니다.
+- npm 패키지는 `build/out/npm/`(`vfunc`)과 `build/out/npm-class/`(`vfunc-class`)에서 조립합니다. 루트 `package.json`은 개발용이라 `"private": true`를 유지합니다.
 - 개발용 경고는 `if (DEV) warn(...)`으로 씁니다. 운영 빌드에서 문구까지 제거됩니다. 보안 차단 로직을 `DEV`에 의존시키지 않습니다.
 - legacy 빌드(`vfunc.legacy.min.js`)는 gzip 14KB 초과, ES5가 아닌 문법, 폴리필 목록 밖의 ES2015+ 내장 API(es-check `--checkFeatures`), IIFE 밖의 코드(전역 헬퍼)가 있으면 실패합니다. 새 브라우저 API를 쓰면 `layer1/src/polyfills/`와 `build/build.mjs`의 `LEGACY_POLYFILLED`를 함께 갱신합니다(규칙 19).
 - 브라우저 테스트: 위 서버를 띄우고 `http://localhost:8080/layer1/test/browser.html`(IE 모드 절차는 `layer1/test/BROWSER-TESTS.md`).

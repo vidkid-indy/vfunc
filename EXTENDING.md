@@ -73,8 +73,8 @@ export function vsPriceTag({ amount, was, currency = 'USD' }) {
 
 ## Your own classes (layer 3) / 내 클래스
 
-Layer 3 (`vfunc-app`, planned for 1.3.0) gives you classes to subclass: `VClass`, the `V*` controls, the layout templates, `VApplication`. Site page: `app`; class list: `ai/en/classes.md`; samples: `layer3/examples`.
-layer3(1.3.0 예정)는 상속해서 쓰는 클래스를 줍니다: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, `VApplication`. 사이트 `app` 페이지, 클래스 목록 `ai/ko/classes.md`, 샘플 `layer3/examples`.
+Layer 3 (the npm package `vfunc-class`, with its own version; not published yet) gives you classes to subclass: `VClass`, the `V*` controls, the layout templates, `VApplication`. Site page: `class`; class list: `ai/en/classes.md`; samples: `layer3/examples`.
+layer3(버전이 따로인 npm 패키지 `vfunc-class`, 아직 미게시)는 상속해서 쓰는 클래스를 줍니다: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, `VApplication`. 사이트 `class` 페이지, 클래스 목록 `ai/ko/classes.md`, 샘플 `layer3/examples`.
 
 ```js
 class OrderForm extends vf.VSearchBodyForm {            // or vf.VSearchBodyForm.extend({ … }, { meta })

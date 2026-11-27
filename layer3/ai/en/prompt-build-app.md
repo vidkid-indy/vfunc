@@ -1,6 +1,6 @@
 # Prompt: build an app screen with layer 3 classes
 
-**How to use.** Paste everything below the line into your AI with the description of the screens (or the HTML and the old code you want to move). The AI should also have `llms.txt`, `ai/en/components.md` and `ai/en/classes.md` (the layer 3 class list).
+**How to use.** Paste everything below the line into your AI with the description of the screens (or the HTML and the old code you want to move). The AI should also have `llms.txt`, `llms-class.txt`, `ai/en/components.md` and `ai/en/classes.md` (the layer 3 class list).
 
 ---
 
@@ -27,7 +27,7 @@ You are building screens of a vfunc.js app with the layer 3 classes (`vf.VClass`
 2. For each screen choose the template and the controls, and write the table first.
 3. Write the classes: `makeControls()` makes the controls, the place hooks return them, `refreshControls()` loads the data, handlers react to `on(...)` events.
 4. Write the app class: `menu`, `routes`, `canEnter`, and the header, footer or sidebar extras added in `makeControls()`.
-5. Write the page: the CSP meta tag, the CSS and script files in order (`vfunc.js`, `vfunc-ui.js`, `vfunc-app.js`, then your files), no inline script.
+5. Write the page: the CSP meta tag, the CSS and script files in order (`vfunc.js`, `vfunc-ui.js`, `vfunc-class.js`, then your files), no inline script.
 6. Check with the keyboard only, in the menu, the forms and the dialogs; no console errors.
 
 ## Output format

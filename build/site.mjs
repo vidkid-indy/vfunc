@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { markdown, esc, inline, slug } from './markdown.mjs';
 import { zipFolder } from './zip.mjs';
 import { classList } from './classes.mjs';
+import { classInstallTags } from './llms.mjs';
+import { VERSION, CLASS_VERSION } from './versions.mjs';
 import { manualTotal } from '../layer1/ai/eval/tools/report.mjs';
 import { VARIANTS as BENCH_VARIANTS, environmentLine, summaryRows } from '../layer1/bench/report.mjs';
 
@@ -60,6 +62,14 @@ function installBlock(lang, version, t) {
   const code = (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
     esc(t.copy) + '</button><pre data-lang="' + language + '"><code>' + esc(text) + '</code></pre></div>';
   return code(html, 'html') + '\n' + code(npm, 'js');
+}
+
+/** {{classInstall}}: layer 3 from the CDN, two packages with their own versions (D-055). */
+function classInstallBlock(lang, t) {
+  const html = '<!-- ' + (lang === 'ko' ? '운영: 정확한 버전 + SRI. vfunc와 vfunc-class은 버전이 따로입니다' : 'Production: exact versions + SRI. vfunc and vfunc-class have their own versions') + ' -->\n' + classInstallTags();
+  const code = (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
+    esc(t.copy) + '</button><pre data-lang="' + language + '"><code>' + esc(text) + '</code></pre></div>';
+  return code(html, 'html') + '\n' + code('npm i vfunc@' + VERSION + ' vfunc-class@' + CLASS_VERSION, 'bash');
 }
 
 /**
@@ -236,7 +246,7 @@ export function classesBlock(lang) {
     rows.push('<tr><th colspan="3" scope="colgroup">' + esc(groups[kind]) + '</th></tr>');
     for (const c of items) {
       rows.push('<tr><td><code>' + esc(c.name) + '</code></td><td>' + (c.meta.extends ? '<code>' + esc(c.meta.extends) + '</code>' : '') + '</td><td>' +
-        esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-app-data.js)</span>' : c.file === 'thirdparty' ? '<span class="muted"> (vfunc-app-thirdparty.js)</span>' : '') + '</td></tr>');
+        esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-class-data.js)</span>' : c.file === 'thirdparty' ? '<span class="muted"> (vfunc-class-thirdparty.js)</span>' : '') + '</td></tr>');
     }
   }
   return '<div class="table"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
@@ -267,7 +277,7 @@ export function landingNumbers(lang) {
   return {
     engine: gzipKB('layer1/dist/vfunc.min.js'),
     ui: gzipKB('layer2/dist/vfunc-ui.min.js'),
-    app: gzipKB('layer3/dist/vfunc-app.min.js'),
+    app: gzipKB('layer3/dist/vfunc-class.min.js'),
     components: String(json('layer2/catalog.json').components.length),
     classes: String(json('layer3/catalog.json').components.length),
     evalTasks: String(tasks),
@@ -421,11 +431,12 @@ export function buildSite(outDir) {
       const file = 'site/content/' + lang + '/' + page.slug + '.md';
       if (!existsSync(join(ROOT, file))) throw new Error('site: missing ' + file);
       // @VERSION@ in the text becomes the package version (exact versions in every example).
-      sources[page.slug] = read(file).replace(/@VERSION@/g, version);
+      sources[page.slug] = read(file).replace(/@CLASS_VERSION@/g, CLASS_VERSION).replace(/@VERSION@/g, version);
       titles[page.slug] = (/^# (.+)$/m.exec(sources[page.slug]) || [])[1] || page.slug;
     }
     const blocks = {
       install: installBlock(lang, version, t),
+      classInstall: classInstallBlock(lang, t),
       examples: examplesBlock(lang),
       prompts: promptsBlock(lang, t),
       licenses: licensesBlock(lang),
@@ -508,6 +519,7 @@ export function buildSite(outDir) {
   copyDir(join(ROOT, 'layer2/ai'), join(out, 'ai'));
   copyDir(join(ROOT, 'layer3/ai'), join(out, 'ai'));
   for (const file of ['llms.txt', 'llms.ko.txt', 'llms-full.txt']) copyFileSync(join(ROOT, 'layer1/ai', file), join(out, file));
+  for (const file of ['llms-class.txt', 'llms-class.ko.txt', 'llms-class-full.txt']) copyFileSync(join(ROOT, 'layer3/ai', file), join(out, file));
   writeFileSync(join(out, '.nojekyll'), '');
   return { out: out, pages: report.pages, version: version };
 }

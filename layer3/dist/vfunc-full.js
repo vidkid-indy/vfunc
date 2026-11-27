@@ -1,4 +1,4 @@
-/*! vfunc-app (vfunc.js layer 3) v1.3.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.8.0, with vfunc v1.3.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
@@ -5383,6 +5383,57 @@
   // layer3/src/_internal/ui.js
   var ui_default = vfunc_default;
 
+  // layer3/src/_internal/dev.js
+  function warn4(message) {
+    if (typeof console !== "undefined" && console.warn) console.warn("[vfunc-class] " + message);
+  }
+  __name(warn4, "warn");
+  function oldEngine(have, needs) {
+    if (!needs || !have || have === "0.0.0-dev") return;
+    const a = String(have).split(/[.-]/).map(Number);
+    const b = String(needs).split(/[.-]/).map(Number);
+    const older = a[0] !== b[0] || a[1] < b[1] || a[1] === b[1] && a[2] < b[2];
+    if (older) warn4("vfunc " + have + " is loaded; this vfunc-class needs vfunc " + needs + " or newer (same major version).");
+  }
+  __name(oldEngine, "oldEngine");
+  function nameOf(owner) {
+    const meta = owner && owner.constructor && owner.constructor.meta;
+    return meta && meta.name || owner && owner.constructor && owner.constructor.name || "VClass";
+  }
+  __name(nameOf, "nameOf");
+  function missingMethod(owner, method, action) {
+    warn4(nameOf(owner) + ': delegates() maps "' + action + '" to "' + method + '", which is not a method.');
+  }
+  __name(missingMethod, "missingMethod");
+  function badAction(owner, key) {
+    warn4(nameOf(owner) + ': delegates() key "' + key + '" must be "<event>" or "<event> <data-action>" with a plain action name.');
+  }
+  __name(badAction, "badAction");
+  function noSlot(owner, ref) {
+    warn4(nameOf(owner) + ': no element with data-ref="' + ref + '" (put this.slot("' + ref + '") in template()); the child went into the root.');
+  }
+  __name(noSlot, "noSlot");
+  function addAfterDestroy(owner) {
+    warn4(nameOf(owner) + ": add() after destroy() does nothing.");
+  }
+  __name(addAfterDestroy, "addAfterDestroy");
+  function unknownProp(owner, name) {
+    warn4(nameOf(owner) + ': "' + name + '" is not in meta.props.');
+  }
+  __name(unknownProp, "unknownProp");
+  function unknownEvent(owner, name) {
+    warn4(nameOf(owner) + ': "' + name + '" is not in meta.events.');
+  }
+  __name(unknownEvent, "unknownEvent");
+  function badValue(owner, name, value, allowed) {
+    warn4(nameOf(owner) + ": " + name + ' "' + value + '" is not one of ' + allowed.join(", ") + ".");
+  }
+  __name(badValue, "badValue");
+  function layoutOverridden(owner) {
+    warn4(nameOf(owner) + ": makeLayout() is sealed (D-049) in this class; fill the place hooks or use makeControls() instead.");
+  }
+  __name(layoutOverridden, "layoutOverridden");
+
   // layer3/src/locales/en.js
   var en_default2 = {
     app: {
@@ -5424,49 +5475,6 @@
     return Object.freeze(meta);
   }
   __name(freezeMeta, "freezeMeta");
-
-  // layer3/src/_internal/dev.js
-  function warn4(message) {
-    if (typeof console !== "undefined" && console.warn) console.warn("[vfunc-app] " + message);
-  }
-  __name(warn4, "warn");
-  function nameOf(owner) {
-    const meta = owner && owner.constructor && owner.constructor.meta;
-    return meta && meta.name || owner && owner.constructor && owner.constructor.name || "VClass";
-  }
-  __name(nameOf, "nameOf");
-  function missingMethod(owner, method, action) {
-    warn4(nameOf(owner) + ': delegates() maps "' + action + '" to "' + method + '", which is not a method.');
-  }
-  __name(missingMethod, "missingMethod");
-  function badAction(owner, key) {
-    warn4(nameOf(owner) + ': delegates() key "' + key + '" must be "<event>" or "<event> <data-action>" with a plain action name.');
-  }
-  __name(badAction, "badAction");
-  function noSlot(owner, ref) {
-    warn4(nameOf(owner) + ': no element with data-ref="' + ref + '" (put this.slot("' + ref + '") in template()); the child went into the root.');
-  }
-  __name(noSlot, "noSlot");
-  function addAfterDestroy(owner) {
-    warn4(nameOf(owner) + ": add() after destroy() does nothing.");
-  }
-  __name(addAfterDestroy, "addAfterDestroy");
-  function unknownProp(owner, name) {
-    warn4(nameOf(owner) + ': "' + name + '" is not in meta.props.');
-  }
-  __name(unknownProp, "unknownProp");
-  function unknownEvent(owner, name) {
-    warn4(nameOf(owner) + ': "' + name + '" is not in meta.events.');
-  }
-  __name(unknownEvent, "unknownEvent");
-  function badValue(owner, name, value, allowed) {
-    warn4(nameOf(owner) + ": " + name + ' "' + value + '" is not one of ' + allowed.join(", ") + ".");
-  }
-  __name(badValue, "badValue");
-  function layoutOverridden(owner) {
-    warn4(nameOf(owner) + ": makeLayout() is sealed (D-049) in this class; fill the place hooks or use makeControls() instead.");
-  }
-  __name(layoutOverridden, "layoutOverridden");
 
   // layer3/src/_internal/meta-check.js
   var NAME = /^(?:ext\.)?[A-Z][A-Za-z0-9]*$/;
@@ -5643,7 +5651,7 @@
       if (own.call(ctor, "meta") && ctor.meta && String(ctor.meta.name || "").indexOf("ext.") !== 0) continue;
       for (let i = 0; i < RESERVED2.length; i += 1) {
         if (own.call(p, RESERVED2[i]) && typeof p[RESERVED2[i]] === "function") {
-          throw new TypeError("[vfunc-app] " + (ctor.name || "VClass") + ': "' + RESERVED2[i] + '()" is a method of the engine; use another name (addPost, removeRows …).');
+          throw new TypeError("[vfunc-class] " + (ctor.name || "VClass") + ': "' + RESERVED2[i] + '()" is a method of the engine; use another name (addPost, removeRows …).');
         }
       }
       checked.push(ctor);
@@ -5776,7 +5784,7 @@
   proto2.onDestroy = function() {
   };
   proto2.onError = function(err) {
-    if (typeof console !== "undefined" && console.error) console.error("[vfunc-app] " + (this.constructor.meta && this.constructor.meta.name || "VClass") + ":", err);
+    if (typeof console !== "undefined" && console.error) console.error("[vfunc-class] " + (this.constructor.meta && this.constructor.meta.name || "VClass") + ":", err);
   };
   proto2._fail = function(err) {
     try {
@@ -7499,6 +7507,14 @@
 
   // layer3/src/index.js
   ui_default.i18n.add("en", en_default2, { defaults: true });
+  Object.defineProperty(VClass, "version", {
+    value: true ? "0.8.0" : "0.0.0-dev",
+    enumerable: false,
+    writable: true,
+    configurable: true
+    // writable: a subclass may have its own
+  });
+  oldEngine(ui_default.version, true ? "1.3.0" : "");
   VControl.define = defineControl;
   var members2 = {
     VClass,

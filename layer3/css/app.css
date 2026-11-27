@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* vfunc-app (layer 3): containers and the wrapper of the V* controls. Built into dist/vfunc-app.css
+/* vfunc-class (layer 3): containers and the wrapper of the V* controls. Built into dist/vfunc-class.css
    inside @layer vf.app, after the layers of vfunc-ui.css. Only var(--vf-*) tokens and logical
    properties (rule 21, RTL ready). Hooks are the data-* attributes VClass.rootAttrs() sets. */
 

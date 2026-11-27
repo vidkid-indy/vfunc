@@ -4,6 +4,8 @@
 
 > **Status: complete for the sample (B5). / 상태: 샘플로서 완성(B5).** All 67 calls of the front end are built and the 49 browser tests of [SimpleFrontend01](../SimpleFrontend01/README.md) pass against the mock server and against this server (Chromium, Firefox and WebKit). The "database move" screen only counts rows. / 프런트의 호출 67개를 모두 구현했고, SimpleFrontend01의 브라우저 시험 49개가 모의 서버와 이 서버에서 통과합니다(Chromium, Firefox, WebKit). "DB 이전" 화면은 행 수만 셉니다.
 
+Version 0.8.0 ([changelog](CHANGELOG.md)), for SimpleFrontend01 0.8.0. / 버전 0.8.0([변경 기록](CHANGELOG.md)), SimpleFrontend01 0.8.0의 백엔드입니다.
+
 ## Run / 실행
 
 You need JDK 17 or later. No database to install: the default **demo** profile uses an in-memory H2 database in MySQL mode and listens on `127.0.0.1` only. / JDK 17 이상이 필요합니다. 기본 **demo** 프로필은 메모리 H2(MySQL 모드)를 쓰고 `127.0.0.1`에서만 듣습니다.

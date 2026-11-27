@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// vfunc-app-thirdparty — layer 3 on the official third-party adapters of layer 2 (D-051): the grids
+// vfunc-class-thirdparty — layer 3 on the official third-party adapters of layer 2 (D-051): the grids
 // VGridAg and VGridTabulator, the charts VChartEcharts and VChartChartjs, the editor VEditorSun
 // and the spreadsheet helper VExcelSheetjs. The vendor libraries are not part of it (rule 23):
-// load vfunc.js and vfunc-app.js, the vendor's library, and the adapter file of layer 2 for each
+// load vfunc.js and vfunc-class.js, the vendor's library, and the adapter file of layer 2 for each
 // control you use (vfunc-grid-ag.js …), then this file. It adds its classes to the same `vf`
 // object, read-only and without replacing existing members, and registers them like the core ones.
 

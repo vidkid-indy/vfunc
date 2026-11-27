@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// catalog.json, the classes of layer3/src and layer3/types/vfunc-app.d.ts stay 1:1 (D-049 9), and
+// catalog.json, the classes of layer3/src and layer3/types/vfunc-class.d.ts stay 1:1 (D-049 9), and
 // each class does what its metadata says: its parent, its methods, its hooks, its regions, its props.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,9 +15,9 @@ import { checkMeta } from '../src/_internal/meta-check.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const layer2 = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
-const dts = readFileSync(new URL('../types/vfunc-app.d.ts', import.meta.url), 'utf8');
-const dataDts = readFileSync(new URL('../types/vfunc-app-data.d.ts', import.meta.url), 'utf8');
-const thirdDts = readFileSync(new URL('../types/vfunc-app-thirdparty.d.ts', import.meta.url), 'utf8');
+const dts = readFileSync(new URL('../types/vfunc-class.d.ts', import.meta.url), 'utf8');
+const dataDts = readFileSync(new URL('../types/vfunc-class-data.d.ts', import.meta.url), 'utf8');
+const thirdDts = readFileSync(new URL('../types/vfunc-class-thirdparty.d.ts', import.meta.url), 'utf8');
 const adapterDts = ['grid-ag', 'grid-tabulator', 'chart-chartjs', 'chart-echarts', 'editor-sun']
   .map((name) => readFileSync(new URL('../../layer2/types/adapters/' + name + '.d.ts', import.meta.url), 'utf8')).join('\n');
 const dtsOf = (c) => (c.file === 'data' ? dataDts : c.file === 'thirdparty' ? thirdDts : dts);

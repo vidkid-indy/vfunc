@@ -10,7 +10,16 @@
 export const DEV = typeof __VFUNC_DEV__ === 'undefined' ? true : __VFUNC_DEV__;
 
 export function warn(message) {
-  if (typeof console !== 'undefined' && console.warn) console.warn('[vfunc-app] ' + message);
+  if (typeof console !== 'undefined' && console.warn) console.warn('[vfunc-class] ' + message);
+}
+
+/** vfunc-class asks for a vfunc of at least `needs`, in the same major version (D-055). */
+export function oldEngine(have, needs) {
+  if (!needs || !have || have === '0.0.0-dev') return;
+  const a = String(have).split(/[.-]/).map(Number);
+  const b = String(needs).split(/[.-]/).map(Number);
+  const older = a[0] !== b[0] || a[1] < b[1] || (a[1] === b[1] && a[2] < b[2]);
+  if (older) warn('vfunc ' + have + ' is loaded; this vfunc-class needs vfunc ' + needs + ' or newer (same major version).');
 }
 
 function nameOf(owner) {

@@ -4,7 +4,7 @@
 |---|---|---|
 | Stage 1 | the `vf.vfunc` engine and helpers, router, store, i18n, IE legacy file, tokens, update, shortcut and list plugins, examples, starter, AI prompt kit, this site | 1.0 (list plugin 1.1) |
 | Stage 2 | class-free components `vf.vs*` (markup) and `vf.vf*` (instances), a basic grid and chart, third-party adapters (AG Grid, Tabulator, Chart.js, ECharts), a component gallery, `design-check` | 1.0 (a theme builder comes later) |
-| Stage 3 | class-based `vf.VClass`, `V*` controls that wrap the layer 2 components, containers, tabs and layout templates, the app shell `VApplication`, a class registry with metadata for editors ([class apps](app.md)) | planned for 1.3.0 (tools and a form editor after that) |
+| Stage 3 | class-based `vf.VClass`, `V*` controls that wrap the layer 2 components, containers, tabs and layout templates, the app shell `VApplication`, a class registry with metadata for editors ([class apps](class.md)) | planned for 1.3.0 (tools and a form editor after that) |
 
 ## Naming
 

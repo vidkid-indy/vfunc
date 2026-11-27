@@ -21,7 +21,7 @@
     "title": "Three files",
     "engine": { "name": "vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "size": "{engine} KB gzipped" },
     "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "size": "{ui} KB gzipped" },
-    "app": { "name": "vfunc-app (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "size": "{app} KB gzipped" }
+    "app": { "name": "vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "size": "{app} KB gzipped" }
   },
   "features": {
     "title": "What is different",
@@ -59,8 +59,8 @@
       "The front end calls the server through one file (`js/api/client.js`). A mock server with SQLite in the page answers until a real back end does.",
       "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."
     ],
-    "link": { "label": "How layer 3 works", "href": "app.md" },
-    "sample": { "label": "The sample project", "href": "app.md#the-sample-project" },
+    "link": { "label": "How layer 3 works", "href": "class.md" },
+    "sample": { "label": "The sample project", "href": "class.md#the-sample-project" },
     "source": { "label": "Source on GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {

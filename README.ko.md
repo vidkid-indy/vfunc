@@ -4,7 +4,7 @@
 
 [English](README.md) · [웹사이트](https://vidkid-indy.github.io/vfunc/ko/) · [토론 게시판](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **상태: 1.3.0.** 엔진(layer1), 컴포넌트(layer2), 클래스 계층(layer3, 1.3.0에서 새로 나옴)은 유의적 버전(semver)을 따릅니다.
+> **상태: vfunc 1.3.0, vfunc-class 0.8.0.** 버전이 따로인 npm 패키지 두 개이며 유의적 버전(semver)을 따릅니다(`vfunc-class`은 1.0 전이라 새 MINOR 버전에서 API가 바뀔 수 있습니다). `vfunc`(엔진 layer1과 컴포넌트 layer2), `vfunc-class`(클래스 계층 layer3).
 
 vfunc.js는 인터랙티브한 페이지와 SPA를 만드는 작은 바닐라 자바스크립트 라이브러리입니다.
 핵심 개념은 **"HTML은 그대로 쓰고, 제어가 필요한 곳만 vfunc 컴포넌트로 만든다"**입니다.
@@ -65,9 +65,14 @@ import vf from 'vfunc';
 | `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | layer2: 컴포넌트 |
 | `dist/vfunc-ui-data.min.js` | layer2: 그리드, 차트, 트리, 전송 목록 |
 | `dist/vfunc-all.min.js` | layer1과 layer2를 한 파일로 |
-| `dist/vfunc-app.min.js`, `dist/vfunc-app.css` | layer3: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 라우트와 메뉴가 있는 앱 쉘 |
-| `dist/vfunc-app-data.min.js` | layer3: `VGrid`, `VChart`, `VTree`, `VTransfer`와 검색줄 + 그리드 폼 |
-| `dist/vfunc-app-thirdparty.min.js` | layer3: AG Grid, Tabulator, Chart.js, ECharts, SunEditor, SheetJS 래퍼(벤더 라이브러리는 들어 있지 않음) |
+
+layer3는 버전이 따로인 패키지입니다(`npm install vfunc vfunc-class`). 파일은 `vfunc`의 파일 뒤에 불러옵니다([안내](layer3/README.md)).
+
+| `vfunc-class`의 파일 | 용도 |
+|---|---|
+| `dist/vfunc-class.min.js`, `css/vfunc-class.css` | layer3: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 라우트와 메뉴가 있는 앱 쉘 |
+| `dist/vfunc-class-data.min.js` | layer3: `VGrid`, `VChart`, `VTree`, `VTransfer`와 검색줄 + 그리드 폼 |
+| `dist/vfunc-class-thirdparty.min.js` | layer3: AG Grid, Tabulator, Chart.js, ECharts, SunEditor, SheetJS 래퍼(벤더 라이브러리는 들어 있지 않음) |
 | `dist/vfunc-full.min.js` | layer1~3을 한 파일로 |
 
 ## 배우기
@@ -89,11 +94,11 @@ import vf from 'vfunc';
 
 ## 레이어
 
-| 레이어 | 내용 | 상태 |
-|---|---|---|
-| layer1 | 엔진 `vf.vfunc`와 헬퍼(`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | 1.0 |
-| layer2 | 클래스 없는 컴포넌트(`vs*`는 마크업, `vf*`는 인스턴스 반환), 그리드, 차트, 트리, 서드파티 어댑터(`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | 1.0 |
-| layer3 | 클래스 계층: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 앱 쉘, 그리드·차트·트리 폼, 서드파티 라이브러리 래퍼(`vfunc/app`, `vfunc/app/data`, `vfunc/app/thirdparty`). 편집 도구는 나중에 | 1.3 |
+| 레이어 | 내용 | 패키지 | 처음 버전 |
+|---|---|---|---|
+| layer1 | 엔진 `vf.vfunc`와 헬퍼(`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | `vfunc` | 1.0 |
+| layer2 | 클래스 없는 컴포넌트(`vs*`는 마크업, `vf*`는 인스턴스 반환), 그리드, 차트, 트리, 서드파티 어댑터(`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | `vfunc` | 1.0 |
+| layer3 | 클래스 계층: `VClass`, `V*` 컨트롤, 레이아웃 템플릿, 앱 쉘, 그리드·차트·트리 폼, 서드파티 라이브러리 래퍼(`vfunc-class`, `vfunc-class/data`, `vfunc-class/thirdparty`). 편집 도구는 나중에 | `vfunc-class` | 0.8 |
 
 ## 기여와 보안
 

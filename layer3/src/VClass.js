@@ -140,7 +140,7 @@ proto.onDestroy = function () {};
 
 /** A hook threw. The default reports it on the console; `ready` rejects as well. */
 proto.onError = function (err) {
-  if (typeof console !== 'undefined' && console.error) console.error('[vfunc-app] ' + ((this.constructor.meta && this.constructor.meta.name) || 'VClass') + ':', err);
+  if (typeof console !== 'undefined' && console.error) console.error('[vfunc-class] ' + ((this.constructor.meta && this.constructor.meta.name) || 'VClass') + ':', err);
 };
 
 proto._fail = function (err) {

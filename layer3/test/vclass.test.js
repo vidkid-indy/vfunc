@@ -108,7 +108,7 @@ test('the default onError writes to the console and an onError that throws break
     console.error = original;
   }
   assert.equal(lines.length, 1);
-  assert.match(lines[0], /^\[vfunc-app\] VBoom:/);
+  assert.match(lines[0], /^\[vfunc-class\] VBoom:/);
 });
 
 test('delegates: "click save" is a click on [data-action="save"], a bare "click" is on the root', async () => {

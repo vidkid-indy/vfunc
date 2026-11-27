@@ -76,7 +76,7 @@ test('malformed metadata is registered with a development warning, not refused',
     console.warn = original;
   }
   assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /^\[vfunc-app\] VBad metadata: .*props\.a\.type/);
+  assert.match(warnings[0], /^\[vfunc-class\] VBad metadata: .*props\.a\.type/);
   assert.ok(r.get('VBad'));
 });
 

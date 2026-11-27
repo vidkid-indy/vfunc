@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The generated layer 3 class list and the editor data (build/classes.mjs), and the places that
-// have to name every class: llms.txt in both languages, the website page "app" (D-049).
+// have to name every class: llms.txt in both languages, the website page "class" (D-049).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,10 +12,10 @@ import { classesBlock } from './site.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(ROOT + path, 'utf8').replace(/\r\n/g, '\n');
 const catalog = JSON.parse(read('layer3/catalog.json'));
-const version = JSON.parse(read('package.json')).version;
+const version = JSON.parse(read('layer3/package.json')).version;
 const names = catalog.components.map((c) => c.name);
 
-test('classes.md and vfunc-app.meta.json are generated and up to date (run npm run build)', () => {
+test('classes.md and vfunc-class.meta.json are generated and up to date (run npm run build)', () => {
   for (const lang of ['en', 'ko']) assert.equal(read(CLASSES_MD[lang]), classesMarkdown(lang), lang);
   assert.equal(read(META_JSON), metaJson(version));
 });
@@ -46,10 +46,10 @@ test('the editor data has every class with its props, methods, events, hooks and
   assert.equal(data.classes.find((c) => c.name === 'VGrid').file, 'data');
 });
 
-test('llms.txt and llms.ko.txt name every class of the catalog', () => {
-  for (const file of ['layer1/ai/llms.txt', 'layer1/ai/llms.ko.txt']) {
+test('llms-class.txt and llms-class.ko.txt name every class of the catalog', () => {
+  for (const file of ['layer3/ai/llms-class.txt', 'layer3/ai/llms-class.ko.txt']) {
     const text = read(file);
-    assert.ok(/^## (Classes|클래스) \(layer ?3: vfunc-app\)/m.test(text), file + ' has the layer 3 section');
+    assert.ok(/^## (Classes|클래스) \(layer ?3: vfunc-class\)/m.test(text), file + ' has the layer 3 section');
     for (const c of catalog.components) {
       if (c.kind === 'control') continue; // the controls are one rule: a V* for each layer 2 component
       assert.ok(text.indexOf(c.name) >= 0, file + ' names ' + c.name);
@@ -57,15 +57,23 @@ test('llms.txt and llms.ko.txt name every class of the catalog', () => {
   }
 });
 
-test('the website page "app" exists in both languages with the class list block and the pilot table', () => {
+test('the files of the vfunc package describe no class, so a change of layer 3 leaves them alone (D-055)', () => {
+  const own = names.filter((name) => !/^(VClass|VControl)$/.test(name));
+  for (const file of ['layer1/ai/llms.txt', 'layer1/ai/llms.ko.txt', 'layer1/ai/llms-full.txt', 'layer1/starter/docs/llms.txt', 'layer1/starter/docs/llms-full.txt']) {
+    const text = read(file);
+    for (const name of ['VSearchBodyForm', 'VApplication', 'VFileInput']) assert.ok(own.indexOf(name) >= 0 && text.indexOf(name) < 0, file + ' does not name ' + name);
+  }
+});
+
+test('the website page "class" exists in both languages with the class list block and the pilot table', () => {
   for (const lang of ['ko', 'en']) {
-    const page = read('site/content/' + lang + '/app.md');
+    const page = read('site/content/' + lang + '/class.md');
     assert.ok(page.indexOf('{{classes}}') >= 0, lang);
     assert.ok(/^\| [^|]*VClass[^|]*\|/m.test(page), lang + ' has the table of the pilot');
     const html = classesBlock(lang);
     for (const name of names) assert.ok(html.indexOf('<code>' + name + '</code>') >= 0, lang + ' lists ' + name);
   }
-  assert.ok(JSON.parse(read('site/pages.json')).pages.some((p) => p.slug === 'app'));
+  assert.ok(JSON.parse(read('site/pages.json')).pages.some((p) => p.slug === 'class'));
 });
 
 test('the kit files are in the npm package list and the example READMEs have both languages', () => {

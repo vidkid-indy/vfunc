@@ -29,6 +29,7 @@ git commit -s -m "fix: ..."
 - Build dynamic HTML with `vf.html` (auto-escaping). Never interpolate into `on*` attributes.
 - Bind events to `data-action` / `data-ref`, never to CSS classes.
 - Use CSS tokens (`var(--vf-*)`) instead of raw colors and sizes.
+- Two npm packages with their own versions: `vfunc` (layers 1 and 2, version in the root `package.json`, changelog `CHANGELOG.md`) and `vfunc-class` (layer 3, `layer3/package.json`, `layer3/CHANGELOG.md`). Write the change in the changelog of the package it belongs to. / npm 패키지 두 개의 버전과 변경 기록은 따로입니다.
 - Add a test for every change. Public API changes also update `types/vfunc.d.ts`, `CHANGELOG.md` and the docs.
 - Third-party code: add it to `third-party.json`. Only MIT, Apache-2.0, BSD, ISC or OFL licenses are accepted.
 

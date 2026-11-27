@@ -21,7 +21,7 @@ export function reservedNames(owner, base) {
     if (own.call(ctor, 'meta') && ctor.meta && String(ctor.meta.name || '').indexOf('ext.') !== 0) continue;
     for (let i = 0; i < RESERVED.length; i += 1) {
       if (own.call(p, RESERVED[i]) && typeof p[RESERVED[i]] === 'function') {
-        throw new TypeError('[vfunc-app] ' + (ctor.name || 'VClass') + ': "' + RESERVED[i] + '()" is a method of the engine; use another name (addPost, removeRows …).');
+        throw new TypeError('[vfunc-class] ' + (ctor.name || 'VClass') + ': "' + RESERVED[i] + '()" is a method of the engine; use another name (addPost, removeRows …).');
       }
     }
     checked.push(ctor);

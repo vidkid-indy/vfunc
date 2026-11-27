@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /* The look of SimpleFrontend01: layout only, from the tokens of vfunc.tokens.css (rule 21).
-   Components bring their own look (vfunc-ui.css, vfunc-app.css). Names are <block>__<element>. */
+   Components bring their own look (vfunc-ui.css, vfunc-class.css). Names are <block>__<element>. */
 
 body {
   margin: 0;

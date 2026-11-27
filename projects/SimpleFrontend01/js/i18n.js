@@ -4,7 +4,7 @@
 // language is first used) and the dynamic texts the server keeps (the dictionary: menu names, code
 // names; an administrator edits them). Both are read with vf.t(): the first under their own keys,
 // the second under `dict.` + the key of the dictionary. The component texts of layer 2 and 3 come
-// with vfunc-ui.locale.ko.js and vfunc-app.locale.ko.js.
+// with vfunc-ui.locale.ko.js and vfunc-class.locale.ko.js.
 
 import { call } from './api/client.js';
 

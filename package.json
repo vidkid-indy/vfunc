@@ -31,7 +31,7 @@
     "build:check": "node build/build.mjs --check",
     "licenses": "node build/licenses.mjs",
     "site": "node build/site.mjs",
-    "pack:dry": "npm pack --dry-run ./build/out/npm"
+    "pack:dry": "npm pack --dry-run ./build/out/npm && npm pack --dry-run ./build/out/npm-class"
   },
   "devDependencies": {
     "@babel/core": "8.0.6",

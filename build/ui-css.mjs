@@ -44,8 +44,8 @@ export function buildAppCss(root, banner) {
   const tokens = lightTokens(readFileSync(join(root, 'layer1/css/vfunc.tokens.css'), 'utf8'));
   const problems = [];
   const legacy = banner + '\n/* IE11: fixed light theme values, left to right. Load it after vfunc-ui.legacy.css. */\n\n' +
-    toLegacy(files.join('\n\n'), tokens, problems).replace(/vfunc-ui\.legacy\.css/g, 'vfunc-app.legacy.css') + '\n';
-  return { modern: modern, legacy: legacy, problems: problems.map((p) => p.replace('vfunc-ui.legacy.css', 'vfunc-app.legacy.css')) };
+    toLegacy(files.join('\n\n'), tokens, problems).replace(/vfunc-ui\.legacy\.css/g, 'vfunc-class.legacy.css') + '\n';
+  return { modern: modern, legacy: legacy, problems: problems.map((p) => p.replace('vfunc-ui.legacy.css', 'vfunc-class.legacy.css')) };
 }
 
 /** The custom properties of the first `:root { … }` block (the light theme). */

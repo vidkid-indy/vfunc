@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// vfunc-app-data — what needs the layer 2 data file (D-049 7, D-051): the V* controls VGrid, VChart,
+// vfunc-class-data — what needs the layer 2 data file (D-049 7, D-051): the V* controls VGrid, VChart,
 // VTree and VTransfer, and the forms that fill their body with a grid, a chart, a frame or a tree.
-// Load it after vfunc-app.js and vfunc-ui-data.js. It adds its classes to the same `vf` object,
+// Load it after vfunc-class.js and vfunc-ui-data.js. It adds its classes to the same `vf` object,
 // read-only and without replacing existing members, and registers them like the core classes.
 
 import vf from './_internal/core.js';

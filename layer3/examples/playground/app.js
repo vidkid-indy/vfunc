@@ -17,7 +17,7 @@ const KIND_LABEL = { control: 'Controls', container: 'Containers', tab: 'Tabs', 
 const MAX_LOG = 40;
 
 // The built list of the classes (kind and summaries); the live metadata comes from VClass.get(name).
-const catalog = await fetch('../../dist/vfunc-app.meta.json').then((response) => response.json());
+const catalog = await fetch('../../dist/vfunc-class.meta.json').then((response) => response.json());
 const entries = {};
 catalog.classes.forEach((entry) => { entries[entry.name] = entry; });
 const all = catalog.classes.map((entry) => entry.meta).sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -287,7 +287,7 @@ async function show(name) {
     outputs.setState({ code: '', json: '', log: [] });
     methods.setState({ list: [] });
     document.getElementById('stage').textContent = missing
-      ? name + ' needs ' + meta.layer2 + ': load the vendor library and the layer 2 adapter file (vfunc-*.js) before vfunc-app-thirdparty.js. The playground loads neither.'
+      ? name + ' needs ' + meta.layer2 + ': load the vendor library and the layer 2 adapter file (vfunc-*.js) before vfunc-class-thirdparty.js. The playground loads neither.'
       : name === 'VClass' || name === 'VControl'
         ? name + ' is a base class: extend it (class X extends vf.' + name + '), it is not drawn by itself.'
         : name + ' draws nothing: it is a helper, see its methods in the list of classes.';

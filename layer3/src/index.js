@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// vfunc-app — layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2 (rule 17).
+// vfunc-class — layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2 (rule 17).
 // Importing this module adds every class to the engine's `vf` object, read-only and without
 // replacing existing members, so `vf.VClass` works in <script> pages and in ES modules alike
 // (D-049). The list follows layer3/catalog.json; VGrid and VChart are in the data file (data.js).
 
 import vf from './_internal/ui.js';
+import { oldEngine } from './_internal/dev.js';
 import en from './locales/en.js';
 import { VClass } from './VClass.js';
 import { VControl } from './VControl.js';
@@ -39,6 +40,15 @@ import { VApplication } from './shell/VApplication.js';
 
 // The English messages are defaults of the engine's i18n, below the app's own (D-028).
 vf.i18n.add('en', en, { defaults: true });
+
+// The version of vfunc-class, apart from vf.version (the vfunc package, D-055). The build writes both
+// constants; straight from the source there is no version to check.
+/* global __VFUNC_CLASS_VERSION__, __VFUNC_CLASS_NEEDS__ */
+Object.defineProperty(VClass, 'version', {
+  value: typeof __VFUNC_CLASS_VERSION__ === 'string' ? __VFUNC_CLASS_VERSION__ : '0.0.0-dev',
+  enumerable: false, writable: true, configurable: true // writable: a subclass may have its own
+});
+oldEngine(vf.version, typeof __VFUNC_CLASS_NEEDS__ === 'string' ? __VFUNC_CLASS_NEEDS__ : '');
 
 // VControl.define: a wrapper of your own around a layer 2 function (data files use it too).
 VControl.define = defineControl;

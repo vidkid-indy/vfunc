@@ -7,6 +7,7 @@ import { runInNewContext } from 'node:vm';
 import { Window } from 'happy-dom';
 
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+const app3 = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const catalog = JSON.parse(readFileSync(new URL('../catalog.json', import.meta.url), 'utf8'));
 const file = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const NAMES = catalog.components.filter((c) => (c.file || 'core') === 'core').map((c) => c.name);
@@ -28,27 +29,29 @@ const L1 = 'layer1/dist/';
 const L2 = 'layer2/dist/';
 const L3 = 'layer3/dist/';
 const SCRIPTS = [
-  ['vfunc.js', 'vfunc-ui.js', 'vfunc-app.js'],
-  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-app.min.js'],
-  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-app.legacy.min.js']
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-class.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-class.min.js'],
+  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-class.legacy.min.js']
 ];
 
-test('layer 3 files carry the package version in their banner', () => {
-  for (const name of ['vfunc-app.js', 'vfunc-app.min.js', 'vfunc-app.esm.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js',
-    'vfunc-app-data.js', 'vfunc-app-data.min.js', 'vfunc-app-data.esm.js', 'vfunc-app-data.esm.min.js', 'vfunc-app-data.legacy.min.js',
-    'vfunc-app-thirdparty.js', 'vfunc-app-thirdparty.min.js', 'vfunc-app-thirdparty.esm.js', 'vfunc-app-thirdparty.esm.min.js',
-    'vfunc-app.locale.ko.js', 'vfunc-app.locale.ko.esm.js', 'vfunc-app.locale.ko.esm.min.js',
-    'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-app.css', 'vfunc-app.legacy.css']) {
-    assert.ok(file(L3 + name).startsWith('/*! vfunc-app (vfunc.js layer 3) v' + pkg.version + ' | Apache-2.0'), name);
+test('layer 3 files carry the vfunc-class version in their banner; vfunc-full also names the vfunc inside (D-055)', () => {
+  for (const name of ['vfunc-class.js', 'vfunc-class.min.js', 'vfunc-class.esm.js', 'vfunc-class.esm.min.js', 'vfunc-class.legacy.min.js',
+    'vfunc-class-data.js', 'vfunc-class-data.min.js', 'vfunc-class-data.esm.js', 'vfunc-class-data.esm.min.js', 'vfunc-class-data.legacy.min.js',
+    'vfunc-class-thirdparty.js', 'vfunc-class-thirdparty.min.js', 'vfunc-class-thirdparty.esm.js', 'vfunc-class-thirdparty.esm.min.js',
+    'vfunc-class.locale.ko.js', 'vfunc-class.locale.ko.esm.js', 'vfunc-class.locale.ko.esm.min.js',
+    'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-class.css', 'vfunc-class.legacy.css']) {
+    const inside = name.indexOf('vfunc-full') === 0 ? ', with vfunc v' + pkg.version : '';
+    assert.ok(file(L3 + name).startsWith('/*! vfunc-class (vfunc.js layer 3) v' + app3.version + inside + ' | Apache-2.0'), name);
   }
 });
 
-test('vfunc-app.js joins the window.vf that vfunc.js and vfunc-ui.js made, without errors or warnings', () => {
+test('vfunc-class.js joins the window.vf that vfunc.js and vfunc-ui.js made, without errors or warnings', () => {
   for (const [engine, ui, app] of SCRIPTS) {
     const { vf, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app]);
     for (const name of NAMES) assert.equal(typeof vf[name], 'function', app + ' ' + name);
     assert.equal(vf.VClass.get('VButton'), vf.VButton, app);
     assert.equal(vf.version, pkg.version, app);
+    assert.equal(vf.VClass.version, app3.version, app);
     assert.deepEqual(logs.warn.concat(logs.error), [], app);
   }
 });
@@ -79,20 +82,20 @@ test('the classes work in the built files: a button, a rating, a box with childr
 
 test('a <script> file without the files before it stops with a clear error', () => {
   for (const [, , app] of SCRIPTS) {
-    assert.throws(() => loadScripts([L3 + app]), /\[vfunc-app\] load vfunc\.js before this file/, app);
+    assert.throws(() => loadScripts([L3 + app]), /\[vfunc-class\] load vfunc\.js before this file/, app);
   }
   for (const [engine, , app] of SCRIPTS) {
-    assert.throws(() => loadScripts([L1 + engine, L3 + app]), /\[vfunc-app\] load vfunc-ui\.js before this file/, app);
+    assert.throws(() => loadScripts([L1 + engine, L3 + app]), /\[vfunc-class\] load vfunc-ui\.js before this file/, app);
   }
 });
 
 const DATA_SCRIPTS = [
-  ['vfunc.js', 'vfunc-ui.js', 'vfunc-ui-data.js', 'vfunc-app.js', 'vfunc-app-data.js'],
-  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-ui-data.min.js', 'vfunc-app.min.js', 'vfunc-app-data.min.js'],
-  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-ui-data.legacy.min.js', 'vfunc-app.legacy.min.js', 'vfunc-app-data.legacy.min.js']
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-ui-data.js', 'vfunc-class.js', 'vfunc-class-data.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-ui-data.min.js', 'vfunc-class.min.js', 'vfunc-class-data.min.js'],
+  ['vfunc.legacy.min.js', 'vfunc-ui.legacy.min.js', 'vfunc-ui-data.legacy.min.js', 'vfunc-class.legacy.min.js', 'vfunc-class-data.legacy.min.js']
 ];
 
-test('vfunc-app-data.js adds VGrid and VChart after the files before it, and says what is missing', async () => {
+test('vfunc-class-data.js adds VGrid and VChart after the files before it, and says what is missing', async () => {
   for (const [engine, ui, uiData, app, appData] of DATA_SCRIPTS) {
     const { vf, page, logs } = loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + app, L3 + appData]);
     for (const name of DATA_NAMES) assert.equal(typeof vf[name], 'function', appData + ' ' + name);
@@ -103,19 +106,19 @@ test('vfunc-app-data.js adds VGrid and VChart after the files before it, and say
     assert.ok(grid.$node.querySelector('table'), appData + ' draws a table');
     grid.destroy();
     assert.deepEqual(logs.warn.concat(logs.error), [], appData);
-    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + appData]), /\[vfunc-app-data\] load vfunc-ui-data\.js before this file/, appData);
-    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + appData]), /\[vfunc-app-data\] load vfunc-app\.js before this file/, appData);
-    assert.throws(() => loadScripts([L3 + appData]), /\[vfunc-app-data\] load vfunc\.js before this file/, appData);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + appData]), /\[vfunc-class-data\] load vfunc-ui-data\.js before this file/, appData);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L2 + uiData, L3 + appData]), /\[vfunc-class-data\] load vfunc-class\.js before this file/, appData);
+    assert.throws(() => loadScripts([L3 + appData]), /\[vfunc-class-data\] load vfunc\.js before this file/, appData);
   }
 });
 
 const THIRD_NAMES = catalog.components.filter((c) => c.file === 'thirdparty').map((c) => c.name);
 const THIRD_SCRIPTS = [
-  ['vfunc.js', 'vfunc-ui.js', 'vfunc-app.js', 'vfunc-app-thirdparty.js'],
-  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-app.min.js', 'vfunc-app-thirdparty.min.js']
+  ['vfunc.js', 'vfunc-ui.js', 'vfunc-class.js', 'vfunc-class-thirdparty.js'],
+  ['vfunc.min.js', 'vfunc-ui.min.js', 'vfunc-class.min.js', 'vfunc-class-thirdparty.min.js']
 ];
 
-test('vfunc-app-thirdparty.js adds its classes after vfunc-app.js, needs no data file and says what is missing', async () => {
+test('vfunc-class-thirdparty.js adds its classes after vfunc-class.js, needs no data file and says what is missing', async () => {
   for (const [engine, ui, app, third] of THIRD_SCRIPTS) {
     const { vf, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + third]);
     for (const name of THIRD_NAMES) assert.equal(typeof vf[name], 'function', third + ' ' + name);
@@ -123,20 +126,20 @@ test('vfunc-app-thirdparty.js adds its classes after vfunc-app.js, needs no data
     assert.deepEqual(logs.warn.concat(logs.error), [], third);
     // The adapter of layer 2 is not loaded: making the control says what to load.
     const editor = new vf.VEditorSun({ value: '<p>x</p>' });
-    await assert.rejects(editor.ready, /\[vfunc-app-thirdparty\] VEditorSun needs vfEditorSun/, third);
-    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + third]), /\[vfunc-app-thirdparty\] load vfunc-app\.js before this file/, third);
-    assert.throws(() => loadScripts([L3 + third]), /\[vfunc-app-thirdparty\] load vfunc\.js before this file/, third);
+    await assert.rejects(editor.ready, /\[vfunc-class-thirdparty\] VEditorSun needs vfEditorSun/, third);
+    assert.throws(() => loadScripts([L1 + engine, L2 + ui, L3 + third]), /\[vfunc-class-thirdparty\] load vfunc-class\.js before this file/, third);
+    assert.throws(() => loadScripts([L3 + third]), /\[vfunc-class-thirdparty\] load vfunc\.js before this file/, third);
   }
 });
 
 test('the core and data files do not carry the third-party classes', () => {
-  for (const name of ['vfunc-app.min.js', 'vfunc-app-data.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /VGridAg|VEditorSun|VExcelSheetjs/, name);
-  assert.doesNotMatch(file(L3 + 'vfunc-app-thirdparty.min.js'), /VInput|VButton"|"VTabs"|VGrid"/);
+  for (const name of ['vfunc-class.min.js', 'vfunc-class-data.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /VGridAg|VEditorSun|VExcelSheetjs/, name);
+  assert.doesNotMatch(file(L3 + 'vfunc-class-thirdparty.min.js'), /VInput|VButton"|"VTabs"|VGrid"/);
 });
 
 test('the core files do not carry the data classes and the data files not the core', () => {
-  for (const name of ['vfunc-app.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /"VGrid"|name:"VGrid"|layer2:"vfGrid"/, name);
-  assert.doesNotMatch(file(L3 + 'vfunc-app-data.min.js'), /VInput|VButton|"VTabs"/);
+  for (const name of ['vfunc-class.min.js', 'vfunc-full.min.js']) assert.doesNotMatch(file(L3 + name), /"VGrid"|name:"VGrid"|layer2:"vfGrid"/, name);
+  assert.doesNotMatch(file(L3 + 'vfunc-class-data.min.js'), /VInput|VButton|"VTabs"/);
 });
 
 test('vfunc-full files hold the three layers in one <script>', () => {
@@ -149,9 +152,9 @@ test('vfunc-full files hold the three layers in one <script>', () => {
   }
 });
 
-test('the Korean messages file adds the ko bundle after vfunc-app.js', async () => {
+test('the Korean messages file adds the ko bundle after vfunc-class.js', async () => {
   for (const [engine, ui, app] of SCRIPTS) {
-    const { vf, page, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + 'vfunc-app.locale.ko.js']);
+    const { vf, page, logs } = loadScripts([L1 + engine, L2 + ui, L3 + app, L3 + 'vfunc-class.locale.ko.js']);
     await vf.i18n.set('ko');
     assert.equal(vf.t('layoutForm.search'), '검색', app);
     const form = new vf.VSearchBodyForm();
@@ -161,24 +164,24 @@ test('the Korean messages file adds the ko bundle after vfunc-app.js', async () 
     form.destroy();
     void page;
   }
-  assert.throws(() => loadScripts([L3 + 'vfunc-app.locale.ko.js']), /load vfunc\.js before this file/);
+  assert.throws(() => loadScripts([L3 + 'vfunc-class.locale.ko.js']), /load vfunc\.js before this file/);
 });
 
 test('the ES module files import the files next to them', () => {
-  assert.match(file(L3 + 'vfunc-app.esm.js'), /from "\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.js"/);
-  assert.match(file(L3 + 'vfunc-app.esm.js'), /import "\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.js"/);
-  assert.match(file(L3 + 'vfunc-app.esm.min.js'), /\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.min\.js/);
-  assert.match(file(L3 + 'vfunc-app-data.esm.js'), /"\.\/vfunc-app\.esm\.js"/);
-  assert.match(file(L3 + 'vfunc-app-data.esm.js'), /"\.\.\/\.\.\/layer2\/dist\/vfunc-ui-data\.esm\.js"/);
-  assert.match(file(L3 + 'vfunc-app-data.esm.min.js'), /vfunc-app\.esm\.min\.js/);
+  assert.match(file(L3 + 'vfunc-class.esm.js'), /from "\.\.\/\.\.\/layer1\/dist\/vfunc\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-class.esm.js'), /import "\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-class.esm.min.js'), /\.\.\/\.\.\/layer2\/dist\/vfunc-ui\.esm\.min\.js/);
+  assert.match(file(L3 + 'vfunc-class-data.esm.js'), /"\.\/vfunc-class\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-class-data.esm.js'), /"\.\.\/\.\.\/layer2\/dist\/vfunc-ui-data\.esm\.js"/);
+  assert.match(file(L3 + 'vfunc-class-data.esm.min.js'), /vfunc-class\.esm\.min\.js/);
 });
 
 test('minified files carry no development messages and the legacy files are one IIFE', () => {
-  for (const name of ['vfunc-app.min.js', 'vfunc-app.esm.min.js', 'vfunc-app.legacy.min.js', 'vfunc-app-data.min.js', 'vfunc-app-data.legacy.min.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
+  for (const name of ['vfunc-class.min.js', 'vfunc-class.esm.min.js', 'vfunc-class.legacy.min.js', 'vfunc-class-data.min.js', 'vfunc-class-data.legacy.min.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js']) {
     const text = file(L3 + name);
     assert.doesNotMatch(text, /metadata: |delegates\(\) (?:maps|key)|is not in meta\.|is sealed \(D-049\)|put this\.slot/, name);
   }
-  for (const name of ['vfunc-app.legacy.min.js', 'vfunc-app-data.legacy.min.js', 'vfunc-full.legacy.min.js']) {
+  for (const name of ['vfunc-class.legacy.min.js', 'vfunc-class-data.legacy.min.js', 'vfunc-full.legacy.min.js']) {
     const body = file(L3 + name).replace(/^\/\*![\s\S]*?\*\//, '').replace(/^\s+/, '');
     assert.match(body, /^(\(function\s*\(|!function\s*\()/, name);
   }

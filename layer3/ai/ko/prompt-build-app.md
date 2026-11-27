@@ -1,6 +1,6 @@
 # 프롬프트: layer3 클래스로 앱 화면 만들기
 
-**사용법.** 선 아래를 모두 복사해 화면 설명(또는 옮기려는 HTML과 옛 코드)과 함께 AI에게 붙여 넣습니다. AI는 `llms.txt`, `ai/ko/components.md`, `ai/ko/classes.md`(layer3 클래스 목록)도 가지고 있어야 합니다.
+**사용법.** 선 아래를 모두 복사해 화면 설명(또는 옮기려는 HTML과 옛 코드)과 함께 AI에게 붙여 넣습니다. AI는 `llms.txt`, `llms-class.ko.txt`, `ai/ko/components.md`, `ai/ko/classes.md`(layer3 클래스 목록)도 가지고 있어야 합니다.
 
 ---
 
@@ -27,7 +27,7 @@
 2. 화면마다 템플릿과 컨트롤을 고르고 표를 먼저 씁니다.
 3. 클래스를 씁니다: `makeControls()`가 컨트롤을 만들고, 자리 훅이 돌려주고, `refreshControls()`가 데이터를 읽고, 핸들러가 `on(...)` 이벤트에 반응합니다.
 4. 앱 클래스를 씁니다: `menu`, `routes`, `canEnter`, 그리고 `makeControls()`에서 더하는 헤더·푸터·사이드바 요소.
-5. 페이지를 씁니다: CSP 메타 태그, CSS와 스크립트 파일 순서(`vfunc.js`, `vfunc-ui.js`, `vfunc-app.js`, 내 파일), 인라인 스크립트 없음.
+5. 페이지를 씁니다: CSP 메타 태그, CSS와 스크립트 파일 순서(`vfunc.js`, `vfunc-ui.js`, `vfunc-class.js`, 내 파일), 인라인 스크립트 없음.
 6. 메뉴, 폼, 대화상자를 키보드만으로 확인합니다. 콘솔 에러는 없어야 합니다.
 
 ## 출력 형식
