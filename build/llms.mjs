@@ -42,7 +42,7 @@ function sri(path) {
   return 'sha384-' + createHash('sha384').update(readFileSync(join(ROOT, path))).digest('base64');
 }
 
-/** The <script> tags of {{classInstall}}: the two files of vfunc, then vfunc-class, each with its version and SRI. */
+/** The <script> tags of {{class-install}}: the two files of vfunc, then vfunc-class, each with its version and SRI. */
 export function classInstallTags() {
   return [['vfunc', VERSION, 'layer1', 'vfunc.min.js'], ['vfunc', VERSION, 'layer2', 'vfunc-ui.min.js'], ['vfunc-class', CLASS_VERSION, 'layer3', 'vfunc-class.min.js']]
     .map(([name, v, layer, file]) => '<script src="https://cdn.jsdelivr.net/npm/' + name + '@' + v + '/dist/' + file + '"\n' +
@@ -61,7 +61,7 @@ function page(slug, version) {
     .replace(/@CLASS_VERSION@/g, CLASS_VERSION)
     .replace(/@VERSION@/g, version)
     .replace(/^\{\{install\}\}$/gm, () => install)
-    .replace(/^\{\{classInstall\}\}$/gm, () => '```html\n' + classInstallTags() + '\n```')
+    .replace(/^\{\{class-install\}\}$/gm, () => '```html\n' + classInstallTags() + '\n```')
     .replace(/^\{\{(\w+)\}\}$/gm, '(See the website for the $1 list.)')
     .replace(/^(#+) /gm, '#$1 ');
 }

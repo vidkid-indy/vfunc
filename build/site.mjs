@@ -64,7 +64,7 @@ function installBlock(lang, version, t) {
   return code(html, 'html') + '\n' + code(npm, 'js');
 }
 
-/** {{classInstall}}: layer 3 from the CDN, two packages with their own versions (D-055). */
+/** {{class-install}}: layer 3 from the CDN, two packages with their own versions (D-055). */
 function classInstallBlock(lang, t) {
   const html = '<!-- ' + (lang === 'ko' ? '운영: 정확한 버전 + SRI. vfunc와 vfunc-class은 버전이 따로입니다' : 'Production: exact versions + SRI. vfunc and vfunc-class have their own versions') + ' -->\n' + classInstallTags();
   const code = (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
@@ -228,7 +228,7 @@ export function componentsBlock(lang) {
         esc(c.example) + '</code></td></tr>');
     }
   }
-  return '<div class="table"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  return '<div class="table table--stack"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
     rows.join('') + '</tbody></table></div>';
 }
 
@@ -249,7 +249,7 @@ export function classesBlock(lang) {
         esc(c.summary[lang]) + (c.file === 'data' ? '<span class="muted"> (vfunc-class-data.js)</span>' : c.file === 'thirdparty' ? '<span class="muted"> (vfunc-class-thirdparty.js)</span>' : '') + '</td></tr>');
     }
   }
-  return '<div class="table"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
+  return '<div class="table table--stack"><table><thead><tr>' + head.map((h) => '<th>' + h + '</th>').join('') + '</tr></thead><tbody>' +
     rows.join('') + '</tbody></table></div>';
 }
 // ---- landing page (D-048) -------------------------------------------------------------------------
@@ -408,12 +408,22 @@ function fill(template, values) {
   });
 }
 
+// The style sheets and scripts of the pages carry a stamp of their content: a browser (or the CDN of
+// GitHub Pages) that kept the old file asks for the new one as soon as the page is read again.
+function assetStamp() {
+  const hash = createHash('sha256');
+  for (const path of ['layer1/css/vfunc.tokens.css', 'site/assets/site-tokens.css', 'site/assets/site.css',
+    'site/assets/theme-early.js', 'site/assets/site.js', 'site/assets/root.js']) hash.update(read(path));
+  return hash.digest('hex').slice(0, 10);
+}
+
 export function buildSite(outDir) {
   const out = outDir || join(ROOT, 'build/out/site');
   const config = json('site/pages.json');
   const texts = json('site/i18n.json');
   const version = json('package.json').version;
   const template = read('site/templates/page.html');
+  const stamp = assetStamp();
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
 
@@ -436,7 +446,7 @@ export function buildSite(outDir) {
     }
     const blocks = {
       install: installBlock(lang, version, t),
-      classInstall: classInstallBlock(lang, t),
+      'class-install': classInstallBlock(lang, t),
       examples: examplesBlock(lang),
       prompts: promptsBlock(lang, t),
       licenses: licensesBlock(lang),
@@ -455,6 +465,7 @@ export function buildSite(outDir) {
       const firstPara = (/<p>([\s\S]*?)<\/p>/.exec(doc.html) || [])[1] || '';
       const description = page.landing ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
       const html = fill(template, {
+        stamp: stamp,
         lang: lang,
         otherLang: other,
         otherHref: '../' + other + '/' + page.slug + '.html',
@@ -489,7 +500,7 @@ export function buildSite(outDir) {
   }
 
   // Language chooser at the root (no inline script: CSP). / 루트는 언어 선택
-  const chooser = fill(read('site/templates/root.html'), { version: esc(version) });
+  const chooser = fill(read('site/templates/root.html'), { version: esc(version), stamp: stamp });
   writeFileSync(join(out, 'index.html'), chooser);
   writeFileSync(join(out, '404.html'), fill(read('site/templates/404.html'), { version: esc(version) }));
 

@@ -4,7 +4,7 @@ Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. Yo
 
 ## Loading
 
-{{classInstall}}
+{{class-install}}
 
 All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are in the package `vfunc`, `vfunc-class*` in the package `vfunc-class`.
 

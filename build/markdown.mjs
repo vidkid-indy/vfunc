@@ -80,7 +80,7 @@ export function markdown(source, options) {
   while (i < lines.length) {
     const line = lines[i];
 
-    const directive = /^\{\{([a-z0-9-]+)\}\}$/.exec(line.trim());
+    const directive = /^\{\{([\w-]+)\}\}$/.exec(line.trim()); // any name: an unknown one throws
     if (directive) {
       flushPara();
       if (!o.blocks || !Object.prototype.hasOwnProperty.call(o.blocks, directive[1])) {

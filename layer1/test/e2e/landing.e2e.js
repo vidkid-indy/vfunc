@@ -6,7 +6,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, readdirSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launchBrowser, ENGINE } from './browser.mjs';
@@ -71,6 +71,54 @@ for (const lang of ['ko', 'en']) {
     }
   });
 }
+
+// The one column page keeps its width at every screen size (a rule for narrower screens once gave it a
+// 220px column), nothing makes the page scroll sideways, and a phone shows all of the comparison.
+test('landing: full width from a phone to a desktop, no sideways scroll', async () => {
+  const { page, context, problems } = await open('/ko/index.html');
+  try {
+    for (const width of [320, 375, 760, 761, 900, 1070, 1100, 1101, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const r = await page.evaluate(() => ({
+        view: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+        main: document.getElementById('content').getBoundingClientRect().width
+      }));
+      assert.ok(r.main >= Math.min(r.view - 48, 1000), width + 'px: the content is ' + r.main + 'px wide');
+      assert.ok(r.scroll <= r.view, width + 'px: the page scrolls sideways');
+    }
+    await page.setViewportSize({ width: 360, height: 740 });
+    const table = await page.locator('.landing .table').first().evaluate((box) => box.scrollWidth - box.clientWidth);
+    assert.ok(table <= 0, 'the comparison table hides ' + table + 'px');
+    assert.deepEqual(problems, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('the component and class lists fit a phone without sideways scrolling', async () => {
+  const { page, context, problems } = await open('/ko/components.html', { viewport: { width: 360, height: 740 } });
+  try {
+    for (const name of ['components', 'class']) {
+      await page.goto(server.origin + '/ko/' + name + '.html');
+      const hidden = await page.locator('.table--stack').evaluate((box) => box.scrollWidth - box.clientWidth);
+      assert.ok(hidden <= 0, name + ' hides ' + hidden + 'px');
+    }
+    assert.deepEqual(problems, []);
+  } finally {
+    await context.close();
+  }
+});
+
+test('every generated block of every page is filled in', async () => {
+  const left = [];
+  for (const lang of ['ko', 'en']) {
+    for (const name of readdirSync(join(dir, lang))) {
+      if (/<p>\{\{[\w-]+\}\}<\/p>/.test(readFileSync(join(dir, lang, name), 'utf8'))) left.push(lang + '/' + name);
+    }
+  }
+  assert.deepEqual(left, []);
+});
 
 test('gallery picture for the landing page', { skip: process.env.VF_SITE_SHOTS !== '1' || ENGINE !== 'chromium' }, async () => {
   const { page, context, problems } = await open('/layer2/examples/gallery/index.html', { viewport: { width: 1100, height: 640 } });

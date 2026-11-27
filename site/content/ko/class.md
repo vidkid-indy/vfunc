@@ -4,7 +4,7 @@ layer3(`vfunc-class`)는 엔진과 layer2 위에 얹는 클래스입니다. 화�
 
 ## 불러오기
 
-{{classInstall}}
+{{class-install}}
 
 파일 전체와 순서는 다음과 같습니다. `vfunc-ui*`, `vfunc-editor-sun*`은 `vfunc` 패키지에, `vfunc-class*`은 `vfunc-class` 패키지에 있습니다.
 

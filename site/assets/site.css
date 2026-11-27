@@ -130,7 +130,8 @@ a { color: var(--vf-color-primary); }
 .chooser__link { padding: var(--vf-space-2) var(--vf-space-5); border: 1px solid var(--vf-color-border-strong); border-radius: var(--vf-radius-md); text-decoration: none; background: var(--vf-color-surface); }
 
 /* Landing page (D-048): /ko/, /en/. No side navigation on wide screens; the menu button opens it on phones. */
-.layout--landing { grid-template-columns: minmax(0, 1fr); max-width: 1120px; }
+/* Two classes: the narrower-screen rules for .layout below must not give the one column page a 220px column. */
+.layout.layout--landing { grid-template-columns: minmax(0, 1fr); max-width: 1120px; }
 .layout--landing .sidenav { display: none; }
 .layout--landing .sidenav[data-state="open"] { display: block; }
 .landing { padding-top: 0; }
@@ -195,4 +196,18 @@ a { color: var(--vf-color-primary); }
   .page h2 { font-size: 1.3rem; }
   /* Wide tables scroll sideways instead of squeezing every column to one character. */
   .table table:has(th:nth-child(4)) { min-width: 40rem; }
+  .page .table td:first-child code { overflow-wrap: normal; } /* a class name is not broken in the middle */
+  /* The comparison of the landing page is read side by side: all four columns stay on the screen. */
+  .landing .table table:has(th:nth-child(4)) { min-width: 0; font-size: var(--vf-font-size-sm); }
+  .landing .table th, .landing .table td { padding: var(--vf-space-2) var(--vf-space-1); }
+  .page.landing .table :not(pre) > code { overflow-wrap: anywhere; padding: 0; }
+  /* The component and class lists: name and kind on one line, the description under them. */
+  .table.table--stack table:has(th) { display: block; min-width: 0; }
+  .table--stack thead { display: none; }
+  .table--stack tbody, .table--stack tr, .table--stack th, .table--stack td { display: block; }
+  .table--stack tr { padding: var(--vf-space-2) 0; border-bottom: 1px solid var(--vf-color-border); }
+  .table--stack th, .table--stack td { border: 0; padding: 0; }
+  .table--stack td:nth-child(-n+2) { display: inline-block; margin-right: var(--vf-space-3); vertical-align: top; }
+  .table--stack td:nth-child(2) { color: var(--vf-color-text-muted); }
+  .page .table--stack td code { overflow-wrap: anywhere; }
 }
