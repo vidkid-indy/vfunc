@@ -1406,6 +1406,35 @@ export declare class VDashboardForm extends VLayoutForm<VDashboardFormProps> {
   getCardsLayout(): VLayoutChild;
 }
 
+/** One section of a VSectionForm. */
+export interface VSectionSpec<B = any, D = any> {
+  /** Letters, digits, "_" and "-"; the place of the body. */
+  id: string;
+  title?: string;
+  /** A table, a grid, a chart, a form … (a VClass or vfunc instance or a DOM node). */
+  body?: B;
+  /** Buttons at the right of the heading (one instance or node). */
+  buttons?: VLayoutChild;
+  /** Loads the section; may return a promise. */
+  load?(body: B, form: VSectionForm): D | Promise<D> | void | Promise<void>;
+  /** Gets what load() resolved with, only when no later load of the section has started. */
+  show?(body: B, data: D): void;
+  visible?: boolean;
+}
+
+/** A title and any number of sections one under the other, each loaded on its own. */
+export declare class VSectionForm extends VLayoutForm<VLayoutFormProps> {
+  constructor(props?: VLayoutFormProps);
+  getSections(): VSectionSpec[];
+  reload(id?: string): Promise<void>;
+  section(id: string): any;
+  addSection(spec: VSectionSpec): void;
+  removeSection(id: string): boolean;
+  showSection(id: string, visible?: boolean): void;
+  scrollToSection(id: string): void;
+  onSectionError(id: string, err: unknown): void;
+}
+
 export interface VTabFrameFormProps extends VLayoutFormProps {
   tabs?: VTabItem[];
   active?: string;
@@ -1547,6 +1576,7 @@ declare const app: {
   readonly VMultiBodyForm: typeof VMultiBodyForm;
   readonly VDashboardForm: typeof VDashboardForm;
   readonly VTabFrameForm: typeof VTabFrameForm;
+  readonly VSectionForm: typeof VSectionForm;
   readonly VNavTree: typeof VNavTree;
   readonly VApplication: typeof VApplication;
   readonly VButton: typeof VButton;
@@ -1623,6 +1653,7 @@ declare module '../../layer1/types/vfunc' {
     readonly VMultiBodyForm: typeof VMultiBodyForm;
     readonly VDashboardForm: typeof VDashboardForm;
     readonly VTabFrameForm: typeof VTabFrameForm;
+    readonly VSectionForm: typeof VSectionForm;
     readonly VNavTree: typeof VNavTree;
     readonly VApplication: typeof VApplication;
     readonly VButton: typeof VButton;

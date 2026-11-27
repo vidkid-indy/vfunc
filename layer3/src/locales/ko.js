@@ -25,6 +25,11 @@ export default {
     search: '검색',
     reset: '초기화'
   },
+  sectionForm: {
+    loading: '불러오는 중',
+    error: '이 부분을 불러오지 못했습니다.',
+    retry: '다시 시도'
+  },
   splitter: {
     label: '크기 조절'
   }

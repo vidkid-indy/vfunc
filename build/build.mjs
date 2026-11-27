@@ -343,9 +343,9 @@ const TARGETS = [
   { dist: UI_DIST, file: 'vfunc-all.js', entry: 'build/all-entry.js', format: 'iife', minify: false, ui: 'bundle' },
   { dist: UI_DIST, file: 'vfunc-all.min.js', entry: 'build/all-entry.js', format: 'iife', minify: true, ui: 'bundle' },
   { dist: UI_DIST, file: 'vfunc-all.legacy.min.js', entry: 'build/all-legacy-entry.js', format: 'iife', minify: true, legacy: true, ui: 'bundle' },
-  // Layer 3 (D-049). Budgets 20 KB / 22 KB gzip, fixed after Phase 1 measured 6.7 KB and projected 18-19 KB (D-050).
+  // Layer 3 (D-049). Budgets 22 KB / 22 KB gzip (D-050: 20 / 22; D-059: the modern file 22 after VSectionForm).
   { dist: APP_DIST, file: 'vfunc-class.js', entry: APP_SOURCE, format: 'iife', minify: false, ui: 'global', app: true },
-  { dist: APP_DIST, file: 'vfunc-class.min.js', entry: APP_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, budget: 20 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-class.min.js', entry: APP_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, budget: 22 * 1024 },
   { dist: APP_DIST, file: 'vfunc-class.esm.js', entry: APP_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true },
   { dist: APP_DIST, file: 'vfunc-class.esm.min.js', entry: APP_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true },
   { dist: APP_DIST, file: 'vfunc-class.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 22 * 1024 },

@@ -199,6 +199,16 @@ A title and tabs, each tab with its own panel; the places are the tab ids.
 - Hooks: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
 - Places: `title`, `tabs`, `footer`, plus one per item of `tabs` (its `id`)
 
+### `VSectionForm`
+
+A title and any number of sections one under the other (heading, buttons, body), each loaded on its own.
+
+- Extends: `VLayoutForm`
+- Props: `title` (string)
+- Methods: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
+- Hooks: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
+- Places: `title`, `sections`, `globalButtons`, `footer`
+
 ### `VSearchGridForm`
 
 A search form whose body is a data grid: getGridColumns() and getGridData() fill it, a search loads the data again.

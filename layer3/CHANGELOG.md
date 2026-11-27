@@ -16,5 +16,7 @@ The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may
 - `vfunc-class-thirdparty.js` (needs `vfunc-class.js`, the vendor library and its layer 2 adapter; no vendor inside): `VGridAg`, `VGridTabulator`, `VChartEcharts`, `VChartChartjs` (the props, methods and events of `VGrid` / `VChart`, so a form's `static Grid` / `Chart` can take them), `VEditorSun`, and `VExcelSheetjs` (`exportRows` / `importRows` of `.xlsx` on SheetJS; text that starts like a formula is written as text). Names are V + kind + vendor. `third-party.json` has suneditor 2.47.12 (MIT) and xlsx 0.18.5 (Apache-2.0). ES module: `vfunc-class/thirdparty`.
 - `vf.VClass.version` is the version of vfunc-class (`vf.version` is the version of vfunc). A development file warns when the vfunc loaded is older than the one it needs.
 
+- `VSectionForm`: a title and any number of sections one under the other (heading, buttons, body) for a long detail screen. Each section loads on its own, shows that it is busy, offers a retry when it fails, and ignores a late answer (`show(body, data)` gets the latest load only). `reload`, `section`, `addSection`, `removeSection`, `showSection`, `scrollToSection`; messages `sectionForm.*` (en, ko).
+
 ### Security
 - `rootAttrs()` sends `href`, `src`, `action`, `formaction` and `poster` through `vf.safeUrl` and never sets `srcdoc`; `VExcelSheetjs.importRows` drops headers named `__proto__`, `constructor` or `prototype`.

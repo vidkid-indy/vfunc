@@ -110,7 +110,7 @@ class Customers extends vf.VSearchBodyForm {
 }
 ```
 
-- `VSingleBodyForm`(본문 하나), `VSearchBodyForm`(검색줄 + 검색·초기화 버튼, `onSearch()`), `VMultiBodyForm`(마스터-디테일, `masterSelected(item)`), `VDashboardForm`(카드 격자), `VTabFrameForm`(탭마다 패널).
+- `VSingleBodyForm`(본문 하나), `VSearchBodyForm`(검색줄 + 검색·초기화 버튼, `onSearch()`), `VMultiBodyForm`(마스터-디테일, `masterSelected(item)`), `VDashboardForm`(카드 격자), `VTabFrameForm`(탭마다 패널), `VSectionForm`(섹션을 아래로 나열, 아래 절).
 - 템플릿의 자리 훅은 Promise를 쓰지 않습니다. 비동기 준비는 `makeControls()` 안에서 합니다.
 - 데이터 파일의 폼(`VSearchGridForm` 등)에는 `bodyTitle`, `body2Title`(본문 위의 작은 이름표)이 있고, 체크박스·라디오(`selectable`)로 행을 고르면 불리는 훅이 있습니다: `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. 그리드 열은 `format: 'number' | 'date' | 'datetime'`으로 값을 로케일에 맞게 보여 줄 수 있습니다.
 - 데이터 폼의 이름은 `VSearch<마스터><디테일>Form` 꼴입니다. 앞이 **마스터**(검색줄 아래 첫 본문), 뒤가 **디테일**(마스터에서 고른 것을 보여 주는 두 번째 본문)입니다. 마스터-디테일 화면을 찾는다면 이 표나 `VMultiBodyForm`(본문 두 개를 직접 채움)입니다.
@@ -125,6 +125,37 @@ class Customers extends vf.VSearchBodyForm {
   | 둘 | 그리드 → 프레임 | `VSearchGridFrameForm` |
   | 둘 | 차트 → 프레임 | `VSearchChartFrameForm` |
   | 트리 + 상세 | 트리 → 상세 | `VTreeMasterForm` |
+
+### 섹션이 이어지는 상세 화면
+
+회원 상세처럼 "제목 + 본문(표, 그리드, 차트)"을 아래로 계속 이어 붙이는 화면은 `VSectionForm`입니다. `getSections()`가 섹션 목록을 돌려줍니다.
+
+```js
+class MemberDetail extends vf.VSectionForm {
+  getSections() {
+    return [
+      { id: 'basic', title: '기본 정보', body: new vf.VDescriptions({ columns: 2 }),
+        load: () => api.member(this.state.memberId),
+        show: (view, member) => view.setProps({ items: toItems(member) }) },
+      { id: 'career', title: '경력', buttons: new vf.VButton({ label: '추가' }),
+        body: new vf.VGrid({ columns: CAREER, height: 240 }),      // vfunc-class-data.js
+        load: () => api.careers(this.state.memberId),
+        show: (grid, rows) => grid.setData(rows) },
+      { id: 'memo', title: '메모', body: new vf.VTextarea({ label: '메모' }) }
+    ];
+  }
+}
+const detail = new MemberDetail({ title: '회원 상세', memberId: 7 });
+detail.mount('#app');
+// 다른 회원을 고르면: detail.setState({ memberId: 8 }); detail.reload();
+```
+
+- 섹션은 `{ id, title, body, buttons, load, show, visible }`입니다. `id`와 `body` 말고는 필요할 때만 씁니다. `id`는 영문자로 시작하고 영문자·숫자·`_`·`-`를 씁니다.
+- 섹션마다 따로 불러옵니다. 불러오는 동안 표시가 뜨고, 실패하면 그 섹션에만 안내와 다시 시도 버튼이 나옵니다. `ready`는 불러오기를 기다리지 않아 화면은 바로 나옵니다.
+- `show(body, data)`는 그 섹션의 **가장 최근** 불러오기 결과만 받습니다. 대상을 빨리 바꿔도 늦게 온 이전 응답이 덮어쓰지 않습니다. `load` 안에서 직접 본문을 바꾸면 이 보호가 없습니다.
+- 메서드: `reload(id?)`, `section(id)`(본문), `addSection(spec)`, `removeSection(id)`, `showSection(id, 보임)`, `scrollToSection(id)`. 실패는 `onSectionError(id, err)`로도 옵니다.
+- 페이지와 함께 스크롤합니다. 높이가 정해진 칸(예: `VMultiBodyForm`의 두 번째 본문)에 넣으면 그 안에서 스크롤합니다.
+- `refreshControls()`를 덮으면 `reload()`를 직접 부르세요.
 
 ## 앱 쉘과 라우트
 

@@ -53,6 +53,7 @@ export function makeFixtures(vf) {
     VSearchChartFrameForm: { title: 'Chart and frame', detailTitle: 'Detail' },
     VTreeMasterForm: { title: 'Tree and detail', expanded: ['docs'], detailTitle: 'Detail' },
     VDashboardForm: { title: 'Dashboard', columns: 3 },
+    VSectionForm: { title: 'Member detail' },
     VFrame: { title: 'Frame' },
     VSplitter: { label: 'Resize', ratio: 0.4 },
     VApplication: {
@@ -104,6 +105,19 @@ export function makeFixtures(vf) {
   function create(name, values) {
     if (PANE_FORMS.indexOf(name) >= 0) {
       const Demo = VClass.get(name).extend(DEMO);
+      return new Demo(values);
+    }
+    if (name === 'VSectionForm') {
+      const Demo = VClass.get(name).extend({
+        getSections() {
+          return [
+            { id: 'basic', title: 'Basic', body: new vf.VDescriptions({ columns: 2, items: [{ label: 'Name', value: 'Ada' }, { label: 'Age', value: '36' }] }) },
+            { id: 'career', title: 'Career', buttons: new vf.VButton({ label: 'Add' }), body: new vf.VTable({ columns: COLUMNS, caption: 'Career' }),
+              load: () => Promise.resolve(PEOPLE), show: (table, rows) => table.setProps({ data: rows }) },
+            { id: 'memo', title: 'Memo', body: note('Anything can be the body of a section') }
+          ];
+        }
+      });
       return new Demo(values);
     }
     return VClass.create(name, values);

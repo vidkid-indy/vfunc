@@ -173,3 +173,48 @@ test('VFileInput: a file chosen in the dialog and one dropped on the area are li
 test('no console problems in the whole run (except the failures the tests caused on purpose)', async () => {
   assert.deepEqual(problems.filter((p) => !/403|Your roles|500|VApplication|Refused|Flaky|dev/.test(p)), []);
 });
+
+test('VSectionForm: the sections follow each other, a failed one is tried again with the keyboard, scrolling reaches the last', async () => {
+  await open(1100, 700);
+  await go('#/sections');
+  await page.waitForSelector('[data-section="career"] td:has-text("row 8")');
+  const boxes = await page.locator('[data-section]').evaluateAll((list) => list.map((el) => el.getBoundingClientRect()).map((r) => [r.top, r.bottom, r.height]));
+  assert.equal(boxes.length, 4);
+  for (let i = 1; i < boxes.length; i++) assert.ok(boxes[i][0] >= boxes[i - 1][1], 'section ' + i + ' is under the one before it');
+  assert.ok(boxes.every((b) => b[2] > 40), 'no section is squeezed');
+  const retry = page.locator('[data-section="score"] [data-action="v-section-retry"]');
+  await retry.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => !document.querySelector('[data-section="score"] [role="alert"]'));
+  await page.evaluate(() => scrollTo(0, 0)); // the focus on the retry button scrolled the page
+  assert.equal(await page.locator('#memo').evaluate((el) => el.getBoundingClientRect().top < innerHeight), false, 'the last one starts below the screen');
+  await page.evaluate(() => {
+    const form = window.review.app.current ? window.review.app.current() : null;
+    if (form && form.scrollToSection) form.scrollToSection('memo');
+    else document.querySelector('[data-section="memo"]').scrollIntoView();
+  });
+  await page.waitForFunction(() => document.querySelector('#memo').getBoundingClientRect().top < innerHeight);
+  assert.deepEqual(problems, []);
+});
+
+test('VSectionForm: in a pane with a height it scrolls inside; a phone has no sideways scroll', async () => {
+  await open(1100, 700);
+  const inside = await page.evaluate(async () => {
+    const pane = document.createElement('div');
+    pane.style.cssText = 'block-size: 300px; display: flex; flex-direction: column';
+    document.body.appendChild(pane);
+    const form = new window.review.Sections();
+    await form.mount(pane);
+    await form.reload();
+    const list = pane.querySelector('[data-ref="sections"]');
+    form.scrollToSection('memo');
+    return { pane: pane.getBoundingClientRect().height, client: list.clientHeight, scroll: list.scrollHeight, top: list.scrollTop };
+  });
+  assert.equal(inside.pane, 300);
+  assert.ok(inside.client <= 300 && inside.scroll > inside.client, 'the list of sections scrolls: ' + JSON.stringify(inside));
+  assert.ok(inside.top > 0, 'scrollToSection moved it');
+  await open(360, 740);
+  await go('#/sections');
+  await page.waitForSelector('[data-section="career"] td:has-text("row 8")');
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+});

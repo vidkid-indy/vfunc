@@ -199,6 +199,16 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 - 훅: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
 - 자리: `title`, `tabs`, `footer`, 그리고 `tabs`의 항목마다 하나(그 `id`)
 
+### `VSectionForm`
+
+제목 아래로 섹션(제목, 버튼, 본문)을 원하는 만큼 나열하고 섹션마다 따로 불러오는 상세 화면.
+
+- 상속: `VLayoutForm`
+- Props: `title` (string)
+- 메서드: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
+- 훅: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
+- 자리: `title`, `sections`, `globalButtons`, `footer`
+
 ### `VSearchGridForm`
 
 본문이 데이터 그리드인 검색 폼: getGridColumns()와 getGridData()가 채우고, 검색하면 데이터를 다시 읽습니다.

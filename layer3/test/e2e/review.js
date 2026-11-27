@@ -43,6 +43,24 @@
     }
   }
 
+  // A long detail screen: sections one under the other, one of them fails at first (VSectionForm).
+  var scoreTries = 0;
+  var COLUMNS = ['name', 'company', 'from', 'to', 'role'].map(function (key) { return { key: key, label: key }; });
+  class Sections extends vf.VSectionForm {
+    getSections() {
+      var rows = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return { name: 'row ' + n, company: 'A long company name', from: '2020-01-01', to: '2021-01-01', role: 'developer' }; });
+      return [
+        { id: 'basic', title: 'Basic', body: el('<div style="block-size: 300px">basic</div>') },
+        { id: 'career', title: 'Career', buttons: new vf.VButton({ label: 'Add' }), body: new vf.VTable({ columns: COLUMNS }),
+          load: function () { return Promise.resolve(rows); }, show: function (table, data) { table.setProps({ data: data }); } },
+        { id: 'score', title: 'Score', body: el('<div style="block-size: 300px">score</div>'),
+          load: function () { scoreTries += 1; return scoreTries < 2 ? Promise.reject(new Error('down')) : Promise.resolve(); } },
+        { id: 'memo', title: 'Memo', body: el('<div id="memo" style="block-size: 300px">memo</div>') }
+      ];
+    }
+    onSectionError() {}
+  }
+
   class Home extends vf.VClass {
     template() { return vf.html`<h2>Home</h2>`; }
   }
@@ -54,10 +72,11 @@
       { id: 'split', label: 'Split', route: '/split' },
       { id: 'refused', label: 'Refused', route: '/refused' },
       { id: 'flaky', label: 'Flaky', route: '/flaky' },
-      { id: 'search', label: 'Search', route: '/search' }
+      { id: 'search', label: 'Search', route: '/search' },
+      { id: 'sections', label: 'Sections', route: '/sections' }
     ],
-    routes: { '/': Home, '/split': Split, '/refused': Refused, '/flaky': Flaky, '/search': Search }
+    routes: { '/': Home, '/split': Split, '/refused': Refused, '/flaky': Flaky, '/search': Search, '/sections': Sections }
   });
   app.mount('#root');
-  window.review = { app: app, searchLog: searchLog };
+  window.review = { app: app, searchLog: searchLog, Sections: Sections };
 })();

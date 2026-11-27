@@ -110,7 +110,7 @@ class Customers extends vf.VSearchBodyForm {
 }
 ```
 
-- `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab).
+- `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab), `VSectionForm` (sections one under the other, below).
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
 - The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
 - The data forms are named `VSearch<Master><Detail>Form`. The first word is the **master** (the first body under the search bar), the second the **detail** (the second body, which shows what was chosen in the master). For a master-detail screen use this table, or `VMultiBodyForm` (two bodies you fill yourself).
@@ -125,6 +125,37 @@ class Customers extends vf.VSearchBodyForm {
   | two | grid → frame | `VSearchGridFrameForm` |
   | two | chart → frame | `VSearchChartFrameForm` |
   | tree + detail | tree → detail | `VTreeMasterForm` |
+
+### A detail screen of many sections
+
+A screen that goes on with "heading + body (table, grid, chart)", like the detail of a member, is a `VSectionForm`. `getSections()` returns the sections.
+
+```js
+class MemberDetail extends vf.VSectionForm {
+  getSections() {
+    return [
+      { id: 'basic', title: 'Basic', body: new vf.VDescriptions({ columns: 2 }),
+        load: () => api.member(this.state.memberId),
+        show: (view, member) => view.setProps({ items: toItems(member) }) },
+      { id: 'career', title: 'Career', buttons: new vf.VButton({ label: 'Add' }),
+        body: new vf.VGrid({ columns: CAREER, height: 240 }),      // vfunc-class-data.js
+        load: () => api.careers(this.state.memberId),
+        show: (grid, rows) => grid.setData(rows) },
+      { id: 'memo', title: 'Memo', body: new vf.VTextarea({ label: 'Memo' }) }
+    ];
+  }
+}
+const detail = new MemberDetail({ title: 'Member', memberId: 7 });
+detail.mount('#app');
+// another member was chosen: detail.setState({ memberId: 8 }); detail.reload();
+```
+
+- A section is `{ id, title, body, buttons, load, show, visible }`; apart from `id` and `body` use what you need. An `id` starts with a letter and has letters, digits, `_` and `-`.
+- Every section loads on its own: it shows that it is busy, and a failure stays in that section with a button to try again. `ready` does not wait for the loads, so the screen is there at once.
+- `show(body, data)` gets the result of the **latest** load of the section only, so a late answer cannot overwrite a newer one when the subject changes quickly. If you change the body inside `load` yourself, there is no such protection.
+- Methods: `reload(id?)`, `section(id)` (the body), `addSection(spec)`, `removeSection(id)`, `showSection(id, visible)`, `scrollToSection(id)`. A failure also comes to `onSectionError(id, err)`.
+- It scrolls with the page. In a pane with a height of its own (the second body of a `VMultiBodyForm`, for example) it scrolls inside the pane.
+- If you override `refreshControls()`, call `reload()` yourself.
 
 ## The app shell and routes
 

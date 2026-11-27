@@ -22,7 +22,7 @@ Optional classes on top of the engine and layer 2. Load `vfunc.js` → `dist/vfu
 - `vf.VClass` is a thin class on `vf.vfunc`. Subclass with `class X extends vf.VClass` or `vf.VClass.extend({ … }, { meta })`. Hooks: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`; `onMount`, `onUpdate`, `onDestroy`, `onError`.
 - Children: `this.add(child, place)` owns the child (destroyed with the parent); `{ keep: true }` borrows it. `this.slot('name')` in `template()` makes a place. `delegates()` maps `'click save'` to a method for `[data-action="save"]`.
 - Every `V*` control (one per layer 2 component, e.g. VInput, VTabs, VModal; VGrid, VChart, VTree and VTransfer in the data file) has `getProp` / `setProp` / `setProps`, `on` / `off` (handler gets `{ sender, event, data }`), `getValue` / `setValue` (no event) and the component's methods.
-- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm; in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). Third-party wrappers are in `vfunc-class-thirdparty.js` (load it after the vendor library and the layer 2 adapter file; the vendor goes in as `lib` or its global): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs (the same props, methods and events as VGrid / VChart, so `static Grid` / `Chart` of a form can take them), VEditorSun (HTML editor; clean its value on the server) and VExcelSheetjs (`exportRows` / `importRows` of .xlsx files; text that starts like a formula is written as text). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
+- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm, VSectionForm (a long detail screen: `getSections()` returns `{ id, title, body, buttons?, load?, show?, visible? }` one under the other; each section loads on its own with retry; `show(body, data)` gets only the latest load, so apply data there and not inside `load`; `reload(id?)` after the subject changes; `section(id)`, `addSection`, `removeSection`, `showSection`, `scrollToSection`; use it instead of stacking boxes by hand); in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). Third-party wrappers are in `vfunc-class-thirdparty.js` (load it after the vendor library and the layer 2 adapter file; the vendor goes in as `lib` or its global): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs (the same props, methods and events as VGrid / VChart, so `static Grid` / `Chart` of a form can take them), VEditorSun (HTML editor; clean its value on the server) and VExcelSheetjs (`exportRows` / `importRows` of .xlsx files; text that starts like a formula is written as text). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
 - App shell: `vf.VApplication` with `menu` and `routes` (form classes or registered names) uses `vf.router`; `canEnter(ctx)` runs before a form is loaded. The sidebar menu is VNavTree (native links, arrow keys). It is a screen convenience: authorize on the server, never keep a login in the shell or in localStorage.
 - Registry for editors: `vf.VClass.register / get / list / create`; `instance.toJSON()` is `{ name, props, regions }`. Your own wrapper of a layer 2 function: `vf.VControl.define({ meta, tier })`.
 - Prompt: ai/en/prompt-build-app.md.
@@ -43,7 +43,7 @@ Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. Yo
 <script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc-ui.min.js"
         integrity="sha384-rVjNUdUb7Oqfk8exXw3JvNwtyO1+mFLMldsOYTAmrhVm0w5uU3gZufdpMyuAVnpi" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/vfunc-class@0.8.0/dist/vfunc-class.min.js"
-        integrity="sha384-H5lTEAMG0QeTKyUKJkNhbSbIX98Fp6zNpO2X+04YUcMC4rwvTPL496mlBdRFQJoe" crossorigin="anonymous"></script>
+        integrity="sha384-GWmEIF/qVBq/ySbCGVjcLpXE3ZMRQzh229psRKMdp14XpBDs90i7T1xh+hf6XYla" crossorigin="anonymous"></script>
 ```
 
 All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are in the package `vfunc`, `vfunc-class*` in the package `vfunc-class`.
@@ -150,7 +150,7 @@ class Customers extends vf.VSearchBodyForm {
 }
 ```
 
-- `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab).
+- `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab), `VSectionForm` (sections one under the other, below).
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
 - The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
 - The data forms are named `VSearch<Master><Detail>Form`. The first word is the **master** (the first body under the search bar), the second the **detail** (the second body, which shows what was chosen in the master). For a master-detail screen use this table, or `VMultiBodyForm` (two bodies you fill yourself).
@@ -165,6 +165,37 @@ class Customers extends vf.VSearchBodyForm {
   | two | grid → frame | `VSearchGridFrameForm` |
   | two | chart → frame | `VSearchChartFrameForm` |
   | tree + detail | tree → detail | `VTreeMasterForm` |
+
+#### A detail screen of many sections
+
+A screen that goes on with "heading + body (table, grid, chart)", like the detail of a member, is a `VSectionForm`. `getSections()` returns the sections.
+
+```js
+class MemberDetail extends vf.VSectionForm {
+  getSections() {
+    return [
+      { id: 'basic', title: 'Basic', body: new vf.VDescriptions({ columns: 2 }),
+        load: () => api.member(this.state.memberId),
+        show: (view, member) => view.setProps({ items: toItems(member) }) },
+      { id: 'career', title: 'Career', buttons: new vf.VButton({ label: 'Add' }),
+        body: new vf.VGrid({ columns: CAREER, height: 240 }),      // vfunc-class-data.js
+        load: () => api.careers(this.state.memberId),
+        show: (grid, rows) => grid.setData(rows) },
+      { id: 'memo', title: 'Memo', body: new vf.VTextarea({ label: 'Memo' }) }
+    ];
+  }
+}
+const detail = new MemberDetail({ title: 'Member', memberId: 7 });
+detail.mount('#app');
+// another member was chosen: detail.setState({ memberId: 8 }); detail.reload();
+```
+
+- A section is `{ id, title, body, buttons, load, show, visible }`; apart from `id` and `body` use what you need. An `id` starts with a letter and has letters, digits, `_` and `-`.
+- Every section loads on its own: it shows that it is busy, and a failure stays in that section with a button to try again. `ready` does not wait for the loads, so the screen is there at once.
+- `show(body, data)` gets the result of the **latest** load of the section only, so a late answer cannot overwrite a newer one when the subject changes quickly. If you change the body inside `load` yourself, there is no such protection.
+- Methods: `reload(id?)`, `section(id)` (the body), `addSection(spec)`, `removeSection(id)`, `showSection(id, visible)`, `scrollToSection(id)`. A failure also comes to `onSectionError(id, err)`.
+- It scrolls with the page. In a pane with a height of its own (the second body of a `VMultiBodyForm`, for example) it scrolls inside the pane.
+- If you override `refreshControls()`, call `reload()` yourself.
 
 ### The app shell and routes
 
@@ -433,6 +464,16 @@ A title and tabs, each tab with its own panel; the places are the tab ids.
 - Methods: `select(id: string): void`
 - Hooks: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
 - Places: `title`, `tabs`, `footer`, plus one per item of `tabs` (its `id`)
+
+#### `VSectionForm`
+
+A title and any number of sections one under the other (heading, buttons, body), each loaded on its own.
+
+- Extends: `VLayoutForm`
+- Props: `title` (string)
+- Methods: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
+- Hooks: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
+- Places: `title`, `sections`, `globalButtons`, `footer`
 
 #### `VSearchGridForm`
 

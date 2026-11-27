@@ -35,6 +35,7 @@ import { VLayoutForm, VSingleBodyForm } from './templates/VLayoutForm.js';
 import { VSearchBodyForm, VMultiBodyForm } from './templates/VSearchBodyForm.js';
 import { VDashboardForm } from './templates/VDashboardForm.js';
 import { VTabFrameForm } from './templates/VTabFrameForm.js';
+import { VSectionForm } from './templates/VSectionForm.js';
 import { VNavTree } from './shell/VNavTree.js';
 import { VApplication } from './shell/VApplication.js';
 
@@ -56,7 +57,7 @@ VControl.define = defineControl;
 const members = {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
-  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm,
   VNavTree, VApplication,
   VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
@@ -77,7 +78,7 @@ for (const key in members) {
 export {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
-  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm,
   VNavTree, VApplication,
   VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,

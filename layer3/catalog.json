@@ -1296,6 +1296,89 @@
       }
     },
     {
+      "id": "section-form",
+      "name": "VSectionForm",
+      "kind": "template",
+      "category": "template",
+      "summary": {
+        "en": "A title and any number of sections one under the other (heading, buttons, body), each loaded on its own.",
+        "ko": "제목 아래로 섹션(제목, 버튼, 본문)을 원하는 만큼 나열하고 섹션마다 따로 불러오는 상세 화면."
+      },
+      "meta": {
+        "name": "VSectionForm",
+        "extends": "VLayoutForm",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getTitleLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getSections",
+            "kind": "data"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getFooterLayout",
+            "kind": "render"
+          },
+          {
+            "name": "onSectionError",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "title"
+          },
+          {
+            "name": "sections"
+          },
+          {
+            "name": "globalButtons"
+          },
+          {
+            "name": "footer"
+          }
+        ],
+        "methods": [
+          {
+            "name": "reload",
+            "signature": "reload(id?: string): Promise<void>"
+          },
+          {
+            "name": "section",
+            "signature": "section(id: string): any"
+          },
+          {
+            "name": "addSection",
+            "signature": "addSection(spec: VSectionSpec): void"
+          },
+          {
+            "name": "removeSection",
+            "signature": "removeSection(id: string): boolean"
+          },
+          {
+            "name": "showSection",
+            "signature": "showSection(id: string, visible?: boolean): void"
+          },
+          {
+            "name": "scrollToSection",
+            "signature": "scrollToSection(id: string): void"
+          }
+        ]
+      }
+    },
+    {
       "id": "nav-tree",
       "name": "VNavTree",
       "kind": "shell",

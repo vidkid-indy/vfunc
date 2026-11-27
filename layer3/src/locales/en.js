@@ -26,6 +26,11 @@ export default {
     search: 'Search',
     reset: 'Reset'
   },
+  sectionForm: {
+    loading: 'Loading',
+    error: 'This section could not be loaded.',
+    retry: 'Try again'
+  },
   splitter: {
     label: 'Resize'
   }

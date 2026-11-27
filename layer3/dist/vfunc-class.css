@@ -123,6 +123,17 @@
 /* The two bodies keep a height of their own when no ancestor gives one (flex-basis 0 would collapse them to nothing). */
 .v-layout-form__split > .v-layout-form__section { min-inline-size: 0; min-block-size: 10rem; }
 
+/* VSectionForm: sections one under the other. In a pane with a height they scroll inside it. */
+.v-layout-form__sections { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--vf-space-5); min-block-size: 0; overflow: auto; }
+.v-section-form__section { display: flex; flex: 0 0 auto; flex-direction: column; gap: var(--vf-space-2); min-inline-size: 0; }
+.v-section-form__section[hidden] { display: none; }
+.v-section-form__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--vf-space-2); border-block-end: 1px solid var(--vf-color-border); padding-block-end: var(--vf-space-1); }
+.v-section-form__title { margin: 0; font-size: var(--vf-font-size-lg); }
+.v-section-form__buttons:empty { display: none; }
+.v-section-form__status { display: flex; justify-content: center; }
+.v-section-form__error { display: flex; align-items: center; flex-wrap: wrap; gap: var(--vf-space-2); color: var(--vf-color-danger-text); }
+.v-section-form__body { min-inline-size: 0; overflow-x: auto; }
+
 /* VNavTree: the menu */
 .v-nav { font-family: var(--vf-font-body); font-size: var(--vf-font-size-md); color: var(--vf-color-text); }
 .v-nav__list { margin: 0; padding: 0; list-style: none; }
