@@ -61,6 +61,31 @@
     onSectionError() {}
   }
 
+  // D-060: a toolbar with a confirmed and an upload button, a record form in a dialog, a dashboard, a sign-in.
+  var plus = { log: [], removed: 0 };
+  class Record extends vf.VRecordForm {
+    getFields() { return [{ key: 'name', label: 'Name', required: true }, { key: 'age', label: 'Age', type: 'number' }]; }
+    save(values) { plus.log.push('save ' + values.name + ' ' + values.age); return Promise.resolve(values); }
+  }
+  class Board extends vf.VDashboardForm {
+    getKpiCards() { return [{ label: 'People', value: 12 }, { label: 'Open', value: 3 }, { label: 'Late', value: 1 }]; }
+    getWidgets() { return [{ title: 'Wide', body: el('<div>wide</div>'), span: 2 }, { title: 'Narrow', body: el('<div>narrow</div>') }]; }
+  }
+  function toolbar() {
+    return new vf.VToolbar({ label: 'Rows', items: [
+      { key: 'add', preset: 'add', onClick: function () { return vf.VModal.open(Record, {}, { title: 'New row' }).then(function (r) { plus.log.push('closed ' + (r ? r.name : '-')); }); } },
+      { key: 'del', preset: 'remove', confirm: true, onClick: function () { plus.removed += 1; } },
+      { key: 'up', preset: 'excelUpload', align: 'end', onClick: function (file) { plus.log.push('file ' + file.name); } }
+    ] });
+  }
+  function record() {
+    return new vf.VRecordForm({ columns: 2, fields: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }, { key: 'memo', label: 'Memo', type: 'textarea', span: 2 }] });
+  }
+  function login() {
+    return new vf.VLoginForm({ auth: { login: function (c) { return c.password === 'right' ? { id: c.userId } : Promise.reject(new Error('no')); } },
+      onSignedIn: function (user) { plus.log.push('in ' + user.id); } });
+  }
+
   class Home extends vf.VClass {
     template() { return vf.html`<h2>Home</h2>`; }
   }
@@ -78,5 +103,5 @@
     routes: { '/': Home, '/split': Split, '/refused': Refused, '/flaky': Flaky, '/search': Search, '/sections': Sections }
   });
   app.mount('#root');
-  window.review = { app: app, searchLog: searchLog, Sections: Sections };
+  window.review = { app: app, searchLog: searchLog, Sections: Sections, plus: plus, Board: Board, toolbar: toolbar, login: login, record: record };
 })();

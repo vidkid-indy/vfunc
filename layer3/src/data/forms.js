@@ -159,4 +159,4 @@ export const VSearchChartGridForm = defineForm('VSearchChartGridForm', Multi, { 
 export const VSearchChartChartForm = defineForm('VSearchChartChartForm', Multi, { body: 'masterChart', body2: 'detailChart' }, CHART);
 export const VSearchGridFrameForm = defineForm('VSearchGridFrameForm', Multi, { body: 'masterGrid', body2: 'detailFrame' }, GRID);
 export const VSearchChartFrameForm = defineForm('VSearchChartFrameForm', Multi, { body: 'masterChart', body2: 'detailFrame' }, CHART, { split: 'vertical' });
-export const VTreeMasterForm = defineForm('VTreeMasterForm', Multi, { body: 'tree', body2: 'treeDetail' }, { Tree: VTree });
+export const VTreeMasterForm = defineForm('VTreeMasterForm', Multi, { body: 'tree', body2: 'treeDetail' }, { Tree: VTree, searchOptional: true });

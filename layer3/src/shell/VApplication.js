@@ -17,6 +17,7 @@ import vf from '../_internal/vf.js';
 import { VClass } from '../VClass.js';
 import { VContainer } from '../containers/VContainer.js';
 import { VNavTree } from './VNavTree.js';
+import { VErrorForm } from '../templates/VErrorForm.js';
 import { registry } from '../_internal/registry.js';
 import { metaOf } from '../_internal/catalog.js';
 import { inherit } from '../_internal/subclass.js';
@@ -52,25 +53,6 @@ const proto = VApplication.prototype;
 function narrow() {
   return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 48rem)').matches;
 }
-
-/** The view that takes the place of a form that could not be loaded. Not a public class. */
-function LoadError(props) {
-  VClass.call(this, props);
-}
-inherit(LoadError, VClass);
-LoadError.meta = { name: 'LoadError', props: {}, events: {} }; // (a class of the library, not of the user: no reserved-name warning)
-LoadError.prototype.rootAttrs = function () {
-  return { class: 'v-app__error', role: 'alert' };
-};
-LoadError.prototype.template = function () {
-  return vf.html`${vf.vsAlert({ variant: 'danger', title: msg('app.loadError'), message: msg('app.loadErrorHint') + (this.props.status ? ' (' + this.props.status + ')' : '') })}${vf.vsButton({ label: msg('app.retry'), action: 'retry' })}`;
-};
-LoadError.prototype.delegates = function () {
-  return { 'click retry': 'onRetry' };
-};
-LoadError.prototype.onRetry = function () {
-  this.props.retry();
-};
 
 proto.onInit = function () {
   counter += 1;
@@ -176,14 +158,44 @@ proto._enter = function (ctx, target) {
 };
 
 /**
- * A form could not be loaded (its makeControls or a hook was rejected, for example by a 403 of the server).
- * The default replaces the half-drawn form with a message and a "Try again" button; override it to do
- * something else (go to a login page on a 401, for example).
+ * A form could not be loaded (its makeControls or a hook was rejected, for example by a 403 of the
+ * server). A 401 goes to onUnauthorized first; when that does not handle it, and for everything else,
+ * the half-drawn form is replaced by the error form with a "Try again" button.
  */
 proto.onLoadError = function (err, ctx, target) {
   const self = this;
-  this.container._put(new LoadError({ status: err && err.status, retry: function () { self._enter(ctx, target); } }));
+  if (err && err.status === 401 && this.onUnauthorized(ctx, err) === true) {
+    this.container.clear();
+    return undefined;
+  }
+  this.showError(err, { retry: function () { self._enter(ctx, target); } });
   return undefined;
+};
+
+/** A form was refused with a 401. Go to the login here and return true; the default does nothing. */
+proto.onUnauthorized = function () {
+  return false;
+};
+
+/**
+ * Shows the error form (`static ErrorForm`, VErrorForm) in place of the screen; the address stays.
+ * `options` are its props (retry, back, signIn, title, message …); status and reference come from `err`.
+ * A "home" button is added when there is a route "/" and the screen is another one.
+ * @returns the error form
+ */
+proto.showError = function (err, options) {
+  const self = this;
+  const given = options || {};
+  const props = { status: err ? err.status : undefined, reference: err ? err.reference : undefined, className: 'v-app__error' };
+  const at = this.router && this.router.current();
+  const routes = this.props.routes || {};
+  if (Object.prototype.hasOwnProperty.call(routes, '/') && at && at.path !== '/') props.home = function () { self.go('/'); };
+  for (const key in given) if (Object.prototype.hasOwnProperty.call(given, key)) props[key] = given[key];
+  this._visit += 1; // a form still on its way does not take the place of the message
+  const Form = this.constructor.ErrorForm;
+  const view = new Form(props);
+  this.container._put(view);
+  return view;
 };
 
 /** Before a form is loaded: true to go on, false to refuse, a path to go to instead. May return a promise. */
@@ -210,6 +222,9 @@ proto.go = function (path) {
 proto.current = function () {
   return this.router.current();
 };
+
+// The error form of the app: a subclass of VApplication sets its own.
+VApplication.ErrorForm = VErrorForm;
 
 VApplication.meta = metaOf('VApplication');
 registry.register(VApplication);

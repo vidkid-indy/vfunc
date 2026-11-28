@@ -54,11 +54,11 @@ proto.template = function (state) {
   const info = (left, right) => (has(left) || has(right)
     ? vf.html`<div class="v-layout-form__info">${this.area(left)}${this.area(right)}</div>` : '');
   const main = has('body')
-    ? vf.html`<div class="v-layout-form__section">${info('bodyInfo', 'bodyInfoButtons')}${this.area('body')}${this.area('bodyButtons')}</div>` : '';
+    ? vf.html`<div class="v-layout-form__section">${info('bodyInfo', 'bodyInfoButtons')}${this.area('body')}${this.area('bodyButtons')}</div>` : info('bodyInfo', 'bodyInfoButtons');
   const second = has('body2')
     ? vf.html`<div class="v-layout-form__section">${info('body2Info', 'body2InfoButtons')}${this.area('body2')}${this.area('body2Buttons')}</div>` : '';
   const bodies = second ? vf.html`<div class="v-layout-form__split">${main}${second}</div>` : main;
-  return vf.html`${heading}${this.area('title')}${this.area('search')}${bodies}${this.area('cards')}${this.area('tabs')}${this.area('sections')}${this.area('globalButtons')}${this.area('footer')}`;
+  return vf.html`${heading}${this.area('title')}${this.area('search')}${bodies}${this.area('kpi')}${this.area('cards')}${this.area('tabs')}${this.area('sections')}${this.area('globalButtons')}${this.area('footer')}`;
 };
 
 /** Sealed: draws nothing itself, puts what the hooks of the places return in them. */
@@ -72,7 +72,7 @@ proto.makeLayout = function () {
 };
 
 // The hooks of the places: nothing by default.
-[].concat(AREAS, ['cards', 'tabs', 'sections']).forEach(function (area) {
+[].concat(AREAS, ['kpi', 'cards', 'tabs', 'sections']).forEach(function (area) {
   proto[hookName(area)] = function () { return null; };
 });
 

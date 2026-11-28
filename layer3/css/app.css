@@ -118,6 +118,48 @@
 .v-layout-form[data-split="horizontal"] > .v-layout-form__split { flex-direction: row; }
 /* The two bodies keep a height of their own when no ancestor gives one (flex-basis 0 would collapse them to nothing). */
 .v-layout-form__split > .v-layout-form__section { min-inline-size: 0; min-block-size: 10rem; }
+/* VDashboardForm: the row of figures, and boxes that take more than one column. */
+.v-layout-form__kpi { display: grid; gap: var(--vf-space-3); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.v-layout-form__cards > [data-span="2"] { grid-column: span 2; }
+.v-layout-form__cards > [data-span="3"] { grid-column: span 3; }
+.v-layout-form__cards > [data-span="4"] { grid-column: span 4; }
+/* VToolbar: three places in a row; the end one stays at the end when the row wraps. */
+.v-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vf-space-2); }
+.v-toolbar__start, .v-toolbar__center, .v-toolbar__end { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vf-space-2); }
+.v-toolbar__start:empty, .v-toolbar__center:empty, .v-toolbar__end:empty { display: none; }
+.v-toolbar__center { margin-inline-start: auto; }
+.v-toolbar__end { margin-inline-start: auto; justify-content: flex-end; }
+.v-toolbar [hidden] { display: none; }
+
+/* VRecordForm: fields in one or two columns, the buttons at the end. */
+.v-record { font-family: var(--vf-font-body); color: var(--vf-color-text); }
+.v-record__form { display: flex; flex-direction: column; gap: var(--vf-space-3); }
+.v-record__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vf-space-3); }
+.v-record[data-columns="2"] .v-record__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* A control's own element takes no box (.v-control), so what is inside it is the grid item. */
+.v-record[data-columns="2"] .v-record__fields > [data-span="2"], .v-record[data-columns="2"] .v-record__fields > [data-span="2"] > * { grid-column: span 2; }
+.v-record__error { color: var(--vf-color-danger-text); background: var(--vf-color-danger-soft); border-radius: var(--vf-radius-md); padding: var(--vf-space-2) var(--vf-space-3); }
+.v-record__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--vf-space-2); }
+
+/* VErrorForm: in the middle of the screen it takes the place of. */
+.v-error { display: flex; justify-content: center; padding: var(--vf-space-6) var(--vf-space-3); font-family: var(--vf-font-body); color: var(--vf-color-text); }
+.v-error__box { display: flex; flex-direction: column; align-items: center; gap: var(--vf-space-2); text-align: center; max-inline-size: 30rem; }
+.v-error__status { font-size: var(--vf-font-size-lg); color: var(--vf-color-text-muted); }
+.v-error__title { margin: 0; font-size: var(--vf-font-size-xl); }
+.v-error__message, .v-error__reference { margin: 0; color: var(--vf-color-text-muted); }
+.v-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vf-space-2); margin-block-start: var(--vf-space-3); }
+
+/* VLoginForm (vfunc-class-auth): a narrow card; the step shows its own part. */
+.v-login { display: flex; flex-direction: column; align-items: stretch; gap: var(--vf-space-3); inline-size: 100%; max-inline-size: 22rem; margin-inline: auto; font-family: var(--vf-font-body); color: var(--vf-color-text); }
+.v-login__form, .v-login__password, .v-login__code, .v-login__fields { display: flex; flex-direction: column; gap: var(--vf-space-3); }
+.v-login[data-step="password"] .v-login__code, .v-login[data-step="code"] .v-login__password { display: none; }
+.v-login__title { margin: 0; font-size: var(--vf-font-size-xl); text-align: center; }
+.v-login__lead, .v-login__hint { margin: 0; color: var(--vf-color-text-muted); text-align: center; }
+.v-login__error { color: var(--vf-color-danger-text); background: var(--vf-color-danger-soft); border-radius: var(--vf-radius-md); padding: var(--vf-space-2) var(--vf-space-3); }
+.v-login__submit, .v-login__providers { display: flex; flex-direction: column; gap: var(--vf-space-2); }
+.v-login__submit button, .v-login__providers button { inline-size: 100%; }
+.v-login__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vf-space-2); }
+.v-login__providers:empty, .v-login__links:empty, .v-login__extra:empty { display: none; }
 
 /* VSectionForm: sections one under the other. In a pane with a height they scroll inside it. */
 .v-layout-form__sections { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--vf-space-5); min-block-size: 0; overflow: auto; }
@@ -212,7 +254,6 @@
 .v-app__main:focus { outline: none; }
 .v-app__footer:empty { display: none; }
 /* A form that could not be loaded (VApplication.onLoadError). */
-.v-app__error { display: grid; gap: var(--vf-space-3); justify-items: start; max-inline-size: 40rem; }
 .v-app__footer { flex: none; padding: var(--vf-space-2) var(--vf-space-4); border-block-start: 1px solid var(--vf-color-border); }
 
 /* VContainer */
@@ -260,4 +301,6 @@
   .v-app__body { position: relative; }
   .v-app__sidebar { position: absolute; inset-block: 0; inset-inline-start: 0; z-index: 2; max-inline-size: 85%; box-shadow: var(--vf-shadow-2); }
   .v-app__main { padding: var(--vf-space-2); }
+  .v-layout-form > .v-layout-form__cards, .v-layout-form[data-columns] > .v-layout-form__cards, .v-record[data-columns="2"] .v-record__fields { grid-template-columns: minmax(0, 1fr); }
+  .v-layout-form__cards > [data-span], .v-record[data-columns="2"] .v-record__fields > [data-span="2"], .v-record[data-columns="2"] .v-record__fields > [data-span="2"] > * { grid-column: auto; }
 }

@@ -12,6 +12,8 @@ import { VSearchBodyForm, VSplitter } from '../src/index.js';
 import en from '../src/locales/en.js';
 import ko from '../src/locales/ko.js';
 import koRegistered from '../src/locale.ko.js';
+import authEn from '../src/locales/auth.en.js';
+import authKo from '../src/locales/auth.ko.js';
 
 function flatKeys(table, prefix) {
   const keys = [];
@@ -37,13 +39,14 @@ function sources(dir) {
 
 test('en and ko have the same message keys', () => {
   assert.deepEqual(flatKeys(ko), flatKeys(en));
+  assert.deepEqual(flatKeys(authKo), flatKeys(authEn));
   assert.equal(koRegistered, ko);
 });
 
 test('every key the classes use is in the bundles, and every key is used', () => {
   const code = sources(SRC).join('\n');
   const used = Array.from(code.matchAll(/msg\('([\w.]+)'/g)).map((m) => m[1]).sort();
-  assert.deepEqual(Array.from(new Set(used)), flatKeys(en));
+  assert.deepEqual(Array.from(new Set(used)), flatKeys(en).concat(flatKeys(authEn)).sort());
 });
 
 test('the English messages are there when the classes are loaded', () => {

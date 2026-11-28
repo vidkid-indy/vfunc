@@ -38,6 +38,7 @@ test('layer 3 files carry the vfunc-class version in their banner; vfunc-full al
   for (const name of ['vfunc-class.js', 'vfunc-class.min.js', 'vfunc-class.esm.js', 'vfunc-class.esm.min.js', 'vfunc-class.legacy.min.js',
     'vfunc-class-data.js', 'vfunc-class-data.min.js', 'vfunc-class-data.esm.js', 'vfunc-class-data.esm.min.js', 'vfunc-class-data.legacy.min.js',
     'vfunc-class-thirdparty.js', 'vfunc-class-thirdparty.min.js', 'vfunc-class-thirdparty.esm.js', 'vfunc-class-thirdparty.esm.min.js',
+    'vfunc-class-auth.js', 'vfunc-class-auth.min.js', 'vfunc-class-auth.esm.js', 'vfunc-class-auth.esm.min.js', 'vfunc-class-auth.legacy.min.js',
     'vfunc-class.locale.ko.js', 'vfunc-class.locale.ko.esm.js', 'vfunc-class.locale.ko.esm.min.js',
     'vfunc-full.js', 'vfunc-full.min.js', 'vfunc-full.legacy.min.js', 'vfunc-class.css', 'vfunc-class.legacy.css']) {
     const inside = name.indexOf('vfunc-full') === 0 ? ', with vfunc v' + pkg.version : '';

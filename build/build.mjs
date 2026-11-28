@@ -54,6 +54,7 @@ const UI_DIST = 'layer2/dist';
 const APP_SOURCE = 'layer3/src/index.js';
 const APP_DATA_SOURCE = 'layer3/src/data.js';
 const APP_THIRDPARTY_SOURCE = 'layer3/src/thirdparty.js';
+const APP_AUTH_SOURCE = 'layer3/src/auth.js';
 const APP_DIST = 'layer3/dist';
 const NPM_OUT = 'build/out/npm';
 const NPM_CLASS_OUT = 'build/out/npm-class';
@@ -228,8 +229,9 @@ const APP_DATA_ESM = {
 };
 
 function appCore(mode, kind) {
-  const thirdparty = kind === 'thirdparty';
-  const label = thirdparty ? 'vfunc-class-thirdparty' : 'vfunc-class-data';
+  // The third-party and the sign-in files need the core only; the data file also the data of layer 2.
+  const thirdparty = kind === 'thirdparty' || kind === 'auth';
+  const label = kind ? 'vfunc-class-' + kind : 'vfunc-class-data';
   return {
     name: 'vfunc-class-core',
     setup(build) {
@@ -343,12 +345,12 @@ const TARGETS = [
   { dist: UI_DIST, file: 'vfunc-all.js', entry: 'build/all-entry.js', format: 'iife', minify: false, ui: 'bundle' },
   { dist: UI_DIST, file: 'vfunc-all.min.js', entry: 'build/all-entry.js', format: 'iife', minify: true, ui: 'bundle' },
   { dist: UI_DIST, file: 'vfunc-all.legacy.min.js', entry: 'build/all-legacy-entry.js', format: 'iife', minify: true, legacy: true, ui: 'bundle' },
-  // Layer 3 (D-049). Budgets 22 KB / 22 KB gzip (D-050: 20 / 22; D-059: the modern file 22 after VSectionForm).
+  // Layer 3 (D-049). Budgets 26 KB / 26 KB gzip (D-050: 20 / 22; D-059: 22 / 22; D-060: 26 / 26 for the record, toolbar and error forms).
   { dist: APP_DIST, file: 'vfunc-class.js', entry: APP_SOURCE, format: 'iife', minify: false, ui: 'global', app: true },
-  { dist: APP_DIST, file: 'vfunc-class.min.js', entry: APP_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, budget: 22 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-class.min.js', entry: APP_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, budget: 26 * 1024 },
   { dist: APP_DIST, file: 'vfunc-class.esm.js', entry: APP_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true },
   { dist: APP_DIST, file: 'vfunc-class.esm.min.js', entry: APP_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true },
-  { dist: APP_DIST, file: 'vfunc-class.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 22 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-class.legacy.min.js', entry: APP_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, budget: 26 * 1024 },
   // Korean messages of layer 3 (like vfunc-ui.locale.ko.*): load after vfunc-class.js.
   { dist: APP_DIST, file: 'vfunc-class.locale.ko.js', entry: 'layer3/src/locale.ko.js', format: 'iife', minify: true, legacy: true, ui: 'global', app: true },
   { dist: APP_DIST, file: 'vfunc-class.locale.ko.esm.js', entry: 'layer3/src/locale.ko.js', format: 'esm', minify: false, ui: 'esm', app: true },
@@ -364,6 +366,12 @@ const TARGETS = [
   { dist: APP_DIST, file: 'vfunc-class-thirdparty.min.js', entry: APP_THIRDPARTY_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appThirdparty: true, budget: 6 * 1024 },
   { dist: APP_DIST, file: 'vfunc-class-thirdparty.esm.js', entry: APP_THIRDPARTY_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appThirdparty: true },
   { dist: APP_DIST, file: 'vfunc-class-thirdparty.esm.min.js', entry: APP_THIRDPARTY_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appThirdparty: true },
+  // The sign-in screen (D-060): a file of its own, load after vfunc-class.js. Budgets 4 KB / 5 KB gzip.
+  { dist: APP_DIST, file: 'vfunc-class-auth.js', entry: APP_AUTH_SOURCE, format: 'iife', minify: false, ui: 'global', app: true, appAuth: true },
+  { dist: APP_DIST, file: 'vfunc-class-auth.min.js', entry: APP_AUTH_SOURCE, format: 'iife', minify: true, ui: 'global', app: true, appAuth: true, budget: 4 * 1024 },
+  { dist: APP_DIST, file: 'vfunc-class-auth.esm.js', entry: APP_AUTH_SOURCE, format: 'esm', minify: false, ui: 'esm', app: true, appAuth: true },
+  { dist: APP_DIST, file: 'vfunc-class-auth.esm.min.js', entry: APP_AUTH_SOURCE, format: 'esm', minify: true, ui: 'esm.min', app: true, appAuth: true },
+  { dist: APP_DIST, file: 'vfunc-class-auth.legacy.min.js', entry: APP_AUTH_SOURCE, format: 'iife', minify: true, legacy: true, ui: 'global', app: true, appAuth: true, budget: 5 * 1024 },
   // Layers 1 + 2 + 3 in one <script> file (the data files are separate: they are for the grid and the charts only).
   { dist: APP_DIST, file: 'vfunc-full.js', entry: 'build/full-entry.js', format: 'iife', minify: false, ui: 'bundle', app: true },
   { dist: APP_DIST, file: 'vfunc-full.min.js', entry: 'build/full-entry.js', format: 'iife', minify: true, ui: 'bundle', app: true },
@@ -386,8 +394,9 @@ function defineOf(target, dev) {
 function pluginsOf(target) {
   if (target.ui === undefined) return [stripSourceHeader];
   if (target.app) {
-    const plugins = target.appThirdparty
-      ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-class-thirdparty'), appCore(target.ui, 'thirdparty'), appCatalog('thirdparty')]
+    const own = target.appThirdparty ? 'thirdparty' : target.appAuth ? 'auth' : null;
+    const plugins = own
+      ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-class-' + own), appCore(target.ui, own), appCatalog(own)]
       : target.appData
         ? [stripSourceHeader, uiEngine(target.ui, 'vfunc-class-data'), appCore(target.ui), appCatalog('data')]
         : [stripSourceHeader, uiEngine(target.ui, 'vfunc-class'), appUi(target.ui), appCatalog('core')];
@@ -769,7 +778,7 @@ function assembleClassPackage() {
     copy(from + '.map', join(out, 'dist', target.file + '.map'));
   }
   copy(join(ROOT, META_JSON), join(out, 'dist', 'vfunc-class.meta.json'));
-  for (const file of ['vfunc-class.d.ts', 'vfunc-class-data.d.ts', 'vfunc-class-thirdparty.d.ts']) rewrite(join(ROOT, 'layer3/types', file), join(out, 'types', file));
+  for (const file of ['vfunc-class.d.ts', 'vfunc-class-data.d.ts', 'vfunc-class-thirdparty.d.ts', 'vfunc-class-auth.d.ts']) rewrite(join(ROOT, 'layer3/types', file), join(out, 'types', file));
   for (const file of ['vfunc-class.css', 'vfunc-class.legacy.css']) copy(join(ROOT, APP_DIST, file), join(out, 'css', file));
   const copyTree = (from, to) => {
     for (const name of readdirSync(from)) {
@@ -809,6 +818,7 @@ function assembleClassPackage() {
       './locale/ko': entry('vfunc-class.locale.ko', false),
       './data': entry('vfunc-class-data', true),
       './thirdparty': entry('vfunc-class-thirdparty', true),
+      './auth': entry('vfunc-class-auth', true),
       './css/*': './css/*',
       './ai/*': './ai/*',
       './dist/*': './dist/*',

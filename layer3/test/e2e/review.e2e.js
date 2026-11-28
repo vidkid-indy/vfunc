@@ -58,8 +58,8 @@ test('a page without a fixed height still shows a master-detail form (it used to
 
 test('a form that cannot be loaded is replaced by a message with a "Try again" button; trying again loads it', async () => {
   await go('#/refused');
-  await page.waitForSelector('.v-app__error [role="alert"], .v-app__error .vf-alert');
-  assert.match(await page.locator('.v-app__error').innerText(), /could not be opened/);
+  await page.waitForSelector('.v-app__error[role="alert"]');
+  assert.match(await page.locator('.v-app__error').innerText(), /may not open this screen/);
   assert.match(await page.locator('.v-app__error').innerText(), /403/);
   assert.equal(await page.locator('text=Half drawn').count(), 0, 'the half-drawn form is gone');
   problems.length = 0; // (the failure itself is reported on the console)
@@ -217,4 +217,88 @@ test('VSectionForm: in a pane with a height it scrolls inside; a phone has no si
   await go('#/sections');
   await page.waitForSelector('[data-section="career"] td:has-text("row 8")');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+});
+
+const put = (what) => page.evaluate(async (name) => {
+  document.getElementById('root').style.display = 'none';
+  const host = document.createElement('div');
+  host.id = 'plus';
+  host.style.padding = '8px';
+  document.body.appendChild(host);
+  const made = name === 'board' ? new window.review.Board({ title: 'Board', columns: 3 }) : window.review[name]();
+  await made.mount(host);
+}, what);
+const log = () => page.evaluate(() => window.review.plus.log);
+
+test('VToolbar: a record form in a dialog, a confirmed delete, an upload, all with the keyboard and real dialogs', async () => {
+  await open(1100, 700);
+  await put('toolbar');
+  const add = page.getByRole('button', { name: 'Add' });
+  await add.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog');
+  await dialog.waitFor();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await page.waitForSelector('text=Name is required.');
+  await dialog.getByLabel('Name').fill('Ada');
+  await dialog.getByLabel('Age').fill('36');
+  await dialog.getByLabel('Age').press('Enter');
+  await page.waitForFunction(() => window.review.plus.log.indexOf('closed Ada') >= 0);
+  assert.deepEqual(await log(), ['save Ada 36', 'closed Ada']);
+  const del = page.locator('#plus').getByRole('button', { name: 'Delete' });
+  await del.click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('alertdialog').waitFor({ state: 'detached' });
+  assert.equal(await page.evaluate(() => window.review.plus.removed), 0, 'cancelled');
+  await del.click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'OK' }).click();
+  await page.waitForFunction(() => window.review.plus.removed === 1);
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: 'Upload Excel' }).click();
+  await (await chooser).setFiles({ name: 'rows.xlsx', mimeType: 'application/octet-stream', buffer: Buffer.from('x') });
+  await page.waitForFunction(() => window.review.plus.log.indexOf('file rows.xlsx') >= 0);
+  await page.evaluate(() => {
+    const bar = window.review.toolbar();
+    document.getElementById('plus').appendChild(bar.$node);
+    return bar.ready.then(() => { bar.$node.id = 'hidden-bar'; bar.setHidden('del'); });
+  });
+  assert.equal(await page.locator('#hidden-bar').getByRole('button', { name: 'Delete' }).count(), 0, 'a hidden button is not shown');
+  await page.evaluate(() => document.getElementById('hidden-bar').remove());
+  const spread = await page.locator('.v-toolbar').evaluate((bar) => {
+    const right = bar.getBoundingClientRect().right;
+    return right - bar.querySelector('.v-toolbar__end').getBoundingClientRect().right;
+  });
+  assert.ok(Math.abs(spread) < 2, 'the end place is at the end');
+  await put('record');
+  const wide = await page.locator('.v-record__fields').evaluate((fields) => Array.from(fields.querySelectorAll('input, textarea')).map((el) => el.closest('.vf-field').getBoundingClientRect().width / fields.getBoundingClientRect().width));
+  assert.ok(wide[0] < 0.55 && wide[1] < 0.55 && wide[2] > 0.95, 'a field with span 2 takes the row: ' + wide);
+  assert.deepEqual(problems, []);
+});
+
+test('VLoginForm signs in with the keyboard; VDashboardForm is one column on a phone', async () => {
+  await open(900, 700);
+  await put('login');
+  await page.locator('#plus').getByLabel('User ID').fill('ada');
+  await page.locator('#plus input[autocomplete="current-password"]').fill('wrong');
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('text=Sign-in failed');
+  assert.equal(await page.locator('#plus input[autocomplete="current-password"]').inputValue(), '');
+  await page.locator('#plus input[autocomplete="current-password"]').fill('right');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.review.plus.log.indexOf('in ada') >= 0);
+  assert.equal(await page.locator('#plus .v-login__code').isVisible(), false);
+  assert.deepEqual(problems, []);
+  for (const [width, columns] of [[1100, 3], [360, 1]]) {
+    await open(width, 700);
+    await put('board');
+    await page.waitForSelector('#plus >> text=People');
+    const r = await page.locator('#plus [data-ref="cards"]').evaluate((cards) => ({
+      columns: getComputedStyle(cards).gridTemplateColumns.split(' ').length,
+      widths: Array.from(cards.children).map((c) => Math.round(c.getBoundingClientRect().width)),
+      scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth
+    }));
+    assert.equal(r.columns, columns, width + 'px');
+    if (columns === 3) assert.ok(r.widths[0] > r.widths[1] * 1.8, 'the wide box takes two columns');
+    assert.equal(r.scroll, 0, width + 'px scrolls sideways');
+  }
 });

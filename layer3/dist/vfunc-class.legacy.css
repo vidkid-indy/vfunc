@@ -111,6 +111,45 @@
 
 .v-layout-form__split > .v-layout-form__section { min-width: 0; min-height: 10rem; }
 
+.v-layout-form__kpi { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.v-layout-form__cards > [data-span="2"] { grid-column: span 2; }
+.v-layout-form__cards > [data-span="3"] { grid-column: span 3; }
+.v-layout-form__cards > [data-span="4"] { grid-column: span 4; }
+
+.v-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.v-toolbar__start, .v-toolbar__center, .v-toolbar__end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.v-toolbar__start:empty, .v-toolbar__center:empty, .v-toolbar__end:empty { display: none; }
+.v-toolbar__center { margin-left: auto; }
+.v-toolbar__end { margin-left: auto; justify-content: flex-end; }
+.v-toolbar [hidden] { display: none; }
+
+.v-record { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif; color: #0f172a; }
+.v-record__form { display: flex; flex-direction: column; gap: 12px; }
+.v-record__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.v-record[data-columns="2"] .v-record__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.v-record[data-columns="2"] .v-record__fields > [data-span="2"], .v-record[data-columns="2"] .v-record__fields > [data-span="2"] > * { grid-column: span 2; }
+.v-record__error { color: #b91c1c; background: #fef2f2; border-radius: 6px; padding: 8px 12px; }
+.v-record__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+.v-error { display: flex; justify-content: center; padding: 32px 12px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif; color: #0f172a; }
+.v-error__box { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; max-width: 30rem; }
+.v-error__status { font-size: 16px; color: #475569; }
+.v-error__title { margin: 0; font-size: 20px; }
+.v-error__message, .v-error__reference { margin: 0; color: #475569; }
+.v-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+.v-login { display: flex; flex-direction: column; align-items: stretch; gap: 12px; width: 100%; max-width: 22rem; margin-left: auto; margin-right: auto; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif; color: #0f172a; }
+.v-login__form, .v-login__password, .v-login__code, .v-login__fields { display: flex; flex-direction: column; gap: 12px; }
+.v-login[data-step="password"] .v-login__code, .v-login[data-step="code"] .v-login__password { display: none; }
+.v-login__title { margin: 0; font-size: 20px; text-align: center; }
+.v-login__lead, .v-login__hint { margin: 0; color: #475569; text-align: center; }
+.v-login__error { color: #b91c1c; background: #fef2f2; border-radius: 6px; padding: 8px 12px; }
+.v-login__submit, .v-login__providers { display: flex; flex-direction: column; gap: 8px; }
+.v-login__submit button, .v-login__providers button { width: 100%; }
+.v-login__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.v-login__providers:empty, .v-login__links:empty, .v-login__extra:empty { display: none; }
+
 .v-layout-form__sections { display: flex; flex: 1 1 auto; flex-direction: column; gap: 24px; min-height: 0; overflow: auto; }
 .v-section-form__section { display: flex; flex: 0 0 auto; flex-direction: column; gap: 8px; min-width: 0; }
 .v-section-form__section[hidden] { display: none; }
@@ -201,7 +240,6 @@
 .v-app__main:focus { outline: none; }
 .v-app__footer:empty { display: none; }
 
-.v-app__error { display: grid; gap: 12px; justify-items: start; max-width: 40rem; }
 .v-app__footer { flex: none; padding: 8px 16px; border-top: 1px solid #e2e8f0; }
 
 .v-container {
@@ -246,4 +284,6 @@
   .v-app__body { position: relative; }
   .v-app__sidebar { position: absolute; top: 0; bottom: 0; left: 0; z-index: 2; max-width: 85%; box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1); }
   .v-app__main { padding: 8px; }
+  .v-layout-form > .v-layout-form__cards, .v-layout-form[data-columns] > .v-layout-form__cards, .v-record[data-columns="2"] .v-record__fields { grid-template-columns: minmax(0, 1fr); }
+  .v-layout-form__cards > [data-span], .v-record[data-columns="2"] .v-record__fields > [data-span="2"], .v-record[data-columns="2"] .v-record__fields > [data-span="2"] > * { grid-column: auto; }
 }

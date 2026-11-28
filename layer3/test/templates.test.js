@@ -150,7 +150,7 @@ test('VDashboardForm: a title, a grid of cards, the number of columns', async ()
   const board = new VDashboardForm({ title: 'Sales', columns: 4 });
   await board.ready;
   assert.equal(board.$node.getAttribute('data-columns'), '4');
-  assert.deepEqual(Array.from(board.$node.querySelectorAll('[data-ref]')).map((el) => el.getAttribute('data-ref')), ['title', 'cards', 'footer']);
+  assert.deepEqual(Array.from(board.$node.querySelectorAll('[data-ref]')).map((el) => el.getAttribute('data-ref')), ['title', 'kpi', 'cards', 'footer']);
   const a = text('a');
   const b = text('b');
   board.add(a, 'cards');

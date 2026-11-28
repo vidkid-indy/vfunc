@@ -4,7 +4,7 @@
 
 vfunc.js의 3단계: 엔진과 layer2 위의 PascalCase 클래스입니다. `VClass`는 `vf.vfunc` 위의 얇은 클래스이고, `V*` 컨트롤은 layer2 컴포넌트마다 하나씩 같은 모양으로 감쌉니다. 컨테이너, 탭, 레이아웃 템플릿, 앱 쉘이 이를 모아 화면을 만듭니다.
 
-- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-class.js`(`VGrid`·`VChart`·`VTree`·`VTransfer`와 그리드·차트·트리 폼은 `vfunc-class-data.js`) (→ 벤더 라이브러리, 그 layer2 어댑터 파일, `VGridAg`·`VChartEcharts`·`VEditorSun`·`VExcelSheetjs` 등은 `vfunc-class-thirdparty.js`) (→ `vfunc-class.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import 'vfunc-class'`(버전이 따로인 npm 패키지).
+- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-class.js`(→ 로그인 화면 `VLoginForm`은 `vfunc-class-auth.js`)(`VGrid`·`VChart`·`VTree`·`VTransfer`와 그리드·차트·트리 폼은 `vfunc-class-data.js`) (→ 벤더 라이브러리, 그 layer2 어댑터 파일, `VGridAg`·`VChartEcharts`·`VEditorSun`·`VExcelSheetjs` 등은 `vfunc-class-thirdparty.js`) (→ `vfunc-class.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import 'vfunc-class'`(버전이 따로인 npm 패키지).
 - **상속:** `class Orders extends vf.VSearchBodyForm { … }`, class 키워드 없이는 `vf.VSearchBodyForm.extend({ … }, { meta })`. 훅 순서: `onInit` → 첫 그리기(`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. 훅은 Promise를 돌려줄 수 있습니다(템플릿의 자리 훅은 제외).
 - **자식:** `this.add(child, 자리)`는 소유(부모와 함께 destroy), `this.add(child, 자리, { keep: true })`는 빌림(화면에서만 뺌). `template()` 안의 `this.slot('이름')`이 자리를 만듭니다.
 - **이벤트와 props:** 컨트롤에는 `on(event, fn)`(핸들러는 `{ sender, event, data }`를 받음), `setProps`, `getProp`, `getValue` / `setValue`(`setValue`는 이벤트를 내지 않음)가 있습니다. 위임: `delegates() { return { 'click save': 'onSave' }; }`는 `[data-action="save"]`에 걸립니다.
@@ -87,6 +87,16 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 - 상속: `VClass`
 - 메서드: `load(FormClass | name, props?): Promise<instance>`, `current(): instance | null`, `clear(): void`
 - 자리: `main`
+
+### `VToolbar`
+
+시작·가운데·끝 자리가 있는 버튼 줄. 툴바나 화면 한 부분의 하위 버튼 영역.
+
+- 상속: `VClass`
+- Props: `label` (string), `items` (array)
+- 메서드: `button(key: string): VButton | null`, `setDisabled(key: string, disabled?: boolean): void`, `setHidden(key: string, hidden?: boolean): void`
+- 훅: `onAction` (event)
+- 자리: `start`, `center`, `end`
 
 ## 탭
 
@@ -186,8 +196,9 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 
 - 상속: `VLayoutForm`
 - Props: `title` (string), `columns` (1 | 2 | 3 | 4, 기본값 `3`)
-- 훅: `getTitleLayout` (render), `getCardsLayout` (render), `getFooterLayout` (render)
-- 자리: `title`, `cards`, `footer`
+- 메서드: `refreshDashboard(): Promise<void>`
+- 훅: `getTitleLayout` (render), `getKpiCards` (data), `getWidgets` (data), `getCardsLayout` (render), `getFooterLayout` (render)
+- 자리: `title`, `kpi`, `cards`, `footer`
 
 ### `VTabFrameForm`
 
@@ -195,9 +206,9 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 
 - 상속: `VLayoutForm`
 - Props: `title` (string), `tabs` (array), `active` (string), `label` (string)
-- 메서드: `select(id: string): void`
-- 훅: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
-- 자리: `title`, `tabs`, `footer`, 그리고 `tabs`의 항목마다 하나(그 `id`)
+- 메서드: `select(id: string): void`, `refreshTab(id?: string): void`
+- 훅: `getTitleLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getTabPanels` (data), `getTabContent` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
+- 자리: `title`, `bodyInfo`, `bodyInfoButtons`, `tabs`, `globalButtons`, `footer`, 그리고 `tabs`의 항목마다 하나(그 `id`)
 
 ### `VSectionForm`
 
@@ -208,6 +219,34 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 - 메서드: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
 - 훅: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
 - 자리: `title`, `sections`, `globalButtons`, `footer`
+
+### `VRecordForm`
+
+필드 목록으로 만드는 레코드 등록·수정 폼. 확인, 저장, 실패 표시.
+
+- 상속: `VClass`
+- Props: `fields` (array), `values` (object), `columns` (1 | 2, 기본값 `1`), `saveLabel` (string), `cancelLabel` (string), `cancelable` (boolean, 기본값 `true`)
+- 메서드: `submit(): Promise<boolean>`, `getValues(): Record<string, unknown>`, `setValues(values: Record<string, unknown>): void`, `field(key: string): any`, `showErrors(fields?: Record<string, string>, message?: string): void`
+- 훅: `getFields` (data), `save` (data), `onSaved` (event), `onSaveError` (event), `errorMessage` (data), `onCancel` (event)
+- 자리: `fields`, `actions`
+
+### `VErrorForm`
+
+화면을 보여 줄 수 없을 때의 오류 화면: 권한 없음, 없는 화면, 서버·네트워크 실패.
+
+- 상속: `VClass`
+- Props: `status` (number), `title` (string), `message` (string), `reference` (string), `className` (string), `retry` (function), `home` (function), `back` (function), `signIn` (function)
+- 훅: `textFor` (data)
+
+### `VLoginForm`
+
+로그인 화면: 아이디·비밀번호, 선택적인 인증번호 단계, 외부 로그인. 서버 통신 함수는 앱이 줍니다.
+
+- 상속: `VClass` · 파일: `vfunc-class-auth.js`
+- Props: `title` (string), `lead` (string), `userIdLabel` (string), `auth` (object), `onSignedIn` (function)
+- 메서드: `submit(): Promise<boolean>`, `reset(): void`
+- 훅: `getAuth` (data), `onSignedIn` (event), `onFailed` (event)
+- 자리: `extra`
 
 ### `VSearchGridForm`
 
@@ -327,8 +366,8 @@ SheetJS(번들하지 않음)로 행을 .xlsx 파일로 내보내고 읽어 옵�
 
 - 상속: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', 기본값 `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, 기본값 `false`)
-- 메서드: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- 훅: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
+- 메서드: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`, `showError(err?: unknown, options?: VErrorFormProps): VErrorForm`
+- 훅: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event), `onUnauthorized` (event)
 - 자리: `header`, `sidebar`, `main`, `footer`
 
 ## 컨트롤: 입력

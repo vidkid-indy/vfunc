@@ -4,7 +4,7 @@
 
 Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClass` is a thin class on `vf.vfunc`; a `V*` control wraps each layer 2 component with one shape; containers, tabs, layout templates and the app shell build screens from them.
 
-- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc-class'` (an npm package of its own, with its own version).
+- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-auth.js` for the sign-in screen `VLoginForm`) (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc-class'` (an npm package of its own, with its own version).
 - **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).
 - **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot('name')` in `template()` makes a place.
 - **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { 'click save': 'onSave' }; }` matches `[data-action="save"]`.
@@ -87,6 +87,16 @@ The area of a screen where forms are exchanged: load(Form) destroys the old form
 - Extends: `VClass`
 - Methods: `load(FormClass | name, props?): Promise<instance>`, `current(): instance | null`, `clear(): void`
 - Places: `main`
+
+### `VToolbar`
+
+A row of buttons with start, center and end places: a toolbar, or the buttons under a part of a screen.
+
+- Extends: `VClass`
+- Props: `label` (string), `items` (array)
+- Methods: `button(key: string): VButton | null`, `setDisabled(key: string, disabled?: boolean): void`, `setHidden(key: string, hidden?: boolean): void`
+- Hooks: `onAction` (event)
+- Places: `start`, `center`, `end`
 
 ## Tabs
 
@@ -186,8 +196,9 @@ A title and a grid of cards (1 to 4 columns).
 
 - Extends: `VLayoutForm`
 - Props: `title` (string), `columns` (1 | 2 | 3 | 4, default `3`)
-- Hooks: `getTitleLayout` (render), `getCardsLayout` (render), `getFooterLayout` (render)
-- Places: `title`, `cards`, `footer`
+- Methods: `refreshDashboard(): Promise<void>`
+- Hooks: `getTitleLayout` (render), `getKpiCards` (data), `getWidgets` (data), `getCardsLayout` (render), `getFooterLayout` (render)
+- Places: `title`, `kpi`, `cards`, `footer`
 
 ### `VTabFrameForm`
 
@@ -195,9 +206,9 @@ A title and tabs, each tab with its own panel; the places are the tab ids.
 
 - Extends: `VLayoutForm`
 - Props: `title` (string), `tabs` (array), `active` (string), `label` (string)
-- Methods: `select(id: string): void`
-- Hooks: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
-- Places: `title`, `tabs`, `footer`, plus one per item of `tabs` (its `id`)
+- Methods: `select(id: string): void`, `refreshTab(id?: string): void`
+- Hooks: `getTitleLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getTabPanels` (data), `getTabContent` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
+- Places: `title`, `bodyInfo`, `bodyInfoButtons`, `tabs`, `globalButtons`, `footer`, plus one per item of `tabs` (its `id`)
 
 ### `VSectionForm`
 
@@ -208,6 +219,34 @@ A title and any number of sections one under the other (heading, buttons, body),
 - Methods: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
 - Hooks: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
 - Places: `title`, `sections`, `globalButtons`, `footer`
+
+### `VRecordForm`
+
+A form that adds or changes one record, made from a list of fields; checks, saves and shows what failed.
+
+- Extends: `VClass`
+- Props: `fields` (array), `values` (object), `columns` (1 | 2, default `1`), `saveLabel` (string), `cancelLabel` (string), `cancelable` (boolean, default `true`)
+- Methods: `submit(): Promise<boolean>`, `getValues(): Record<string, unknown>`, `setValues(values: Record<string, unknown>): void`, `field(key: string): any`, `showErrors(fields?: Record<string, string>, message?: string): void`
+- Hooks: `getFields` (data), `save` (data), `onSaved` (event), `onSaveError` (event), `errorMessage` (data), `onCancel` (event)
+- Places: `fields`, `actions`
+
+### `VErrorForm`
+
+What is shown when a screen cannot be shown: not allowed, not found, server or network failure.
+
+- Extends: `VClass`
+- Props: `status` (number), `title` (string), `message` (string), `reference` (string), `className` (string), `retry` (function), `home` (function), `back` (function), `signIn` (function)
+- Hooks: `textFor` (data)
+
+### `VLoginForm`
+
+The sign-in screen: user ID and password, an optional code step, other ways to sign in. The app gives the functions that talk to its server.
+
+- Extends: `VClass` · File: `vfunc-class-auth.js`
+- Props: `title` (string), `lead` (string), `userIdLabel` (string), `auth` (object), `onSignedIn` (function)
+- Methods: `submit(): Promise<boolean>`, `reset(): void`
+- Hooks: `getAuth` (data), `onSignedIn` (event), `onFailed` (event)
+- Places: `extra`
 
 ### `VSearchGridForm`
 
@@ -327,8 +366,8 @@ The shell of an app: header, menu, main area with a router, footer. canEnter(ctx
 
 - Extends: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`)
-- Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
+- Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`, `showError(err?: unknown, options?: VErrorFormProps): VErrorForm`
+- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event), `onUnauthorized` (event)
 - Places: `header`, `sidebar`, `main`, `footer`
 
 ## Controls: input

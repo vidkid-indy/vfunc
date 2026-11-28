@@ -15,6 +15,7 @@ import { VBox, VVBox, VHBox } from './containers/VBox.js';
 import { VFrame } from './containers/VFrame.js';
 import { VSplitter } from './containers/VSplitter.js';
 import { VContainer } from './containers/VContainer.js';
+import { VToolbar } from './containers/VToolbar.js';
 import { VButton } from './controls/VButton.js';
 import { VRating } from './controls/VRating.js';
 import { VFileInput } from './controls/VFileInput.js';
@@ -36,6 +37,8 @@ import { VSearchBodyForm, VMultiBodyForm } from './templates/VSearchBodyForm.js'
 import { VDashboardForm } from './templates/VDashboardForm.js';
 import { VTabFrameForm } from './templates/VTabFrameForm.js';
 import { VSectionForm } from './templates/VSectionForm.js';
+import { VRecordForm } from './templates/VRecordForm.js';
+import { VErrorForm } from './templates/VErrorForm.js';
 import { VNavTree } from './shell/VNavTree.js';
 import { VApplication } from './shell/VApplication.js';
 
@@ -57,7 +60,7 @@ VControl.define = defineControl;
 const members = {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
-  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm, VRecordForm, VErrorForm, VToolbar,
   VNavTree, VApplication,
   VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,
@@ -78,7 +81,7 @@ for (const key in members) {
 export {
   VClass, VControl, VBox, VVBox, VHBox, VFrame, VSplitter, VContainer,
   VTabBar, VHTabBar, VVTabBar, VTab, VSideTab,
-  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm,
+  VLayoutForm, VSingleBodyForm, VSearchBodyForm, VMultiBodyForm, VDashboardForm, VTabFrameForm, VSectionForm, VRecordForm, VErrorForm, VToolbar,
   VNavTree, VApplication,
   VButton, VRating, VFileInput,
   VField, VInput, VTextarea, VSelect, VCheckbox, VRadioGroup, VSwitch, VSlider, VProgress,

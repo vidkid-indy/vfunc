@@ -32,7 +32,7 @@ const TEXT = {
     intro: [
       'Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClass` is a thin class on `vf.vfunc`; a `V*` control wraps each layer 2 component with one shape; containers, tabs, layout templates and the app shell build screens from them.',
       '',
-      '- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import \'vfunc-class\'` (an npm package of its own, with its own version).',
+      '- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-auth.js` for the sign-in screen `VLoginForm`) (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import \'vfunc-class\'` (an npm package of its own, with its own version).',
       '- **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).',
       '- **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot(\'name\')` in `template()` makes a place.',
       '- **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { \'click save\': \'onSave\' }; }` matches `[data-action="save"]`.',
@@ -49,7 +49,7 @@ const TEXT = {
     intro: [
       'vfunc.js의 3단계: 엔진과 layer2 위의 PascalCase 클래스입니다. `VClass`는 `vf.vfunc` 위의 얇은 클래스이고, `V*` 컨트롤은 layer2 컴포넌트마다 하나씩 같은 모양으로 감쌉니다. 컨테이너, 탭, 레이아웃 템플릿, 앱 쉘이 이를 모아 화면을 만듭니다.',
       '',
-      '- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-class.js`(`VGrid`·`VChart`·`VTree`·`VTransfer`와 그리드·차트·트리 폼은 `vfunc-class-data.js`) (→ 벤더 라이브러리, 그 layer2 어댑터 파일, `VGridAg`·`VChartEcharts`·`VEditorSun`·`VExcelSheetjs` 등은 `vfunc-class-thirdparty.js`) (→ `vfunc-class.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import \'vfunc-class\'`(버전이 따로인 npm 패키지).',
+      '- **불러오기:** `vfunc.js` → `vfunc-ui.js`(그리드·차트는 `vfunc-ui-data.js`) → `vfunc-class.js`(→ 로그인 화면 `VLoginForm`은 `vfunc-class-auth.js`)(`VGrid`·`VChart`·`VTree`·`VTransfer`와 그리드·차트·트리 폼은 `vfunc-class-data.js`) (→ 벤더 라이브러리, 그 layer2 어댑터 파일, `VGridAg`·`VChartEcharts`·`VEditorSun`·`VExcelSheetjs` 등은 `vfunc-class-thirdparty.js`) (→ `vfunc-class.locale.ko.js`), CSS는 `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. 세 레이어를 한 파일로: `vfunc-full.js`. ES 모듈: `import \'vfunc-class\'`(버전이 따로인 npm 패키지).',
       '- **상속:** `class Orders extends vf.VSearchBodyForm { … }`, class 키워드 없이는 `vf.VSearchBodyForm.extend({ … }, { meta })`. 훅 순서: `onInit` → 첫 그리기(`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. 훅은 Promise를 돌려줄 수 있습니다(템플릿의 자리 훅은 제외).',
       '- **자식:** `this.add(child, 자리)`는 소유(부모와 함께 destroy), `this.add(child, 자리, { keep: true })`는 빌림(화면에서만 뺌). `template()` 안의 `this.slot(\'이름\')`이 자리를 만듭니다.',
       '- **이벤트와 props:** 컨트롤에는 `on(event, fn)`(핸들러는 `{ sender, event, data }`를 받음), `setProps`, `getProp`, `getValue` / `setValue`(`setValue`는 이벤트를 내지 않음)가 있습니다. 위임: `delegates() { return { \'click save\': \'onSave\' }; }`는 `[data-action="save"]`에 걸립니다.',
@@ -91,6 +91,7 @@ function section(c, lang) {
   if (m.layer2) facts.push(t.wraps + ': `' + m.layer2 + '`');
   if (c.file === 'data') facts.push(t.file + ': `vfunc-class-data.js`');
   if (c.file === 'thirdparty') facts.push(t.file + ': `vfunc-class-thirdparty.js`');
+  if (c.file === 'auth') facts.push(t.file + ': `vfunc-class-auth.js`');
   lines.push('- ' + facts.join(' · '));
   const props = Object.keys(m.props || {});
   if (props.length) {

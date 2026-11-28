@@ -54,6 +54,10 @@ export function makeFixtures(vf) {
     VTreeMasterForm: { title: 'Tree and detail', expanded: ['docs'], detailTitle: 'Detail' },
     VDashboardForm: { title: 'Dashboard', columns: 3 },
     VSectionForm: { title: 'Member detail' },
+    VRecordForm: { columns: 2, fields: [{ key: 'name', label: 'Name', required: true }, { key: 'age', label: 'Age', type: 'number' }, { key: 'memo', label: 'Memo', type: 'textarea', span: 2 }] },
+    VErrorForm: { status: 503, reference: 'A1B2' },
+    VLoginForm: { title: 'Sign in', auth: { login: () => Promise.reject(new Error('demo')) } },
+    VToolbar: { label: 'Rows', items: [{ key: 'add', preset: 'add' }, { key: 'del', preset: 'remove', confirm: true }, { key: 'down', preset: 'excelDownload', align: 'end' }, { key: 'up', preset: 'excelUpload', align: 'end' }] },
     VFrame: { title: 'Frame' },
     VSplitter: { label: 'Resize', ratio: 0.4 },
     VApplication: {

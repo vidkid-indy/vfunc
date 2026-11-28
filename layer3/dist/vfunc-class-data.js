@@ -208,7 +208,7 @@
   var VSearchChartChartForm = defineForm("VSearchChartChartForm", Multi, { body: "masterChart", body2: "detailChart" }, CHART);
   var VSearchGridFrameForm = defineForm("VSearchGridFrameForm", Multi, { body: "masterGrid", body2: "detailFrame" }, GRID);
   var VSearchChartFrameForm = defineForm("VSearchChartFrameForm", Multi, { body: "masterChart", body2: "detailFrame" }, CHART, { split: "vertical" });
-  var VTreeMasterForm = defineForm("VTreeMasterForm", Multi, { body: "tree", body2: "treeDetail" }, { Tree: VTree });
+  var VTreeMasterForm = defineForm("VTreeMasterForm", Multi, { body: "tree", body2: "treeDetail" }, { Tree: VTree, searchOptional: true });
 
   // layer3/src/data.js
   var members = {

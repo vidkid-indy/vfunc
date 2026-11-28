@@ -10,6 +10,7 @@ import vf from '../../layer1/src/vfunc.js';
 import app, * as coreNamed from '../src/index.js';
 import data, * as dataNamed from '../src/data.js';
 import thirdparty, * as thirdNamed from '../src/thirdparty.js';
+import auth, * as authNamed from '../src/auth.js';
 import { VClass } from '../src/index.js';
 import { checkMeta } from '../src/_internal/meta-check.js';
 
@@ -20,12 +21,13 @@ const dataDts = readFileSync(new URL('../types/vfunc-class-data.d.ts', import.me
 const thirdDts = readFileSync(new URL('../types/vfunc-class-thirdparty.d.ts', import.meta.url), 'utf8');
 const adapterDts = ['grid-ag', 'grid-tabulator', 'chart-chartjs', 'chart-echarts', 'editor-sun']
   .map((name) => readFileSync(new URL('../../layer2/types/adapters/' + name + '.d.ts', import.meta.url), 'utf8')).join('\n');
-const dtsOf = (c) => (c.file === 'data' ? dataDts : c.file === 'thirdparty' ? thirdDts : dts);
+const authDts = readFileSync(new URL('../types/vfunc-class-auth.d.ts', import.meta.url), 'utf8');
+const dtsOf = (c) => (c.file === 'data' ? dataDts : c.file === 'thirdparty' ? thirdDts : c.file === 'auth' ? authDts : dts);
 
 const layer2Names = layer2.components.reduce((all, c) => all.concat(c.names), []);
 const names = catalog.components.map((c) => c.name);
 const namesOf = (file) => catalog.components.filter((c) => (c.file || 'core') === file).map((c) => c.name);
-const named = Object.assign({}, coreNamed, dataNamed, thirdNamed);
+const named = Object.assign({}, coreNamed, dataNamed, thirdNamed, authNamed);
 
 test('the categories are unique names and the list of classes is an array', () => {
   assert.ok(Array.isArray(catalog.categories) && catalog.categories.length > 0);
@@ -62,6 +64,8 @@ test('every class of the catalog is exported, on vf, registered, and has the cat
   assert.deepEqual(Object.keys(dataNamed).filter((key) => key !== 'default').sort(), namesOf('data').sort());
   assert.deepEqual(Object.keys(thirdNamed).filter((key) => key !== 'default').sort(), namesOf('thirdparty').sort());
   assert.deepEqual(Object.keys(thirdparty).sort(), namesOf('thirdparty').sort());
+  assert.deepEqual(Object.keys(authNamed).filter((key) => key !== 'default').sort(), namesOf('auth').sort());
+  assert.deepEqual(Object.keys(auth).sort(), namesOf('auth').sort());
   assert.deepEqual(Object.keys(app).sort(), namesOf('core').sort());
   assert.deepEqual(Object.keys(data).sort(), namesOf('data').sort());
   assert.deepEqual(VClass.list().map((m) => m.name).sort(), names.slice().sort(), 'nothing else is registered');

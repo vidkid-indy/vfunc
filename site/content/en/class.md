@@ -23,6 +23,8 @@ All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are
 <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.12/dist/suneditor.min.js" integrity="sha384-rtrBf5yTqCNsP2AdLoRVQYBZCwqwX5VF8dfITzV98wTXGGJ9cxv7h/6Plq8dsmB+" crossorigin="anonymous"></script>
 <script src="dist/vfunc-editor-sun.min.js"></script>
 <script src="dist/vfunc-class-thirdparty.min.js"></script>
+<!-- the sign-in screen VLoginForm -->
+<script src="dist/vfunc-class-auth.min.js"></script>
 <!-- built-in Korean texts -->
 <script src="dist/vfunc-class.locale.ko.js"></script>
 ```
@@ -111,6 +113,7 @@ class Customers extends vf.VSearchBodyForm {
 ```
 
 - `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab), `VSectionForm` (sections one under the other, below).
+- `VTabFrameForm` has `bodyInfo` and `bodyInfoButtons` above the tabs and the global buttons below, and calls `getTabContent(id)` when a tab is first shown (`refreshTab(id)` makes it again). `VDashboardForm` can be filled by `getKpiCards()` (props of `VStatCard`) and `getWidgets()` (`{ title, body, span }`), again with `refreshDashboard()`. `VTreeMasterForm` has no search bar when there are no search fields.
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
 - The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
 - The data forms are named `VSearch<Master><Detail>Form`. The first word is the **master** (the first body under the search bar), the second the **detail** (the second body, which shows what was chosen in the master). For a master-detail screen use this table, or `VMultiBodyForm` (two bodies you fill yourself).
@@ -156,6 +159,66 @@ detail.mount('#app');
 - Methods: `reload(id?)`, `section(id)` (the body), `addSection(spec)`, `removeSection(id)`, `showSection(id, visible)`, `scrollToSection(id)`. A failure also comes to `onSectionError(id, err)`.
 - It scrolls with the page. In a pane with a height of its own (the second body of a `VMultiBodyForm`, for example) it scrolls inside the pane.
 - If you override `refreshControls()`, call `reload()` yourself.
+
+### Record form, toolbar, error screen, sign-in
+
+**`VRecordForm`** — a form that adds or changes one record, made from a list of fields.
+
+```js
+class MemberEdit extends vf.VRecordForm {
+  getFields() {
+    return [
+      { key: 'name', label: 'Name', required: true },
+      { key: 'age', label: 'Age', type: 'number' },
+      { key: 'role', label: 'Role', type: 'select', options: ROLES }
+    ];
+  }
+  save(values) { return api.saveMember(values); }
+}
+const result = await vf.VModal.open(MemberEdit, { values: member }, { title: 'Edit member' });
+```
+
+- Types: `text`, `email`, `number`, `tel`, `url`, `date`, `password`, `textarea`, `select`, `radio`, `checkbox`, `switch`. For anything else (an editor, a tree, a transfer list) give `control`, an instance with `getValue` / `setValue`. `validate(value, values)` returns a sentence when something is wrong.
+- When `save` fails the form stays. The `fields` of the error ({ key: sentence }) go to the fields, its `userMessage` to the top; no other text of the server is shown. The checks on the screen are a convenience: check again on the server.
+- Methods: `submit()`, `getValues()`, `setValues()`, `field(key)`, `showErrors()`. Two columns with `columns: 2` and `span: 2` on a field.
+
+**`VToolbar`** — a row of buttons with start, center and end places. It stands anywhere and is not tied to a grid.
+
+```js
+this.bar = new vf.VToolbar({ items: [
+  { key: 'add', preset: 'add', onClick: () => this.addRow() },
+  { key: 'del', preset: 'remove', confirm: true, disabled: true, onClick: () => this.removeRows() },
+  { key: 'down', preset: 'excelDownload', align: 'end', onClick: () => this.download() },
+  { key: 'up', preset: 'excelUpload', align: 'end', onClick: (file) => this.upload(file) }
+] });
+this.bar.setDisabled('del', chosen.length === 0);
+```
+
+- A preset (`add`, `remove`, `save`, `refresh`, `excelDownload`, `excelUpload`) gives a label and a look only. An upload button opens the file dialog and hands the file to `onClick`; reading it is the app's work.
+- While `onClick` returns an unsettled promise the button is busy. `confirm` (true or a sentence) asks first.
+
+**`VErrorForm`** — for when the screen itself cannot be shown (not allowed, not found, server or network failure).
+
+- When `VApplication` cannot load a form it shows its `static ErrorForm` (default `VErrorForm`). Give a subclass its own `static ErrorForm` to change it for the whole app. Call `app.showError(err, { retry })` yourself; the address stays.
+- Send a 401 to the login in `onUnauthorized(ctx, err)` and return `true`.
+- Do not use it for a failed save or for one part of a screen: what was typed would be lost.
+
+**`VLoginForm`** (`vfunc-class-auth.js`, ES module `vfunc-class/auth`) — the sign-in screen. The app gives the functions that talk to its server.
+
+```js
+new vf.VLoginForm({
+  auth: {
+    login: ({ userId, password }) => api.login(userId, password),   // the user, or { next: 'code' }
+    verifyCode: ({ userId, code }) => api.verify(userId, code),
+    forgotPassword: () => showForgot()
+  },
+  onSignedIn: (user) => start(user)
+}).mount('#app');
+```
+
+- Optional: `register`, `sendCode`, `providers` with `providerLogin`, and the place `extra` (links to the terms …).
+- The password is not stored and is cleared after a failure. The default failure text does not say whether the id exists. Keep the session in an HttpOnly cookie; locking and limits belong to the server.
+- Make the screens for a new account or a new password with `VRecordForm`.
 
 ## The app shell and routes
 

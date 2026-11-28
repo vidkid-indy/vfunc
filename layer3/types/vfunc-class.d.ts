@@ -1370,6 +1370,8 @@ export declare class VSingleBodyForm extends VLayoutForm {}
  * onSearch(), which loads the data again with refreshControls() by default.
  */
 export declare class VSearchBodyForm extends VSingleBodyForm {
+  /** true: no search bar when getSearchFields() gives nothing. */
+  static searchOptional?: boolean;
   /** The fields of the search bar. */
   getSearchFields(): VLayoutChild;
   /** Runs the search; the Search button shows it is busy. Resolves when onSearch() is done. */
@@ -1402,6 +1404,9 @@ export interface VDashboardFormProps extends VLayoutFormProps {
 
 /** A title and a grid of cards (the place "cards"). */
 export declare class VDashboardForm extends VLayoutForm<VDashboardFormProps> {
+  getKpiCards(): object[] | Promise<object[]>;
+  getWidgets(): VWidget[] | Promise<VWidget[]>;
+  refreshDashboard(): Promise<void>;
   constructor(props?: VDashboardFormProps);
   getCardsLayout(): VLayoutChild;
 }
@@ -1435,6 +1440,109 @@ export declare class VSectionForm extends VLayoutForm<VLayoutFormProps> {
   onSectionError(id: string, err: unknown): void;
 }
 
+/** A box of a VDashboardForm. */
+export interface VWidget {
+  title?: string;
+  body?: VLayoutChild;
+  /** How many columns it takes. */
+  span?: number;
+}
+
+export interface VToolbarItem {
+  key: string;
+  label?: string;
+  preset?: 'add' | 'remove' | 'save' | 'refresh' | 'excelDownload' | 'excelUpload';
+  variant?: string;
+  size?: 'sm' | 'md' | 'lg';
+  align?: 'start' | 'center' | 'end';
+  disabled?: boolean;
+  hidden?: boolean;
+  confirm?: boolean | string;
+  /** The button opens the file dialog and gives the file to onClick. */
+  upload?: boolean;
+  accept?: string;
+  onClick?(file: File | undefined, key: string): unknown;
+}
+
+export interface VToolbarProps {
+  label?: string;
+  items?: VToolbarItem[];
+}
+
+/** A row of buttons with start, center and end places. */
+export declare class VToolbar extends VClass<VToolbarProps> {
+  constructor(props?: VToolbarProps);
+  onAction(key: string, file?: File): unknown;
+  button(key: string): VButton | null;
+  setDisabled(key: string, disabled?: boolean): void;
+  setHidden(key: string, hidden?: boolean): void;
+}
+
+export interface VRecordField {
+  key: string;
+  label?: string;
+  type?: 'text' | 'email' | 'number' | 'tel' | 'url' | 'date' | 'password' | 'textarea' | 'select' | 'radio' | 'checkbox' | 'switch';
+  options?: unknown[];
+  value?: unknown;
+  required?: boolean;
+  readonly?: boolean;
+  hint?: string;
+  placeholder?: string;
+  maxlength?: number;
+  rows?: number;
+  span?: 1 | 2;
+  validate?(value: any, values: Record<string, any>): string | void;
+  /** An instance with getValue() and setValue(), instead of a type. */
+  control?: any;
+}
+
+export interface VRecordFormProps {
+  fields?: VRecordField[];
+  values?: Record<string, unknown>;
+  columns?: 1 | 2;
+  saveLabel?: string;
+  cancelLabel?: string;
+  cancelable?: boolean;
+  save?(values: Record<string, any>): unknown;
+  /** Given by VModal.open: closes the dialog. */
+  finish?(value?: unknown): void;
+}
+
+/** A form that adds or changes one record. */
+export declare class VRecordForm extends VClass<VRecordFormProps> {
+  constructor(props?: VRecordFormProps);
+  getFields(): VRecordField[];
+  save(values: Record<string, any>): unknown;
+  onSaved(result: unknown, values: Record<string, any>): void;
+  onSaveError(err: unknown): void;
+  errorMessage(err: unknown): string;
+  onCancel(): void;
+  submit(): Promise<boolean>;
+  getValues(): Record<string, unknown>;
+  setValues(values: Record<string, unknown>): void;
+  field(key: string): any;
+  showErrors(fields?: Record<string, string>, message?: string): void;
+}
+
+export interface VErrorFormProps {
+  /** 403, 404, 500, 503, 0 for the network. */
+  status?: number;
+  title?: string;
+  message?: string;
+  reference?: string;
+  className?: string;
+  retry?(): void;
+  home?(): void;
+  back?(): void;
+  signIn?(): void;
+}
+
+/** What is shown when a screen cannot be shown. */
+export declare class VErrorForm extends VClass<VErrorFormProps> {
+  constructor(props?: VErrorFormProps);
+  textFor(status?: number): [string, string];
+}
+
 export interface VTabFrameFormProps extends VLayoutFormProps {
   tabs?: VTabItem[];
   active?: string;
@@ -1443,6 +1551,11 @@ export interface VTabFrameFormProps extends VLayoutFormProps {
 
 /** A title and tabs; the places of the tabs are their ids. `static Tab` is VTab (VSideTab for a side bar). */
 export declare class VTabFrameForm extends VLayoutForm<VTabFrameFormProps> {
+  /** The tabs; the default is the prop `tabs`. */
+  getTabPanels(): VTabItem[];
+  /** What a tab shows, made when the tab is first shown. */
+  getTabContent(id: string): VLayoutChild;
+  refreshTab(id?: string): void;
   constructor(props?: VTabFrameFormProps);
   static Tab: typeof VTab;
   select(id: string): void;
@@ -1532,6 +1645,10 @@ export interface VRouteProps {
  * places in makeControls(). A client-side check is never access control: authorize on the server.
  */
 export declare class VApplication extends VClass<VApplicationProps> {
+  /** The error form of the app. */
+  static ErrorForm: typeof VErrorForm;
+  onUnauthorized(ctx: RouteContext, err: unknown): boolean;
+  showError(err?: unknown, options?: VErrorFormProps): VErrorForm;
   constructor(props?: VApplicationProps);
   readonly router: Router;
   readonly container: VContainer;
@@ -1577,6 +1694,9 @@ declare const app: {
   readonly VDashboardForm: typeof VDashboardForm;
   readonly VTabFrameForm: typeof VTabFrameForm;
   readonly VSectionForm: typeof VSectionForm;
+  readonly VRecordForm: typeof VRecordForm;
+  readonly VErrorForm: typeof VErrorForm;
+  readonly VToolbar: typeof VToolbar;
   readonly VNavTree: typeof VNavTree;
   readonly VApplication: typeof VApplication;
   readonly VButton: typeof VButton;
@@ -1654,6 +1774,9 @@ declare module '../../layer1/types/vfunc' {
     readonly VDashboardForm: typeof VDashboardForm;
     readonly VTabFrameForm: typeof VTabFrameForm;
     readonly VSectionForm: typeof VSectionForm;
+    readonly VRecordForm: typeof VRecordForm;
+    readonly VErrorForm: typeof VErrorForm;
+    readonly VToolbar: typeof VToolbar;
     readonly VNavTree: typeof VNavTree;
     readonly VApplication: typeof VApplication;
     readonly VButton: typeof VButton;

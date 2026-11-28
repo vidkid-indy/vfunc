@@ -18,5 +18,9 @@ The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may
 
 - `VSectionForm`: a title and any number of sections one under the other (heading, buttons, body) for a long detail screen. Each section loads on its own, shows that it is busy, offers a retry when it fails, and ignores a late answer (`show(body, data)` gets the latest load only). `reload`, `section`, `addSection`, `removeSection`, `showSection`, `scrollToSection`; messages `sectionForm.*` (en, ko).
 
+- `VRecordForm` (a form for one record from a list of fields), `VToolbar` (a row of buttons with start, center and end places and presets), `VErrorForm` (a screen that cannot be shown; `VApplication.ErrorForm`, `showError`, `onUnauthorized`).
+- `vfunc-class-auth.js` (ES module `vfunc-class/auth`): `VLoginForm`, with the functions of the app for the server calls and an optional code step.
+- `VTabFrameForm`: places above and below the tabs, `getTabPanels()`, `getTabContent(id)`, `refreshTab(id)`. `VDashboardForm`: `getKpiCards()`, `getWidgets()`, `refreshDashboard()`; one column on a phone. A search form with `static searchOptional` (as `VTreeMasterForm`) has no search bar without search fields.
+
 ### Security
 - `rootAttrs()` sends `href`, `src`, `action`, `formaction` and `poster` through `vf.safeUrl` and never sets `srcdoc`; `VExcelSheetjs.importRows` drops headers named `__proto__`, `constructor` or `prototype`.

@@ -12,7 +12,7 @@
 
 ## Install
 
-- npm: `npm install vfunc vfunc-class`, then `import 'vfunc-class'` (also `vfunc-class/data`, `vfunc-class/thirdparty`, `vfunc-class/locale/ko`).
+- npm: `npm install vfunc vfunc-class`, then `import 'vfunc-class'` (also `vfunc-class/data`, `vfunc-class/thirdparty`, `vfunc-class/auth`, `vfunc-class/locale/ko`).
 - Script tags are the way without a build: the files of `vfunc` first, then those of `vfunc-class`, each from its own package and with its own version.
 
 ## Classes (layer 3: vfunc-class)
@@ -22,7 +22,7 @@ Optional classes on top of the engine and layer 2. Load `vfunc.js` → `dist/vfu
 - `vf.VClass` is a thin class on `vf.vfunc`. Subclass with `class X extends vf.VClass` or `vf.VClass.extend({ … }, { meta })`. Hooks: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`; `onMount`, `onUpdate`, `onDestroy`, `onError`.
 - Children: `this.add(child, place)` owns the child (destroyed with the parent); `{ keep: true }` borrows it. `this.slot('name')` in `template()` makes a place. `delegates()` maps `'click save'` to a method for `[data-action="save"]`.
 - Every `V*` control (one per layer 2 component, e.g. VInput, VTabs, VModal; VGrid, VChart, VTree and VTransfer in the data file) has `getProp` / `setProp` / `setProps`, `on` / `off` (handler gets `{ sender, event, data }`), `getValue` / `setValue` (no event) and the component's methods.
-- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm, VSectionForm (a long detail screen: `getSections()` returns `{ id, title, body, buttons?, load?, show?, visible? }` one under the other; each section loads on its own with retry; `show(body, data)` gets only the latest load, so apply data there and not inside `load`; `reload(id?)` after the subject changes; `section(id)`, `addSection`, `removeSection`, `showSection`, `scrollToSection`; use it instead of stacking boxes by hand); in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). Third-party wrappers are in `vfunc-class-thirdparty.js` (load it after the vendor library and the layer 2 adapter file; the vendor goes in as `lib` or its global): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs (the same props, methods and events as VGrid / VChart, so `static Grid` / `Chart` of a form can take them), VEditorSun (HTML editor; clean its value on the server) and VExcelSheetjs (`exportRows` / `importRows` of .xlsx files; text that starts like a formula is written as text). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
+- Containers: VBox/VVBox/VHBox, VFrame, VSplitter, VContainer (`load(Form)`); tabs: VTabBar/VHTabBar/VVTabBar, VTab/VSideTab (places are the tab ids); templates: VLayoutForm, VSingleBodyForm, VSearchBodyForm (search bar, `onSearch`), VMultiBodyForm (master-detail), VDashboardForm, VTabFrameForm, VRecordForm (add or change one record: `getFields()` returns `{ key, label, type?, options?, required?, validate?, control? }`, `save(values)`; a failure shows `err.fields` and `err.userMessage`; in a dialog `VModal.open(MyForm, { values }, { title })`), VErrorForm (a screen that cannot be shown; `app.showError(err, { retry })`, `static ErrorForm` on a VApplication subclass, `onUnauthorized` for 401; never for a failed save), VToolbar (a row of buttons anywhere: `items: [{ key, preset?, align?, confirm?, disabled?, onClick }]`, `setDisabled`, `setHidden`; use it instead of building button rows by hand), VLoginForm (file `vfunc-class-auth.js`: give `auth: { login, verifyCode?, sendCode?, register?, forgotPassword?, providers?, providerLogin? }` and `onSignedIn`; never store a password or token), VSectionForm (a long detail screen: `getSections()` returns `{ id, title, body, buttons?, load?, show?, visible? }` one under the other; each section loads on its own with retry; `show(body, data)` gets only the latest load, so apply data there and not inside `load`; `reload(id?)` after the subject changes; `section(id)`, `addSection`, `removeSection`, `showSection`, `scrollToSection`; use it instead of stacking boxes by hand); in the data file the forms with a grid, chart, frame or tree in their body: VSearchGridForm, VSearchChartForm, VSearchFrameForm, VSearchGridGridForm, VSearchGridChartForm, VSearchChartGridForm, VSearchChartChartForm, VSearchGridFrameForm, VSearchChartFrameForm, VTreeMasterForm (the same hook names in every form, e.g. `getGridColumns()`, `getMasterGridData()`, `onDetailRowClick()`; the pane class is `static Grid` / `Chart` / `Tree`). Third-party wrappers are in `vfunc-class-thirdparty.js` (load it after the vendor library and the layer 2 adapter file; the vendor goes in as `lib` or its global): VGridAg, VGridTabulator, VChartEcharts, VChartChartjs (the same props, methods and events as VGrid / VChart, so `static Grid` / `Chart` of a form can take them), VEditorSun (HTML editor; clean its value on the server) and VExcelSheetjs (`exportRows` / `importRows` of .xlsx files; text that starts like a formula is written as text). A template's `makeLayout` is sealed: return the controls from the hooks of the places (`getBodyLayout()` …).
 - App shell: `vf.VApplication` with `menu` and `routes` (form classes or registered names) uses `vf.router`; `canEnter(ctx)` runs before a form is loaded. The sidebar menu is VNavTree (native links, arrow keys). It is a screen convenience: authorize on the server, never keep a login in the shell or in localStorage.
 - Registry for editors: `vf.VClass.register / get / list / create`; `instance.toJSON()` is `{ name, props, regions }`. Your own wrapper of a layer 2 function: `vf.VControl.define({ meta, tier })`.
 - Prompt: ai/en/prompt-build-app.md.
@@ -43,7 +43,7 @@ Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. Yo
 <script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc-ui.min.js"
         integrity="sha384-rVjNUdUb7Oqfk8exXw3JvNwtyO1+mFLMldsOYTAmrhVm0w5uU3gZufdpMyuAVnpi" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/vfunc-class@0.8.0/dist/vfunc-class.min.js"
-        integrity="sha384-GWmEIF/qVBq/ySbCGVjcLpXE3ZMRQzh229psRKMdp14XpBDs90i7T1xh+hf6XYla" crossorigin="anonymous"></script>
+        integrity="sha384-2rJXeN2/z7iU9yYK61EF66Cxou/eYCE2ZpRxYnWvKXQ3b6IG1OHEu52VbK6hrbod" crossorigin="anonymous"></script>
 ```
 
 All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are in the package `vfunc`, `vfunc-class*` in the package `vfunc-class`.
@@ -63,6 +63,8 @@ All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are
 <script src="https://cdn.jsdelivr.net/npm/suneditor@2.47.12/dist/suneditor.min.js" integrity="sha384-rtrBf5yTqCNsP2AdLoRVQYBZCwqwX5VF8dfITzV98wTXGGJ9cxv7h/6Plq8dsmB+" crossorigin="anonymous"></script>
 <script src="dist/vfunc-editor-sun.min.js"></script>
 <script src="dist/vfunc-class-thirdparty.min.js"></script>
+<!-- the sign-in screen VLoginForm -->
+<script src="dist/vfunc-class-auth.min.js"></script>
 <!-- built-in Korean texts -->
 <script src="dist/vfunc-class.locale.ko.js"></script>
 ```
@@ -151,6 +153,7 @@ class Customers extends vf.VSearchBodyForm {
 ```
 
 - `VSingleBodyForm` (one body), `VSearchBodyForm` (a search bar with Search and Reset, `onSearch()`), `VMultiBodyForm` (master-detail, `masterSelected(item)`), `VDashboardForm` (a grid of cards), `VTabFrameForm` (a panel per tab), `VSectionForm` (sections one under the other, below).
+- `VTabFrameForm` has `bodyInfo` and `bodyInfoButtons` above the tabs and the global buttons below, and calls `getTabContent(id)` when a tab is first shown (`refreshTab(id)` makes it again). `VDashboardForm` can be filled by `getKpiCards()` (props of `VStatCard`) and `getWidgets()` (`{ title, body, span }`), again with `refreshDashboard()`. `VTreeMasterForm` has no search bar when there are no search fields.
 - The hooks of the places do not use promises. Do asynchronous preparation in `makeControls()`.
 - The forms of the data file (`VSearchGridForm` …) have `bodyTitle` and `body2Title` (a small label above a body), and a hook when rows are chosen with check boxes or radios (`selectable`): `onGridSelect(rows, keys, event)`, `onMasterGridSelect`, `onDetailGridSelect`. A column of a grid can say `format: 'number' | 'date' | 'datetime'` to show its value for the locale.
 - The data forms are named `VSearch<Master><Detail>Form`. The first word is the **master** (the first body under the search bar), the second the **detail** (the second body, which shows what was chosen in the master). For a master-detail screen use this table, or `VMultiBodyForm` (two bodies you fill yourself).
@@ -196,6 +199,66 @@ detail.mount('#app');
 - Methods: `reload(id?)`, `section(id)` (the body), `addSection(spec)`, `removeSection(id)`, `showSection(id, visible)`, `scrollToSection(id)`. A failure also comes to `onSectionError(id, err)`.
 - It scrolls with the page. In a pane with a height of its own (the second body of a `VMultiBodyForm`, for example) it scrolls inside the pane.
 - If you override `refreshControls()`, call `reload()` yourself.
+
+#### Record form, toolbar, error screen, sign-in
+
+**`VRecordForm`** — a form that adds or changes one record, made from a list of fields.
+
+```js
+class MemberEdit extends vf.VRecordForm {
+  getFields() {
+    return [
+      { key: 'name', label: 'Name', required: true },
+      { key: 'age', label: 'Age', type: 'number' },
+      { key: 'role', label: 'Role', type: 'select', options: ROLES }
+    ];
+  }
+  save(values) { return api.saveMember(values); }
+}
+const result = await vf.VModal.open(MemberEdit, { values: member }, { title: 'Edit member' });
+```
+
+- Types: `text`, `email`, `number`, `tel`, `url`, `date`, `password`, `textarea`, `select`, `radio`, `checkbox`, `switch`. For anything else (an editor, a tree, a transfer list) give `control`, an instance with `getValue` / `setValue`. `validate(value, values)` returns a sentence when something is wrong.
+- When `save` fails the form stays. The `fields` of the error ({ key: sentence }) go to the fields, its `userMessage` to the top; no other text of the server is shown. The checks on the screen are a convenience: check again on the server.
+- Methods: `submit()`, `getValues()`, `setValues()`, `field(key)`, `showErrors()`. Two columns with `columns: 2` and `span: 2` on a field.
+
+**`VToolbar`** — a row of buttons with start, center and end places. It stands anywhere and is not tied to a grid.
+
+```js
+this.bar = new vf.VToolbar({ items: [
+  { key: 'add', preset: 'add', onClick: () => this.addRow() },
+  { key: 'del', preset: 'remove', confirm: true, disabled: true, onClick: () => this.removeRows() },
+  { key: 'down', preset: 'excelDownload', align: 'end', onClick: () => this.download() },
+  { key: 'up', preset: 'excelUpload', align: 'end', onClick: (file) => this.upload(file) }
+] });
+this.bar.setDisabled('del', chosen.length === 0);
+```
+
+- A preset (`add`, `remove`, `save`, `refresh`, `excelDownload`, `excelUpload`) gives a label and a look only. An upload button opens the file dialog and hands the file to `onClick`; reading it is the app's work.
+- While `onClick` returns an unsettled promise the button is busy. `confirm` (true or a sentence) asks first.
+
+**`VErrorForm`** — for when the screen itself cannot be shown (not allowed, not found, server or network failure).
+
+- When `VApplication` cannot load a form it shows its `static ErrorForm` (default `VErrorForm`). Give a subclass its own `static ErrorForm` to change it for the whole app. Call `app.showError(err, { retry })` yourself; the address stays.
+- Send a 401 to the login in `onUnauthorized(ctx, err)` and return `true`.
+- Do not use it for a failed save or for one part of a screen: what was typed would be lost.
+
+**`VLoginForm`** (`vfunc-class-auth.js`, ES module `vfunc-class/auth`) — the sign-in screen. The app gives the functions that talk to its server.
+
+```js
+new vf.VLoginForm({
+  auth: {
+    login: ({ userId, password }) => api.login(userId, password),   // the user, or { next: 'code' }
+    verifyCode: ({ userId, code }) => api.verify(userId, code),
+    forgotPassword: () => showForgot()
+  },
+  onSignedIn: (user) => start(user)
+}).mount('#app');
+```
+
+- Optional: `register`, `sendCode`, `providers` with `providerLogin`, and the place `extra` (links to the terms …).
+- The password is not stored and is cleared after a failure. The default failure text does not say whether the id exists. Keep the session in an HttpOnly cookie; locking and limits belong to the server.
+- Make the screens for a new account or a new password with `VRecordForm`.
 
 ### The app shell and routes
 
@@ -270,7 +333,7 @@ Every prop, method, event and place is in `ai/en/classes.md` (for AI, generated)
 
 Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClass` is a thin class on `vf.vfunc`; a `V*` control wraps each layer 2 component with one shape; containers, tabs, layout templates and the app shell build screens from them.
 
-- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc-class'` (an npm package of its own, with its own version).
+- **Load:** `vfunc.js` → `vfunc-ui.js` (→ `vfunc-ui-data.js` for the grid and charts) → `vfunc-class.js` (→ `vfunc-class-auth.js` for the sign-in screen `VLoginForm`) (→ `vfunc-class-data.js` for `VGrid`, `VChart`, `VTree`, `VTransfer` and the forms with a grid, chart or tree) (→ the vendor library, its layer 2 adapter file and `vfunc-class-thirdparty.js` for `VGridAg`, `VChartEcharts`, `VEditorSun`, `VExcelSheetjs` …) (→ `vfunc-class.locale.ko.js`), CSS `vfunc.tokens.css` + `vfunc-ui.css` + `vfunc-class.css`. One file for all three layers: `vfunc-full.js`. ES modules: `import 'vfunc-class'` (an npm package of its own, with its own version).
 - **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).
 - **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot('name')` in `template()` makes a place.
 - **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { 'click save': 'onSave' }; }` matches `[data-action="save"]`.
@@ -353,6 +416,16 @@ The area of a screen where forms are exchanged: load(Form) destroys the old form
 - Extends: `VClass`
 - Methods: `load(FormClass | name, props?): Promise<instance>`, `current(): instance | null`, `clear(): void`
 - Places: `main`
+
+#### `VToolbar`
+
+A row of buttons with start, center and end places: a toolbar, or the buttons under a part of a screen.
+
+- Extends: `VClass`
+- Props: `label` (string), `items` (array)
+- Methods: `button(key: string): VButton | null`, `setDisabled(key: string, disabled?: boolean): void`, `setHidden(key: string, hidden?: boolean): void`
+- Hooks: `onAction` (event)
+- Places: `start`, `center`, `end`
 
 ### Tabs
 
@@ -452,8 +525,9 @@ A title and a grid of cards (1 to 4 columns).
 
 - Extends: `VLayoutForm`
 - Props: `title` (string), `columns` (1 | 2 | 3 | 4, default `3`)
-- Hooks: `getTitleLayout` (render), `getCardsLayout` (render), `getFooterLayout` (render)
-- Places: `title`, `cards`, `footer`
+- Methods: `refreshDashboard(): Promise<void>`
+- Hooks: `getTitleLayout` (render), `getKpiCards` (data), `getWidgets` (data), `getCardsLayout` (render), `getFooterLayout` (render)
+- Places: `title`, `kpi`, `cards`, `footer`
 
 #### `VTabFrameForm`
 
@@ -461,9 +535,9 @@ A title and tabs, each tab with its own panel; the places are the tab ids.
 
 - Extends: `VLayoutForm`
 - Props: `title` (string), `tabs` (array), `active` (string), `label` (string)
-- Methods: `select(id: string): void`
-- Hooks: `getTitleLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
-- Places: `title`, `tabs`, `footer`, plus one per item of `tabs` (its `id`)
+- Methods: `select(id: string): void`, `refreshTab(id?: string): void`
+- Hooks: `getTitleLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getTabPanels` (data), `getTabContent` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
+- Places: `title`, `bodyInfo`, `bodyInfoButtons`, `tabs`, `globalButtons`, `footer`, plus one per item of `tabs` (its `id`)
 
 #### `VSectionForm`
 
@@ -474,6 +548,34 @@ A title and any number of sections one under the other (heading, buttons, body),
 - Methods: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
 - Hooks: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
 - Places: `title`, `sections`, `globalButtons`, `footer`
+
+#### `VRecordForm`
+
+A form that adds or changes one record, made from a list of fields; checks, saves and shows what failed.
+
+- Extends: `VClass`
+- Props: `fields` (array), `values` (object), `columns` (1 | 2, default `1`), `saveLabel` (string), `cancelLabel` (string), `cancelable` (boolean, default `true`)
+- Methods: `submit(): Promise<boolean>`, `getValues(): Record<string, unknown>`, `setValues(values: Record<string, unknown>): void`, `field(key: string): any`, `showErrors(fields?: Record<string, string>, message?: string): void`
+- Hooks: `getFields` (data), `save` (data), `onSaved` (event), `onSaveError` (event), `errorMessage` (data), `onCancel` (event)
+- Places: `fields`, `actions`
+
+#### `VErrorForm`
+
+What is shown when a screen cannot be shown: not allowed, not found, server or network failure.
+
+- Extends: `VClass`
+- Props: `status` (number), `title` (string), `message` (string), `reference` (string), `className` (string), `retry` (function), `home` (function), `back` (function), `signIn` (function)
+- Hooks: `textFor` (data)
+
+#### `VLoginForm`
+
+The sign-in screen: user ID and password, an optional code step, other ways to sign in. The app gives the functions that talk to its server.
+
+- Extends: `VClass` · File: `vfunc-class-auth.js`
+- Props: `title` (string), `lead` (string), `userIdLabel` (string), `auth` (object), `onSignedIn` (function)
+- Methods: `submit(): Promise<boolean>`, `reset(): void`
+- Hooks: `getAuth` (data), `onSignedIn` (event), `onFailed` (event)
+- Places: `extra`
 
 #### `VSearchGridForm`
 
@@ -593,8 +695,8 @@ The shell of an app: header, menu, main area with a router, footer. canEnter(ctx
 
 - Extends: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`)
-- Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`
-- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event)
+- Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`, `showError(err?: unknown, options?: VErrorFormProps): VErrorForm`
+- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event), `onUnauthorized` (event)
 - Places: `header`, `sidebar`, `main`, `footer`
 
 ### Controls: input

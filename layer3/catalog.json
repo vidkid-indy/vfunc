@@ -459,6 +459,62 @@
       }
     },
     {
+      "id": "toolbar",
+      "name": "VToolbar",
+      "kind": "container",
+      "category": "layout",
+      "summary": {
+        "en": "A row of buttons with start, center and end places: a toolbar, or the buttons under a part of a screen.",
+        "ko": "시작·가운데·끝 자리가 있는 버튼 줄. 툴바나 화면 한 부분의 하위 버튼 영역."
+      },
+      "meta": {
+        "name": "VToolbar",
+        "extends": "VClass",
+        "category": "layout",
+        "props": {
+          "label": {
+            "type": "string",
+            "editor": "text"
+          },
+          "items": {
+            "type": "array",
+            "editor": "json"
+          }
+        },
+        "hooks": [
+          {
+            "name": "onAction",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "start"
+          },
+          {
+            "name": "center"
+          },
+          {
+            "name": "end"
+          }
+        ],
+        "methods": [
+          {
+            "name": "button",
+            "signature": "button(key: string): VButton | null"
+          },
+          {
+            "name": "setDisabled",
+            "signature": "setDisabled(key: string, disabled?: boolean): void"
+          },
+          {
+            "name": "setHidden",
+            "signature": "setHidden(key: string, hidden?: boolean): void"
+          }
+        ]
+      }
+    },
+    {
       "id": "tab-bar",
       "name": "VTabBar",
       "kind": "tab",
@@ -1199,7 +1255,12 @@
           "columns": {
             "type": "enum",
             "editor": "select",
-            "options": [1, 2, 3, 4],
+            "options": [
+              1,
+              2,
+              3,
+              4
+            ],
             "default": 3
           }
         },
@@ -1207,6 +1268,14 @@
           {
             "name": "getTitleLayout",
             "kind": "render"
+          },
+          {
+            "name": "getKpiCards",
+            "kind": "data"
+          },
+          {
+            "name": "getWidgets",
+            "kind": "data"
           },
           {
             "name": "getCardsLayout",
@@ -1222,10 +1291,19 @@
             "name": "title"
           },
           {
+            "name": "kpi"
+          },
+          {
             "name": "cards"
           },
           {
             "name": "footer"
+          }
+        ],
+        "methods": [
+          {
+            "name": "refreshDashboard",
+            "signature": "refreshDashboard(): Promise<void>"
           }
         ]
       }
@@ -1267,6 +1345,26 @@
             "kind": "render"
           },
           {
+            "name": "getBodyInfoLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getBodyInfoButtonsLayout",
+            "kind": "render"
+          },
+          {
+            "name": "getTabPanels",
+            "kind": "data"
+          },
+          {
+            "name": "getTabContent",
+            "kind": "render"
+          },
+          {
+            "name": "getGlobalButtonsLayout",
+            "kind": "render"
+          },
+          {
             "name": "getFooterLayout",
             "kind": "render"
           },
@@ -1280,7 +1378,16 @@
             "name": "title"
           },
           {
+            "name": "bodyInfo"
+          },
+          {
+            "name": "bodyInfoButtons"
+          },
+          {
             "name": "tabs"
+          },
+          {
+            "name": "globalButtons"
           },
           {
             "name": "footer"
@@ -1290,6 +1397,10 @@
           {
             "name": "select",
             "signature": "select(id: string): void"
+          },
+          {
+            "name": "refreshTab",
+            "signature": "refreshTab(id?: string): void"
           }
         ],
         "regionsFrom": "tabs"
@@ -1374,6 +1485,235 @@
           {
             "name": "scrollToSection",
             "signature": "scrollToSection(id: string): void"
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-form",
+      "name": "VRecordForm",
+      "kind": "template",
+      "category": "template",
+      "summary": {
+        "en": "A form that adds or changes one record, made from a list of fields; checks, saves and shows what failed.",
+        "ko": "필드 목록으로 만드는 레코드 등록·수정 폼. 확인, 저장, 실패 표시."
+      },
+      "meta": {
+        "name": "VRecordForm",
+        "extends": "VClass",
+        "category": "template",
+        "props": {
+          "fields": {
+            "type": "array",
+            "editor": "json"
+          },
+          "values": {
+            "type": "object",
+            "editor": "json"
+          },
+          "columns": {
+            "type": "enum",
+            "editor": "select",
+            "options": [
+              1,
+              2
+            ],
+            "default": 1
+          },
+          "saveLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "cancelLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "cancelable": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": true
+          }
+        },
+        "hooks": [
+          {
+            "name": "getFields",
+            "kind": "data"
+          },
+          {
+            "name": "save",
+            "kind": "data"
+          },
+          {
+            "name": "onSaved",
+            "kind": "event"
+          },
+          {
+            "name": "onSaveError",
+            "kind": "event"
+          },
+          {
+            "name": "errorMessage",
+            "kind": "data"
+          },
+          {
+            "name": "onCancel",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "fields"
+          },
+          {
+            "name": "actions"
+          }
+        ],
+        "methods": [
+          {
+            "name": "submit",
+            "signature": "submit(): Promise<boolean>"
+          },
+          {
+            "name": "getValues",
+            "signature": "getValues(): Record<string, unknown>"
+          },
+          {
+            "name": "setValues",
+            "signature": "setValues(values: Record<string, unknown>): void"
+          },
+          {
+            "name": "field",
+            "signature": "field(key: string): any"
+          },
+          {
+            "name": "showErrors",
+            "signature": "showErrors(fields?: Record<string, string>, message?: string): void"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error-form",
+      "name": "VErrorForm",
+      "kind": "template",
+      "category": "template",
+      "summary": {
+        "en": "What is shown when a screen cannot be shown: not allowed, not found, server or network failure.",
+        "ko": "화면을 보여 줄 수 없을 때의 오류 화면: 권한 없음, 없는 화면, 서버·네트워크 실패."
+      },
+      "meta": {
+        "name": "VErrorForm",
+        "extends": "VClass",
+        "category": "template",
+        "props": {
+          "status": {
+            "type": "number",
+            "editor": "number"
+          },
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "message": {
+            "type": "string",
+            "editor": "text"
+          },
+          "reference": {
+            "type": "string",
+            "editor": "text"
+          },
+          "className": {
+            "type": "string",
+            "editor": "text"
+          },
+          "retry": {
+            "type": "function",
+            "editor": "code"
+          },
+          "home": {
+            "type": "function",
+            "editor": "code"
+          },
+          "back": {
+            "type": "function",
+            "editor": "code"
+          },
+          "signIn": {
+            "type": "function",
+            "editor": "code"
+          }
+        },
+        "hooks": [
+          {
+            "name": "textFor",
+            "kind": "data"
+          }
+        ]
+      }
+    },
+    {
+      "id": "login-form",
+      "name": "VLoginForm",
+      "kind": "template",
+      "category": "template",
+      "file": "auth",
+      "summary": {
+        "en": "The sign-in screen: user ID and password, an optional code step, other ways to sign in. The app gives the functions that talk to its server.",
+        "ko": "로그인 화면: 아이디·비밀번호, 선택적인 인증번호 단계, 외부 로그인. 서버 통신 함수는 앱이 줍니다."
+      },
+      "meta": {
+        "name": "VLoginForm",
+        "extends": "VClass",
+        "category": "template",
+        "props": {
+          "title": {
+            "type": "string",
+            "editor": "text"
+          },
+          "lead": {
+            "type": "string",
+            "editor": "text"
+          },
+          "userIdLabel": {
+            "type": "string",
+            "editor": "text"
+          },
+          "auth": {
+            "type": "object",
+            "editor": "code"
+          },
+          "onSignedIn": {
+            "type": "function",
+            "editor": "code"
+          }
+        },
+        "hooks": [
+          {
+            "name": "getAuth",
+            "kind": "data"
+          },
+          {
+            "name": "onSignedIn",
+            "kind": "event"
+          },
+          {
+            "name": "onFailed",
+            "kind": "event"
+          }
+        ],
+        "regions": [
+          {
+            "name": "extra"
+          }
+        ],
+        "methods": [
+          {
+            "name": "submit",
+            "signature": "submit(): Promise<boolean>"
+          },
+          {
+            "name": "reset",
+            "signature": "reset(): void"
           }
         ]
       }
@@ -1465,7 +1805,10 @@
           "mode": {
             "type": "enum",
             "editor": "select",
-            "options": ["hash", "history"],
+            "options": [
+              "hash",
+              "history"
+            ],
             "default": "hash"
           },
           "base": {
@@ -1494,6 +1837,10 @@
           {
             "name": "current",
             "signature": "current(): object"
+          },
+          {
+            "name": "showError",
+            "signature": "showError(err?: unknown, options?: VErrorFormProps): VErrorForm"
           }
         ],
         "hooks": [
@@ -1511,6 +1858,10 @@
           },
           {
             "name": "onRoute",
+            "kind": "event"
+          },
+          {
+            "name": "onUnauthorized",
             "kind": "event"
           }
         ],

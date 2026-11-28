@@ -36,6 +36,7 @@ proto.getSearchLayout = function () {
   const self = this;
   const bar = new VHBox({ gap: 'sm', align: 'center', wrap: true });
   const fields = this.getSearchFields();
+  if (!fields && this.constructor.searchOptional) return null; // nothing to search with: no bar
   if (fields) bar.add(fields);
   this._searchButton = new VButton({ label: msg('layoutForm.search'), variant: 'primary' });
   const reset = new VButton({ label: msg('layoutForm.reset') });
