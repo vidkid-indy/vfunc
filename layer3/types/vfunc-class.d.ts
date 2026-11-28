@@ -1460,6 +1460,8 @@ export interface VToolbarItem {
   confirm?: boolean | string;
   /** The button opens the file dialog and gives the file to onClick. */
   upload?: boolean;
+  /** false: no busy look while onClick's promise runs (it still does not run twice). */
+  busy?: boolean;
   accept?: string;
   onClick?(file: File | undefined, key: string): unknown;
 }

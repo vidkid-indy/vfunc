@@ -9,8 +9,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 
 const STATUSES = ['ACTIVE', 'PENDING', 'DORMANT', 'WITHDRAWN'];
 const statusName = (status) => label('code.user_status.' + String(status).toLowerCase());
@@ -28,17 +27,17 @@ export class UserManageForm extends vf.VSearchGridForm {
     this.roleField = new vf.VSelect({ label: vf.t('users.role'), name: 'role', placeholder: vf.t('common.all'), options: this.roles.map((r) => ({ value: r.role_id, label: r.role_name })) });
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     [this.userIdField, this.nameField, this.statusField, this.roleField].forEach((control) => this.fields.add(control));
-    this.bar = makeToolbar([
-      { key: 'add', label: vf.t('users.add'), variant: 'primary', onClick: () => this.edit(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) },
+    this.bar = new vf.VToolbar({ items: [
+      { key: 'add', label: vf.t('users.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) },
       { key: 'approve', label: vf.t('users.approve'), disabled: true, onClick: () => this.setStatus('ACTIVE') },
       { key: 'unlock', label: vf.t('users.unlock'), disabled: true, onClick: () => this.unlock() },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
-    ]);
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() }
+    ] });
   }
 
   getSearchFields() { return this.fields; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {
     return [
@@ -67,10 +66,10 @@ export class UserManageForm extends vf.VSearchGridForm {
   /** The buttons follow what is checked. */
   follow() {
     const chosen = this.grid.getSelection();
-    this.bar.buttons.edit.setDisabled(chosen.length !== 1);
-    this.bar.buttons.approve.setDisabled(!chosen.some((u) => u.status !== 'ACTIVE'));
-    this.bar.buttons.unlock.setDisabled(!chosen.some((u) => u.locked_until));
-    this.bar.buttons.del.setDisabled(chosen.length === 0);
+    this.bar.setDisabled('edit', chosen.length !== 1);
+    this.bar.setDisabled('approve', !chosen.some((u) => u.status !== 'ACTIVE'));
+    this.bar.setDisabled('unlock', !chosen.some((u) => u.locked_until));
+    this.bar.setDisabled('del', chosen.length === 0);
   }
 
   async reload() {

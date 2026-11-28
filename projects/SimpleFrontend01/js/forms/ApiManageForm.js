@@ -12,9 +12,8 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
 import { exportRows } from '../common/excel.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 import { openDialog } from '../dialogs/openDialog.js';
 import { ImportBody } from '../dialogs/ImportBody.js';
 
@@ -45,18 +44,18 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
     this.fields = new vf.VHBox({ gap: 'sm', wrap: true });
     [this.queryField, this.groupField, this.statusField].forEach((c) => this.fields.add(c));
     const buttons = [
-      { key: 'add', label: vf.t('api.add'), variant: 'primary', onClick: () => this.edit(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) }
+      { key: 'add', label: vf.t('api.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) }
     ];
-    if (this.admin) buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() });
+    if (this.admin) buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() });
     buttons.push({ key: 'export', label: vf.t('common.exportExcel'), onClick: () => this.exportList() });
-    buttons.push({ key: 'import', label: vf.t('api.importExcel'), onClick: () => this.importFile() });
+    buttons.push({ key: 'import', label: vf.t('api.importExcel'), busy: false, onClick: () => this.importFile() });
     buttons.push({ key: 'routes', label: vf.t('api.fromRoutes'), onClick: () => this.fromRoutes() });
-    this.bar = makeToolbar(buttons);
+    this.bar = new vf.VToolbar({ items: buttons });
   }
 
   getSearchFields() { return this.fields; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getMasterGridColumns() {
     return [
@@ -100,8 +99,8 @@ export class ApiManageForm extends vf.VSearchGridGridForm {
   /** The history follows the chosen API; the buttons follow what is chosen. */
   async follow() {
     const api = this.chosen();
-    this.bar.buttons.edit.setDisabled(!api);
-    if (this.bar.buttons.del) this.bar.buttons.del.setDisabled(!api);
+    this.bar.setDisabled('edit', !api);
+    if (this.bar.button('del')) this.bar.setDisabled('del', !api);
     await this.refreshDetailGrid();
   }
 

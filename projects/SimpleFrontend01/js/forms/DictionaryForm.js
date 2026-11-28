@@ -9,8 +9,7 @@ import { label, refreshDictionary } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 import { SelectGridForm } from './SelectGridForm.js';
 
 export class DictionaryForm extends SelectGridForm {
@@ -20,15 +19,15 @@ export class DictionaryForm extends SelectGridForm {
 
   makeControls() {
     this.queryField = new vf.VInput({ label: vf.t('dict.query'), name: 'q', autocomplete: 'off' });
-    this.bar = makeToolbar([
-      { key: 'add', label: vf.t('dict.add'), variant: 'primary', onClick: () => this.edit(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
-    ]);
+    this.bar = new vf.VToolbar({ items: [
+      { key: 'add', label: vf.t('dict.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) },
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() }
+    ] });
   }
 
   getSearchFields() { return this.queryField; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {
     return [
@@ -45,8 +44,8 @@ export class DictionaryForm extends SelectGridForm {
 
   follow() {
     const n = this.chosen().length;
-    this.bar.buttons.edit.setDisabled(n !== 1);
-    this.bar.buttons.del.setDisabled(n === 0);
+    this.bar.setDisabled('edit', n !== 1);
+    this.bar.setDisabled('del', n === 0);
   }
 
   async edit(isNew) {

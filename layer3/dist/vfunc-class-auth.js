@@ -125,7 +125,7 @@
     template(state) {
       const heading = html`<h2 class="v-login__title">${state.title || msg("login.title")}</h2>`;
       const lead = state.lead ? html`<p class="v-login__lead">${state.lead}</p>` : "";
-      const error = state.error ? html`<div class="v-login__error" role="alert">${state.error}</div>` : "";
+      const error = state.error ? html`<div class="v-login__error" role="alert" data-ref="error">${state.error}</div>` : "";
       return html`<form class="v-login__form" data-action="v-login" novalidate>${heading}${lead}${error}
       <div class="v-login__password">${this.slot("fields", "v-login__fields")}${this.slot("submit", "v-login__submit")}${this.slot("links", "v-login__links")}${this.slot("providers", "v-login__providers")}</div>
       <div class="v-login__code"><p class="v-login__hint">${msg("login.codeHint")}</p>${this.slot("code", "v-login__fields")}${this.slot("verify", "v-login__submit")}${this.slot("codeLinks", "v-login__links")}</div>
@@ -162,6 +162,7 @@
           });
         });
       });
+      if (!auth.verifyCode) return;
       this.code = new core_default.VInput({ label: msg("login.code"), name: "code", autocomplete: "one-time-code", inputmode: "numeric", maxlength: 12 });
       this.add(this.code, "code", { internal: true });
       this._verify = button(this, "verify", { label: msg("login.verify"), variant: "primary", type: "submit" });
@@ -204,7 +205,7 @@
       return attempt(this, function() {
         return auth.login({ userId, password });
       }, function(result) {
-        if (result && result.next === "code") {
+        if (result && result.next === "code" && self.code) {
           self._pending = merged({ userId }, result);
           delete self._pending.next;
           self.password.setValue("");
@@ -222,7 +223,7 @@
     reset() {
       this._pending = null;
       this.password.setValue("");
-      this.code.setValue("");
+      if (this.code) this.code.setValue("");
       this.setState({ step: "password", error: "" });
     },
     /** Signed in: the default calls the prop onSignedIn. */

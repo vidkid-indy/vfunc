@@ -8,7 +8,6 @@ import { call } from '../api/client.js';
 import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
-import { makeToolbar } from '../common/toolbar.js';
 import { nest, foldersOf, screensOf } from '../common/menuTree.js';
 
 const ADMIN = 'R_ADMIN';
@@ -29,26 +28,26 @@ export class RoleMenuMapForm extends vf.VMultiBodyForm {
       render: (item) => item.name + ' (' + item.id + ')'
     });
     this.tree = new vf.VTree({ label: vf.t('rolemenu.menus'), items: nest(this.menus), expanded: foldersOf(this.menus), checkable: true });
-    this.bar = makeToolbar([
+    this.bar = new vf.VToolbar({ items: [
       { key: 'all', label: vf.t('rolemenu.all'), disabled: true, onClick: () => this.tree.checkAll() },
       { key: 'none', label: vf.t('rolemenu.none'), disabled: true, onClick: () => this.tree.uncheckAll() },
       { key: 'save', label: vf.t('common.save'), variant: 'primary', disabled: true, onClick: () => this.save() }
-    ]);
+    ] });
     this.list.on('select', (e) => this.choose(e.data.value));
   }
 
   getBodyLayout() { return this.list; }
   getBody2Layout() { return this.tree; }
-  getBody2ButtonsLayout() { return this.bar.box; }
+  getBody2ButtonsLayout() { return this.bar; }
 
   async choose(roleId) {
     this.role = roleId;
     const own = await call('rolemenus.get', { roleId });
     this.tree.setChecked(screensOf(own, this.menus)); // a folder holds what it holds: only the screens are given
     const locked = roleId === ADMIN;
-    this.bar.buttons.all.setDisabled(locked);
-    this.bar.buttons.none.setDisabled(locked);
-    this.bar.buttons.save.setDisabled(locked);
+    this.bar.setDisabled('all', locked);
+    this.bar.setDisabled('none', locked);
+    this.bar.setDisabled('save', locked);
     if (locked) notify(vf.t('rolemenu.adminKeeps'), 'info');
   }
 

@@ -2,10 +2,10 @@
 //
 // "My page": the name and the e-mail of the signed-in user, and a new password. The password needs
 // the current one and the proof of a one-time code (OtpBody); the rules are the ones of the settings
-// (the server checks them again). The form is a RecordBody in a dialog.
+// (the server checks them again). The form is a RecordForm in a dialog.
 
 import { call } from '../api/client.js';
-import { editRecord } from './RecordBody.js';
+import { editRecord } from './RecordForm.js';
 import { verifyOtp } from './OtpBody.js';
 
 /** @param {{ id: string, name: string, email?: string }} user @returns {Promise<boolean>} true when something was saved */

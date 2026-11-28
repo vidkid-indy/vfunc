@@ -195,7 +195,7 @@ this.bar.setDisabled('del', chosen.length === 0);
 ```
 
 - 미리 정의(`add`, `remove`, `save`, `refresh`, `excelDownload`, `excelUpload`)는 이름표와 모양만 줍니다. 올리기 버튼은 파일 창을 열고 파일을 `onClick`에 넘길 뿐이라, 읽기는 앱이 합니다.
-- `onClick`이 Promise를 돌려주면 끝날 때까지 버튼이 잠깁니다. `confirm`(true 또는 문장)이면 먼저 묻습니다.
+- `onClick`이 Promise를 돌려주면 끝날 때까지 버튼이 잠깁니다. 대화상자를 여는 버튼처럼 처리 중 표시가 필요 없으면 항목에 `busy: false`를 둡니다(두 번 실행되지 않는 것은 같습니다). `confirm`(true 또는 문장)이면 먼저 묻습니다.
 
 **`VErrorForm`** — 화면 자체를 보여 줄 수 없을 때(권한 없음, 없는 화면, 서버·네트워크 실패) 씁니다.
 

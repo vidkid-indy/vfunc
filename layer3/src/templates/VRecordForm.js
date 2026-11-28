@@ -86,7 +86,7 @@ proto.rootAttrs = function (state) {
 };
 
 proto.template = function (state) {
-  const error = state.error ? ui.html`<div class="v-record__error" role="alert">${state.error}</div>` : '';
+  const error = state.error ? ui.html`<div class="v-record__error" role="alert" data-ref="error">${state.error}</div>` : '';
   return ui.html`<form class="v-record__form" data-action="v-record" novalidate>${error}${this.slot('fields', 'v-record__fields')}${this.slot('actions', 'v-record__actions')}</form>`;
 };
 

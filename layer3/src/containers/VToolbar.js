@@ -5,13 +5,15 @@
 // section. It knows nothing about the grid: the app says what a button does and when it is off.
 //
 //   items  [{ key, label, preset?, variant?, size?, align?, disabled?, hidden?, confirm?, upload?,
-//            accept?, onClick? }]
+//            accept?, busy?, onClick? }]
 //   preset 'add' | 'remove' | 'save' | 'refresh' | 'excelDownload' | 'excelUpload': a label (a message)
 //          and a look, nothing else. A button with `upload` (as excelUpload) opens the file dialog and
 //          gives the file to onClick; reading it is the app's work (VExcelSheetjs, or the server).
 //
 // onClick(file, key) of the item, else onAction(key, file) of the toolbar. While a returned promise is
-// not settled the button is busy and does not run again. `confirm` (true or a text) asks first.
+// not settled the button is busy and does not run again. With `busy: false` it looks as before (for a
+// button that opens a dialog of its own) and still does not run again. `confirm` (true or a text)
+// asks first.
 
 import ui from '../_internal/ui.js';
 import { VClass } from '../VClass.js';
@@ -111,9 +113,17 @@ proto._run = function (entry, file) {
   if (entry.busy) return;
   const self = this;
   const item = entry.item;
+  // A busy button cannot hold the focus: when a dialog opened from it has closed, the focus would be
+  // nowhere, so it comes back to the button.
+  const held = typeof document !== 'undefined' && entry.button.$node.contains(document.activeElement);
   const done = function () {
     entry.busy = false;
-    if (!self._gone) entry.button.setProps({ loading: false });
+    if (self._gone) return;
+    entry.button.setProps({ loading: false });
+    if (!held) return;
+    entry.button.vfunc.refresh();
+    const node = entry.button.$node.querySelector('button');
+    if (node && (!document.activeElement || document.activeElement === document.body)) node.focus();
   };
   const fail = function (err) {
     done();
@@ -122,7 +132,7 @@ proto._run = function (entry, file) {
   const act = function () {
     const result = item.onClick ? item.onClick.call(self, file, item.key) : self.onAction(item.key, file);
     if (result && typeof result.then === 'function') {
-      entry.button.setProps({ loading: true });
+      if (item.busy !== false) entry.button.setProps({ loading: true });
       result.then(done, fail);
     } else {
       done();

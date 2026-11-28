@@ -137,6 +137,24 @@ test('VToolbar: items in their places, busy while a promise runs, off, hidden, a
   input.dispatchEvent(new window.Event('change', { bubbles: true }));
   assert.equal(log[log.length - 1], 'file rows.xlsx');
   assert.equal(bar.button('nothing'), null);
+  // busy: false looks as before and still does not run twice.
+  let open = 0;
+  let close;
+  const quiet = new VToolbar({ items: [{ key: 'edit', label: 'Edit', busy: false, onClick: () => { open += 1; return new Promise((r) => { close = r; }); } }] });
+  await quiet.ready;
+  host().appendChild(quiet.$node);
+  const edit = () => quiet.button('edit').$node.querySelector('button');
+  edit().click();
+  await tick();
+  assert.equal(edit().getAttribute('aria-busy'), null);
+  assert.equal(edit().disabled, false);
+  edit().click();
+  assert.equal(open, 1);
+  close();
+  await tick();
+  edit().click();
+  assert.equal(open, 2);
+  quiet.destroy();
   bar.destroy();
   await assert.rejects(new VToolbar({ items: [{ key: 'no good' }] }).ready, /needs a key/).catch(() => {});
 });

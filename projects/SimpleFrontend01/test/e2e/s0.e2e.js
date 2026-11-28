@@ -33,7 +33,7 @@ before(async () => {
   page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await installHelpers(page);
   await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
 });
 
 after(async () => {
@@ -47,12 +47,12 @@ async function fresh() {
   await server.reset(); // (the real back end: empty tables filled again, every session ended)
   await context.clearCookies();
   await page.reload({ waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
 }
 
 test('the page starts under its CSP with the mock database: the visitor sees the login page, nothing is logged', async () => {
   assert.equal(await page.title(), 'SimpleFrontend01');
-  assert.equal(await page.isVisible('form[data-action="login"]'), true);
+  assert.equal(await page.isVisible('form[data-action="v-login"]'), true);
   assert.deepEqual(problems, []);
 });
 

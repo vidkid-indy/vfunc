@@ -42,7 +42,7 @@ beforeEach(async () => {
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
   page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
   problems.length = 0; // (a real server answers 401 to the first auth.me of a page: nobody is signed in yet)
 });
 

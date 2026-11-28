@@ -22,16 +22,16 @@ export function placeholderFor(program, menuName) {
   };
 }
 
-/** The screen for a path that is not a route. */
-export class NotFoundForm extends vf.VSingleBodyForm {
-  getBodyLayout() {
-    return new vf.VEmptyState({ title: '404', description: vf.t('screen.notFound') });
+/** The screen for a path that is not a route (layer 3 VErrorForm). */
+export class NotFoundForm extends vf.VErrorForm {
+  onInit() {
+    return { status: 404, message: vf.t('screen.notFound') };
   }
 }
 
 /** The screen canEnter sends to. The server refuses the data in any case. */
-export class DeniedForm extends vf.VSingleBodyForm {
-  getBodyLayout() {
-    return new vf.VEmptyState({ title: '403', description: vf.t('screen.denied') });
+export class DeniedForm extends vf.VErrorForm {
+  onInit() {
+    return { status: 403, message: vf.t('screen.denied') };
   }
 }

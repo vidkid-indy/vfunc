@@ -42,7 +42,7 @@ beforeEach(async () => {
   page.on('request', (req) => { if (!/^(data|blob):/.test(req.url()) && new URL(req.url()).origin !== server.origin) problems.push('external request: ' + req.url()); });
   page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
   problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
@@ -276,7 +276,7 @@ test('questions: a user asks a secret one, another user cannot read it, the admi
   assert.match(await rows().first().innerText(), /Waiting/);
   // Sign out, and the administrator answers.
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await asAdmin('Questions');
   await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 3);
   await rows().first().click();
@@ -285,7 +285,7 @@ test('questions: a user asks a secret one, another user cannot read it, the admi
   await toast('The answer is saved.').first().waitFor();
   await page.waitForFunction(() => document.querySelector('main [data-action="row"]').textContent.includes('Answered'));
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await asUser('Questions');
   await page.waitForFunction(() => document.querySelectorAll('main [data-action="row"]').length === 3);
   await rows().first().click();

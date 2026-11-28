@@ -43,7 +43,7 @@ beforeEach(async () => {
   page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await installHelpers(page);
   await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
   problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
@@ -81,7 +81,11 @@ test('the login page: the form, the latest notices and questions, the demo accou
 test('a wrong password shows the message and signs nobody in; five of them lock the account', async () => {
   await signIn('user', 'nope');
   await page.waitForSelector('[data-ref="error"]:has-text("The user id or the password is wrong.")');
-  for (let i = 0; i < 5; i += 1) await pressAndSettle(page, page.getByRole('button', { name: 'Sign in' }));
+  // The form clears the password after a refusal, so each try types it again.
+  for (let i = 0; i < 5; i += 1) {
+    await page.locator('input[name="password"]').first().fill('wrong');
+    await pressAndSettle(page, page.getByRole('button', { name: 'Sign in' }));
+  }
   await page.waitForSelector('[data-ref="error"]:has-text("locked")');
   assert.equal(await page.locator('.v-app').count(), 0);
 });
@@ -103,7 +107,7 @@ test('the user signs in: the shell shows who, the menu of the role and a dashboa
   assert.equal(await page.locator('main .vf-stat-card').count(), 2, 'a user sees the notices and their own questions only');
   // Sign out and in again: the notice is hidden for today.
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'User!2345');
   await page.waitForSelector('.v-app');
   await page.waitForTimeout(300);
@@ -235,7 +239,7 @@ for (const [userId, password] of [['admin', 'Admin!2345'], ['user', 'User!2345']
 test('a phone-sized screen: the shell has no sideways scroll, the menu starts closed', async () => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.reload({ waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'User!2345');
   await page.waitForSelector('.v-app');
   const popup = page.locator('[role="dialog"]:has-text("Welcome to SimpleFrontend01")');

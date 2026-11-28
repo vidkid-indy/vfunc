@@ -11,9 +11,8 @@ import { label, refreshDictionary } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
 import { PROGRAMS } from '../app/programs.js';
-import { RecordBody } from '../dialogs/RecordBody.js';
+import { RecordForm } from '../dialogs/RecordForm.js';
 import { nest } from '../common/menuTree.js';
 
 export class MenuManageForm extends vf.VTreeMasterForm {
@@ -24,16 +23,16 @@ export class MenuManageForm extends vf.VTreeMasterForm {
   makeControls() {
     this.rows = [];
     this.current = null; // the menu shown on the right (a row, or { isNew, parent_id, type })
-    this.bar = makeToolbar([
+    this.bar = new vf.VToolbar({ items: [
       { key: 'folder', label: vf.t('menus.newFolder'), variant: 'primary', onClick: () => this.startNew('folder') },
       { key: 'screen', label: vf.t('menus.newScreen'), variant: 'primary', onClick: () => this.startNew('screen') },
       { key: 'up', label: vf.t('menus.up'), disabled: true, onClick: () => this.move(-1) },
       { key: 'down', label: vf.t('menus.down'), disabled: true, onClick: () => this.move(1) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
-    ]);
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() }
+    ] });
   }
 
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   async getTreeData() {
     this.rows = await call('menus.all');
@@ -54,7 +53,7 @@ export class MenuManageForm extends vf.VTreeMasterForm {
 
   follow() {
     const real = this.current && !this.current.isNew;
-    ['up', 'down', 'del'].forEach((key) => this.bar.buttons[key].setDisabled(!real));
+    ['up', 'down', 'del'].forEach((key) => this.bar.setDisabled(key, !real));
   }
 
   /** The folders a menu may sit in, with the root first. */
@@ -78,7 +77,7 @@ export class MenuManageForm extends vf.VTreeMasterForm {
       { key: 'sortOrder', label: vf.t('menus.order'), type: 'number' },
       { key: 'active', label: vf.t('menus.active'), type: 'checkbox' }
     );
-    return new RecordBody({
+    return new RecordForm({
       fields,
       cancelable: false,
       values: {

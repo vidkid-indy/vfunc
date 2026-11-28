@@ -195,7 +195,7 @@ this.bar.setDisabled('del', chosen.length === 0);
 ```
 
 - A preset (`add`, `remove`, `save`, `refresh`, `excelDownload`, `excelUpload`) gives a label and a look only. An upload button opens the file dialog and hands the file to `onClick`; reading it is the app's work.
-- While `onClick` returns an unsettled promise the button is busy. `confirm` (true or a sentence) asks first.
+- While `onClick` returns an unsettled promise the button is busy. A button that needs no busy look, one that opens a dialog for example, takes `busy: false` (it still does not run twice). `confirm` (true or a sentence) asks first.
 
 **`VErrorForm`** — for when the screen itself cannot be shown (not allowed, not found, server or network failure).
 

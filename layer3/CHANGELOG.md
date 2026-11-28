@@ -22,5 +22,9 @@ The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may
 - `vfunc-class-auth.js` (ES module `vfunc-class/auth`): `VLoginForm`, with the functions of the app for the server calls and an optional code step.
 - `VTabFrameForm`: places above and below the tabs, `getTabPanels()`, `getTabContent(id)`, `refreshTab(id)`. `VDashboardForm`: `getKpiCards()`, `getWidgets()`, `refreshDashboard()`; one column on a phone. A search form with `static searchOptional` (as `VTreeMasterForm`) has no search bar without search fields.
 
+- A `VToolbar` button that had the focus gets it back after its work (a dialog it opened would leave it nowhere). The error boxes of `VRecordForm` and `VLoginForm` have `data-ref="error"`. `VLoginForm` makes the code step only when `auth.verifyCode` is given.
+
+- `VToolbar` items take `busy: false`: no busy look while the promise of `onClick` runs (for a button that opens a dialog); it still does not run twice.
+
 ### Security
 - `rootAttrs()` sends `href`, `src`, `action`, `formaction` and `poster` through `vf.safeUrl` and never sets `srcdoc`; `VExcelSheetjs.importRows` drops headers named `__proto__`, `constructor` or `prototype`.

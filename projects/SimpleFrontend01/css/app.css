@@ -56,10 +56,8 @@ body {
 .sf-login__body { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: var(--vf-space-5); align-items: start; }
 .sf-login__card, .sf-login__panel { display: grid; gap: var(--vf-space-3); padding: var(--vf-space-4); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-md); }
 .sf-login__side { display: grid; gap: var(--vf-space-4); }
-.sf-login__heading { margin: 0; font-size: var(--vf-font-size-lg); }
 .sf-login__subheading { margin: 0; font-size: var(--vf-font-size-md); }
-.sf-login__lead, .sf-login__hint, .sf-login__none { margin: 0; color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); }
-.sf-login__links { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.sf-login__hint, .sf-login__none { margin: 0; color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); }
 .sf-login__demo { display: grid; gap: var(--vf-space-2); padding-block-start: var(--vf-space-3); border-block-start: 1px solid var(--vf-color-border); }
 .sf-login__chips { display: flex; flex-wrap: wrap; gap: var(--vf-space-2); }
 .sf-login__list { margin: 0; padding-inline-start: var(--vf-space-4); }

@@ -3,6 +3,8 @@
 // VLoginForm — the sign-in screen (D-060), in the optional file vfunc-class-auth.js. It talks to no
 // server itself: getAuth() (or the prop auth) gives it the functions of the app.
 //
+// A second step (login resolves { next: 'code' }) needs verifyCode; without it there is none.
+//
 //   { login({ userId, password }),      // → the user, or { next: 'code', … } for a second step
 //     verifyCode?({ userId, code, … }),  // → the user (it gets what login returned too)
 //     sendCode?({ userId, … }),          // "Send again" in the code step
@@ -73,7 +75,7 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
   template(state) {
     const heading = html`<h2 class="v-login__title">${state.title || msg('login.title')}</h2>`;
     const lead = state.lead ? html`<p class="v-login__lead">${state.lead}</p>` : '';
-    const error = state.error ? html`<div class="v-login__error" role="alert">${state.error}</div>` : '';
+    const error = state.error ? html`<div class="v-login__error" role="alert" data-ref="error">${state.error}</div>` : '';
     return html`<form class="v-login__form" data-action="v-login" novalidate>${heading}${lead}${error}
       <div class="v-login__password">${this.slot('fields', 'v-login__fields')}${this.slot('submit', 'v-login__submit')}${this.slot('links', 'v-login__links')}${this.slot('providers', 'v-login__providers')}</div>
       <div class="v-login__code"><p class="v-login__hint">${msg('login.codeHint')}</p>${this.slot('code', 'v-login__fields')}${this.slot('verify', 'v-login__submit')}${this.slot('codeLinks', 'v-login__links')}</div>
@@ -105,6 +107,7 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
         attempt(self, function () { return auth.providerLogin(provider.id); }, function (user) { if (user) signedIn(self, user); });
       });
     });
+    if (!auth.verifyCode) return; // no second step: no hidden fields in the page
     this.code = new vf.VInput({ label: msg('login.code'), name: 'code', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: 12 });
     this.add(this.code, 'code', { internal: true });
     this._verify = button(this, 'verify', { label: msg('login.verify'), variant: 'primary', type: 'submit' });
@@ -138,7 +141,7 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
       return Promise.resolve(false);
     }
     return attempt(this, function () { return auth.login({ userId: userId, password: password }); }, function (result) {
-      if (result && result.next === 'code') {
+      if (result && result.next === 'code' && self.code) {
         self._pending = merged({ userId: userId }, result);
         delete self._pending.next;
         self.password.setValue('');
@@ -157,7 +160,7 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
   reset() {
     this._pending = null;
     this.password.setValue('');
-    this.code.setValue('');
+    if (this.code) this.code.setValue('');
     this.setState({ step: 'password', error: '' });
   },
 

@@ -7,7 +7,7 @@
 import { call } from '../api/client.js';
 import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 
 /** The kind of each setting (the server has the same table with the limits). */
 const KINDS = {

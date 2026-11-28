@@ -9,7 +9,7 @@ import { label } from '../i18n.js';
 import { notify } from './notify.js';
 import { describe } from './errors.js';
 import { confirmAction } from './confirm.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 import { openDialog } from '../dialogs/openDialog.js';
 import { PostViewBody } from '../dialogs/PostViewBody.js';
 

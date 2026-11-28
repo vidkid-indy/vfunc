@@ -10,8 +10,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 
 export class CodeManageForm extends vf.VSearchGridGridForm {
   onInit() {
@@ -20,21 +19,21 @@ export class CodeManageForm extends vf.VSearchGridGridForm {
 
   makeControls() {
     this.query = new vf.VInput({ label: vf.t('codes.search'), name: 'q', autocomplete: 'off' });
-    this.groupBar = makeToolbar([
-      { key: 'add', label: vf.t('codes.addGroup'), variant: 'primary', onClick: () => this.editGroup(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.editGroup(false) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.deleteGroup() }
-    ]);
-    this.codeBar = makeToolbar([
-      { key: 'add', label: vf.t('codes.addCode'), variant: 'primary', disabled: true, onClick: () => this.editCode(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.editCode(false) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.deleteCode() }
-    ]);
+    this.groupBar = new vf.VToolbar({ items: [
+      { key: 'add', label: vf.t('codes.addGroup'), variant: 'primary', busy: false, onClick: () => this.editGroup(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.editGroup(false) },
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.deleteGroup() }
+    ] });
+    this.codeBar = new vf.VToolbar({ items: [
+      { key: 'add', label: vf.t('codes.addCode'), variant: 'primary', disabled: true, busy: false, onClick: () => this.editCode(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.editCode(false) },
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.deleteCode() }
+    ] });
   }
 
   getSearchFields() { return this.query; }
-  getBodyButtonsLayout() { return this.groupBar.box; }
-  getBody2ButtonsLayout() { return this.codeBar.box; }
+  getBodyButtonsLayout() { return this.groupBar; }
+  getBody2ButtonsLayout() { return this.codeBar; }
 
   getMasterGridColumns() {
     return [
@@ -79,9 +78,9 @@ export class CodeManageForm extends vf.VSearchGridGridForm {
   /** The detail follows the chosen group; the buttons follow what is chosen. */
   chooseGroup() {
     const group = this.chosenGroup();
-    this.groupBar.buttons.edit.setDisabled(!group);
-    this.groupBar.buttons.del.setDisabled(!group);
-    this.codeBar.buttons.add.setDisabled(!group);
+    this.groupBar.setDisabled('edit', !group);
+    this.groupBar.setDisabled('del', !group);
+    this.codeBar.setDisabled('add', !group);
     this.detailGrid.clearSelection();
     this.chooseCode();
     return this.refreshDetailGrid();
@@ -89,8 +88,8 @@ export class CodeManageForm extends vf.VSearchGridGridForm {
 
   chooseCode() {
     const code = this.chosenCode();
-    this.codeBar.buttons.edit.setDisabled(!code);
-    this.codeBar.buttons.del.setDisabled(!code);
+    this.codeBar.setDisabled('edit', !code);
+    this.codeBar.setDisabled('del', !code);
   }
 
   async editGroup(isNew) {

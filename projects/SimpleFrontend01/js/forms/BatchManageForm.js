@@ -9,7 +9,6 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
 
 export class BatchManageForm extends vf.VSearchGridGridForm {
   onInit() {
@@ -19,17 +18,17 @@ export class BatchManageForm extends vf.VSearchGridGridForm {
   async makeControls() {
     this.jobs = await call('batch.jobs');
     this.keyField = new vf.VInput({ label: vf.t('batch.search'), name: 'jobKey', autocomplete: 'off' });
-    this.bar = makeToolbar(this.jobs.map((job) => ({
+    this.bar = new vf.VToolbar({ items: this.jobs.map((job) => ({
       key: job.jobKey,
       label: vf.t('batch.run', { name: vf.t('batch.j.' + job.jobKey), schedule: job.schedule }),
       onClick: () => this.run(job)
-    })));
-    this.refreshButton = makeToolbar([{ key: 'refresh', label: vf.t('batch.refresh'), onClick: () => this.reload() }]);
+    })) });
+    this.refreshButton = new vf.VToolbar({ items: [{ key: 'refresh', label: vf.t('batch.refresh'), onClick: () => this.reload() }] });
   }
 
   getSearchFields() { return this.keyField; }
-  getBodyButtonsLayout() { return this.bar.box; }
-  getBody2ButtonsLayout() { return this.refreshButton.box; }
+  getBodyButtonsLayout() { return this.bar; }
+  getBody2ButtonsLayout() { return this.refreshButton; }
 
   getMasterGridColumns() {
     return [

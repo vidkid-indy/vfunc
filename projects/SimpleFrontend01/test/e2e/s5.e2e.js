@@ -44,7 +44,7 @@ beforeEach(async () => {
   page.on('response', (res) => { if (res.status() >= 400 && !expectedHttpNoise(res.url(), res.status())) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await installHelpers(page);
   await page.goto(server.origin + '/projects/SimpleFrontend01/' + server.query, { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
   problems.length = 0; // (a real server answers 401 to the first auth.me of a page)
 });
 
@@ -168,7 +168,7 @@ test('my page: the name changes in the header, a mismatch and a wrong current pa
   await page.getByRole('button', { name: 'Verify', exact: true }).click();
   await page.waitForSelector('[role="dialog"]', { state: 'detached' });
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'Brand!2345a');
   assert.deepEqual(problems, []);
 });

@@ -8,9 +8,8 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
 import { exportRows } from '../common/excel.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 import { SelectGridForm } from './SelectGridForm.js';
 
 export class LicenseManageForm extends SelectGridForm {
@@ -24,16 +23,16 @@ export class LicenseManageForm extends SelectGridForm {
     this.queryField = new vf.VInput({ label: vf.t('license.query'), name: 'q', autocomplete: 'off' });
     const buttons = [];
     if (admin) {
-      buttons.push({ key: 'add', label: vf.t('license.add'), variant: 'primary', onClick: () => this.edit(true) });
-      buttons.push({ key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) });
-      buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() });
+      buttons.push({ key: 'add', label: vf.t('license.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) });
+      buttons.push({ key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) });
+      buttons.push({ key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() });
     }
     buttons.push({ key: 'export', label: vf.t('common.exportExcel'), onClick: () => this.exportList() });
-    this.bar = makeToolbar(buttons);
+    this.bar = new vf.VToolbar({ items: buttons });
   }
 
   getSearchFields() { return this.queryField; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {
     return [
@@ -53,8 +52,8 @@ export class LicenseManageForm extends SelectGridForm {
 
   follow() {
     const n = this.chosen().length;
-    if (this.bar.buttons.edit) this.bar.buttons.edit.setDisabled(n !== 1);
-    if (this.bar.buttons.del) this.bar.buttons.del.setDisabled(n === 0);
+    if (this.bar.button('edit')) this.bar.setDisabled('edit', n !== 1);
+    if (this.bar.button('del')) this.bar.setDisabled('del', n === 0);
   }
 
   async edit(isNew) {

@@ -8,7 +8,6 @@ import { call } from '../api/client.js';
 import { label } from '../i18n.js';
 import { richHtml } from '../common/sanitize.js';
 import { categoryOptions, writePost, removePosts } from '../common/posts.js';
-import { makeToolbar } from '../common/toolbar.js';
 
 export class FaqForm extends vf.VSearchBodyForm {
   onInit() {
@@ -25,12 +24,12 @@ export class FaqForm extends vf.VSearchBodyForm {
     this.fields.add(this.keywordField);
     this.fields.add(this.categoryField);
     this.accordion = new vf.VAccordion({ items: [], headingLevel: 2 });
-    this.bar = makeToolbar(this.admin ? [{ key: 'add', label: vf.t('posts.faqAdd'), variant: 'primary', onClick: () => this.addPost() }] : []);
+    this.bar = new vf.VToolbar({ items: this.admin ? [{ key: 'add', label: vf.t('posts.faqAdd'), variant: 'primary', busy: false, onClick: () => this.addPost() }] : [] });
   }
 
   getSearchFields() { return this.fields; }
   getBodyLayout() { return this.accordion; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   /** The questions of the search, as accordion items; an administrator's panel carries the buttons. */
   async refreshControls() {

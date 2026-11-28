@@ -10,7 +10,6 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
 
 export class DbMigrationForm extends vf.VSingleBodyForm {
   onInit() {
@@ -26,13 +25,13 @@ export class DbMigrationForm extends vf.VSingleBodyForm {
       { key: 'state_text', label: vf.t('migration.state') },
       { key: 'note', label: vf.t('migration.note') }
     ], pageSize: 20 });
-    this.bar = makeToolbar([{ key: 'run', label: vf.t('migration.runAll'), variant: 'primary', onClick: () => this.runAll() }]);
+    this.bar = new vf.VToolbar({ items: [{ key: 'run', label: vf.t('migration.runAll'), variant: 'primary', onClick: () => this.runAll() }] });
     this.notice = new vf.VAlert({ variant: 'warning', message: vf.t('migration.warning') });
   }
 
   getBodyInfoLayout() { return this.notice; }
   getBodyLayout() { return this.grid; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   rowsOf() {
     return this.tables.map((t) => {
@@ -47,7 +46,7 @@ export class DbMigrationForm extends vf.VSingleBodyForm {
 
   async runAll() {
     if (!await confirmAction({ title: vf.t('migration.confirm', { count: this.tables.length }), message: vf.t('migration.confirmHint'), confirmLabel: vf.t('migration.runAll') })) return;
-    this.bar.buttons.run.setDisabled(true);
+    this.bar.setDisabled('run', true);
     this.states = {};
     let failed = 0;
     for (const t of this.tables) {
@@ -62,7 +61,7 @@ export class DbMigrationForm extends vf.VSingleBodyForm {
       }
       this.refreshControls();
     }
-    this.bar.buttons.run.setDisabled(false);
+    this.bar.setDisabled('run', false);
     notify(vf.t('migration.done', { ok: this.tables.length - failed, failed }), failed ? 'danger' : 'success');
   }
 }

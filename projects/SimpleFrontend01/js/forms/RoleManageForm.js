@@ -9,8 +9,7 @@ import { label } from '../i18n.js';
 import { notify } from '../common/notify.js';
 import { describe } from '../common/errors.js';
 import { confirmAction } from '../common/confirm.js';
-import { makeToolbar } from '../common/toolbar.js';
-import { editRecord } from '../dialogs/RecordBody.js';
+import { editRecord } from '../dialogs/RecordForm.js';
 import { nest, foldersOf, screensOf } from '../common/menuTree.js';
 
 const ADMIN = 'R_ADMIN';
@@ -22,15 +21,15 @@ export class RoleManageForm extends vf.VSearchGridForm {
 
   makeControls() {
     this.query = new vf.VInput({ label: vf.t('roles.search'), name: 'q', autocomplete: 'off' });
-    this.bar = makeToolbar([
-      { key: 'add', label: vf.t('roles.add'), variant: 'primary', onClick: () => this.edit(true) },
-      { key: 'edit', label: vf.t('common.edit'), disabled: true, onClick: () => this.edit(false) },
-      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, onClick: () => this.removeRows() }
-    ]);
+    this.bar = new vf.VToolbar({ items: [
+      { key: 'add', label: vf.t('roles.add'), variant: 'primary', busy: false, onClick: () => this.edit(true) },
+      { key: 'edit', label: vf.t('common.edit'), disabled: true, busy: false, onClick: () => this.edit(false) },
+      { key: 'del', label: vf.t('common.delete'), variant: 'danger', disabled: true, busy: false, onClick: () => this.removeRows() }
+    ] });
   }
 
   getSearchFields() { return this.query; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {
     return [
@@ -49,8 +48,8 @@ export class RoleManageForm extends vf.VSearchGridForm {
   }
 
   onGridSelect(rows) {
-    this.bar.buttons.edit.setDisabled(rows.length !== 1);
-    this.bar.buttons.del.setDisabled(rows.length === 0);
+    this.bar.setDisabled('edit', rows.length !== 1);
+    this.bar.setDisabled('del', rows.length === 0);
   }
 
   async edit(isNew) {
@@ -73,7 +72,7 @@ export class RoleManageForm extends vf.VSearchGridForm {
       values: { roleId: role.role_id, name: role.role_name, description: role.description, menuIds: screensOf(own, menus) },
       save: (values) => call('roles.save', Object.assign({ isNew }, values))
     });
-    if (done) { notify(vf.t('common.saved'), 'success'); this.grid.clearSelection(); await this.refreshControls(); this.bar.buttons.edit.setDisabled(true); this.bar.buttons.del.setDisabled(true); }
+    if (done) { notify(vf.t('common.saved'), 'success'); this.grid.clearSelection(); await this.refreshControls(); this.bar.setDisabled('edit', true); this.bar.setDisabled('del', true); }
   }
 
   async removeRows() {
@@ -87,7 +86,7 @@ export class RoleManageForm extends vf.VSearchGridForm {
     }
     this.grid.clearSelection();
     await this.refreshGrid();
-    this.bar.buttons.edit.setDisabled(true);
-    this.bar.buttons.del.setDisabled(true);
+    this.bar.setDisabled('edit', true);
+    this.bar.setDisabled('del', true);
   }
 }

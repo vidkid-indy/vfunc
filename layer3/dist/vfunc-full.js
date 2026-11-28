@@ -6631,9 +6631,15 @@
     if (entry.busy) return;
     const self2 = this;
     const item = entry.item;
+    const held = typeof document !== "undefined" && entry.button.$node.contains(document.activeElement);
     const done = /* @__PURE__ */ __name(function() {
       entry.busy = false;
-      if (!self2._gone) entry.button.setProps({ loading: false });
+      if (self2._gone) return;
+      entry.button.setProps({ loading: false });
+      if (!held) return;
+      entry.button.vfunc.refresh();
+      const node2 = entry.button.$node.querySelector("button");
+      if (node2 && (!document.activeElement || document.activeElement === document.body)) node2.focus();
     }, "done");
     const fail = /* @__PURE__ */ __name(function(err) {
       done();
@@ -6642,7 +6648,7 @@
     const act = /* @__PURE__ */ __name(function() {
       const result = item.onClick ? item.onClick.call(self2, file, item.key) : self2.onAction(item.key, file);
       if (result && typeof result.then === "function") {
-        entry.button.setProps({ loading: true });
+        if (item.busy !== false) entry.button.setProps({ loading: true });
         result.then(done, fail);
       } else {
         done();
@@ -7614,7 +7620,7 @@
     return { class: "v-record", "data-columns": state.columns === 2 ? "2" : null };
   };
   proto14.template = function(state) {
-    const error = state.error ? ui_default.html`<div class="v-record__error" role="alert">${state.error}</div>` : "";
+    const error = state.error ? ui_default.html`<div class="v-record__error" role="alert" data-ref="error">${state.error}</div>` : "";
     return ui_default.html`<form class="v-record__form" data-action="v-record" novalidate>${error}${this.slot("fields", "v-record__fields")}${this.slot("actions", "v-record__actions")}</form>`;
   };
   proto14.delegates = function() {

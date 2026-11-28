@@ -9,7 +9,6 @@ import { call } from '../api/client.js';
 import { label } from '../i18n.js';
 import { plainText } from '../common/sanitize.js';
 import { categoryOptions, writePost, showPost } from '../common/posts.js';
-import { makeToolbar } from '../common/toolbar.js';
 
 export class PostListForm extends vf.VSearchGridForm {
   /** @returns {{ type: string, menu: string, addLabel: string, adminOnly: boolean, categoryGroup?: string }} */
@@ -33,11 +32,11 @@ export class PostListForm extends vf.VSearchGridForm {
       this.categoryField = new vf.VSelect({ label: vf.t('posts.category'), name: 'category', placeholder: vf.t('common.all'), options: this.categories });
       this.fields.add(this.categoryField);
     }
-    this.bar = makeToolbar(canWrite ? [{ key: 'add', label: vf.t(kind.addLabel), variant: 'primary', onClick: () => this.addPost() }] : []);
+    this.bar = new vf.VToolbar({ items: canWrite ? [{ key: 'add', label: vf.t(kind.addLabel), variant: 'primary', busy: false, onClick: () => this.addPost() }] : [] });
   }
 
   getSearchFields() { return this.fields; }
-  getBodyButtonsLayout() { return this.bar.box; }
+  getBodyButtonsLayout() { return this.bar; }
 
   getGridColumns() {
     const kind = this.postKind();
