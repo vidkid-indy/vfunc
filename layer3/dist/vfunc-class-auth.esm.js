@@ -64,6 +64,16 @@ function msg(key, override, params) {
 }
 __name(msg, "msg");
 
+// layer3/src/_internal/dev.js
+function warn(message) {
+  if (typeof console !== "undefined" && console.warn) console.warn("[vfunc-class] " + message);
+}
+__name(warn, "warn");
+function stepRefused(next) {
+  warn('VLoginForm: the sign-in needs the step "' + next + '", which needs auth.verifyCode; it was refused.');
+}
+__name(stepRefused, "stepRefused");
+
 // layer3/src/auth/VLoginForm.js
 var html = default2.html;
 function button(form, name, props, onClick) {
@@ -107,6 +117,8 @@ function merged(a, b) {
 __name(merged, "merged");
 function signedIn(form, user) {
   form.password.setValue("");
+  if (form.code) form.code.setValue("");
+  form._pending = null;
   form.onSignedIn(user);
 }
 __name(signedIn, "signedIn");
@@ -188,7 +200,8 @@ var VLoginForm = default2.VClass.register(default2.VClass.extend({
       return attempt(this, function() {
         return auth.verifyCode(given);
       }, function(user) {
-        signedIn(self, user);
+        if (user && !user.next) signedIn(self, user);
+        else self.onFailed(null);
       });
     }
     const userId = String(this.userId.getValue() || "").trim();
@@ -200,7 +213,12 @@ var VLoginForm = default2.VClass.register(default2.VClass.extend({
     return attempt(this, function() {
       return auth.login({ userId, password });
     }, function(result) {
-      if (result && result.next === "code" && self.code) {
+      if (result && result.next) {
+        if (result.next !== "code" || !self.code) {
+          stepRefused(result.next);
+          self.onFailed(null);
+          return;
+        }
         self._pending = merged({ userId }, result);
         delete self._pending.next;
         self.password.setValue("");
@@ -209,6 +227,8 @@ var VLoginForm = default2.VClass.register(default2.VClass.extend({
         self.vfunc.refresh();
         const input = self.code.$node.querySelector("input");
         if (input) input.focus();
+      } else if (!result) {
+        self.onFailed(null);
       } else {
         signedIn(self, result);
       }

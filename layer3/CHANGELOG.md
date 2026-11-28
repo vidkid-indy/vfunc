@@ -27,4 +27,5 @@ The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may
 - `VToolbar` items take `busy: false`: no busy look while the promise of `onClick` runs (for a button that opens a dialog); it still does not run twice.
 
 ### Security
+- `VLoginForm`: an answer that is not a user never counts as a sign-in. A second step (`{ next: 'code' }`) without `auth.verifyCode`, an unknown step, or an empty answer of `login` or `verifyCode` is a failure (with a development warning for the missing `verifyCode`). After a sign-in the code and what the second step needed are cleared.
 - `rootAttrs()` sends `href`, `src`, `action`, `formaction` and `poster` through `vf.safeUrl` and never sets `srcdoc`; `VExcelSheetjs.importRows` drops headers named `__proto__`, `constructor` or `prototype`.

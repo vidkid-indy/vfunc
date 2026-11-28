@@ -259,6 +259,45 @@ test('VApplication shows its ErrorForm for a form that cannot be loaded; 401 goe
   app.destroy();
 });
 
+test('VLoginForm: an answer that is not a user is never a sign-in; nothing of the sign-in stays', async () => {
+  const signed = [];
+  const warnings = [];
+  const warn = console.warn;
+  console.warn = (m) => warnings.push(String(m));
+  try {
+    let answer = { next: 'code', ticket: 't' };
+    const noCode = new VLoginForm({ auth: { login: () => answer }, onSignedIn: (u) => signed.push(u) });
+    await noCode.ready;
+    host().appendChild(noCode.$node);
+    const tryOnce = async (form) => { form.userId.setValue('ada'); form.password.setValue('pw'); await form.submit(); await tick(); };
+    await tryOnce(noCode);
+    assert.deepEqual(signed, [], 'a second step without verifyCode does not sign in');
+    assert.match(noCode.$node.textContent, /Sign-in failed/);
+    assert.match(warnings.join(' '), /needs auth\.verifyCode/);
+    for (answer of [null, undefined, false, { next: 'sms' }]) await tryOnce(noCode);
+    assert.deepEqual(signed, [], 'empty answers and unknown steps do not sign in');
+    noCode.destroy();
+
+    let verified = null;
+    const withCode = new VLoginForm({ auth: { login: () => ({ next: 'code', ticket: 't2' }), verifyCode: () => verified }, onSignedIn: (u) => signed.push(u) });
+    await withCode.ready;
+    host().appendChild(withCode.$node);
+    await tryOnce(withCode);
+    withCode.code.setValue('123');
+    await withCode.submit();
+    assert.deepEqual(signed, [], 'verifyCode that gives nothing does not sign in');
+    assert.match(withCode.$node.textContent, /could not be verified/);
+    verified = { id: 'ada' };
+    await withCode.submit();
+    assert.deepEqual(signed, [{ id: 'ada' }]);
+    assert.equal(withCode.code.getValue(), '', 'the code is cleared');
+    assert.equal(withCode._pending, null, 'the ticket is not kept');
+    withCode.destroy();
+  } finally {
+    console.warn = warn;
+  }
+});
+
 test('VLoginForm: asks the app, hides why it failed, a code step, other ways to sign in', async () => {
   const calls = [];
   const users = [];

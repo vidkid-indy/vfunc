@@ -22,6 +22,11 @@ export function oldEngine(have, needs) {
   if (older) warn('vfunc ' + have + ' is loaded; this vfunc-class needs vfunc ' + needs + ' or newer (same major version).');
 }
 
+/** VLoginForm got a second step it cannot take (D-060): the sign-in was refused, not taken as done. */
+export function stepRefused(next) {
+  warn('VLoginForm: the sign-in needs the step "' + next + '", which needs auth.verifyCode; it was refused.');
+}
+
 function nameOf(owner) {
   const meta = owner && owner.constructor && owner.constructor.meta;
   return (meta && meta.name) || (owner && owner.constructor && owner.constructor.name) || 'VClass';

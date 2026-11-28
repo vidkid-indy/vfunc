@@ -3,7 +3,8 @@
 // VLoginForm — the sign-in screen (D-060), in the optional file vfunc-class-auth.js. It talks to no
 // server itself: getAuth() (or the prop auth) gives it the functions of the app.
 //
-// A second step (login resolves { next: 'code' }) needs verifyCode; without it there is none.
+// A second step (login resolves { next: 'code' }) needs verifyCode. Without it the answer is a
+// failure, never a sign-in (and a development warning says why).
 //
 //   { login({ userId, password }),      // → the user, or { next: 'code', … } for a second step
 //     verifyCode?({ userId, code, … }),  // → the user (it gets what login returned too)
@@ -20,6 +21,7 @@
 import vf from '../_internal/core.js';
 import { metaOf } from '../_internal/catalog.js';
 import { msg } from '../_internal/messages.js';
+import { stepRefused } from '../_internal/dev.js';
 
 const html = vf.html;
 
@@ -58,8 +60,11 @@ function merged(a, b) {
   return out;
 }
 
+/** Signed in: nothing of the sign-in stays in the form (password, code, what the second step needed). */
 function signedIn(form, user) {
   form.password.setValue('');
+  if (form.code) form.code.setValue('');
+  form._pending = null;
   form.onSignedIn(user);
 }
 
@@ -132,7 +137,10 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
       const code = String(this.code.getValue() || '').trim();
       if (!code) return Promise.resolve(false);
       const given = merged(this._pending, { code: code });
-      return attempt(this, function () { return auth.verifyCode(given); }, function (user) { signedIn(self, user); });
+      return attempt(this, function () { return auth.verifyCode(given); }, function (user) {
+        if (user && !user.next) signedIn(self, user);
+        else self.onFailed(null);
+      });
     }
     const userId = String(this.userId.getValue() || '').trim();
     const password = this.password.getValue() || '';
@@ -141,7 +149,13 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
       return Promise.resolve(false);
     }
     return attempt(this, function () { return auth.login({ userId: userId, password: password }); }, function (result) {
-      if (result && result.next === 'code' && self.code) {
+      if (result && result.next) {
+        // A step this form cannot take is a failure: it must never count as signed in.
+        if (result.next !== 'code' || !self.code) {
+          stepRefused(result.next);
+          self.onFailed(null);
+          return;
+        }
         self._pending = merged({ userId: userId }, result);
         delete self._pending.next;
         self.password.setValue('');
@@ -150,6 +164,8 @@ export const VLoginForm = vf.VClass.register(vf.VClass.extend({
         self.vfunc.refresh();
         const input = self.code.$node.querySelector('input');
         if (input) input.focus();
+      } else if (!result) {
+        self.onFailed(null); // no user: not signed in
       } else {
         signedIn(self, result);
       }
