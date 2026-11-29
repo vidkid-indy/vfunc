@@ -1,8 +1,8 @@
 # layer2 — class-free components
 
-Stage 2 (in progress, not released yet). `vs*` functions return markup (`SafeHtml`, usable as a string and inside `vf.html`), `vf*` factories return instances. Built only on the public API of layer 1, plus the built-in grid and chart, third-party adapters and the integration kit. Layers 1 and 2 are released together as 1.0.0.
+Stage 2 (in the npm package `vfunc` since 1.0.0). `vs*` functions return markup (`SafeHtml`, usable as a string and inside `vf.html`), `vf*` factories return instances. Built only on the public API of layer 1, plus the built-in grid and chart, third-party adapters and the integration kit. Layers 1 and 2 are released together in the package `vfunc`.
 
-2단계(작업 중, 아직 게시 전). `vs*`는 마크업(`SafeHtml`, 문자열처럼 쓰이고 `vf.html` 안에 넣을 수 있음), `vf*`는 인스턴스를 돌려줍니다. layer1 공개 API만으로 만들고, 기본 그리드·차트, 서드파티 어댑터, 통합 킷을 함께 둡니다. layer1과 layer2는 1.0.0으로 함께 게시합니다.
+2단계(npm 패키지 `vfunc`에 들어 있음, 1.0.0부터). `vs*`는 마크업(`SafeHtml`, 문자열처럼 쓰이고 `vf.html` 안에 넣을 수 있음), `vf*`는 인스턴스를 돌려줍니다. layer1 공개 API만으로 만들고, 기본 그리드·차트, 서드파티 어댑터, 통합 킷을 함께 둡니다. layer1과 layer2는 `vfunc` 패키지로 함께 게시합니다.
 
 | Path / 경로 | Contents / 내용 |
 |---|---|

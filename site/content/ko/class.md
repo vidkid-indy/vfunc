@@ -1,6 +1,6 @@
 # 클래스 앱 (layer3)
 
-layer3(`vfunc-class`)는 엔진과 layer2 위에 얹는 클래스입니다. 화면마다 클래스 하나를 두고, 컨트롤·컨테이너·템플릿·앱 쉘을 모아 앱을 만듭니다. 쓰는 곳에만 쓰세요. 일반 HTML과 layer1·layer2로 충분한 곳은 그대로 둬도 됩니다. layer3는 버전이 따로인 npm 패키지 `vfunc-class`이며 vfunc 1.3.0 이상이 필요합니다. 아직 릴리스 전(vfunc-class 0.8.0 예정)이라 지금은 저장소에서 `layer3/dist/vfunc-class.js`를 직접 불러 씁니다.
+layer3(`vfunc-class`)는 엔진과 layer2 위에 얹는 클래스입니다. 화면마다 클래스 하나를 두고, 컨트롤·컨테이너·템플릿·앱 쉘을 모아 앱을 만듭니다. 쓰는 곳에만 쓰세요. 일반 HTML과 layer1·layer2로 충분한 곳은 그대로 둬도 됩니다. layer3는 버전이 따로인 npm 패키지 `vfunc-class`이며 vfunc 1.3.0 이상이 필요합니다. 0.8.0부터 npm과 CDN에 게시되어 있습니다(아래 불러오기).
 
 ## 불러오기
 

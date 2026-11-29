@@ -10,6 +10,8 @@ import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase } from './site.mjs';
 import { readTokens, checkContrast } from '../layer1/starter/tools/design-check.mjs';
+import { createHash } from 'node:crypto';
+import { VERSION, CLASS_VERSION } from './versions.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFileSync(ROOT + path, 'utf8').replace(/\r\n/g, '\n');
@@ -444,11 +446,20 @@ test('the built vfunc-class page: the diagram, the places from the metadata, no 
         const cells = [...panel.matchAll(/<span class="places__cell(?: places__cell--buttons)?">(\w+)<\/span>/g)].map((m) => m[1]);
         assert.deepEqual(cells, regions.map((r) => r.name), open);
       }
-      // the package is not on npm: no CDN address of vfunc-class, no SRI for it, and the files named exist
-      assert.doesNotMatch(html, /cdn\.jsdelivr\.net\/npm\/vfunc-class/);
-      for (const file of ['layer3/dist/vfunc-class.min.js', 'layer3/dist/vfunc-class.css', 'layer3/dist/vfunc-class-data.min.js', 'layer3/dist/vfunc-class-auth.min.js', 'layer3/dist/vfunc-class.locale.ko.js', 'layer3/dist/vfunc-class-thirdparty.min.js']) {
-        assert.ok(html.indexOf(file) >= 0 && existsSync(ROOT + file), file);
+      // the published package: CDN tags of both packages with exact versions, each file with the SRI of the repository's copy
+      const shown = html.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const tags = [...shown.matchAll(/(?:src|href)="https:\/\/cdn\.jsdelivr\.net\/npm\/(vfunc(?:-class)?)@([\d.]+)\/([\w./-]+)"\s+integrity="([^"]+)"/g)];
+      const classFiles = tags.filter((m) => m[1] === 'vfunc-class');
+      assert.deepEqual(classFiles.map((m) => m[3]), ['css/vfunc-class.css', 'dist/vfunc-class.min.js', 'dist/vfunc-class-data.min.js', 'dist/vfunc-class-auth.min.js', 'dist/vfunc-class.locale.ko.js', 'dist/vfunc-class-thirdparty.min.js']);
+      for (const m of tags) {
+        assert.equal(m[2], m[1] === 'vfunc' ? VERSION : CLASS_VERSION, m[1] + ' version');
+        const repo = m[1] === 'vfunc-class' ? 'layer3/' + m[3].replace(/^css\//, 'dist/')
+          : m[3].startsWith('css/vfunc.tokens') ? 'layer1/' + m[3] : m[3].startsWith('css/') ? 'layer2/dist/' + m[3].slice(4)
+            : (/vfunc-ui/.test(m[3]) ? 'layer2/' : 'layer1/') + m[3];
+        assert.equal(m[4], 'sha384-' + createHash('sha384').update(readFileSync(ROOT + repo)).digest('base64'), repo);
       }
+      assert.doesNotMatch(html, /src="layer3\/dist\//, 'no repository path left');
+      assert.doesNotMatch(html, /게시 전|not published|not on npm|after publication/);
       assert.match(html, /npm i vfunc@[\d.]+ vfunc-class@[\d.]+/);
       assert.equal((html.match(/<iframe/g) || []).length, 0);
       assert.match(html, /data-src="\.\.\/layer3\/examples\/playground\/index\.html"/);

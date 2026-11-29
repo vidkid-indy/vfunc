@@ -1,6 +1,6 @@
 # Class apps (layer 3)
 
-Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. You write one class per screen and put controls, containers, templates and the app shell together into an app. Use it where it helps; plain HTML with layers 1 and 2 stays fine. Layer 3 is the npm package `vfunc-class`, with its own version; it needs vfunc 1.3.0 or newer. It is not released yet (planned as vfunc-class 0.8.0), so for now load `layer3/dist/vfunc-class.js` from the repository.
+Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. You write one class per screen and put controls, containers, templates and the app shell together into an app. Use it where it helps; plain HTML with layers 1 and 2 stays fine. Layer 3 is the npm package `vfunc-class`, with its own version; it needs vfunc 1.3.0 or newer. It is on npm and the CDN from 0.8.0 (see Loading below).
 
 ## Loading
 

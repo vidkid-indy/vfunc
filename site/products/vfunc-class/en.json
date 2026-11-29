@@ -4,10 +4,10 @@
   "sections": [
     {
       "type": "hero",
-      "eyebrow": "layer 3 · vfunc-class v{classVersion} · not published yet",
+      "eyebrow": "layer 3 · vfunc-class v{classVersion}",
       "title": "Business screens as classes",
       "lead": "Keep a function where a function is enough, and group the growing screens into classes. {classes} classes (`VClass`, the `V*` controls, screen templates, the app shell) are {app}KB gzipped.",
-      "note": "It is not on npm yet. For now load `layer3/dist/` from the repository (see [Install](#install) below). vfunc and layer 2 come first.",
+      "note": "The npm package `vfunc-class`. Install it from the CDN or npm (see [Install](#install) below). vfunc (layers 1 and 2) 1.3.0 or newer comes first.",
       "actions": [
         { "label": "Docs", "href": "@docs", "kind": "primary" },
         { "label": "Open the gallery", "href": "../layer3/examples/gallery/index.html" },
@@ -167,8 +167,8 @@
       "type": "install",
       "title": "Install",
       "items": [
-        { "title": "Files of the repository", "text": "It is not on npm yet, so there is no CDN address either. For now load the `dist/` files of the repository, in the order vfunc, vfunc-ui, vfunc-class.", "snippet": "class-files", "lang": "html", "wide": true },
-        { "title": "npm, after publication", "text": "The commands for after it is published. `vfunc-class` needs `vfunc` 1.3.0 or newer.", "snippet": "class-npm", "lang": "bash", "wide": true }
+        { "title": "CDN", "text": "Tags with exact versions and SRI. The order is vfunc, vfunc-ui, then vfunc-class; the two packages have their own versions.", "snippet": "class-cdn", "lang": "html", "wide": true },
+        { "title": "npm", "text": "For a project with a bundler. `vfunc-class` needs `vfunc` 1.3.0 or newer.", "snippet": "class-npm", "lang": "bash", "wide": true }
       ]
     },
     {
@@ -180,7 +180,7 @@
         { "q": "Are there names I must not use for my methods?", "a": "`add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag` and `rootAttrs`. The engine and the templates call them, so a class that defines one fails at once with a `TypeError` when it is made (in the production `.min.js` too). Name yours `addPost` or `removeRows`." },
         { "q": "Where do sign-in and permissions live?", "a": "On the server. `canEnter` and route guards are only convenience on the screen, not access control, and the shell does not store a sign-in. Keep the session in an HttpOnly cookie and the lockout and attempt limits on the server. `VLoginForm` does not store the password and clears it when sign-in fails." },
         { "q": "Can I make my own template or control?", "a": "For a template, inherit from a near one (`VSearchBodyForm` and the like) and fill the hooks. To wrap your own layer 2 style function as a `V*` control, use `vf.VControl.define({ meta, tier })`. A class of yours is in the registry only if it has a `static meta`. See [Controls and containers](class-controls.md)." },
-        { "q": "What is not there yet?", "a": "A step-by-step wizard form and a month calendar. You can build them with the parts above, and `SimpleFrontend01` shows how. The package is also not published yet (0.8.0), so before 1.0.0 the API may change in a new minor version." }
+        { "q": "What is not there yet?", "a": "A step-by-step wizard form and a month calendar. You can build them with the parts above, and `SimpleFrontend01` shows how. It is also a 0.x version, so before 1.0.0 the API may change in a new minor version." }
       ]
     },
     {

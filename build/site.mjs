@@ -86,33 +86,36 @@ export function installSnippetsUi(lang, version) {
 }
 
 /**
- * The install snippets of layer 3 while vfunc-class is not on npm: the files of the repository in their load order,
- * and (after publication) the npm lines. No CDN address: the package is not published, so the address would not exist.
+ * The install snippets of layer 3: the CDN tags of both packages in their load order (vfunc, then vfunc-class, each
+ * with its exact version, SRI and crossorigin; D-055) and the npm lines → { cdn, npm }.
  */
 export function installSnippetsClass(lang, version) {
   const ko = lang === 'ko';
+  const vfunc = 'https://cdn.jsdelivr.net/npm/vfunc@' + version + '/';
+  const cls = 'https://cdn.jsdelivr.net/npm/vfunc-class@' + CLASS_VERSION + '/';
+  const link = (base, path, file) => '<link rel="stylesheet" href="' + base + path + '"\n      integrity="' + sri(file) + '" crossorigin="anonymous">';
+  const script = (base, path, file) => '<script src="' + base + path + '"\n        integrity="' + sri(file) + '" crossorigin="anonymous"></script>';
   return {
-    files: [
-      '<!-- ' + (ko ? '저장소의 파일입니다. 순서: vfunc, vfunc-ui, 그다음 vfunc-class' : 'Files of the repository. Order: vfunc, vfunc-ui, then vfunc-class') + ' -->',
-      '<link rel="stylesheet" href="layer1/css/vfunc.tokens.css">',
-      '<link rel="stylesheet" href="layer2/dist/vfunc-ui.css">',
-      '<link rel="stylesheet" href="layer3/dist/vfunc-class.css">',
+    cdn: [
+      '<!-- ' + (ko ? '운영: 정확한 버전 + SRI. 순서: vfunc, vfunc-ui, 그다음 vfunc-class(버전이 따로입니다)' : 'Production: exact versions + SRI. Order: vfunc, vfunc-ui, then vfunc-class (its own version)') + ' -->',
+      link(vfunc, 'css/vfunc.tokens.css', 'layer1/css/vfunc.tokens.css'),
+      link(vfunc, 'css/vfunc-ui.css', 'layer2/dist/vfunc-ui.css'),
+      link(cls, 'css/vfunc-class.css', 'layer3/dist/vfunc-class.css'),
       '',
-      '<script src="layer1/dist/vfunc.min.js"></script>',
-      '<script src="layer2/dist/vfunc-ui.min.js"></script>',
-      '<script src="layer3/dist/vfunc-class.min.js"></script>',
+      script(vfunc, 'dist/vfunc.min.js', 'layer1/dist/vfunc.min.js'),
+      script(vfunc, 'dist/vfunc-ui.min.js', 'layer2/dist/vfunc-ui.min.js'),
+      script(cls, 'dist/vfunc-class.min.js', 'layer3/dist/vfunc-class.min.js'),
       '',
       '<!-- ' + (ko ? '선택: 그리드·차트·트리와 그 폼(데이터 파일은 둘 다)' : 'Optional: grid, charts, tree and their forms (both data files)') + ' -->',
-      '<script src="layer2/dist/vfunc-ui-data.min.js"></script>',
-      '<script src="layer3/dist/vfunc-class-data.min.js"></script>',
+      script(vfunc, 'dist/vfunc-ui-data.min.js', 'layer2/dist/vfunc-ui-data.min.js'),
+      script(cls, 'dist/vfunc-class-data.min.js', 'layer3/dist/vfunc-class-data.min.js'),
       '<!-- ' + (ko ? '선택: 로그인 화면, 한국어 문구' : 'Optional: the sign-in screen, the Korean texts') + ' -->',
-      '<script src="layer3/dist/vfunc-class-auth.min.js"></script>',
-      '<script src="layer3/dist/vfunc-class.locale.ko.js"></script>',
+      script(cls, 'dist/vfunc-class-auth.min.js', 'layer3/dist/vfunc-class-auth.min.js'),
+      script(cls, 'dist/vfunc-class.locale.ko.js', 'layer3/dist/vfunc-class.locale.ko.js'),
       '<!-- ' + (ko ? '선택: 서드파티 래퍼(VGridAg 등)는 벤더 라이브러리와 그 layer2 어댑터 뒤에' : 'Optional: the third-party wrappers (VGridAg and others) go after the vendor library and its layer 2 adapter') + ' -->',
-      '<script src="layer3/dist/vfunc-class-thirdparty.min.js"></script>'
+      script(cls, 'dist/vfunc-class-thirdparty.min.js', 'layer3/dist/vfunc-class-thirdparty.min.js')
     ].join('\n'),
     npm: [
-      '# ' + (ko ? '게시 뒤에 쓸 수 있습니다. 지금은 npm에 없습니다' : 'For after publication. It is not on npm yet'),
       'npm i vfunc@' + version + ' vfunc-class@' + CLASS_VERSION,
       '',
       "import vf from 'vfunc';",
@@ -992,7 +995,7 @@ export function productPage(page, lang, version, t, link, pages) {
   const cls = installSnippetsClass(lang, version);
   const ctx = {
     docsHref: (first ? first.slug : 'getting-started') + '.md',
-    snippets: { cdn: base.cdn, npm: base.npm, 'ui-cdn': ui.cdn, 'ui-data': ui.data, 'ui-npm': ui.npm, 'class-files': cls.files, 'class-npm': cls.npm },
+    snippets: { cdn: base.cdn, npm: base.npm, 'ui-cdn': ui.cdn, 'ui-data': ui.data, 'ui-npm': ui.npm, 'class-cdn': cls.cdn, 'class-npm': cls.npm },
     blocks: { components: componentsBlock(lang) },
     common: promptCommon(lang),
     starterPrompt: starterPromptFor(lang),

@@ -20,7 +20,7 @@
 |---|---|---|---|
 | layer1 | 엔진 `vf.vfunc` + 헬퍼(attach, html, router, store, i18n 등) | `vfunc.js` 단일 파일 (+ IE용 `vfunc.legacy.min.js`) | 1단계 |
 | layer2 | 클래스를 쓰지 않는 `vs*`/`vf*` 컴포넌트, 기본 그리드·차트, 서드파티 어댑터 | `vfunc-ui.js`, `vfunc-ui.css`, 어댑터 파일 | 2단계 |
-| layer3 | VClass 계열, `V*` 컨트롤, 템플릿, VApplication, 클래스 등록부(1차). 도구는 2차 | `vfunc-class.js` (npm 패키지 `vfunc-class`, 아직 미게시) | 3단계 |
+| layer3 | VClass 계열, `V*` 컨트롤, 템플릿, VApplication, 클래스 등록부(1차). 도구는 2차 | `vfunc-class.js` (npm 패키지 `vfunc-class`, 0.8.0부터 게시) | 3단계 |
 
 ## 저장소 구조
 

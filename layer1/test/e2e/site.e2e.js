@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { launchBrowser } from './browser.mjs';
 import { startServer } from './serve.mjs';
 import { buildSite, kitPrompt } from '../../../build/site.mjs';
+import { CLASS_VERSION } from '../../../build/versions.mjs';
 
 const config = JSON.parse(readFileSync(fileURLToPath(new URL('../../../site/pages.json', import.meta.url)), 'utf8'));
 
@@ -201,7 +202,7 @@ test('search icon: a click and the / key open it, results show their layer, Esc 
       await page.keyboard.type('vfunc-class');
       await page.waitForSelector('[data-ref="hit"]');
       assert.ok(await page.locator('[data-ref="hit"][href="./vfunc-class.html"]').count() >= 1, 'finds the new product page');
-      assert.match(await page.locator('[data-ref="hit"][href="./vfunc-class.html"] .search-results__group').innerText(), /vfunc-class/);
+      assert.match(await page.locator('[data-ref="hit"][href="./vfunc-class.html"] .search-results__group').first().innerText(), /vfunc-class/);
       assert.equal(await page.getAttribute('[data-ref="hit"]', 'href'), './vfunc-class.html', 'pages before sections');
       // arrow keys move through the results and back to the box
       await page.keyboard.press('ArrowDown');
@@ -456,7 +457,7 @@ test('the vfunc-class page: the diagram, template tabs by click and keys, the pl
     await frame.locator('#stage-title:text-is("VButton")').waitFor();
     assert.equal(await frame.locator('[data-action="pick"]').count(), 96);
 
-    // the samples link to GitHub; nothing here claims a CDN package
+    // the samples link to GitHub; the install copies the CDN tags of both packages in load order
     const sample = await page.$$eval('.landing__section--cards .landing__card a[href^="https://github.com"]', (as) => as.map((a) => a.href));
     assert.deepEqual(sample, ['https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01', 'https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleBackend01']);
     assert.equal(await page.locator('#ai').count(), 1);
@@ -465,9 +466,12 @@ test('the vfunc-class page: the diagram, template tabs by click and keys, the pl
     await copy.click();
     await page.waitForFunction(() => window.__copied);
     const copied = await page.evaluate(() => window.__copied);
-    assert.ok(copied.indexOf('layer3/dist/vfunc-class.min.js') > copied.indexOf('layer2/dist/vfunc-ui.min.js'));
-    assert.ok(copied.indexOf('layer2/dist/vfunc-ui.min.js') > copied.indexOf('layer1/dist/vfunc.min.js'));
-    assert.doesNotMatch(await page.innerText('.install'), /cdn\.jsdelivr\.net/);
+    const at = (path) => copied.indexOf('https://cdn.jsdelivr.net/npm/' + path);
+    assert.ok(at('vfunc@') >= 0 && at('vfunc-class@') >= 0, 'both packages from the CDN');
+    assert.ok(at('vfunc-class@' + CLASS_VERSION + '/dist/vfunc-class.min.js') > copied.indexOf('/dist/vfunc-ui.min.js'));
+    assert.ok(copied.indexOf('/dist/vfunc-ui.min.js') > copied.indexOf('/dist/vfunc.min.js'));
+    assert.equal((copied.match(/integrity="sha384-/g) || []).length, (copied.match(/https:\/\/cdn\.jsdelivr\.net/g) || []).length, 'every tag has SRI');
+    assert.doesNotMatch(copied, /src="layer\d\/dist\//);
     assert.match(await page.locator('.install__item').nth(1).innerText(), /npm i vfunc@\d+\.\d+\.\d+ vfunc-class@\d+\.\d+\.\d+/);
     assert.equal(await page.locator('.landing__faq').count(), 6);
     assert.deepEqual(problems, []);
