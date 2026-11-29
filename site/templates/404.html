@@ -6,12 +6,26 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <title>Not found — vfunc.js</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="./assets/img/vani/favicon.png?v={{stamp}}">
+  <link rel="stylesheet" href="./layer1/css/vfunc.tokens.css?v={{stamp}}">
+  <link rel="stylesheet" href="./assets/site-tokens.css?v={{stamp}}">
+  <link rel="stylesheet" href="./assets/site.css?v={{stamp}}">
+  <script src="./assets/theme-early.js?v={{stamp}}"></script>
 </head>
 <body>
-  <main>
-    <h1>Page not found / 없는 페이지</h1>
-    <p>vfunc.js v{{version}} · <a href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a></p>
+  <main class="notfound">
+    <figure class="notfound__visual">
+      <img class="notfound__art" src="./assets/img/vani/vani-error.png" alt="vani looking puzzled" width="400" height="300" decoding="async">
+    </figure>
+    <p class="notfound__code">404</p>
+    <h1 class="notfound__title">없는 페이지입니다 · Page not found</h1>
+    <p class="notfound__lead">요청하신 페이지를 찾을 수 없습니다. 아래에서 홈으로 이동해 주세요.<br>The page you requested could not be found.</p>
+    <p class="notfound__actions">
+      <a class="button button--primary" href="./ko/index.html">한국어 홈</a>
+      <a class="button" href="./en/index.html">English Home</a>
+      <a class="button button--ghost" href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a>
+    </p>
+    <p class="notfound__version muted">vfunc.js v{{version}}</p>
   </main>
 </body>
 </html>

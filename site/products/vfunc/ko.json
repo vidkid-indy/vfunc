@@ -13,7 +13,8 @@
         { "label": "문서", "href": "@docs", "kind": "primary" },
         { "label": "따라하기", "href": "tutorial.md" },
         { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer1", "kind": "ghost" }
-      ]
+      ],
+      "image": { "src": "../assets/img/vani/vani-core.png", "alt": "vfunc 코어 바니" }
     },
     {
       "type": "cards",

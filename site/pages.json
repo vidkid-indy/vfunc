@@ -6,6 +6,7 @@
     { "slug": "vfunc", "product": true, "layer": "vfunc" },
     { "slug": "vfunc-ui", "product": true, "layer": "vfunc-ui" },
     { "slug": "vfunc-class", "product": true, "layer": "vfunc-class" },
+    { "slug": "vani", "gallery": true, "nav": { "ko": "바니 갤러리", "en": "vani Gallery" } },
     { "slug": "getting-started", "group": "start" },
     { "slug": "tutorial", "group": "start", "nav": { "ko": "따라하기", "en": "Tutorial" } },
     { "slug": "starter", "group": "start", "nav": { "ko": "스타터와 AI", "en": "Starter and AI" } },

@@ -13,7 +13,8 @@
         { "label": "Docs", "href": "@docs", "kind": "primary" },
         { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" },
         { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer2", "kind": "ghost" }
-      ]
+      ],
+      "image": { "src": "../assets/img/vani/vani-ui.png", "alt": "vfunc-ui builder mascot vani" }
     },
     {
       "type": "tiers",

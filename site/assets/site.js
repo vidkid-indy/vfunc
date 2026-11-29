@@ -273,3 +273,78 @@ if (demoRoot) {
     ]
   });
 }
+
+// 7. Vani Gallery: category filtering and lightbox modal. / 바니 갤러리: 카테고리 필터와 크게 보기 모달
+const vaniGallery = vf.$('#vani-gallery');
+if (vaniGallery) {
+  const lb = document.getElementById('vani-lightbox');
+  const lbImg = vf.$('[data-ref="lb-img"]', lb);
+  const lbCat = vf.$('[data-ref="lb-cat"]', lb);
+  const lbTitle = vf.$('[data-ref="lb-title"]', lb);
+  const lbCaption = vf.$('[data-ref="lb-caption"]', lb);
+  const lbWhere = vf.$('[data-ref="lb-where"]', lb);
+  const lbCounter = vf.$('[data-ref="lb-counter"]', lb);
+  const whereLabel = lb.getAttribute('data-where-label') || '';
+  const counterTpl = lb.getAttribute('data-counter-tpl') || '{current} / {total}';
+  let activeTrigger = null;
+  let activeList = [];
+  let activePos = 0;
+
+  const visibleTriggers = () => vf.$$('[data-ref="vani-card"]', vaniGallery)
+    .filter((card) => !card.hidden)
+    .map((card) => vf.$('[data-action="vani-open"]', card))
+    .filter(Boolean);
+
+  const showSlide = (pos) => {
+    if (!activeList.length) return;
+    activePos = (pos + activeList.length) % activeList.length;
+    const btn = activeList[activePos];
+    lbImg.src = btn.getAttribute('data-src') || '';
+    lbImg.alt = btn.getAttribute('data-title') || '';
+    lbCat.textContent = btn.getAttribute('data-cat-label') || '';
+    lbTitle.textContent = btn.getAttribute('data-title') || '';
+    lbCaption.textContent = btn.getAttribute('data-caption') || '';
+    lbWhere.textContent = (whereLabel ? whereLabel + ': ' : '') + (btn.getAttribute('data-where') || '');
+    lbCounter.textContent = counterTpl.replace('{current}', String(activePos + 1)).replace('{total}', String(activeList.length));
+  };
+
+  const closeLightbox = () => {
+    if (lb.open && typeof lb.close === 'function') lb.close();
+    else lb.removeAttribute('open');
+    if (activeTrigger) activeTrigger.focus();
+  };
+
+  lb.addEventListener('close', () => { if (activeTrigger) activeTrigger.focus(); });
+  lb.addEventListener('click', (event) => { if (event.target === lb) closeLightbox(); });
+
+  vf.attach(vaniGallery, {
+    delegates: [
+      { selector: '[data-action="vani-filter"]', eventType: 'click', onEvent: (e) => {
+        const cat = e.target.getAttribute('data-cat');
+        for (const btn of vf.$$('[data-action="vani-filter"]', vaniGallery)) {
+          btn.setAttribute('aria-pressed', btn === e.target ? 'true' : 'false');
+        }
+        for (const card of vf.$$('[data-ref="vani-card"]', vaniGallery)) {
+          card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+        }
+      } },
+      { selector: '[data-action="vani-open"]', eventType: 'click', onEvent: (e) => {
+        activeTrigger = e.target;
+        activeList = visibleTriggers();
+        const at = activeList.indexOf(e.target);
+        showSlide(at >= 0 ? at : 0);
+        if (typeof lb.showModal === 'function') lb.showModal();
+        else lb.setAttribute('open', '');
+      } },
+      { selector: '[data-action="vani-prev"]', eventType: 'click', onEvent: () => showSlide(activePos - 1) },
+      { selector: '[data-action="vani-next"]', eventType: 'click', onEvent: () => showSlide(activePos + 1) },
+      { selector: '[data-action="vani-close"]', eventType: 'click', onEvent: closeLightbox },
+      { selector: '#vani-lightbox', eventType: 'keydown', onEvent: (e) => {
+        const key = e.event.key;
+        if (key === 'ArrowLeft') { e.event.preventDefault(); showSlide(activePos - 1); }
+        else if (key === 'ArrowRight') { e.event.preventDefault(); showSlide(activePos + 1); }
+        else if (key === 'Escape') { e.event.preventDefault(); closeLightbox(); }
+      } }
+    ]
+  });
+}

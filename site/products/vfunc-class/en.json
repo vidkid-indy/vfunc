@@ -12,7 +12,8 @@
         { "label": "Docs", "href": "@docs", "kind": "primary" },
         { "label": "Open the gallery", "href": "../layer3/examples/gallery/index.html" },
         { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer3", "kind": "ghost" }
-      ]
+      ],
+      "image": { "src": "../assets/img/vani/vani-class.png", "alt": "vfunc-class architect mascot vani" }
     },
     {
       "type": "text",

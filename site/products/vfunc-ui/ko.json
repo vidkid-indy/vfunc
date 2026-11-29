@@ -13,7 +13,8 @@
         { "label": "문서", "href": "@docs", "kind": "primary" },
         { "label": "갤러리 열기", "href": "../layer2/examples/gallery/index.html" },
         { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer2", "kind": "ghost" }
-      ]
+      ],
+      "image": { "src": "../assets/img/vani/vani-ui.png", "alt": "vfunc-ui 컴포넌트 빌더 바니" }
     },
     {
       "type": "tiers",

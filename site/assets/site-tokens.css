@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: Apache-2.0
- * The site's own colors (D-048): a vanilla palette over the library tokens (layer1/css/vfunc.tokens.css,
- * loaded first). Only this site uses it; the library's default tokens stay as they are, and the
- * examples, the gallery and the tutorial's step pages keep them. --site-* names belong to this site only.
- * 사이트 전용 색(바닐라). 라이브러리 기본 토큰 위에 덮어씁니다. 원시 값은 이 파일에만 둡니다.
+ * The site's own colors (D-048): a vanilla cream palette aligned with the vani mascot (#FDF6E2)
+ * over the library tokens (layer1/css/vfunc.tokens.css, loaded first). Only this site uses it;
+ * the library's default tokens stay as they are, and the examples, the gallery and the tutorial's
+ * step pages keep them. --site-* names belong to this site only.
+ * 사이트 전용 색(바닐라 크림). 라이브러리 기본 토큰 위에 덮어씁니다. 원시 값은 이 파일에만 둡니다.
  */
 
 :root {
@@ -12,28 +13,45 @@
   --vf-color-primary-soft: #f6e7c8;
   --vf-color-on-primary: #ffffff;
 
-  --vf-color-bg: #fffbf2;
+  --vf-color-bg: #fffdf7;
   --vf-color-surface: #ffffff;
-  --vf-color-surface-muted: #f7eedc;
+  --vf-color-surface-muted: #f8f1e0;
   --vf-color-overlay: rgba(43, 29, 18, 0.5);
 
   --vf-color-text: #2b1d12;
-  --vf-color-text-muted: #6b5a48;
-  --vf-color-text-disabled: #a89880;
+  --vf-color-text-muted: #5e4d3c;
+  --vf-color-text-disabled: #9e8d77;
   --vf-color-text-inverse: #ffffff;
 
   --vf-color-border: #eadfc8;
-  --vf-color-border-strong: #cdbb98;
-  --vf-color-focus: #a8691b;
-  --vf-focus-ring: 0 0 0 3px rgba(168, 105, 27, 0.4);
+  --vf-color-border-strong: #d2c09d;
+  --vf-color-focus: #9c5e14;
+  --vf-focus-ring: 0 0 0 3px rgba(156, 94, 20, 0.35);
 
-  --vf-shadow-1: 0 1px 2px rgba(43, 29, 18, 0.06);
-  --vf-shadow-2: 0 4px 6px -1px rgba(43, 29, 18, 0.1), 0 2px 4px -2px rgba(43, 29, 18, 0.08);
-  --vf-shadow-3: 0 10px 15px -3px rgba(43, 29, 18, 0.12), 0 4px 6px -4px rgba(43, 29, 18, 0.1);
+  --vf-shadow-1: 0 1px 2px rgba(62, 58, 53, 0.06);
+  --vf-shadow-2: 0 4px 10px -2px rgba(62, 58, 53, 0.09), 0 2px 4px -2px rgba(62, 58, 53, 0.06);
+  --vf-shadow-3: 0 12px 24px -4px rgba(62, 58, 53, 0.14), 0 4px 8px -4px rgba(62, 58, 53, 0.08);
 
-  --site-hero-bg: #f3e2a9;
+  --site-hero-bg: linear-gradient(135deg, #fdf6e2 0%, #f9eccb 100%);
+  --site-hero-border: #e6d5af;
   --site-hero-text: #2b1d12;
+  --site-topbar-bg: rgba(255, 253, 247, 0.88);
+  --site-band-bg: #f8f1e0;
+  --site-accent-pink: #ffb7b2;
+  --site-accent-pink-soft: #fff0ee;
+  --site-code-bg: #fdfaf2;
+  --site-table-highlight: #fdf6e2;
+  --site-art-bg: #fdf6e2;
+  --site-art-border: #e6d5af;
+  --site-art-shadow: 0 14px 32px rgba(62, 58, 53, 0.12);
+  --site-card-hover-shadow: 0 8px 20px rgba(62, 58, 53, 0.08);
   --site-icon: #7a4a1f;
+
+  --site-swatch-cream: #fdf6e2;
+  --site-swatch-pink: #ffb7b2;
+  --site-swatch-charcoal: #2c2c2c;
+  --site-swatch-outline: #3e3a35;
+  --site-swatch-caramel: #7a4a1f;
 }
 
 /* Dark: espresso and caramel. Follows the OS unless data-theme="light". / 다크: 에스프레소와 캐러멜 */
@@ -56,9 +74,26 @@
     --vf-color-border-strong: #57483a;
     --vf-color-focus: #e9c27a;
     --vf-focus-ring: 0 0 0 3px rgba(233, 194, 122, 0.45);
-    --site-hero-bg: #2b2219;
+    --site-hero-bg: linear-gradient(135deg, #2b2219 0%, #211912 100%);
+    --site-hero-border: #4a3b2c;
     --site-hero-text: #f5ebdd;
+    --site-topbar-bg: rgba(23, 18, 13, 0.88);
+    --site-band-bg: #1e1812;
+    --site-accent-pink: #e09a95;
+    --site-accent-pink-soft: #362522;
+    --site-code-bg: #1c1610;
+    --site-table-highlight: #2a2117;
+    --site-art-bg: #fdf6e2;
+    --site-art-border: #5a4937;
+    --site-art-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --site-card-hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     --site-icon: #e9c27a;
+
+    --site-swatch-cream: #fdf6e2;
+    --site-swatch-pink: #ffb7b2;
+    --site-swatch-charcoal: #2c2c2c;
+    --site-swatch-outline: #3e3a35;
+    --site-swatch-caramel: #7a4a1f;
   }
 }
 
@@ -81,7 +116,24 @@
   --vf-color-border-strong: #57483a;
   --vf-color-focus: #e9c27a;
   --vf-focus-ring: 0 0 0 3px rgba(233, 194, 122, 0.45);
-  --site-hero-bg: #2b2219;
+  --site-hero-bg: linear-gradient(135deg, #2b2219 0%, #211912 100%);
+  --site-hero-border: #4a3b2c;
   --site-hero-text: #f5ebdd;
+  --site-topbar-bg: rgba(23, 18, 13, 0.88);
+  --site-band-bg: #1e1812;
+  --site-accent-pink: #e09a95;
+  --site-accent-pink-soft: #362522;
+  --site-code-bg: #1c1610;
+  --site-table-highlight: #2a2117;
+  --site-art-bg: #fdf6e2;
+  --site-art-border: #5a4937;
+  --site-art-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --site-card-hover-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   --site-icon: #e9c27a;
+
+  --site-swatch-cream: #fdf6e2;
+  --site-swatch-pink: #ffb7b2;
+  --site-swatch-charcoal: #2c2c2c;
+  --site-swatch-outline: #3e3a35;
+  --site-swatch-caramel: #7a4a1f;
 }

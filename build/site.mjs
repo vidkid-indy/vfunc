@@ -410,12 +410,13 @@ export function landingPage(lang, version, t, link) {
   const more = (l) => '<p class="landing__more"><a href="' + href(l.href) + '">' + esc(l.label) + icon('arrow') + '</a></p>';
 
   const h = L.hero;
-  const hero = '<section class="hero"><p class="hero__eyebrow">' + esc(h.eyebrow) + ' · v' + esc(version) + '</p>' +
+  const hero = '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content"><p class="hero__eyebrow">' + esc(h.eyebrow) + ' · v' + esc(version) + '</p>' +
     '<h1 class="hero__title">' + h.title.split('\n').map(esc).join('<br>') + '</h1><p class="hero__lead">' + md(h.lead) + '</p>' +
     '<p class="hero__actions"><a class="button button--primary" href="' + href(h.primary.href) + '">' + esc(h.primary.label) + icon('arrow') + '</a>' +
     '<a class="button" href="' + href(h.secondary.href) + '">' + esc(h.secondary.label) + '</a>' +
     '<a class="button button--ghost" href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a></p>' +
-    code('npm i vfunc@' + version, 'bash') + '<p class="hero__note">' + md(h.install) + '</p></section>';
+    code('npm i vfunc@' + version, 'bash') + '<p class="hero__note">' + md(h.install) + '</p></div>' +
+    '<figure class="hero__visual"><img class="hero__art" src="../assets/img/vani/vani-hero.png" alt="' + esc(h.imageAlt) + '" decoding="async"></figure></div></section>';
 
   const d = L.demo;
   const demoCode = [
@@ -461,13 +462,14 @@ export function landingPage(lang, version, t, link) {
     '</a> <a href="' + href(k.more.href) + '">' + esc(k.more.label) + icon('arrow') + '</a> <a href="' + href(k.gallery.href) + '">' + esc(k.gallery.label) + icon('arrow') + '</a></p>');
 
   const o = L.app;
-  const app = section('app', o.title, '<p>' + md(o.lead) + '</p><ul class="landing__list">' + o.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
-    '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.more.href) + '">' + esc(o.more.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p>');
+  const app = section('app', o.title, '<div class="feature-panel"><p>' + md(o.lead) + '</p><ul class="landing__list">' + o.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+    '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.more.href) + '">' + esc(o.more.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p></div>');
 
   const a = L.ai;
-  const ai = section('ai', a.title, '<ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+  const ai = section('ai', a.title, '<div class="ai-callout"><div class="ai-callout__body"><ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
-    esc(a.kit.label) + icon('arrow') + '</a></p>');
+    esc(a.kit.label) + icon('arrow') + '</a></p></div>' +
+    '<figure class="ai-callout__visual"><img class="ai-callout__art" src="../assets/img/vani/vani-ai.png" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
 
   const start = section('start', L.start.title, '<ol class="landing__steps">' + L.start.steps.map((s) => '<li><a class="landing__step" href="' +
     href(s.href) + '"><strong>' + esc(s.title) + '</strong><span>' + md(s.text) + '</span></a></li>').join('') + '</ol>');
@@ -503,8 +505,12 @@ export function landingPage(lang, version, t, link) {
   ].join('\n');
   const mark = section('mark', m.title, '<p>' + md(m.lead) + '</p><ul class="landing__marks">' +
     m.items.map((x) => '<li><span class="vf-mark">' + esc(x.name) + '</span><span>' + md(x.text) + '</span></li>').join('') + '</ul>' +
-    '<p>' + md(m.rule) + '</p><p>' + md(m.easy) + '</p><p>' + md(m.class) + '</p>' + code(markClass, 'js') + '<p>' + md(m.ui) + '</p>' + code(markUi, 'js') +
-    '<p>' + md(m.copy) + '</p>' + code(markHtml, 'html') + code(markCss, 'css'));
+    '<p>' + md(m.rule) + ' ' + md(m.easy) + '</p>' +
+    '<div class="mark-grid">' +
+    '<div class="mark-card"><p>' + md(m.class) + '</p>' + code(markClass, 'js') + '</div>' +
+    '<div class="mark-card"><p>' + md(m.ui) + '</p>' + code(markUi, 'js') + '</div>' +
+    '<div class="mark-card mark-card--wide"><p>' + md(m.copy) + '</p><div class="mark-card__pair">' + code(markHtml, 'html') + code(markCss, 'css') + '</div></div>' +
+    '</div>');
 
   const q = L.faq;
   const faq = section('faq', q.title, q.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + md(x.a) + '</p></details>').join('') + more(q.link));
@@ -513,6 +519,85 @@ export function landingPage(lang, version, t, link) {
     html: hero + demo + layers + features + compare + components + app + ai + start + mark + faq,
     title: L.title,
     description: L.description,
+    headings: headings
+  };
+}
+
+/**
+ * The Vani mascot gallery page (site/gallery/<lang>.json) → { html, title, description, headings }.
+ * Interactive category filtering and the lightbox modal are attached by site.js (#vani-gallery).
+ */
+export function galleryPage(lang, version, t, link) {
+  const G = json('site/gallery/' + lang + '.json');
+  const kit = renderKit(lang, version, t, link);
+  const { headings, md, href, icon, section } = kit;
+
+  const h = G.hero;
+  const tags = '<ul class="vani-tags">' + h.tags.map((tag) => '<li class="vani-tag">' + esc(tag) + '</li>').join('') + '</ul>';
+  const hero = '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content">' +
+    '<p class="hero__eyebrow">' + esc(h.eyebrow) + '</p>' +
+    '<h1 class="hero__title">' + h.title.split('\n').map(esc).join('<br>') + '</h1>' +
+    '<p class="hero__lead">' + md(h.lead) + '</p>' + tags + '</div>' +
+    '<figure class="hero__visual"><img class="hero__art" src="../assets/img/vani/vani-hero.png" alt="' + esc(G.items[0].title) + '" decoding="async"></figure>' +
+    '</div></section>';
+
+  const filters = '<div class="vani-filters" role="toolbar" aria-label="' + esc(G.filters.label) + '" data-ref="vani-filters">' +
+    '<button class="vani-filter" type="button" data-action="vani-filter" data-cat="all" aria-pressed="true">' + esc(G.filters.all) + '</button>' +
+    G.filters.categories.map((c) => '<button class="vani-filter" type="button" data-action="vani-filter" data-cat="' + esc(c.id) + '" aria-pressed="false">' + esc(c.label) + '</button>').join('') +
+    '</div>';
+
+  const cards = '<div class="vani-grid" data-ref="vani-grid">' + G.items.map((item, i) =>
+    '<article class="vani-card" data-ref="vani-card" data-cat="' + esc(item.category) + '">' +
+    '<button class="vani-card__trigger" type="button" data-action="vani-open" data-index="' + i + '"' +
+    ' data-src="' + esc(item.src) + '" data-title="' + esc(item.title) + '" data-cat-label="' + esc(item.categoryLabel) + '"' +
+    ' data-caption="' + esc(item.caption) + '" data-where="' + esc(item.where) + '">' +
+    '<span class="vani-card__media"><img class="vani-card__img" src="' + esc(item.src) + '" alt="' + esc(item.title) + '" decoding="async"></span>' +
+    '<span class="vani-card__body">' +
+    '<span class="vani-card__meta"><span class="vani-card__badge">' + esc(item.categoryLabel) + '</span><span class="vani-card__mood">' + esc(item.mood) + '</span></span>' +
+    '<strong class="vani-card__title">' + esc(item.title) + '</strong>' +
+    '<span class="vani-card__sub">' + esc(item.subtitle) + '</span>' +
+    '<span class="vani-card__where">' + esc(item.where) + '</span>' +
+    '</span></button></article>'
+  ).join('') + '</div>';
+
+  const lightbox = '<dialog class="vani-lightbox" id="vani-lightbox" aria-labelledby="vani-lightbox-title"' +
+    ' data-counter-tpl="' + esc(G.lightbox.counter) + '" data-where-label="' + esc(G.lightbox.whereLabel) + '">' +
+    '<div class="vani-lightbox__head">' +
+    '<span class="vani-card__badge" data-ref="lb-cat"></span>' +
+    '<span class="vani-lightbox__counter muted" data-ref="lb-counter"></span>' +
+    '<button class="topbar__button" type="button" data-action="vani-close">' + esc(G.lightbox.close) + '</button>' +
+    '</div>' +
+    '<figure class="vani-lightbox__frame"><img class="vani-lightbox__img" src="' + esc(G.items[0].src) + '" alt="" data-ref="lb-img"></figure>' +
+    '<div class="vani-lightbox__body">' +
+    '<h3 class="vani-lightbox__title" id="vani-lightbox-title" data-ref="lb-title"></h3>' +
+    '<p class="vani-lightbox__caption" data-ref="lb-caption"></p>' +
+    '<p class="vani-lightbox__where muted" data-ref="lb-where"></p>' +
+    '</div>' +
+    '<div class="vani-lightbox__foot">' +
+    '<button class="button" type="button" data-action="vani-prev">' + esc(G.lightbox.prev) + '</button>' +
+    '<button class="button" type="button" data-action="vani-next">' + esc(G.lightbox.next) + '</button>' +
+    '</div></dialog>';
+
+  const exhibit = '<section class="landing__section landing__section--gallery" id="vani-gallery" aria-label="' + esc(G.filters.label) + '">' +
+    filters + cards + lightbox + '</section>';
+
+  const P = G.profile;
+  const facts = '<dl class="vani-facts">' + P.facts.map((f) => '<div class="vani-facts__row"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>').join('') + '</dl>';
+  const swatches = '<div class="vani-swatches"><h3>' + esc(P.paletteTitle) + '</h3><ul class="vani-swatch__list">' +
+    P.palette.map((sw) => '<li class="vani-swatch"><span class="vani-swatch__chip vani-swatch__chip--' + esc(sw.token) + '" aria-hidden="true"></span>' +
+      '<div class="vani-swatch__info"><strong>' + esc(sw.name) + '</strong><code>' + esc(sw.hex) + '</code><span>' + esc(sw.use) + '</span></div></li>').join('') +
+    '</ul></div>';
+  const profile = section('vani-profile', P.title, '<p>' + md(P.lead) + '</p><div class="vani-profile">' + facts + swatches + '</div>');
+
+  const S = G.specLink;
+  const spec = section('cta', S.title, '<div class="product__cta"><p>' + md(S.text) + '</p><p class="hero__actions">' +
+    '<a class="button button--primary" href="' + esc(S.href) + '" rel="noopener">' + esc(S.label) + icon('arrow') + '</a>' +
+    '<a class="button" href="' + href('index.md') + '">' + esc(S.homeLabel) + '</a></p></div>');
+
+  return {
+    html: hero + exhibit + profile + spec,
+    title: G.title,
+    description: G.description,
     headings: headings
   };
 }
@@ -539,10 +624,17 @@ function sectionActions(kit, list, ctx) {
  * entry here (and its keys in the JSON of both languages). Texts are inline Markdown, never HTML.
  */
 export const SECTION_TYPES = {
-  hero: (kit, s, ctx) => '<section class="hero"><p class="hero__eyebrow">' + esc(kit.fillNumbers(s.eyebrow)) + '</p>' +
-    '<h1 class="hero__title">' + s.title.split('\n').map(esc).join('<br>') + '</h1><p class="hero__lead">' + kit.md(s.lead) + '</p>' +
-    '<p class="hero__actions">' + sectionActions(kit, s.actions || [], ctx) + '</p>' +
-    (s.install ? kit.code(kit.fillNumbers(s.install), 'bash') : '') + (s.note ? '<p class="hero__note">' + kit.md(s.note) + '</p>' : '') + '</section>',
+  hero: (kit, s, ctx) => {
+    const body = '<p class="hero__eyebrow">' + esc(kit.fillNumbers(s.eyebrow)) + '</p>' +
+      '<h1 class="hero__title">' + s.title.split('\n').map(esc).join('<br>') + '</h1><p class="hero__lead">' + kit.md(s.lead) + '</p>' +
+      '<p class="hero__actions">' + sectionActions(kit, s.actions || [], ctx) + '</p>' +
+      (s.install ? kit.code(kit.fillNumbers(s.install), 'bash') : '') + (s.note ? '<p class="hero__note">' + kit.md(s.note) + '</p>' : '');
+    if (s.image && s.image.src) {
+      return '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content">' + body + '</div>' +
+        '<figure class="hero__visual"><img class="hero__art" src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt || '') + '" decoding="async"></figure></div></section>';
+    }
+    return '<section class="hero">' + body + '</section>';
+  },
 
   cards: (kit, s, ctx) => kit.section('cards', s.title, (s.lead ? '<p>' + kit.md(s.lead) + '</p>' : '') +
     '<div class="landing__grid landing__grid--' + (s.items.length === 4 ? 4 : s.items.length === 2 ? 2 : 3) + '">' +
@@ -990,6 +1082,14 @@ function gnbHtml(pages, page, t) {
     item('./' + docs.slug + '.html', t.docs, !!page.group);
 }
 
+/** The gallery link in the top-right tools bar, right after the search icon. */
+function galleryLinkHtml(pages, page, lang) {
+  return pages.filter((p) => p.gallery).map((p) =>
+    '        <a class="topbar__link" href="./' + p.slug + '.html" data-ref="vani-gallery"' +
+    (page.slug === p.slug ? ' aria-current="page"' : '') + '>' + esc((p.nav && p.nav[lang]) || p.slug) + '</a>'
+  ).join('\n');
+}
+
 function tocHtml(headings, t) {
   const items = headings.filter((h) => h.level === 2);
   if (!items.length) return '';
@@ -1038,6 +1138,10 @@ export function buildSite(outDir) {
         titles[page.slug] = json('site/products/' + page.slug + '/' + lang + '.json').title;
         continue;
       }
+      if (page.gallery) {
+        titles[page.slug] = json('site/gallery/' + lang + '.json').title;
+        continue;
+      }
       const file = 'site/content/' + lang + '/' + page.slug + '.md';
       if (!existsSync(join(ROOT, file))) throw new Error('site: missing ' + file);
       // @VERSION@ in the text becomes the package version (exact versions in every example).
@@ -1067,13 +1171,14 @@ export function buildSite(outDir) {
       // site/products/<slug>/<lang>.json; every other page from Markdown.
       docs[page.slug] = page.landing ? landingPage(lang, version, t, link)
         : page.product ? productPage(page, lang, version, t, link, config.pages)
-          : markdown(sources[page.slug], { blocks: blocks, copyLabel: t.copy, link: link });
+          : page.gallery ? galleryPage(lang, version, t, link)
+            : markdown(sources[page.slug], { blocks: blocks, copyLabel: t.copy, link: link });
     }
     for (const page of config.pages) {
       const doc = docs[page.slug];
       const isDoc = !!page.group;
       const firstPara = (/<p>([\s\S]*?)<\/p>/.exec(doc.html) || [])[1] || '';
-      const description = page.landing || page.product ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
+      const description = page.landing || page.product || page.gallery ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
       // Old anchors of a page that was split (class.html#…): id → the page that has the section now (site.js redirects).
       const moved = {};
       for (const p of config.pages.filter((x) => x.anchorsFrom === page.slug)) for (const h of docs[p.slug].headings) moved[h.id] = p.slug;
@@ -1104,12 +1209,13 @@ export function buildSite(outDir) {
         bodyData: Object.keys(moved).length ? ' data-moved="' + esc(JSON.stringify(moved)) + '"' : '',
         brandCurrent: page.landing ? ' aria-current="page"' : '',
         gnb: gnbHtml(config.pages, page, t),
+        galleryLink: galleryLinkHtml(config.pages, page, lang),
         // The docs navigation: the side column on wide screens, the end of the menu panel on phones.
         sidenav: isDoc ? '    <nav class="sidenav" id="site-nav" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
         menuDocs: isDoc ? '    <nav class="menu__docs" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
         layerLabel: isDoc ? '      <p class="page__layer">' + esc(t.groups[page.group]) + '</p>\n' : '',
         layout: isDoc ? 'layout' : 'layout layout--landing',
-        main: page.landing ? 'page landing' : page.product ? 'page landing product' : 'page',
+        main: page.landing ? 'page landing' : page.product ? 'page landing product' : page.gallery ? 'page landing vani-page' : 'page',
         docs: esc(t.docs),
         content: doc.html,
         toc: isDoc ? tocHtml(doc.headings, t) : '',
@@ -1118,10 +1224,10 @@ export function buildSite(outDir) {
       });
       writeFileSync(join(out, lang, page.slug + '.html'), html);
       report.pages.push(lang + '/' + page.slug + '.html');
-      const group = isDoc ? t.groups[page.group] : page.product ? t.groups[page.layer] + ' · ' + t.overview : '';
+      const group = isDoc ? t.groups[page.group] : page.product ? t.groups[page.layer] + ' · ' + t.overview : page.gallery ? ((page.nav && page.nav[lang]) || page.slug) : '';
       // k: the identifiers written as inline code in the section (and the names of a generated list), so a search
       // for VSectionForm finds the page that documents it even though no heading has that name.
-      const keys = page.landing ? { page: [], byId: {} } : page.product ? productKeys(page, lang, doc.headings)
+      const keys = page.landing || page.gallery ? { page: [], byId: {} } : page.product ? productKeys(page, lang, doc.headings)
         : markdownKeys(sources[page.slug], doc.headings, { classes: classList().map((c) => c.name), components: json('layer2/catalog.json').components.flatMap((c) => c.names) });
       const entry = { url: page.slug + '.html', title: titles[page.slug], group: group, headings: doc.headings.filter((h) => h.level <= 3).map((h) => {
         const k = keys.byId[h.id];
@@ -1138,7 +1244,7 @@ export function buildSite(outDir) {
   // Language chooser at the root (no inline script: CSP). / 루트는 언어 선택
   const chooser = fill(read('site/templates/root.html'), { version: esc(version), stamp: stamp });
   writeFileSync(join(out, 'index.html'), chooser);
-  writeFileSync(join(out, '404.html'), fill(read('site/templates/404.html'), { version: esc(version) }));
+  writeFileSync(join(out, '404.html'), fill(read('site/templates/404.html'), { version: esc(version), stamp: stamp }));
 
   // Assets, the files the islands and examples need, and the AI references at the root.
   copyDir(join(SITE, 'assets'), join(out, 'assets'));

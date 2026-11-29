@@ -1,0 +1,188 @@
+{
+  "title": "vani Gallery — vfunc.js Mascot Showcase",
+  "description": "A personal exhibition of vani, the Vanilla Bunny mascot of vfunc.js: hero poses, layer editions, expressions, turnaround sheet, and color palette.",
+  "hero": {
+    "eyebrow": "vfunc.js Mascot Exhibition · 12 Artworks",
+    "title": "Vanilla Bunny\nvani Gallery",
+    "lead": "Meet every illustration of vani, the warm 2.5-head chibi bunny who embodies plain Vanilla JS—including main poses, layer variations, her official Vanilla Latte drink break, and the turnaround sheet. Click any card to view it up close.",
+    "tags": ["Vanilla Cream #FDF6E2", "Baby Pink #FFB7B2", "Official Drink: Vanilla Latte", "vfunc Edition"]
+  },
+  "filters": {
+    "label": "Category filter",
+    "all": "All",
+    "categories": [
+      { "id": "hero", "label": "Hero & Icon" },
+      { "id": "layers", "label": "Layer Editions" },
+      { "id": "poses", "label": "Moods & Poses" },
+      { "id": "sheet", "label": "Turnaround" }
+    ]
+  },
+  "items": [
+    {
+      "id": "vani-hero",
+      "category": "hero",
+      "categoryLabel": "Hero & Icon",
+      "src": "../assets/img/vani/vani-hero.png",
+      "title": "Hello! vfunc vani",
+      "subtitle": "Main landing hero pose",
+      "caption": "Waving warmly while holding a rounded < /> puzzle block. The tiny vanilla flower by one ear celebrates pure Vanilla JS, while the floating golden shield symbolizes vf.html's built-in XSS escaping.",
+      "mood": "Welcoming · Cheerful",
+      "where": "Landing hero, root language chooser"
+    },
+    {
+      "id": "vani-icon",
+      "category": "hero",
+      "categoryLabel": "Hero & Icon",
+      "src": "../assets/img/vani/vani-icon.png",
+      "title": "Chibi vani Avatar",
+      "subtitle": "1:1 close-up icon portrait",
+      "caption": "A crisp square portrait tailored for the top navigation bar and browser favicon, keeping vanilla cream fur, rosy cheeks, and sparkling eyes legible even at 28px.",
+      "mood": "Bright · Iconic",
+      "where": "Top navigation bar, favicon"
+    },
+    {
+      "id": "vani-core",
+      "category": "layers",
+      "categoryLabel": "Layer Editions",
+      "src": "../assets/img/vani/vani-core.png",
+      "title": "Attaching the Core (layer 1)",
+      "subtitle": "vfunc.js progressive HTML pose",
+      "caption": "Curiously placing a caramel star sticker onto a clean static webpage card—capturing layer 1's philosophy of leaving HTML intact and attaching behaviour with vf.attach.",
+      "mood": "Curious · Clean",
+      "where": "vfunc product hero"
+    },
+    {
+      "id": "vani-ui",
+      "category": "layers",
+      "categoryLabel": "Layer Editions",
+      "src": "../assets/img/vani/vani-ui.png",
+      "title": "Stacking UI Blocks (layer 2)",
+      "subtitle": "vfunc-ui builder pose",
+      "caption": "Happily stacking pastel pill buttons, toggle switches, mini cards, and notification toast bubbles—representing composable vs* and vf* components.",
+      "mood": "Playful · Modular",
+      "where": "vfunc-ui product hero"
+    },
+    {
+      "id": "vani-ui-sit",
+      "category": "layers",
+      "categoryLabel": "Layer Editions",
+      "src": "../assets/img/vani/vani-ui-sit.png",
+      "title": "Cozy Block Sorting",
+      "subtitle": "vfunc-ui alternate edition",
+      "caption": "An alternate studio piece where vani sits comfortably on the floor arranging mint buttons, switches, cards, and toast bubbles side by side.",
+      "mood": "Calm · Careful",
+      "where": "Gallery exclusive alternate"
+    },
+    {
+      "id": "vani-class",
+      "category": "layers",
+      "categoryLabel": "Layer Editions",
+      "src": "../assets/img/vani/vani-class.png",
+      "title": "Screen Architect (layer 3)",
+      "subtitle": "vfunc-class presenter pose",
+      "caption": "Holding a tiny wooden pointer beside an application layout board with a sidebar, search bar, and grid cards—introducing VClass templates and VApplication.",
+      "mood": "Confident · Helpful",
+      "where": "vfunc-class product hero"
+    },
+    {
+      "id": "vani-board",
+      "category": "layers",
+      "categoryLabel": "Layer Editions",
+      "src": "../assets/img/vani/vani-board.png",
+      "title": "Dashboard Layout Briefing",
+      "subtitle": "vfunc-class alternate edition",
+      "caption": "An alternate architect edition featuring a wider multi-widget dashboard board as vani points cleanly to the navigation and grid regions.",
+      "mood": "Focused · Clear",
+      "where": "Gallery exclusive alternate"
+    },
+    {
+      "id": "vani-ai",
+      "category": "poses",
+      "categoryLabel": "Moods & Poses",
+      "src": "../assets/img/vani/vani-ai.png",
+      "title": "Spark! AI Rules Companion",
+      "subtitle": "Idea & checklist pose",
+      "caption": "Smiling brightly under a warm glowing lightbulb while holding a crisp green-check rulebook—ready to pair AGENTS.md and llms.txt with AI coding tools.",
+      "mood": "Inspired · Reliable",
+      "where": "Landing AI coding tools section"
+    },
+    {
+      "id": "vani-error",
+      "category": "poses",
+      "categoryLabel": "Moods & Poses",
+      "src": "../assets/img/vani/vani-error.png",
+      "title": "Oops, Broken Tag!",
+      "subtitle": "404 · puzzled pose",
+      "caption": "Holding both paws on her head with a tiny sweat drop while gazing at a split < > puzzle block—gently guiding lost visitors back home.",
+      "mood": "Puzzled · Cute",
+      "where": "404 Not Found page"
+    },
+    {
+      "id": "vani-latte",
+      "category": "poses",
+      "categoryLabel": "Moods & Poses",
+      "src": "../assets/img/vani/vani-latte.png",
+      "title": "Official Drink: Vanilla Latte",
+      "subtitle": "Signature beverage illustration",
+      "caption": "Cozy vani hugging a tall creamy Vanilla Latte topped with fluffy whipped foam, caramel drizzle, and a tiny vanilla blossom beside the cup.",
+      "mood": "Sweet · Relaxing",
+      "where": "Gallery official drink edition"
+    },
+    {
+      "id": "vani-rest",
+      "category": "poses",
+      "categoryLabel": "Moods & Poses",
+      "src": "../assets/img/vani/vani-rest.png",
+      "title": "Cozy Latte Break (Rest Pose)",
+      "subtitle": "Original Pose 6 · Mug Rest",
+      "caption": "Sitting peacefully with closed eyes while sipping a warm caramel mug of Vanilla Latte beside a desk calendar and a tiny carrot.",
+      "mood": "Peaceful · Rest",
+      "where": "Maintenance · Night rest · Gallery"
+    },
+    {
+      "id": "vani-turnaround",
+      "category": "sheet",
+      "categoryLabel": "Turnaround",
+      "src": "../assets/img/vani/vani-turnaround.png",
+      "title": "Official Turnaround (Front · Side · Back)",
+      "subtitle": "Model sheet proportions",
+      "caption": "The canonical 2.5-head turnaround keeping vani's rounded head-to-body 1:1 balance, tall upright ears, neckless oval torso, and fluffy tail consistent across every angle.",
+      "mood": "Reference · Model Sheet",
+      "where": "Character specification sheet"
+    }
+  ],
+  "profile": {
+    "title": "vani Profile & Color Palette",
+    "lead": "Across every page and theme, vani keeps the same warm cream tones and thick hand-drawn outlines.",
+    "facts": [
+      { "label": "Name", "value": "vani (Vanilla Bunny)" },
+      { "label": "Proportions", "value": "2.5-head rounded chibi silhouette" },
+      { "label": "Personality", "value": "Plain, practical, detail-minded, and friendly" },
+      { "label": "Official Drink", "value": "Vanilla Latte (warm caramel vanilla cream latte)" },
+      { "label": "Signature Props", "value": "Vanilla blossom, < /> blocks, pastel UI pieces, golden shield" },
+      { "label": "Linework", "value": "Uniform thick warm dark-brown outlines (#3E3A35)" }
+    ],
+    "paletteTitle": "Color Palette",
+    "palette": [
+      { "token": "cream", "name": "Vanilla Cream (Main)", "hex": "#FDF6E2", "use": "Fur · hero & art frame background" },
+      { "token": "pink", "name": "Baby Pink (Point)", "hex": "#FFB7B2", "use": "Inner ears · cheeks · eyebrow dot" },
+      { "token": "charcoal", "name": "Dark Charcoal (Facial)", "hex": "#2C2C2C", "use": "Eyes · cute smile" },
+      { "token": "outline", "name": "Warm Dark Brown (Stroke)", "hex": "#3E3A35", "use": "Thick hand-drawn outlines" },
+      { "token": "caramel", "name": "Caramel Brown (Web)", "hex": "#7A4A1F", "use": "Stickers · links · site primary accent" }
+    ]
+  },
+  "lightbox": {
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "whereLabel": "Where used",
+    "counter": "{current} / {total}"
+  },
+  "specLink": {
+    "title": "Character Specification",
+    "text": "Read the full vfunc edition guidelines, proportions, and rules in the repository character spec document.",
+    "label": "View Character Spec (GitHub)",
+    "href": "https://github.com/vidkid-indy/vfunc/blob/main/site/brand/vfunc-vani-spec.md",
+    "homeLabel": "Back to Home"
+  }
+}

@@ -57,7 +57,7 @@ test('every page opens cleanly, has a CSP, and every internal link and anchor re
         assert.equal(await page.getAttribute('html', 'lang'), lang);
         // Doc pages mark their entry in the docs navigation; every page marks one item of the top bar (D-061).
         assert.equal(await page.locator('.sidenav [aria-current="page"]').count(), p.group ? 1 : 0, path + ' current docs item');
-        assert.equal(await page.locator('.topbar__brand[aria-current="page"], .topbar__nav [aria-current="page"]').count(), 1, path + ' current top bar item');
+        assert.equal(await page.locator('.topbar__brand[aria-current="page"], .topbar__nav [aria-current="page"], .topbar__tools [aria-current="page"]').count(), 1, path + ' current top bar item');
         const external = await page.$$eval('script[src^="http"], link[rel="stylesheet"][href^="http"]', (els) => els.filter((e) => !e.integrity).length);
         assert.equal(external, 0, path + ' CDN files without integrity');
         ids[server.origin + path] = new Set(await page.$$eval('[id]', (els) => els.map((e) => e.id)));
@@ -129,7 +129,7 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 test('GNB: the order, the current item on the landing, a product page and a doc page, the layer label', async () => {
   const expected = { ko: ['vfunc', 'vfunc-ui', 'vfunc-class', '문서'], en: ['vfunc', 'vfunc-ui', 'vfunc-class', 'Docs'] };
   const hrefs = ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html'];
-  const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3]];
+  const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['vani', null]];
   for (const lang of ['ko', 'en']) {
     for (const [slug, current] of cases) {
       const { page, context, problems } = await open('/' + lang + '/' + slug + '.html');
@@ -140,9 +140,10 @@ test('GNB: the order, the current item on the landing, a product page and a doc 
         assert.deepEqual(items.map((i) => i[2]), items.map((i, n) => (n === current ? 'page' : null)), lang + '/' + slug + ' current');
         assert.equal(await page.getAttribute('.topbar__brand', 'href'), './index.html');
         assert.equal(await page.getAttribute('.topbar__brand', 'aria-current'), slug === 'index' ? 'page' : null);
-        // brand | layers | Docs | search | language | GitHub | theme, in this order
+        assert.equal(await page.getAttribute('[data-ref="vani-gallery"]', 'aria-current'), slug === 'vani' ? 'page' : null);
+        // brand | layers | Docs | search | gallery | language | GitHub | theme, in this order
         const order = await page.$$eval('.topbar__brand, .topbar__nav a, .topbar__tools > *', (els) => els.map((e) => e.id || e.getAttribute('data-ref') || e.getAttribute('href') || e.className));
-        assert.deepEqual(order.slice(5), ['search-open', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+        assert.deepEqual(order.slice(5), ['search-open', 'vani-gallery', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
         const label = await page.locator('.page__layer').count();
         assert.equal(label, ['guide', 'class-forms', 'privacy'].indexOf(slug) >= 0 ? 1 : 0, slug + ' layer label');
         if (slug === 'class-forms') assert.equal(await page.textContent('.page__layer'), 'vfunc-class');
@@ -171,8 +172,8 @@ test('phone: only the brand and the menu button; the panel has the same items, t
       assert.equal(await page.isVisible('#site-nav'), false);
       await page.click('#nav-toggle');
       assert.equal(await page.getAttribute('#nav-toggle', 'aria-expanded'), 'true');
-      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 8).map((e) => e.getAttribute('href') || e.id));
-      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', 'search-open', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 9).map((e) => e.getAttribute('href') || e.id));
+      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', 'search-open', './vani.html', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
       assert.equal(await page.locator('.menu__docs .sidenav__link').first().isVisible(), docs, 'docs navigation follows on doc pages');
       if (docs) assert.equal(await page.locator('.menu__docs [aria-current="page"]').count(), 1);
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
@@ -602,7 +603,7 @@ test('old anchors of the page "class" lead to the page that has the section now'
 
 test('no sideways scroll from 320 to 1440px on the landing, a product page and a doc page, top bar included', async () => {
   const wide = [];
-  for (const path of ['/ko/index.html', '/en/index.html', '/ko/vfunc.html', '/ko/vfunc-ui.html', '/en/vfunc-ui.html', '/ko/vfunc-class.html', '/en/vfunc-class.html', '/ko/guide.html', '/en/class-forms.html']) {
+  for (const path of ['/ko/index.html', '/en/index.html', '/ko/vfunc.html', '/ko/vfunc-ui.html', '/en/vfunc-ui.html', '/ko/vfunc-class.html', '/en/vfunc-class.html', '/ko/vani.html', '/en/vani.html', '/ko/guide.html', '/en/class-forms.html']) {
     // The page loads at the narrowest width and then grows. Shrinking a loaded page from the default 1280px gave an
     // intermittent measurement in WebKit (the top bar still at its desktop width, 574px, after the resize, though the
     // window was 320px); it was not reproduced outside the test run, so the test does not start with that resize.
@@ -662,4 +663,43 @@ test('every page fits a 360px phone screen: nothing scrolls sideways but code an
     }
   }
   assert.deepEqual(wide, []);
+});
+
+test('the vani gallery page: images load, category filter works, lightbox opens, cycles and closes', async () => {
+  const { page, context, problems } = await open('/ko/vani.html');
+  try {
+    const cards = page.locator('[data-ref="vani-card"]');
+    assert.equal(await cards.count(), 12);
+    const loaded = await page.$$eval('[data-ref="vani-card"] img', (imgs) => imgs.every((img) => img.complete && img.naturalWidth > 0));
+    assert.equal(loaded, true, 'all vani artworks load');
+
+    // Filter to poses (4 artworks: ai, error, latte, rest)
+    await page.click('[data-action="vani-filter"][data-cat="poses"]');
+    assert.equal(await page.getAttribute('[data-action="vani-filter"][data-cat="poses"]', 'aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-ref="vani-card"]:not([hidden])').count(), 4);
+
+    // Filter to layers (5 artworks)
+    await page.click('[data-action="vani-filter"][data-cat="layers"]');
+    assert.equal(await page.getAttribute('[data-action="vani-filter"][data-cat="layers"]', 'aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-ref="vani-card"]:not([hidden])').count(), 5);
+
+    // Open lightbox on first visible card
+    await page.locator('[data-ref="vani-card"]:not([hidden]) [data-action="vani-open"]').first().click();
+    await page.waitForSelector('#vani-lightbox[open]');
+    const firstTitle = await page.textContent('[data-ref="lb-title"]');
+    assert.equal(await page.textContent('[data-ref="lb-counter"]'), '1 / 5');
+
+    await page.click('[data-action="vani-next"]');
+    assert.equal(await page.textContent('[data-ref="lb-counter"]'), '2 / 5');
+    assert.notEqual(await page.textContent('[data-ref="lb-title"]'), firstTitle);
+
+    await page.click('[data-action="vani-prev"]');
+    assert.equal(await page.textContent('[data-ref="lb-counter"]'), '1 / 5');
+
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#vani-lightbox[open]'));
+    assert.deepEqual(problems, []);
+  } finally {
+    await context.close();
+  }
 });

@@ -13,7 +13,8 @@
         { "label": "Docs", "href": "@docs", "kind": "primary" },
         { "label": "Tutorial", "href": "tutorial.md" },
         { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer1", "kind": "ghost" }
-      ]
+      ],
+      "image": { "src": "../assets/img/vani/vani-core.png", "alt": "vfunc core mascot vani" }
     },
     {
       "type": "cards",

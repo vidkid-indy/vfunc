@@ -66,8 +66,19 @@ test('landing pages have the same keys in every language (D-048)', () => {
   assert.deepEqual(shapes[1], shapes[0]);
 });
 
+test('gallery pages have the same keys in every language and all images exist', () => {
+  const gallery = config.pages.filter((p) => p.gallery);
+  assert.ok(gallery.length >= 1);
+  const shapes = config.languages.map((lang) => shape(JSON.parse(read('site/gallery/' + lang + '.json')), ''));
+  assert.deepEqual(shapes[1], shapes[0]);
+  for (const lang of config.languages) {
+    const data = JSON.parse(read('site/gallery/' + lang + '.json'));
+    for (const item of data.items) assert.ok(existsSync(ROOT + 'site/' + item.src.replace(/^\.\.\//, '')), item.src);
+  }
+});
+
 test('every page exists in every language, with the same sections', () => {
-  for (const page of config.pages.filter((p) => !p.landing && !p.product)) {
+  for (const page of config.pages.filter((p) => !p.landing && !p.product && !p.gallery)) {
     const counts = config.languages.map((lang) => {
       const path = 'site/content/' + lang + '/' + page.slug + '.md';
       assert.ok(existsSync(ROOT + path), path);
@@ -139,8 +150,9 @@ test('the site palette over the library tokens meets WCAG AA in light and dark (
 
 test('site pages use SVG icons, not symbol characters (D-048)', () => {
   const files = ['site/templates/page.html', 'site/templates/root.html'].concat(
-    config.languages.flatMap((lang) => config.pages.filter((p) => !p.landing && !p.product).map((p) => 'site/content/' + lang + '/' + p.slug + '.md'))
+    config.languages.flatMap((lang) => config.pages.filter((p) => !p.landing && !p.product && !p.gallery).map((p) => 'site/content/' + lang + '/' + p.slug + '.md'))
       .concat(config.languages.map((lang) => 'site/landing/' + lang + '.json'))
+      .concat(config.languages.map((lang) => 'site/gallery/' + lang + '.json'))
       .concat(config.languages.flatMap((lang) => config.pages.filter((p) => p.product).map((p) => 'site/products/' + p.slug + '/' + lang + '.json'))));
   for (const file of files) assert.doesNotMatch(read(file), /[①-⓿■-◿☀-➿⭐⭕]|[\ud83c-\ud83e][\udc00-\udfff]/u, file);
 });
@@ -227,6 +239,9 @@ test('built pages: the global navigation and its current item, the docs groups, 
         assert.equal(links[3][3], texts[lang].docs);
         const current = links.filter((m) => m[2]).map((m) => m[1]);
         assert.deepEqual(current, p.product ? ['./' + p.slug + '.html'] : p.group ? ['./getting-started.html'] : [], lang + '/' + p.slug + ' current item');
+        const galleryMatch = /id="search-open"[\s\S]*?<a class="topbar__link" href="\.\/vani\.html" data-ref="vani-gallery"( aria-current="page")?>/.exec(html);
+        assert.ok(galleryMatch, lang + '/' + p.slug + ' gallery link after search');
+        assert.equal(Boolean(galleryMatch[1]), !!p.gallery, lang + '/' + p.slug + ' gallery current');
         assert.equal(/class="topbar__brand" href="\.\/index\.html" aria-current="page"/.test(html), !!p.landing, p.slug + ' brand current');
         for (const m of html.matchAll(/<a class="topbar__link" href="\.\/([\w-]+\.html)"/g)) assert.ok(existsSync(join(dir, lang, m[1])), m[1]);
         // Only a product page may embed our own examples; the docs side navigation is for doc pages.
@@ -241,7 +256,7 @@ test('built pages: the global navigation and its current item, the docs groups, 
       assert.deepEqual(names, ['start', 'vfunc', 'vfunc-ui', 'vfunc-class', 'common'].map((g) => texts[lang].groups[g]));
       const slugs = [...side.matchAll(/href="\.\/([\w-]+)\.html"/g)].map((m) => m[1]);
       assert.deepEqual(slugs, config.pages.filter((p) => p.group).map((p) => p.slug));
-      assert.ok(['index', 'vfunc', 'vfunc-ui', 'vfunc-class'].every((s) => slugs.indexOf(s) < 0));
+      assert.ok(['index', 'vfunc', 'vfunc-ui', 'vfunc-class', 'vani'].every((s) => slugs.indexOf(s) < 0));
       // The search index has the product pages with their layer, and the docs with their group.
       const index = JSON.parse(readFileSync(join(dir, 'assets', 'search-' + lang + '.json'), 'utf8'));
       const entry = index.pages.find((x) => x.url === 'vfunc-class.html');
@@ -416,7 +431,8 @@ test('the built vfunc-class page: the diagram, the places from the metadata, no 
       assert.equal((html.match(/role="img"/g) || []).length, 2);
       const order = [...html.matchAll(/<text class="diagram__name" x="[\d.]+" y="[\d.]+" text-anchor="middle">(\w+)<\/text>/g)].map((m) => m[1]);
       assert.deepEqual(order.slice(0, 6), ['onInit', 'template', 'makeControls', 'makeLayout', 'refreshControls', 'ready']);
-      assert.doesNotMatch(html, /<image|<img/, 'no external picture');
+      const diagramHtml = (/<section class="landing__section landing__section--diagram"[\s\S]*?<\/section>/.exec(html) || [])[0] || '';
+      assert.doesNotMatch(diagramHtml, /<image|<img/, 'diagram uses inline svg, no external picture');
       // the places of each tab are the regions of the class metadata, in order
       const panels = html.split('role="tabpanel"').slice(1);
       assert.equal(panels.length, 9);
