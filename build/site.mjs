@@ -416,7 +416,7 @@ export function landingPage(lang, version, t, link) {
     '<a class="button" href="' + href(h.secondary.href) + '">' + esc(h.secondary.label) + '</a>' +
     '<a class="button button--ghost" href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a></p>' +
     code('npm i vfunc@' + version, 'bash') + '<p class="hero__note">' + md(h.install) + '</p></div>' +
-    '<figure class="hero__visual"><img class="hero__art" src="../assets/img/vani/vani-hero.png" alt="' + esc(h.imageAlt) + '" decoding="async"></figure></div></section>';
+    '<figure class="hero__visual"><img class="hero__art" width="880" height="657" src="../assets/img/vani/vani-hero.webp" alt="' + esc(h.imageAlt) + '" decoding="async"></figure></div></section>';
 
   const d = L.demo;
   const demoCode = [
@@ -469,7 +469,7 @@ export function landingPage(lang, version, t, link) {
   const ai = section('ai', a.title, '<div class="ai-callout"><div class="ai-callout__body"><ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
     esc(a.kit.label) + icon('arrow') + '</a></p></div>' +
-    '<figure class="ai-callout__visual"><img class="ai-callout__art" src="../assets/img/vani/vani-ai.png" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
+    '<figure class="ai-callout__visual"><img class="ai-callout__art" width="680" height="508" loading="lazy" src="../assets/img/vani/vani-ai.webp" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
 
   const start = section('start', L.start.title, '<ol class="landing__steps">' + L.start.steps.map((s) => '<li><a class="landing__step" href="' +
     href(s.href) + '"><strong>' + esc(s.title) + '</strong><span>' + md(s.text) + '</span></a></li>').join('') + '</ol>');
@@ -538,7 +538,7 @@ export function galleryPage(lang, version, t, link) {
     '<p class="hero__eyebrow">' + esc(h.eyebrow) + '</p>' +
     '<h1 class="hero__title">' + h.title.split('\n').map(esc).join('<br>') + '</h1>' +
     '<p class="hero__lead">' + md(h.lead) + '</p>' + tags + '</div>' +
-    '<figure class="hero__visual"><img class="hero__art" src="../assets/img/vani/vani-hero.png" alt="' + esc(G.items[0].title) + '" decoding="async"></figure>' +
+    '<figure class="hero__visual"><img class="hero__art" width="880" height="657" src="../assets/img/vani/vani-hero.webp" alt="' + esc(G.items[0].title) + '" decoding="async"></figure>' +
     '</div></section>';
 
   const filters = '<div class="vani-filters" role="toolbar" aria-label="' + esc(G.filters.label) + '" data-ref="vani-filters">' +
@@ -551,7 +551,7 @@ export function galleryPage(lang, version, t, link) {
     '<button class="vani-card__trigger" type="button" data-action="vani-open" data-index="' + i + '"' +
     ' data-src="' + esc(item.src) + '" data-title="' + esc(item.title) + '" data-cat-label="' + esc(item.categoryLabel) + '"' +
     ' data-caption="' + esc(item.caption) + '" data-where="' + esc(item.where) + '">' +
-    '<span class="vani-card__media"><img class="vani-card__img" src="' + esc(item.src) + '" alt="' + esc(item.title) + '" decoding="async"></span>' +
+    '<span class="vani-card__media"><img class="vani-card__img" width="680" height="508" loading="lazy" src="' + esc(item.src) + '" alt="' + esc(item.title) + '" decoding="async"></span>' +
     '<span class="vani-card__body">' +
     '<span class="vani-card__meta"><span class="vani-card__badge">' + esc(item.categoryLabel) + '</span><span class="vani-card__mood">' + esc(item.mood) + '</span></span>' +
     '<strong class="vani-card__title">' + esc(item.title) + '</strong>' +
@@ -631,7 +631,7 @@ export const SECTION_TYPES = {
       (s.install ? kit.code(kit.fillNumbers(s.install), 'bash') : '') + (s.note ? '<p class="hero__note">' + kit.md(s.note) + '</p>' : '');
     if (s.image && s.image.src) {
       return '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content">' + body + '</div>' +
-        '<figure class="hero__visual"><img class="hero__art" src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt || '') + '" decoding="async"></figure></div></section>';
+        '<figure class="hero__visual"><img class="hero__art" width="880" height="657" src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt || '') + '" decoding="async"></figure></div></section>';
     }
     return '<section class="hero">' + body + '</section>';
   },
@@ -1113,6 +1113,13 @@ function assetStamp() {
   return hash.digest('hex').slice(0, 10);
 }
 
+/** The root path of the site for the <base> of 404.html: "" or undefined → "/", "/vfunc" → "/vfunc/". Only path characters. */
+export function siteBase(value) {
+  const path = String(value || '').trim().replace(/^\/+|\/+$/g, '');
+  if (path && !/^[\w.~-]+(\/[\w.~-]+)*$/.test(path)) throw new Error('site: SITE_BASE_PATH is not a plain path: ' + value);
+  return path ? '/' + path + '/' : '/';
+}
+
 export function buildSite(outDir) {
   const out = outDir || join(ROOT, 'build/out/site');
   const config = json('site/pages.json');
@@ -1244,7 +1251,10 @@ export function buildSite(outDir) {
   // Language chooser at the root (no inline script: CSP). / 루트는 언어 선택
   const chooser = fill(read('site/templates/root.html'), { version: esc(version), stamp: stamp });
   writeFileSync(join(out, 'index.html'), chooser);
-  writeFileSync(join(out, '404.html'), fill(read('site/templates/404.html'), { version: esc(version), stamp: stamp }));
+  // GitHub Pages shows 404.html at the missing address itself (/ko/missing.html), so its relative paths need a
+  // <base> at the site root: SITE_BASE_PATH is the path the site is served under (the base_path output of
+  // actions/configure-pages, e.g. "/vfunc"; empty with a custom domain or locally).
+  writeFileSync(join(out, '404.html'), fill(read('site/templates/404.html'), { version: esc(version), stamp: stamp, base: esc(siteBase(process.env.SITE_BASE_PATH)) }));
 
   // Assets, the files the islands and examples need, and the AI references at the root.
   copyDir(join(SITE, 'assets'), join(out, 'assets'));

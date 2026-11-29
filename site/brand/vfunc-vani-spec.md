@@ -65,17 +65,17 @@
 
 | 에셋 파일 (`site/assets/img/vani/`) | 포즈 & 연출 | 적용 위치 |
 | :--- | :--- | :--- |
-| `vani-hero.png` | 한 손으로 인사하며 `< />` 코드 블록과 바닐라 꽃을 들고 있는 메인 포즈 | 첫 화면 히어로(`/ko/`, `/en/`), 루트 언어 선택(`/index.html`) |
+| `vani-hero.webp` | 한 손으로 인사하며 `< />` 코드 블록과 바닐라 꽃을 들고 있는 메인 포즈 | 첫 화면 히어로(`/ko/`, `/en/`), 루트 언어 선택(`/index.html`) |
 | `vani-icon.png` / `favicon.png` | 바니 얼굴 클로즈업(1:1 정사각형 크롭·아이콘) | 상단 GNB 로고 옆 마스코트, 브라우저 파비콘 |
-| `vani-core.png` | 정적 HTML 카드 프레임에 캐러멜 브라운 스티커를 붙이는 호기심 포즈 | `vfunc` (layer 1) 소개 페이지 히어로 |
-| `vani-ui.png` | 버튼·토글·토스트 파스텔 UI 블록을 쌓고 있는 즐거운 포즈 | `vfunc-ui` (layer 2) 소개 페이지 히어로 |
-| `vani-class.png` | 검색줄·그리드·사이드바 미니 앱 보드 옆에서 지휘하는 아키텍트 포즈 | `vfunc-class` (layer 3) 소개 페이지 히어로 |
-| `vani-ai.png` | 머리 위 전구와 체크리스트 규칙 카드를 든 AI 단짝 포즈 | 첫 화면 `AI 코딩 도구와 함께` 섹션 |
-| `vani-error.png` | 양손으로 머리를 감싸고 끊어진 `< / >` 조각을 보며 난감해하는 표정 | `404.html` 에러 페이지 |
-| `vani-latte.png` | 공식 음료인 바닐라 라떼(휘핑크림·캐러멜 드리즐·바닐라 꽃)를 꼭 안고 쉬는 포즈 | 바니 갤러리 (`/vani.html`) |
-| `vani-rest.png` | 원형 포즈 6: 달력과 당근 옆에서 눈을 감고 따뜻한 라떼 머그잔을 든 휴식 포즈 | 점검·야간 휴식·바니 갤러리 (`/vani.html`) |
-| `vani-ui-sit.png` / `vani-board.png` | UI 블록 앉아서 고르기 / 대형 대시보드 브리핑 얼터너티브 포즈 | 바니 갤러리 (`/vani.html`) |
-| `vani-turnaround.png` | 공식 3면도 (Front · Side · Back) 모델 시트 | 바니 갤러리 (`/vani.html`) |
+| `vani-core.webp` | 정적 HTML 카드 프레임에 캐러멜 브라운 스티커를 붙이는 호기심 포즈 | `vfunc` (layer 1) 소개 페이지 히어로 |
+| `vani-ui.webp` | 버튼·토글·토스트 파스텔 UI 블록을 쌓고 있는 즐거운 포즈 | `vfunc-ui` (layer 2) 소개 페이지 히어로 |
+| `vani-class.webp` | 검색줄·그리드·사이드바 미니 앱 보드 옆에서 지휘하는 아키텍트 포즈 | `vfunc-class` (layer 3) 소개 페이지 히어로 |
+| `vani-ai.webp` | 머리 위 전구와 체크리스트 규칙 카드를 든 AI 단짝 포즈 | 첫 화면 `AI 코딩 도구와 함께` 섹션 |
+| `vani-error.webp` | 양손으로 머리를 감싸고 끊어진 `< / >` 조각을 보며 난감해하는 표정 | `404.html` 에러 페이지 |
+| `vani-latte.webp` | 공식 음료인 바닐라 라떼(휘핑크림·캐러멜 드리즐·바닐라 꽃)를 꼭 안고 쉬는 포즈 | 바니 갤러리 (`/vani.html`) |
+| `vani-rest.webp` | 원형 포즈 6: 달력과 당근 옆에서 눈을 감고 따뜻한 라떼 머그잔을 든 휴식 포즈 | 점검·야간 휴식·바니 갤러리 (`/vani.html`) |
+| `vani-ui-sit.webp` / `vani-board.webp` | UI 블록 앉아서 고르기 / 대형 대시보드 브리핑 얼터너티브 포즈 | 바니 갤러리 (`/vani.html`) |
+| `vani-turnaround.webp` | 공식 3면도 (Front · Side · Back) 모델 시트 | 바니 갤러리 (`/vani.html`) |
 
 ---
 

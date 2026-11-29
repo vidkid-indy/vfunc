@@ -8,7 +8,7 @@ import { markdown, safeHref, slug, esc } from './markdown.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
-import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare } from './site.mjs';
+import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase } from './site.mjs';
 import { readTokens, checkContrast } from '../layer1/starter/tools/design-check.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -577,5 +577,29 @@ test('the built vfunc page: tabs, placeholders instead of iframes, the install s
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('404.html gets a <base> at the site root, because Pages shows it at the missing address (SITE_BASE_PATH)', () => {
+  assert.equal(siteBase(undefined), '/');
+  assert.equal(siteBase(''), '/');
+  assert.equal(siteBase('/vfunc'), '/vfunc/');
+  assert.equal(siteBase('/vfunc/'), '/vfunc/');
+  assert.equal(siteBase('docs/v1'), '/docs/v1/');
+  // Leading slashes are dropped, so "//host" stays a path of this site, never another origin.
+  assert.equal(siteBase('//evil.example'), '/evil.example/');
+  for (const bad of ['https://evil.example', '/a b', '/"x', '/a/../b?']) assert.throws(() => siteBase(bad), /SITE_BASE_PATH/, bad);
+  const out = mkdtempSync(join(tmpdir(), 'vf-site-404-'));
+  const before = process.env.SITE_BASE_PATH;
+  try {
+    process.env.SITE_BASE_PATH = '/vfunc';
+    buildSite(out);
+    const html = readFileSync(join(out, '404.html'), 'utf8');
+    assert.match(html, /<base href="\/vfunc\/">/);
+    // Everything else of the page stays relative, so the <base> decides where it comes from.
+    assert.doesNotMatch(html, /(src|href)="\/(?!vfunc\/)/);
+  } finally {
+    if (before === undefined) delete process.env.SITE_BASE_PATH; else process.env.SITE_BASE_PATH = before;
+    rmSync(out, { recursive: true, force: true });
   }
 });

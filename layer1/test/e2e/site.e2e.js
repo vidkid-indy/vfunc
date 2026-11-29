@@ -351,7 +351,9 @@ test('the vfunc-ui page: tiers, the gallery on demand, showcase tabs with iframe
     assert.equal(await page.getAttribute('.landing__section--embed iframe', 'title'), 'vfunc-ui 갤러리');
     const gallery = page.frameLocator('.landing__section--embed iframe');
     await gallery.locator('.gallery__title').waitFor();
-    assert.equal(await gallery.locator('.gallery__title').innerText(), 'vfunc-ui gallery');
+    // The title carries the vfunc mark of layer 2 (D-062).
+    assert.equal(await gallery.locator('.gallery__title').innerText(), 'vfunc-ui gallery vfunc ui');
+    assert.equal(await gallery.locator('.gallery__title .vf-mark').getAttribute('data-layer'), 'ui');
     await page.click('[data-action="embed-show"]');
     assert.equal(await page.locator('.landing__section--embed iframe').count(), 1, 'a second press loads nothing more');
     // the component table is the components page's, 53 components
@@ -670,7 +672,19 @@ test('the vani gallery page: images load, category filter works, lightbox opens,
   try {
     const cards = page.locator('[data-ref="vani-card"]');
     assert.equal(await cards.count(), 12);
-    const loaded = await page.$$eval('[data-ref="vani-card"] img', (imgs) => imgs.every((img) => img.complete && img.naturalWidth > 0));
+    // The card pictures load lazily: bring each into view and wait until it is decoded.
+    const imgs = page.locator('[data-ref="vani-card"] img');
+    for (let i = 0; i < await imgs.count(); i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+      await imgs.nth(i).evaluate((img) => new Promise((done) => {
+        const ready = () => img.complete && img.naturalWidth > 0;
+        if (ready()) return done();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }));
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const loaded = await page.$$eval('[data-ref="vani-card"] img', (list) => list.every((img) => img.loading === 'lazy' && img.complete && img.naturalWidth > 0));
     assert.equal(loaded, true, 'all vani artworks load');
 
     // Filter to poses (4 artworks: ai, error, latte, rest)
