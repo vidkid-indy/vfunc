@@ -47,7 +47,7 @@ beforeEach(async () => {
     if (res.status() >= 400 && !(res.status() === 401 && /\/api\/auth\/me$/.test(res.url()))) problems.push('HTTP ' + res.status() + ': ' + res.url());
   });
   await page.goto(origin + '/projects/SimpleFrontend01/?mode=http', { waitUntil: 'load' });
-  await page.waitForSelector('form[data-action="login"]', { timeout: 60000 });
+  await page.waitForSelector('form[data-action="v-login"]', { timeout: 60000 });
   // Chromium prints the 401 of auth.me as a console error.
   problems.length = 0;
 });
@@ -95,8 +95,11 @@ test('the login page reads the public calls: notices, questions, the licenses no
 test('a wrong password is refused with the same words, five of them lock the account, the right one does not unlock it', async () => {
   await signIn('user', 'nope');
   await page.waitForSelector('[data-ref="error"]:has-text("The user id or the password is wrong.")');
-  for (let i = 0; i < 4; i += 1) await clickSignIn();
-  await clickSignIn();
+  // VLoginForm clears the password after a refusal, so each try types it again.
+  for (let i = 0; i < 5; i += 1) {
+    await page.locator('input[name="password"]').first().fill('nope');
+    await clickSignIn();
+  }
   await page.waitForSelector('[data-ref="error"]:has-text("locked")');
   await page.locator('input[name="password"]').first().fill('User!2345');
   await clickSignIn();
@@ -128,7 +131,7 @@ test('the user signs in: the shell shows who, the menu of the role; the cookie i
   await page.waitForSelector('.v-app');
   // ... and signing out ends it on the server too.
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   const me = await page.evaluate(async () => (await fetch('/api/auth/me', { credentials: 'same-origin' })).status);
   assert.equal(me, 401);
 });
@@ -232,7 +235,7 @@ test('my page: the name changes in the header; a new password is proved by a cod
   const other = await browser.newContext({ locale: 'en-US' });
   const otherPage = await other.newPage();
   await otherPage.goto(origin + '/projects/SimpleFrontend01/?mode=http', { waitUntil: 'load' });
-  await otherPage.waitForSelector('form[data-action="login"]');
+  await otherPage.waitForSelector('form[data-action="v-login"]');
   await otherPage.getByLabel('User id').fill('user');
   await otherPage.locator('input[name="password"]').first().fill('User!2345');
   await otherPage.getByRole('button', { name: 'Sign in' }).click();
@@ -261,7 +264,7 @@ test('my page: the name changes in the header; a new password is proved by a cod
   assert.equal(there, 401);
   await other.close();
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await page.waitForSelector('form[data-action="login"]');
+  await page.waitForSelector('form[data-action="v-login"]');
   await signIn('user', 'Brand!2345a');
   await page.waitForSelector('.v-app');
 });
