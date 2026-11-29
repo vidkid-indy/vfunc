@@ -19,8 +19,10 @@ const samples = makeSamples(vf);
 const DETACHED = ['VModal', 'VDrawer', 'VConfirm', 'VToast'];
 
 test('there is a control for every entry of the layer 2 catalog, named after it', () => {
-  const layer2 = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
-  // (VFileInput is the one control of layer 3 alone, D-054: it wraps nothing)
+  const all = JSON.parse(readFileSync(new URL('../../layer2/catalog.json', import.meta.url), 'utf8'));
+  // The vfunc mark vsMark has no control: it is the prop `mark` of VApplication (D-062). (VFileInput is the one control of
+  // layer 3 alone, D-054: it wraps nothing.)
+  const layer2 = { components: all.components.filter((c) => c.id !== 'mark') };
   assert.equal(controls.filter((c) => c.meta.layer2).length, layer2.components.length);
   for (const c of layer2.components) {
     const entry = controls.find((x) => x.id === c.id && x.meta.layer2);

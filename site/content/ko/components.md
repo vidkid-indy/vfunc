@@ -28,6 +28,7 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 - `vs*`의 슬롯(vsCard `body` 등)은 마크업만 받습니다. 그 안에 동작하는 컴포넌트가 필요하면 `id`를 가진 빈 요소를 두고 내 컴포넌트의 `childs`에 `{ targetId, component }`로 넣습니다. vfTabs·vfAccordion·vfCarousel·vfPopover·vfModal·vfDrawer의 content는 인스턴스를 그대로 받아 다시 그려도 살려 둡니다.
 - 이벤트는 `data-action`에 위임하고, `vf-*` 클래스는 디자인에만 씁니다.
 - 기본 문구는 메시지 키입니다. props나 `vf.i18n.add`로 바꿉니다.
+- `vf.vsMark('core' | 'ui' | 'class')`는 앱이 쓰는 가장 높은 layer(1, 2, 3)를 알리는 vfunc 마크입니다. 제목 옆에 두는 선택 사항이며, 글자는 제품 이름이라 번역하지 않고 툴팁만 메시지 `mark.builtWith`입니다. 두 번째 인자 `{ href, title, className }`로 바꿀 수 있습니다.
 
 ```js
 const save = vf.vfunc({

@@ -1,0 +1,173 @@
+{
+  "title": "vfunc-ui — 필요한 곳에 꺼내 쓰는 컴포넌트",
+  "description": "vfunc-ui(layer2): 버튼, 폼, 표, 대화상자 같은 컴포넌트. HTML 조각(vs*)이나 동작하는 인스턴스(vf*)로 필요한 곳에만 씁니다.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer2 · v{version}",
+      "title": "필요한 곳에 꺼내 쓰는 컴포넌트",
+      "lead": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개입니다. `vs*`는 HTML 조각을, `vf*`는 동작하는 인스턴스를 돌려줍니다. 코어는 gzip {ui}KB이고 선택 파일은 필요한 페이지에서만 불러옵니다.",
+      "install": "npm i vfunc@{version}",
+      "note": "layer2는 `vfunc` 패키지에 함께 들어 있습니다. 엔진 `vfunc.js`를 먼저 불러옵니다. CDN 주소와 SRI는 [아래 설치](#설치)에 있습니다.",
+      "actions": [
+        { "label": "문서", "href": "@docs", "kind": "primary" },
+        { "label": "갤러리 열기", "href": "../layer2/examples/gallery/index.html" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer2", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "tiers",
+      "title": "Tier: 모든 것을 한 쌍으로 만들지 않습니다",
+      "lead": "컴포넌트마다 가장 알맞은 모양을 고릅니다. 이름의 모양이 반환 타입을 정합니다. `vs*`는 항상 문자열(SafeHtml)이고 `vf*`는 항상 인스턴스이며, props에 따라 반환 타입이 바뀌는 함수는 없습니다. 아래 코드는 각 Tier의 실제 컴포넌트 예시입니다.",
+      "items": [
+        { "tier": "S", "title": "`vs*`만", "text": "마크업이면 충분한 {tierS}개입니다. 문자열이므로 `vf.html`이나 `render` 안에 그대로 넣고, 두 번 이스케이프되지 않습니다. 상태가 없는 `vf*`를 형식적으로 만들지 않습니다.", "component": "vsButton" },
+        { "tier": "P", "title": "`vs*` + `vf*`", "text": "마크업으로도 쓰고 동작하는 인스턴스로도 쓰는 {tierP}개입니다. `vf*`는 `vs*`를 render로 다시 써서 같은 모양을 냅니다.", "component": "vfNumberInput" },
+        { "tier": "F", "title": "`vf*`만", "text": "열고 닫는 상태와 메서드가 본질인 `vfModal`, `vfToast`, `vfConfirm`과 `vfGrid` 같은 {tierF}개입니다. 문자열 모양의 `vs*`를 따로 두지 않습니다.", "component": "vfConfirm" }
+      ]
+    },
+    {
+      "type": "embed",
+      "id": "gallery",
+      "title": "갤러리와 목록",
+      "lead": "모든 컴포넌트를 한 페이지에서 만져 볼 수 있습니다. 한국어와 영어를 바꿔 볼 수 있고, 다크 테마는 OS 설정을 따릅니다. 아래 목록은 카탈로그에서 빌드가 만듭니다.",
+      "show": "갤러리 보기",
+      "open": "새 창에서 열기",
+      "frameTitle": "vfunc-ui 갤러리",
+      "src": "../layer2/examples/gallery/index.html",
+      "block": "components",
+      "blockTitle": "컴포넌트 목록"
+    },
+    {
+      "type": "cards",
+      "title": "데이터 파일",
+      "lead": "그리드, 차트, 트리, 전송 목록은 코어가 아니라 선택 파일 `vfunc-ui-data.js`(gzip {uiData}KB)에 있습니다. 이 컴포넌트가 필요한 페이지에서만 코어 다음에 불러오세요.",
+      "more": "목록에서 보기",
+      "items": [
+        { "icon": "components", "title": "`vfGrid`", "text": "정렬, 페이징, 필터, 행 선택, 서버 모드, 고정 머리글이 있는 데이터 그리드입니다.", "href": "components.md" },
+        { "icon": "engine", "title": "`vfChart`", "text": "막대, 선, 영역, 원, 도넛, 스파크라인 SVG 차트입니다. 색은 `--vf-chart-*` 토큰을 따릅니다.", "href": "components.md" },
+        { "icon": "route", "title": "`vfTree`", "text": "열고 닫기와 선택, 방향키 이동이 있는 WAI-ARIA 트리입니다.", "href": "components.md" },
+        { "icon": "app", "title": "`vfTransfer`", "text": "체크박스와 이동 버튼이 있는 두 목록입니다. 역할이나 권한을 나눌 때 씁니다.", "href": "components.md" }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "서드파티 어댑터",
+      "lead": "그리드, 차트, 에디터는 이미 쓰는 라이브러리를 같은 props로 붙일 수 있습니다. 어댑터는 벤더 라이브러리를 포함하거나 재배포하지 않고, 앱이 라이브러리를 불러와 줍니다. 아래 버전은 어댑터를 확인한 버전입니다. IE11에서는 내장 `vfGrid`와 `vfChart`를 씁니다.",
+      "head": ["어댑터", "라이브러리", "확인한 버전", "라이선스"],
+      "rows": [
+        ["`vfGridAg`", "AG Grid", "{v_ag_grid_community}", "{l_ag_grid_community}"],
+        ["`vfGridTabulator`", "Tabulator", "{v_tabulator_tables}", "{l_tabulator_tables}"],
+        ["`vfChartChartjs`", "Chart.js", "{v_chart_js}", "{l_chart_js}"],
+        ["`vfChartEcharts`", "ECharts", "{v_echarts}", "{l_echarts}"],
+        ["`vfEditorSun`", "SunEditor", "{v_suneditor}", "{l_suneditor}"]
+      ],
+      "link": { "label": "서드파티 통합", "href": "third-party.md" }
+    },
+    {
+      "type": "cards",
+      "title": "디자인과 다국어",
+      "more": "자세히",
+      "items": [
+        { "icon": "components", "title": "디자인 토큰", "text": "색, 간격, 모양, 글꼴은 `--vf-*` 토큰입니다. 컴포넌트 CSS는 토큰만 읽으므로 토큰 파일을 바꾸면 모양이 함께 바뀝니다.", "href": "design.md" },
+        { "icon": "html", "title": "DESIGN.md가 원본", "text": "디자인은 `DESIGN.md`에 적고 토큰 파일은 거기서 만든 파생물입니다. 디자인이 늦게 와도 로직은 바꾸지 않습니다.", "href": "design.md" },
+        { "icon": "history", "title": "다크 모드", "text": "다크 테마는 OS 설정을 따르고, `<html data-theme=\"dark\">`로 고정할 수 있습니다. 기본 스킨의 주요 글자·배경 조합은 라이트와 다크 모두 WCAG AA를 통과합니다.", "href": "design.md" },
+        { "icon": "chat", "title": "한국어·영어 문구", "text": "컴포넌트의 문구는 `<컴포넌트>.<키>` 메시지 키입니다. 영어는 내장이고 한국어는 `vfunc-ui.locale.ko.js`이며, props나 `vf.i18n.add`로 바꿉니다.", "href": "components.md" }
+      ]
+    },
+    {
+      "type": "showcase",
+      "title": "직접 해 보기",
+      "lead": "탭마다 예제의 코드와 실행 결과가 있습니다. 코드는 저장소의 예제 파일에서 가져온 그대로입니다.",
+      "labels": { "html": "HTML", "result": "결과", "open": "예제 열기" },
+      "tabs": [
+        { "label": "1 대시보드", "base": "layer2/examples", "example": "dashboard", "text": "기본 그리드와 차트(`vfGrid`, `vfChart`)와, 같은 props에 이름만 바꾸는 Tabulator·Chart.js 어댑터를 한 화면에서 보여 줍니다. 어댑터의 라이브러리는 jsDelivr에서 정확한 버전과 SRI로 불러오므로 네트워크가 필요합니다." },
+        { "label": "2 설정 폼", "base": "layer2/examples", "example": "settings-form", "text": "`vs*` 필드를 폼 컴포넌트 하나에 넣고, `childs`로 `vfChipsInput`을 유지하며, 초기화 전에 `vfConfirm`을, 저장 뒤에 `vfToast`를 씁니다." },
+        { "label": "3 내 컴포넌트", "base": "layer2/examples", "example": "custom-component", "files": ["app.js", "shop-ui.js"], "text": "공식 컴포넌트를 감싼 내 컴포넌트(`vsPriceTag`, `vfCartLine`)입니다. 브랜드 색과 버튼 모양은 `style.css`에서만 바꿉니다." }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "AI로 만들기",
+      "lead": "컴포넌트를 쓰는 화면은 컴포넌트 목록을 함께 주면 실제 있는 이름과 props로 코드를 채웁니다. 프롬프트는 킷 파일에서 가져온 그대로입니다.",
+      "give": {
+        "lead": "vfunc의 파일에 컴포넌트 목록(`components.md`)을 더합니다. 목록은 카탈로그와 타입 선언에서 빌드가 만들므로 코드와 어긋나지 않습니다.",
+        "files": [
+          { "path": "llms.ko.txt", "use": "코드를 쓰는 데 필요한 요약: 규칙과 API(한국어). 영어는 `llms.txt`", "copy": true },
+          { "path": "ai/ko/components.md", "use": "layer2 컴포넌트 목록: props, 메서드, 예시", "copy": true },
+          { "path": "llms-full.txt", "use": "큰 문맥용: 요약 + 전체 매뉴얼 + 타입 선언(영어)" },
+          { "path": "AGENTS.md", "local": true, "use": "프로젝트 루트의 AI 규칙. 스타터에 들어 있습니다" }
+        ],
+        "first": "위 파일을 먼저 읽고, 프로젝트 루트에 AGENTS.md가 있으면 그 규칙을 지키세요. components.md에 있는 이름과 props만 쓰세요. 그다음 내가 붙여 넣는 요청을 처리하세요."
+      },
+      "cards": {
+        "title": "상황별 프롬프트",
+        "lead": "카드마다 언제 쓰는지, 붙여 넣을 프롬프트(접혀 있고 복사 버튼은 늘 보입니다), 결과에서 확인할 것을 적었습니다.",
+        "items": [
+          {
+            "kit": "prompt-html-to-components",
+            "title": "퍼블리싱 HTML을 컴포넌트로",
+            "when": "직접 쓴 버튼, 폼, 대화상자, 탭을 `vs*`와 `vf*` 컴포넌트로 바꿀 때.",
+            "files": ["`llms.ko.txt`", "`ai/ko/components.md`", "HTML(또는 `render`)과 CSS"],
+            "check": [
+              "`components.md`에 있는 이름과 props만 썼다",
+              "마크업이면 `vs*`, 상태가 있으면 `vf*`이고 한 조각에 둘을 함께 쓰지 않았다",
+              "`id`, `data-ref`, `data-action` 훅이 남아 있고 `vf-*` 클래스에 거는 셀렉터가 없다",
+              "컴포넌트가 대신하는 옛 오버레이, 포커스, 보이기·숨기기 코드와 CSS를 지웠다",
+              "`vfunc-ui` 파일을 순서대로 불렀고 데이터 파일은 필요할 때만 불렀다",
+              "키보드만으로 동작하고 콘솔에 오류가 없다"
+            ],
+            "mistake": "컴포넌트 이름이나 props를 지어냅니다.",
+            "follow": "`components.md`에 없는 이름과 props는 쓰지 말고, 필요하면 `VERIFY:`로 표시해 주세요."
+          },
+          {
+            "kit": "prompt-integrate-third-party",
+            "title": "차트·그리드·에디터 붙이기",
+            "when": "AG Grid, Tabulator, Chart.js, ECharts, SunEditor 같은 라이브러리나 다른 라이브러리를 붙일 때.",
+            "files": ["`llms.ko.txt`", "라이브러리 이름·버전과 문서", "어댑터 템플릿 `layer2/adapters/_template/vfunc-kind-vendor.js`"],
+            "check": [
+              "허용되는 라이선스이고 이름과 NOTICE가 적혀 있다",
+              "CDN 태그에 정확한 버전, SRI, `crossorigin`이 있다",
+              "벤더 DOM은 `data-vf-keep` 안에만 두고 `onMount`에서 만들어 `onDestroy`에서 정리한다",
+              "콜백이 `{ sender, event, data }`를 받는다",
+              "색은 토큰에서, 보이는 문구는 메시지 키에서 온다",
+              "콘솔 오류가 없고 만들고 지우기를 반복해도 깨끗하다"
+            ],
+            "mistake": "벤더 위젯을 `render` 안에서 만들어서 다시 그릴 때마다 사라집니다.",
+            "follow": "벤더 위젯은 `render`가 아니라 `onMount`에서 만들고 `data-vf-keep` 영역에 두며 `onDestroy`에서 정리해 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "설치",
+      "items": [
+        { "title": "CDN", "text": "운영에서는 정확한 버전과 SRI(`integrity`), `crossorigin`을 붙입니다. 해시는 빌드가 파일에서 계산합니다. vfunc-ui는 `vfunc` 패키지에 함께 들어 있고, 엔진을 먼저 불러옵니다.", "snippet": "ui-cdn", "lang": "html", "wide": true },
+        { "title": "데이터 파일(선택)", "text": "그리드, 차트, 트리, 전송 목록이 필요할 때 코어 다음에 불러옵니다.", "snippet": "ui-data", "lang": "html" },
+        { "title": "npm", "text": "같은 `vfunc` 패키지입니다. `vfunc/ui`를 가져오면 `vf`에 컴포넌트가 더해집니다.", "snippet": "ui-npm", "lang": "js" }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "자주 묻는 질문",
+      "items": [
+        { "q": "모든 컴포넌트를 써야 하나요?", "a": "아니요. `vfunc-ui.js` 한 파일을 불러오되 쓰는 것만 부르면 됩니다. 컴포넌트가 필요 없는 곳은 평범한 HTML 그대로 둡니다. 그리드, 차트, 트리, 전송 목록은 별도 파일 `vfunc-ui-data.js`라서 필요한 페이지에서만 불러옵니다." },
+        { "q": "`vs*`와 `vf*` 중 무엇을 쓰나요?", "a": "그리기만 하면 되는 곳은 `vs*`입니다. 항상 문자열이라 `vf.html` 안에 넣습니다. 값 보정, 콜백, 열고 닫기처럼 동작이 필요하면 `vf*`입니다. 항상 인스턴스라 `.mount(el)`로 붙이거나 부모의 `childs`에 넣습니다. 둘 다 있는 컴포넌트는 `vf*`가 `vs*`를 render로 씁니다." },
+        { "q": "내 CSS와 함께 써도 되나요?", "a": "컴포넌트 CSS는 `@layer vf.base, vf.components` 안에 있어서, 레이어 밖에 쓴 내 CSS가 `!important` 없이 이깁니다. 색은 `--vf-*` 토큰으로 바꿉니다([내 컴포넌트 예제](../layer2/examples/custom-component/index.html)). Bootstrap이나 Tailwind 페이지에 vfunc의 동작만 얹는 방법은 layer1 예제 [12](../layer1/examples/12-with-bootstrap/index.html)와 [13](../layer1/examples/13-with-tailwind/index.html)에 있습니다." },
+        { "q": "IE11도 되나요?", "a": "`vfunc-ui.legacy.min.js`, `vfunc-ui-data.legacy.min.js`, `vfunc-ui.legacy.css`가 있습니다. 서드파티 어댑터 파일에는 legacy 빌드가 없습니다. 감싸는 라이브러리의 현재 버전이 IE11을 지원하지 않으므로 IE11에서는 내장 `vfGrid`와 `vfChart`를 씁니다." },
+        { "q": "내 컴포넌트는 어떻게 만드나요?", "a": "내 모듈에 만들어 씁니다. `vf.*` 루트는 예약 영역이라 거기에 붙이지 않고, 여러 앱에서 공유하려면 `vf.ext.<이름>` 플러그인으로 만듭니다. 같은 규칙(`vs*`는 SafeHtml, `vf*`는 인스턴스)을 따르는 [예제](../layer2/examples/custom-component/index.html)와 [확장 가이드](extend.md)를 보세요." },
+        { "q": "접근성은 어떤가요?", "a": "코드가 실제로 하는 것만 적습니다. `vfModal`은 `aria-modal`을 쓰고 포커스를 안에 가두었다가 돌려주며, 기본값에서 Esc는 맨 위 층만 닫습니다. `vfTabs`는 tab·tabpanel 역할과 화살표·Home·End 키를, `vfTree`는 WAI-ARIA 트리와 방향키를, `vfToast`는 알림 영역(`aria-live`)과 위험·경고 알림의 `role=\"alert\"`를 씁니다. 모든 컴포넌트를 보증한다는 뜻은 아니니 화면에서 직접 확인하세요." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "써 보세요",
+      "text": "컴포넌트 전체 목록을 보거나 갤러리에서 직접 만져 보세요.",
+      "actions": [
+        { "label": "컴포넌트 목록", "href": "components.md", "kind": "primary" },
+        { "label": "갤러리 열기", "href": "../layer2/examples/gallery/index.html" }
+      ]
+    }
+  ]
+}

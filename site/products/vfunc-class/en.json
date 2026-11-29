@@ -1,0 +1,195 @@
+{
+  "title": "vfunc-class — business screens as classes",
+  "description": "vfunc-class (layer 3): one class per screen. V* controls, screen templates such as a search line with a grid, and an app shell with routes and a menu.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer 3 · vfunc-class v{classVersion} · not published yet",
+      "title": "Business screens as classes",
+      "lead": "Keep a function where a function is enough, and group the growing screens into classes. {classes} classes (`VClass`, the `V*` controls, screen templates, the app shell) are {app}KB gzipped.",
+      "note": "It is not on npm yet. For now load `layer3/dist/` from the repository (see [Install](#install) below). vfunc and layer 2 come first.",
+      "actions": [
+        { "label": "Docs", "href": "@docs", "kind": "primary" },
+        { "label": "Open the gallery", "href": "../layer3/examples/gallery/index.html" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer3", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Philosophy",
+      "text": "Keep a function where a function is enough. When one screen begins to tangle a search line, a grid, dialogs and routes, group it into a class. `VClass` gives lifecycle hooks and children it owns, the screen templates fix the places in advance, and every class has metadata a form editor can read. An app that plain HTML and layers 1 and 2 serve well can stay as it is.",
+      "link": { "label": "Start with class apps", "href": "class.md" }
+    },
+    {
+      "type": "diagram",
+      "id": "lifecycle",
+      "title": "The order of a class",
+      "lead": "`mount()` waits for `ready`. A hook may return a promise; one that throws goes to `onError` and `ready` rejects.",
+      "alt": "The hooks of a class run in this order",
+      "steps": [
+        { "name": "onInit", "label": "initial state", "text": "Runs before anything is drawn. It may return more initial state." },
+        { "name": "template", "label": "first draw", "text": "`template(state)` builds the markup with `vf.html`. Put the places for children (`slot`) in it." },
+        { "name": "makeControls", "label": "make controls", "text": "Make the controls and put them in their places with `add`." },
+        { "name": "makeLayout", "label": "layout", "text": "Does the layout. In a screen template it is sealed, and overriding it gives a development warning." },
+        { "name": "refreshControls", "label": "fill with data", "text": "Reads the data and fills the controls. A search template calls it again at the start and on every search." },
+        { "name": "ready", "label": "promise", "text": "A promise that settles when the three hooks above are done. `mount()` waits for it." }
+      ],
+      "side": {
+        "title": "Hooks that run outside the order",
+        "items": [
+          { "name": "onMount", "text": "Runs once the instance is in the page. The `onMount` of the children runs first." },
+          { "name": "onUpdate", "text": "Runs after every draw." },
+          { "name": "onDestroy", "text": "Runs in `destroy()` after the owned children are destroyed, while the root is still in the page." },
+          { "name": "onError", "text": "Runs when a hook threw. The default reports it on the console." }
+        ]
+      },
+      "code": { "page": "class-forms", "block": 0, "caption": "Filling the hooks in a subclass (VSearchBodyForm)" }
+    },
+    {
+      "type": "cards",
+      "title": "What it does",
+      "more": "Read more",
+      "items": [
+        { "icon": "components", "title": "Screen templates", "text": "Frames such as `VSearchGridForm` with fixed places. The layout is sealed, and what a place hook returns is owned by the template as a child.", "href": "class-forms.md" },
+        { "icon": "html", "title": "`V*` controls", "text": "Every layer 2 component (but the vfunc mark) has one `V*` control, all in the same shape: `getProp`/`setProp`/`setProps`, `on`/`off`, `getValue`/`setValue`.", "href": "class-controls.md" },
+        { "icon": "engine", "title": "The app shell `VApplication`", "text": "Header, side menu, body, footer and routes. `canEnter` is only convenience on the screen and the server checks permissions. When a form cannot be loaded it shows a `VErrorForm`.", "href": "class-app.md" },
+        { "icon": "app", "title": "Registry and metadata", "text": "Every class has its props, methods, events, hooks and places in `static meta`. A form editor draws its list and property panel from it.", "href": "class-app.md#metadata-for-editors" }
+      ]
+    },
+    {
+      "type": "templates",
+      "title": "Form templates",
+      "lead": "Each tab has the description of one class, a drawing of its places and code. The places are the `regions` of the class metadata, and the code was run in a test to check it.",
+      "labels": { "code": "Code", "places": "Places", "props": "props", "none": "no places", "open": "Open in the playground" },
+      "tabs": [
+        { "class": "VSearchGridForm" },
+        { "class": "VSearchGridGridForm" },
+        { "class": "VTreeMasterForm" },
+        { "class": "VSectionForm" },
+        { "class": "VTabFrameForm" },
+        { "class": "VDashboardForm" },
+        { "class": "VRecordForm" },
+        { "class": "VLoginForm" },
+        { "class": "VErrorForm" }
+      ]
+    },
+    {
+      "type": "embed",
+      "id": "playground",
+      "title": "The playground",
+      "lead": "Pick any of the {classes} classes, change its props, call its methods, and read its events, the code that makes it and `toJSON()`. Everything besides the class itself is drawn from `VClass.get(name).meta`, the way a form editor would.",
+      "show": "Open the playground",
+      "open": "Open in a new window",
+      "frameTitle": "vfunc-class playground",
+      "src": "../layer3/examples/playground/index.html"
+    },
+    {
+      "type": "cards",
+      "title": "The sample project",
+      "lead": "A finished admin site built on layer 3, and its back end. It has sign-in, user, role and menu administration, posts, settings, logs and Excel. It is not hosted on this site, so get the repository and run it.",
+      "more": "See it on GitHub",
+      "items": [
+        { "icon": "app", "title": "SimpleFrontend01", "text": "A mock server in the page (SQLite compiled to WebAssembly) answers instead of a server, so it runs without a back end. Every call to the server passes through one file, `js/api/client.js`. Serve the repository root with `python -m http.server 8080` and open `http://localhost:8080/projects/SimpleFrontend01/`.", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" },
+        { "icon": "engine", "title": "SimpleBackend01", "text": "The matching back end in Spring Boot and MyBatis, with an in-memory H2 database by default. It answers all 67 calls of the front end. With JDK 17 or later, go to `projects/SimpleBackend01` and run `./gradlew bootRun`: `http://127.0.0.1:8080/` then opens the front end from the same server.", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleBackend01" }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "Build with AI",
+      "lead": "When you make screens as classes, give the class list and the layer 3 summary too and the AI fills them with classes and hooks that exist. The prompts are taken as they are from the kit files.",
+      "give": {
+        "lead": "Add the layer 3 summary (`llms-class`) and the class list (`classes.md`) to the files of vfunc and vfunc-ui. The build makes the class list from the catalog.",
+        "files": [
+          { "path": "llms.txt", "use": "The rules and the API of the engine. Korean: `llms.ko.txt`", "copy": true },
+          { "path": "ai/en/components.md", "use": "The layer 2 component list, which the `V*` controls wrap", "copy": true },
+          { "path": "llms-class.txt", "use": "The layer 3 summary: classes, templates, rules. Korean: `llms-class.ko.txt`", "copy": true },
+          { "path": "ai/en/classes.md", "use": "The class list: props, methods, events, hooks, places", "copy": true },
+          { "path": "llms-class-full.txt", "use": "For a large context: the layer 3 summary + the guide + the class list" },
+          { "path": "AGENTS.md", "local": true, "use": "The AI rules at your project root" }
+        ],
+        "first": "Read the files above first, and if the project root has an AGENTS.md follow its rules. Use only classes, props and hooks that are in classes.md and components.md. Then handle the request I paste next."
+      },
+      "cards": {
+        "title": "Prompts by situation",
+        "lead": "Each card says when to use it, has the prompt to paste (folded, with a copy button that is always visible) and what to check in the result.",
+        "items": [
+          {
+            "kit": "prompt-build-app",
+            "title": "A whole business app",
+            "when": "When you build an app with a menu, routes and several screens from the start.",
+            "files": ["`llms.txt`", "`llms-class.txt`", "`ai/en/components.md`", "`ai/en/classes.md`", "the description of the screens"],
+            "check": [
+              "Only names from `classes.md` and `components.md`",
+              "One class per screen on the closest template, and `makeLayout()` untouched",
+              "Data is read in `refreshControls()` and values go through `getValue` and `setValue`",
+              "`canEnter` is only convenience on the screen, and no token or role is kept in `localStorage`",
+              "The data files are loaded only when the grid, chart or tree is used"
+            ],
+            "mistake": "It overrides `makeLayout()`.",
+            "follow": "Do not override `makeLayout()`; the template seals it. Make the controls in `makeControls()` and let the hook of each place return them."
+          },
+          {
+            "kit": "prompt-build-screen",
+            "title": "One screen on a template",
+            "when": "When you build one screen from a description alone. It starts with choosing the right form template.",
+            "files": ["`llms.txt`", "`llms-class.txt`", "`ai/en/components.md`", "`ai/en/classes.md`", "the description of the screen"],
+            "check": [
+              "The chosen template, the rejected one and the reason are written down",
+              "The hooks of the places return at once, not a promise, and asynchronous work is in `makeControls()` and `refreshControls()`",
+              "No method is named like an engine member such as `add`, `search` or `refresh`",
+              "Markup is `vf.html` and hooks bind to `data-action`",
+              "What the server must check is written down"
+            ],
+            "mistake": "It returns a promise from the hook of a place.",
+            "follow": "Make the hook of a place return the control at once, and put the waiting for data in `refreshControls()` or a data hook such as `getGridData()`."
+          },
+          {
+            "kit": "prompt-port-screen",
+            "title": "Move an old screen",
+            "when": "When you move a pilot vfunc class, a jQuery page or a JSP screen. Give one screen at a time.",
+            "files": ["`llms.txt`", "`llms-class.txt`", "`ai/en/components.md`", "`ai/en/classes.md`", "the HTML and code of the old screen"],
+            "check": [
+              "Every behaviour of the old screen is in the new class or listed as \"not moved\"",
+              "No inline style, raw color, string handler or inline script is left",
+              "Selectors bind to `data-action`, `data-ref` and `id`, not CSS classes",
+              "No login, token or role in `localStorage`, and the server checks permissions",
+              "The class names and props are in `classes.md`"
+            ],
+            "mistake": "It defines a method with a reserved name (`add`, `search`).",
+            "follow": "Names such as `add`, `remove`, `search` and `refresh` are used by the engine, so rename yours, for example `addPost` and `searchUsers`."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "Install",
+      "items": [
+        { "title": "Files of the repository", "text": "It is not on npm yet, so there is no CDN address either. For now load the `dist/` files of the repository, in the order vfunc, vfunc-ui, vfunc-class.", "snippet": "class-files", "lang": "html", "wide": true },
+        { "title": "npm, after publication", "text": "The commands for after it is published. `vfunc-class` needs `vfunc` 1.3.0 or newer.", "snippet": "class-npm", "lang": "bash", "wide": true }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Do I have to use classes?", "a": "No. Keep plain HTML and layers 1 and 2 where they are enough, and use layer 3 only where a screen grows. An app made with [vfunc](vfunc.md) and [vfunc-ui](vfunc-ui.md) alone stays valid." },
+        { "q": "Must I use the `class` keyword? What about IE11?", "a": "You can write `class X extends vf.VClass`, and because the sources do not use the `class` keyword, ES5 code can inherit with `VClass.extend`. For IE11 use `vfunc-class.legacy.min.js` and `vfunc-class.legacy.css` (or `vfunc-full.legacy.min.js`). Of the optional files, `-data` and `-auth` have a legacy build and the third-party wrapper file does not." },
+        { "q": "Are there names I must not use for my methods?", "a": "`add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag` and `rootAttrs`. The engine and the templates call them, so a class that defines one fails at once with a `TypeError` when it is made (in the production `.min.js` too). Name yours `addPost` or `removeRows`." },
+        { "q": "Where do sign-in and permissions live?", "a": "On the server. `canEnter` and route guards are only convenience on the screen, not access control, and the shell does not store a sign-in. Keep the session in an HttpOnly cookie and the lockout and attempt limits on the server. `VLoginForm` does not store the password and clears it when sign-in fails." },
+        { "q": "Can I make my own template or control?", "a": "For a template, inherit from a near one (`VSearchBodyForm` and the like) and fill the hooks. To wrap your own layer 2 style function as a `V*` control, use `vf.VControl.define({ meta, tier })`. A class of yours is in the registry only if it has a `static meta`. See [Controls and containers](class-controls.md)." },
+        { "q": "What is not there yet?", "a": "A step-by-step wizard form and a month calendar. You can build them with the parts above, and `SimpleFrontend01` shows how. The package is also not published yet (0.8.0), so before 1.0.0 the API may change in a new minor version." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Open it yourself",
+      "text": "Start with the gallery that shows every class and the guide to class apps.",
+      "actions": [
+        { "label": "Class apps guide", "href": "class.md", "kind": "primary" },
+        { "label": "Open the gallery", "href": "../layer3/examples/gallery/index.html" }
+      ]
+    }
+  ]
+}

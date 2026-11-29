@@ -891,6 +891,23 @@
 
 .vf-list-view[data-state="empty"] { border-style: dashed; }
 
+.vf-mark {
+  display: inline-block;
+  padding-top: 0; padding-bottom: 0;
+  padding-left: 8px; padding-right: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  border-radius: 9999px;
+}
+
+.vf-mark:hover { background: #eff6ff; }
+
 .vf-dropdown,
 .vf-split-button { position: relative; display: inline-flex; }
 

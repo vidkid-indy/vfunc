@@ -1823,6 +1823,11 @@
             "type": "boolean",
             "editor": "boolean",
             "default": false
+          },
+          "mark": {
+            "type": "boolean",
+            "editor": "boolean",
+            "default": false
           }
         },
         "methods": [

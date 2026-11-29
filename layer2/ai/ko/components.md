@@ -41,6 +41,14 @@ interface VsControlProps extends VsCommonProps, VsFieldTextProps {
 }
 type VsOption = string | number | { value: string | number; label?: VsContent; disabled?: boolean };
 type VsTone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+type VsMarkLayer = 'core' | 'ui' | 'class';
+interface VsMarkOptions {
+  href?: string;
+  title?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
 type VsSlot = VsContent | VsContent[];
 type VfSlot = VsSlot | VfuncInstance;
 interface VfMenuItem {
@@ -701,6 +709,21 @@ interface VsBadgeProps extends VsCommonProps {
 }
 // A `<span class="vf-badge">`.
 function vsBadge(props: VsBadgeProps): SafeHtml;
+```
+
+### `vsMark` — S
+
+vfunc 마크: 앱이 쓰는 가장 높은 레이어(core, ui, class)를 알리는 작은 링크.
+
+메시지: `mark.builtWith`
+
+```js
+vf.vsMark('ui')
+```
+
+```ts
+// The vfunc mark: `<a class="vf-mark" data-layer="ui">vfunc ui</a>`. An unknown layer warns in development and gives 'core'.
+function vsMark(layer?: VsMarkLayer, options?: VsMarkOptions): SafeHtml;
 ```
 
 ### `vsTag` — S

@@ -45,7 +45,8 @@ function copyDir(from, to, skip) {
 
 // ---- generated blocks ---------------------------------------------------------------------------
 
-function installBlock(lang, version, t) {
+/** The install snippets of layer 1: the CDN tags (exact version, SRI, crossorigin) and the npm lines → { cdn, npm }. */
+export function installSnippets(lang, version) {
   const cdn = 'https://cdn.jsdelivr.net/npm/vfunc@' + version + '/dist/';
   const html = [
     '<!-- ' + (lang === 'ko' ? '운영: 정확한 버전 + SRI' : 'Production: exact version + SRI') + ' -->',
@@ -58,10 +59,78 @@ function installBlock(lang, version, t) {
     '        integrity="' + sri('layer1/dist/vfunc.legacy.min.js') + '"',
     '        crossorigin="anonymous"></script>'
   ].join('\n');
-  const npm = 'npm i vfunc@' + version + '\n\nimport vf from \'vfunc\';';
+  return { cdn: html, npm: 'npm i vfunc@' + version + '\n\nimport vf from \'vfunc\';' };
+}
+
+/**
+ * The install snippets of layer 2 (vfunc-ui is in the vfunc package): the tokens, the component CSS and the two
+ * scripts with exact version, SRI and crossorigin; the optional data file; npm → { cdn, data, npm }.
+ */
+export function installSnippetsUi(lang, version) {
+  const base = 'https://cdn.jsdelivr.net/npm/vfunc@' + version + '/';
+  const link = (path, file) => '<link rel="stylesheet" href="' + base + path + '"\n      integrity="' + sri(file) + '" crossorigin="anonymous">';
+  const script = (path, file) => '<script src="' + base + path + '"\n        integrity="' + sri(file) + '" crossorigin="anonymous"></script>';
+  return {
+    cdn: [
+      '<!-- ' + (lang === 'ko' ? '운영: 정확한 버전 + SRI. vfunc-ui는 vfunc 패키지에 들어 있습니다' : 'Production: exact version + SRI. vfunc-ui is in the vfunc package') + ' -->',
+      link('css/vfunc.tokens.css', 'layer1/css/vfunc.tokens.css'),
+      link('css/vfunc-ui.css', 'layer2/dist/vfunc-ui.css'),
+      script('dist/vfunc.min.js', 'layer1/dist/vfunc.min.js'),
+      script('dist/vfunc-ui.min.js', 'layer2/dist/vfunc-ui.min.js')
+    ].join('\n'),
+    data: '<!-- ' + (lang === 'ko' ? '그리드, 차트, 트리, 전송 목록이 필요한 페이지에서만' : 'Only on a page that needs the grid, charts, tree or transfer list') + ' -->\n' +
+      script('dist/vfunc-ui-data.min.js', 'layer2/dist/vfunc-ui-data.min.js'),
+    npm: 'npm i vfunc@' + version + '\n\nimport vf from \'vfunc\';\nimport \'vfunc/ui\';\n' +
+      '// ' + (lang === 'ko' ? '그리드, 차트, 트리, 전송 목록' : 'grid, charts, tree, transfer list') + '\nimport \'vfunc/ui/data\';'
+  };
+}
+
+/**
+ * The install snippets of layer 3 while vfunc-class is not on npm: the files of the repository in their load order,
+ * and (after publication) the npm lines. No CDN address: the package is not published, so the address would not exist.
+ */
+export function installSnippetsClass(lang, version) {
+  const ko = lang === 'ko';
+  return {
+    files: [
+      '<!-- ' + (ko ? '저장소의 파일입니다. 순서: vfunc, vfunc-ui, 그다음 vfunc-class' : 'Files of the repository. Order: vfunc, vfunc-ui, then vfunc-class') + ' -->',
+      '<link rel="stylesheet" href="layer1/css/vfunc.tokens.css">',
+      '<link rel="stylesheet" href="layer2/dist/vfunc-ui.css">',
+      '<link rel="stylesheet" href="layer3/dist/vfunc-class.css">',
+      '',
+      '<script src="layer1/dist/vfunc.min.js"></script>',
+      '<script src="layer2/dist/vfunc-ui.min.js"></script>',
+      '<script src="layer3/dist/vfunc-class.min.js"></script>',
+      '',
+      '<!-- ' + (ko ? '선택: 그리드·차트·트리와 그 폼(데이터 파일은 둘 다)' : 'Optional: grid, charts, tree and their forms (both data files)') + ' -->',
+      '<script src="layer2/dist/vfunc-ui-data.min.js"></script>',
+      '<script src="layer3/dist/vfunc-class-data.min.js"></script>',
+      '<!-- ' + (ko ? '선택: 로그인 화면, 한국어 문구' : 'Optional: the sign-in screen, the Korean texts') + ' -->',
+      '<script src="layer3/dist/vfunc-class-auth.min.js"></script>',
+      '<script src="layer3/dist/vfunc-class.locale.ko.js"></script>',
+      '<!-- ' + (ko ? '선택: 서드파티 래퍼(VGridAg 등)는 벤더 라이브러리와 그 layer2 어댑터 뒤에' : 'Optional: the third-party wrappers (VGridAg and others) go after the vendor library and its layer 2 adapter') + ' -->',
+      '<script src="layer3/dist/vfunc-class-thirdparty.min.js"></script>'
+    ].join('\n'),
+    npm: [
+      '# ' + (ko ? '게시 뒤에 쓸 수 있습니다. 지금은 npm에 없습니다' : 'For after publication. It is not on npm yet'),
+      'npm i vfunc@' + version + ' vfunc-class@' + CLASS_VERSION,
+      '',
+      "import vf from 'vfunc';",
+      "import 'vfunc/ui';",
+      "import 'vfunc-class';",
+      "import 'vfunc/ui/data';          // " + (ko ? '그리드·차트·트리' : 'grid, charts, tree'),
+      "import 'vfunc-class/data';",
+      "import 'vfunc-class/auth';       // " + (ko ? '로그인 화면' : 'the sign-in screen'),
+      "import 'vfunc-class/locale/ko';  // " + (ko ? '한국어 문구' : 'Korean texts')
+    ].join('\n')
+  };
+}
+
+function installBlock(lang, version, t) {
+  const snippets = installSnippets(lang, version);
   const code = (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
     esc(t.copy) + '</button><pre data-lang="' + language + '"><code>' + esc(text) + '</code></pre></div>';
-  return code(html, 'html') + '\n' + code(npm, 'js');
+  return code(snippets.cdn, 'html') + '\n' + code(snippets.npm, 'js');
 }
 
 /** {{class-install}}: layer 3 from the CDN, two packages with their own versions (D-055). */
@@ -286,27 +355,59 @@ export function landingNumbers(lang) {
 }
 
 /**
+ * The helpers the landing page and the product pages (D-061) share: inline Markdown with {numbers},
+ * links, icons from icons.svg, a section with a heading id (collected in `headings`), a copyable code block.
+ */
+/** The lines of the three code blocks of the compare page (Vanilla, vfunc, React), blank lines not counted. */
+export function compareLines() {
+  const blocks = [...read('site/content/en/compare.md').matchAll(/^```\w*\n([\s\S]*?)^```$/gm)].map((m) => m[1].split('\n').filter((l) => l.trim()).length);
+  if (blocks.length < 3) throw new Error('site: compare.md should have three code blocks');
+  return { lineVanilla: String(blocks[0]), lineVfunc: String(blocks[1]), lineReact: String(blocks[2]) };
+}
+
+export function renderKit(lang, version, t, link) {
+  const catalog = json('layer2/catalog.json');
+  const tiers = { tierS: 'S', tierP: 'P', tierF: 'F' };
+  const numbers = Object.assign({}, landingNumbers(lang), compareLines(), { version: version, classVersion: CLASS_VERSION, uiData: gzipKB('layer2/dist/vfunc-ui-data.min.js') });
+  for (const key of Object.keys(tiers)) numbers[key] = String(catalog.components.filter((c) => c.tier === tiers[key]).length);
+  // {v_<name>} and {l_<name>}: the version and the license of a third-party entry (third-party.json), the name with non-word characters as _.
+  for (const entry of json('third-party.json').entries) {
+    numbers['v_' + entry.name.replace(/\W+/g, '_')] = entry.version;
+    numbers['l_' + entry.name.replace(/\W+/g, '_')] = entry.license;
+  }
+  let tabsets = 0;
+  const hasNumber = (key) => Object.prototype.hasOwnProperty.call(numbers, key);
+  const fillNumbers = (text) => String(text).replace(/\{(\w+)\}/g, (all, key) => (hasNumber(key) ? numbers[key] : all));
+  const headings = [];
+  return {
+    lang: lang,
+    numbers: numbers,
+    headings: headings,
+    fillNumbers: fillNumbers,
+    md: (text) => inline(fillNumbers(text), { link: link }),
+    href: (target) => esc(link(target)),
+    icon: (id, cls) => '<svg class="icon' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="../assets/icons.svg#' + id + '"/></svg>',
+    nextTabset: () => ++tabsets,
+    section: (key, title, body, fixedId) => {
+      const id = fixedId || slug(title);
+      headings.push({ level: 2, text: title, id: id });
+      return '<section class="landing__section landing__section--' + key + '" aria-labelledby="' + esc(id) + '"><h2 id="' + esc(id) + '">' +
+        esc(title) + '</h2>' + body + '</section>';
+    },
+    code: (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
+      esc(t.copy) + '</button><pre data-lang="' + language + '"><code>' + esc(text) + '</code></pre></div>'
+  };
+}
+
+/**
  * The landing page of a language from site/landing/<lang>.json (texts with inline Markdown and
  * {name} numbers) → { html, title, description, headings }. The demo island is site.js's #home-demo.
  */
 export function landingPage(lang, version, t, link) {
   const L = json('site/landing/' + lang + '.json');
-  const numbers = landingNumbers(lang);
-  const fillNumbers = (text) => String(text).replace(/\{(\w+)\}/g, (all, key) => (hasNumber(key) ? numbers[key] : all));
-  const hasNumber = (key) => Object.prototype.hasOwnProperty.call(numbers, key);
-  const md = (text) => inline(fillNumbers(text), { link: link });
-  const href = (target) => esc(link(target));
-  const icon = (id, cls) => '<svg class="icon' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="../assets/icons.svg#' + id + '"/></svg>';
-  const headings = [];
-  const section = (key, title, body) => {
-    const id = slug(title);
-    headings.push({ level: 2, text: title, id: id });
-    return '<section class="landing__section landing__section--' + key + '" aria-labelledby="' + esc(id) + '"><h2 id="' + esc(id) + '">' +
-      esc(title) + '</h2>' + body + '</section>';
-  };
+  const kit = renderKit(lang, version, t, link);
+  const { headings, fillNumbers, md, href, icon, section, code } = kit;
   const more = (l) => '<p class="landing__more"><a href="' + href(l.href) + '">' + esc(l.label) + icon('arrow') + '</a></p>';
-  const code = (text, language) => '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' +
-    esc(t.copy) + '</button><pre data-lang="' + language + '"><code>' + esc(text) + '</code></pre></div>';
 
   const h = L.hero;
   const hero = '<section class="hero"><p class="hero__eyebrow">' + esc(h.eyebrow) + ' · v' + esc(version) + '</p>' +
@@ -340,10 +441,12 @@ export function landingPage(lang, version, t, link) {
     esc(d.clicks) + '"></div></div><p class="landing__hint">' + md(d.hint) + '</p>');
 
   const card = (iconId, title, text, extra) => '<div class="landing__card">' + icon(iconId, 'icon--lg') + '<h3>' + esc(title) + '</h3><p>' + md(text) + '</p>' + (extra || '') + '</div>';
+  // Each layer card ends with a link to the page of that layer (D-061).
+  const layerMore = (m) => '<p class="landing__more"><a href="' + href(m.href) + '">' + esc(m.label) + icon('arrow') + '</a></p>';
   const layers = section('layers', L.layers.title, '<div class="landing__grid landing__grid--3">' +
-    card('engine', L.layers.engine.name, L.layers.engine.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.engine.size)) + '</p>') +
-    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>') +
-    card('app', L.layers.app.name, L.layers.app.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.app.size)) + '</p>') + '</div>');
+    card('engine', L.layers.engine.name, L.layers.engine.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.engine.size)) + '</p>' + layerMore(L.layers.engine.more)) +
+    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>' + layerMore(L.layers.ui.more)) +
+    card('app', L.layers.app.name, L.layers.app.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.app.size)) + '</p>' + layerMore(L.layers.app.more)) + '</div>');
   const features = section('features', L.features.title, '<div class="landing__grid landing__grid--4">' +
     L.features.items.map((f) => card(f.icon, f.title, f.text)).join('') + '</div>');
 
@@ -355,36 +458,521 @@ export function landingPage(lang, version, t, link) {
   const k = L.components;
   const components = section('components', k.title, '<p>' + md(k.lead) + '</p><figure class="figure landing__shot"><img src="../assets/img/gallery.png" alt="' +
     esc(k.image) + '" loading="lazy" decoding="async"></figure><p class="landing__links"><a href="' + href(k.link.href) + '">' + esc(k.link.label) + icon('arrow') +
-    '</a> <a href="' + href(k.gallery.href) + '">' + esc(k.gallery.label) + icon('arrow') + '</a></p>');
+    '</a> <a href="' + href(k.more.href) + '">' + esc(k.more.label) + icon('arrow') + '</a> <a href="' + href(k.gallery.href) + '">' + esc(k.gallery.label) + icon('arrow') + '</a></p>');
 
   const o = L.app;
   const app = section('app', o.title, '<p>' + md(o.lead) + '</p><ul class="landing__list">' + o.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
-    '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p>');
+    '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.more.href) + '">' + esc(o.more.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p>');
 
   const a = L.ai;
   const ai = section('ai', a.title, '<ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
-    '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
+    '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
     esc(a.kit.label) + icon('arrow') + '</a></p>');
 
   const start = section('start', L.start.title, '<ol class="landing__steps">' + L.start.steps.map((s) => '<li><a class="landing__step" href="' +
     href(s.href) + '"><strong>' + esc(s.title) + '</strong><span>' + md(s.text) + '</span></a></li>').join('') + '</ol>');
 
+  // The vfunc mark (D-062): an optional badge an app puts beside its title, naming the highest layer it uses.
+  const m = L.mark;
+  const markClass = [
+    'const app = new vf.VApplication({',
+    "  title: 'My app',",
+    '  mark: true,                      // ' + (lang === 'ko' ? '제목 뒤에 vfunc class' : 'vfunc class after the title'),
+    '  menu: [...], routes: {...}',
+    '});'
+  ].join('\n');
+  const markUi = [
+    'const header = vf.html`',
+    '  <h1>My app ${vf.vsMark(\'ui\')}</h1>`;'
+  ].join('\n');
+  const markHtml = '<a class="vf-mark" data-layer="core" href="https://github.com/vidkid-indy/vfunc" rel="noopener" title="Built with vfunc core (layer 1)">vfunc core</a>';
+  const markCss = [
+    '.vf-mark {',
+    '  display: inline-block;',
+    '  padding-inline: var(--vf-space-2);',
+    '  border: 1px solid var(--vf-color-primary);',
+    '  border-radius: var(--vf-radius-full);',
+    '  color: var(--vf-color-primary);',
+    '  font-size: var(--vf-font-size-xs);',
+    '  font-weight: var(--vf-font-weight-strong);',
+    '  line-height: 1.6;',
+    '  white-space: nowrap;',
+    '  text-decoration: none;',
+    '}',
+    '.vf-mark:hover { background: var(--vf-color-primary-soft); }'
+  ].join('\n');
+  const mark = section('mark', m.title, '<p>' + md(m.lead) + '</p><ul class="landing__marks">' +
+    m.items.map((x) => '<li><span class="vf-mark">' + esc(x.name) + '</span><span>' + md(x.text) + '</span></li>').join('') + '</ul>' +
+    '<p>' + md(m.rule) + '</p><p>' + md(m.easy) + '</p><p>' + md(m.class) + '</p>' + code(markClass, 'js') + '<p>' + md(m.ui) + '</p>' + code(markUi, 'js') +
+    '<p>' + md(m.copy) + '</p>' + code(markHtml, 'html') + code(markCss, 'css'));
+
   const q = L.faq;
   const faq = section('faq', q.title, q.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + md(x.a) + '</p></details>').join('') + more(q.link));
 
   return {
-    html: hero + demo + layers + features + compare + components + app + ai + start + faq,
+    html: hero + demo + layers + features + compare + components + app + ai + start + mark + faq,
     title: L.title,
     description: L.description,
     headings: headings
   };
 }
 
+// ---- product pages (D-061) -----------------------------------------------------------------------
+
+/** A link of a product section: a page of the site (x.md), a relative path or an https address; "@docs" is the layer's docs. */
+function sectionHref(kit, target, ctx) {
+  const value = target === '@docs' ? ctx.docsHref : target;
+  if (!/^(https:\/\/|\.\.?\/|[\w-]+\.md(#.*)?$)/.test(value)) throw new Error('site: product link not allowed: ' + target);
+  return { href: kit.href(value), external: /^https:/.test(value) };
+}
+
+function sectionActions(kit, list, ctx) {
+  return list.map((a) => {
+    const to = sectionHref(kit, a.href, ctx);
+    return '<a class="button' + (a.kind ? ' button--' + esc(a.kind) : '') + '" href="' + to.href + '"' + (to.external ? ' rel="noopener"' : '') + '>' +
+      esc(a.label) + (a.kind === 'primary' ? kit.icon('arrow') : '') + '</a>';
+  }).join('');
+}
+
+/**
+ * The section types of a product page. Each is (kit, section, ctx) → HTML; a new type is one more
+ * entry here (and its keys in the JSON of both languages). Texts are inline Markdown, never HTML.
+ */
+export const SECTION_TYPES = {
+  hero: (kit, s, ctx) => '<section class="hero"><p class="hero__eyebrow">' + esc(kit.fillNumbers(s.eyebrow)) + '</p>' +
+    '<h1 class="hero__title">' + s.title.split('\n').map(esc).join('<br>') + '</h1><p class="hero__lead">' + kit.md(s.lead) + '</p>' +
+    '<p class="hero__actions">' + sectionActions(kit, s.actions || [], ctx) + '</p>' +
+    (s.install ? kit.code(kit.fillNumbers(s.install), 'bash') : '') + (s.note ? '<p class="hero__note">' + kit.md(s.note) + '</p>' : '') + '</section>',
+
+  cards: (kit, s, ctx) => kit.section('cards', s.title, (s.lead ? '<p>' + kit.md(s.lead) + '</p>' : '') +
+    '<div class="landing__grid landing__grid--' + (s.items.length === 4 ? 4 : s.items.length === 2 ? 2 : 3) + '">' +
+    s.items.map((c) => '<div class="landing__card">' + kit.icon(c.icon, 'icon--lg') + '<h3>' + kit.md(c.title) + '</h3><p>' + kit.md(c.text) + '</p>' +
+      (c.href ? '<p class="landing__more"><a href="' + sectionHref(kit, c.href, ctx).href + '">' + esc(s.more || '') + kit.icon('arrow') + '</a></p>' : '') + '</div>').join('') + '</div>', s.id),
+
+  steps: (kit, s) => kit.section('steps', s.title, (s.lead ? '<p>' + kit.md(s.lead) + '</p>' : '') + '<ol class="landing__steps landing__steps--' + (s.items.length === 3 ? 3 : 4) + '">' +
+    s.items.map((x) => '<li>' + (x.href ? '<a class="landing__step" href="' + kit.href(x.href) + '">' : '<div class="landing__step">') +
+      '<strong>' + kit.md(x.title) + '</strong><span>' + kit.md(x.text) + '</span>' + (x.href ? '</a>' : '</div>') + '</li>').join('') + '</ol>', s.id),
+
+  table: (kit, s) => kit.section('table', s.title, (s.lead ? '<p>' + kit.md(s.lead) + '</p>' : '') + '<div class="table"><table><thead><tr>' +
+    s.head.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+    s.rows.map((r) => '<tr><th scope="row">' + kit.md(r[0]) + '</th>' + r.slice(1).map((x) => '<td>' + kit.md(x) + '</td>').join('') + '</tr>').join('') +
+    '</tbody></table></div>' + (s.link ? '<p class="landing__more"><a href="' + kit.href(s.link.href) + '">' + esc(s.link.label) + kit.icon('arrow') + '</a></p>' : ''), s.id),
+
+  faq: (kit, s) => kit.section('faq', s.title, s.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + kit.md(x.a) + '</p></details>').join(''), s.id),
+
+  cta: (kit, s, ctx) => kit.section('cta', s.title, '<div class="product__cta"><p>' + kit.md(s.text) + '</p><p class="hero__actions">' +
+    sectionActions(kit, s.actions || [], ctx) + '</p></div>', s.id),
+
+  // A heading, a paragraph and an optional link (a place a later step fills).
+  text: (kit, s, ctx) => kit.section('text', s.title, '<p>' + kit.md(s.text) + '</p>' + (s.link ? '<p class="landing__more"><a href="' + sectionHref(kit, s.link.href, ctx).href + '">' +
+    esc(s.link.label) + kit.icon('arrow') + '</a></p>' : ''), s.id),
+
+  /**
+   * Tabs, each with a text, the code of an example of layer 1 and its result (D-061). The code is read from the
+   * example's own files (index.html's <main> without the header, and app.js), never written by hand. The result is
+   * the example page in an iframe that site.js creates when the tab is first shown (the placeholder has data-src).
+   */
+  showcase: (kit, s) => {
+    const set = 'sc' + kit.nextTabset();
+    const labels = s.labels;
+    const tabs = s.tabs.map((tab, i) => '<button class="showcase__tab" type="button" role="tab" id="' + set + '-tab-' + i + '" aria-controls="' + set + '-panel-' + i +
+      '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-action="tab">' + esc(tab.label) + '</button>').join('');
+    const panels = s.tabs.map((tab, i) => {
+      const files = exampleFiles(tab.example, tab.base, tab.files);
+      const url = '../' + (tab.base || 'layer1/examples') + '/' + tab.example + '/index.html';
+      return '<div class="showcase__panel" role="tabpanel" id="' + set + '-panel-' + i + '" aria-labelledby="' + set + '-tab-' + i + '" tabindex="0"' + (i === 0 ? '' : ' hidden') + '>' +
+        '<p>' + kit.md(tab.text) + '</p><div class="showcase__grid"><div class="showcase__code">' +
+        '<p class="showcase__file">' + esc(labels.html) + '</p>' + kit.code(files.html, 'html') +
+        files.scripts.map((f) => '<p class="showcase__file">' + esc(f.name) + '</p>' + kit.code(f.text, 'js')).join('') + '</div>' +
+        '<div class="showcase__result"><p class="showcase__file">' + esc(labels.result) + '</p>' +
+        '<div class="showcase__frame" data-src="' + esc(url) + '" data-title="' + esc(tab.label + ' — ' + labels.result) + '"></div>' +
+        '<p class="landing__more"><a href="' + esc(url) + '">' + esc(labels.open) + kit.icon('arrow') + '</a></p></div></div></div>';
+    }).join('');
+    return kit.section('showcase', s.title, (s.lead ? '<p>' + kit.md(s.lead) + '</p>' : '') + '<div class="showcase" data-showcase><div class="showcase__tabs" role="tablist" aria-label="' +
+      esc(s.title) + '">' + tabs + '</div>' + panels + '</div>', s.id);
+  },
+
+  /**
+   * The ways to install: code blocks from the build's snippets (ctx.snippets: exact version and SRI from the files),
+   * each `{ title, text, snippet, lang, wide? }`, and optionally the starter with its first steps.
+   */
+  install: (kit, s, ctx) => kit.section('install', s.title, '<div class="install">' +
+    s.items.map((x) => {
+      if (!Object.prototype.hasOwnProperty.call(ctx.snippets, x.snippet)) throw new Error('site: unknown install snippet ' + x.snippet);
+      return '<div class="install__item' + (x.wide ? ' install__item--wide' : '') + '"><h3>' + kit.md(x.title) + '</h3><p>' + kit.md(x.text) + '</p>' + kit.code(ctx.snippets[x.snippet], x.lang) + '</div>';
+    }).join('') + (s.starter ? '<div class="install__item install__item--wide"><h3>' + esc(s.starter.title) + '</h3><p>' + kit.md(s.starter.text) + '</p><ol class="install__steps">' +
+      s.starter.steps.map((x, i) => '<li>' + kit.md(x) + (i === s.starter.steps.length - 1 ? kit.code(ctx.starterPrompt, 'text') : '') + '</li>').join('') + '</ol>' +
+      '<p class="hero__actions"><a class="button button--primary" href="../downloads/vfunc-starter-' + esc(ctx.version) + '.zip">' + esc(s.starter.download) + kit.icon('arrow') + '</a>' +
+      '<a class="button" href="' + sectionHref(kit, s.starter.more.href, ctx).href + '">' + esc(s.starter.more.label) + '</a></p></div>' : '') + '</div>', s.id),
+
+  /** The three tiers of layer 2 (S, P, F), each with the example of one of its components from layer2/catalog.json. */
+  tiers: (kit, s) => {
+    const catalog = json('layer2/catalog.json').components;
+    return kit.section('tiers', s.title, '<p>' + kit.md(s.lead) + '</p><div class="landing__grid landing__grid--3">' + s.items.map((x) => {
+      const component = catalog.find((c) => c.names.indexOf(x.component) >= 0);
+      if (!component) throw new Error('site: tiers: no such component in the catalog: ' + x.component);
+      return '<div class="landing__card tier"><p class="tier__badge">' + esc(x.tier) + '</p><h3>' + kit.md(x.title) + '</h3><p>' + kit.md(x.text) + '</p>' + kit.code(component.example, 'js') + '</div>';
+    }).join('') + '</div>', s.id);
+  },
+
+  /**
+   * The AI part of a layer's page (plan 3.6): what to give first, prompt cards (the prompts are read from the kit files
+   * by the build, the rest of a card is in the page's JSON), on the vfunc page the same request three ways with reference
+   * answers, the measured results of the evaluation set and what to do with the code you get. Shared texts: _common/<lang>.json.
+   */
+  prompts: (kit, s, ctx) => {
+    const parts = [promptGive(kit, s.give, ctx.common, 3), promptCards(kit, s.cards, ctx.common, 3)];
+    if (s.compare) parts.push(promptCompare(kit, s.compare, ctx.common, 3));
+    parts.push(promptMeasured(kit, ctx.common, 3), promptAfter(kit, ctx.common, 3));
+    return kit.section('prompts', s.title, '<p>' + kit.md(s.lead) + '</p>' + parts.join(''), s.id);
+  },
+
+  /**
+   * A flow of steps drawn as inline SVG by the build (no image file): a row of boxes joined by arrows on wide
+   * screens, a column on phones (CSS shows one of the two), the hooks that run beside it as pills, a list of what each
+   * step does under the drawing, and optionally a code block taken from a fenced block of a docs page. The colours are
+   * classes that the style sheet gives tokens to; the text is escaped; the figure has an accessible name that lists the steps.
+   */
+  diagram: (kit, s) => {
+    const names = s.steps.map((x) => x.name);
+    const label = s.alt + ': ' + names.join(' → ') + '. ' + s.side.title + ': ' + s.side.items.map((x) => x.name).join(', ') + '.';
+    const svg = (cls, view, inner) => '<svg class="diagram__svg diagram__svg--' + cls + '" viewBox="0 0 ' + view[0] + ' ' + view[1] + '" role="img" aria-label="' + esc(label) + '"><title>' + esc(label) + '</title>' + inner + '</svg>';
+    const text = (x, y, cls, value) => '<text class="diagram__' + cls + '" x="' + x + '" y="' + y + '" text-anchor="middle">' + esc(value) + '</text>';
+    const box = (x, y, w, h, step, last) => '<rect class="diagram__box' + (last ? ' diagram__box--end' : '') + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8"/>' +
+      text(x + w / 2, y + h / 2 - 3, 'name', step.name) + text(x + w / 2, y + h / 2 + 17, 'caption', step.label);
+    const pill = (x, y, w, h, item) => '<rect class="diagram__pill" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + h / 2 + '"/>' + text(x + w / 2, y + h / 2 + 5, 'name', item.name);
+    // wide: boxes in a row
+    const n = s.steps.length;
+    const bw = 136;
+    const gap = 28;
+    const rowWidth = n * bw + (n - 1) * gap;
+    const x0 = 22;
+    let wide = '';
+    s.steps.forEach((step, i) => {
+      const x = x0 + i * (bw + gap);
+      wide += box(x, 18, bw, 66, step, i === n - 1);
+      if (i < n - 1) wide += '<path class="diagram__arrow" d="M' + (x + bw + 4) + ' 51h' + (gap - 8) + 'm-6-5 6 5-6 5"/>';
+    });
+    wide += '<text class="diagram__side" x="' + x0 + '" y="126">' + esc(s.side.title) + '</text>';
+    const pw = Math.floor((rowWidth - (s.side.items.length - 1) * 16) / s.side.items.length);
+    s.side.items.forEach((item, i) => { wide += pill(x0 + i * (pw + 16), 138, pw, 32, item); });
+    // narrow: boxes in a column
+    const colW = 280;
+    const colH = 54;
+    const colGap = 26;
+    let narrow = '';
+    s.steps.forEach((step, i) => {
+      const y = 12 + i * (colH + colGap);
+      narrow += box(20, y, colW, colH, step, i === n - 1);
+      if (i < n - 1) narrow += '<path class="diagram__arrow" d="M160 ' + (y + colH + 4) + 'v' + (colGap - 8) + 'm-5-6 5 6 5-6"/>';
+    });
+    const sideY = 12 + n * (colH + colGap) + 10;
+    narrow += '<text class="diagram__side" x="20" y="' + sideY + '">' + esc(s.side.title) + '</text>';
+    s.side.items.forEach((item, i) => { narrow += pill(20, sideY + 14 + i * 42, colW, 32, item); });
+    const narrowH = sideY + 14 + s.side.items.length * 42 + 6;
+    const notes = '<ol class="diagram__notes">' + s.steps.map((x) => '<li><code>' + esc(x.name) + '</code> ' + kit.md(x.text) + '</li>').join('') + '</ol>' +
+      '<p class="diagram__side-title">' + esc(s.side.title) + '</p><ul class="diagram__notes">' + s.side.items.map((x) => '<li><code>' + esc(x.name) + '</code> ' + kit.md(x.text) + '</li>').join('') + '</ul>';
+    const code = s.code ? '<p class="showcase__file">' + esc(s.code.caption) + '</p>' + kit.code(docCode(kit.lang, s.code.page, s.code.block), 'js') : '';
+    return kit.section('diagram', s.title, '<p>' + kit.md(s.lead) + '</p><figure class="diagram">' + svg('wide', [rowWidth + 2 * x0, 186], wide) + svg('narrow', [340, narrowH], narrow) + '</figure>' + notes + code, s.id);
+  },
+
+  /**
+   * Tabs of the layout templates (D-061): for each class of layer3/catalog.json its summary, a drawing of its places
+   * (the regions of its metadata, as boxes), a code snippet (site/products/vfunc-class/snippets/<Class>.js, run by
+   * build/class-snippets.test.js) and a link to open it in the playground. The tabs work like the showcase's.
+   */
+  templates: (kit, s) => {
+    const set = 'sc' + kit.nextTabset();
+    const all = classList();
+    const tabs = s.tabs.map((tab, i) => '<button class="showcase__tab" type="button" role="tab" id="' + set + '-tab-' + i + '" aria-controls="' + set + '-panel-' + i +
+      '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-action="tab">' + esc(tab.class) + '</button>').join('');
+    const panels = s.tabs.map((tab, i) => {
+      const item = all.find((c) => c.name === tab.class);
+      if (!item) throw new Error('site: templates: no such class in the catalog: ' + tab.class);
+      const file = item.file === 'data' ? 'vfunc-class-data.js' : item.file === 'auth' ? 'vfunc-class-auth.js' : '';
+      const places = placesHtml(item.meta, s.labels);
+      return '<div class="showcase__panel" role="tabpanel" id="' + set + '-panel-' + i + '" aria-labelledby="' + set + '-tab-' + i + '" tabindex="0"' + (i === 0 ? '' : ' hidden') + '>' +
+        '<p>' + esc(item.summary[kit.lang]) + (file ? ' <span class="muted">(' + esc(file) + ')</span>' : '') + '</p><div class="showcase__grid"><div class="showcase__code">' +
+        '<p class="showcase__file">' + esc(s.labels.code) + '</p>' + kit.code(snippetFor(tab.class), 'js') + '</div>' +
+        '<div class="showcase__result"><p class="showcase__file">' + esc(s.labels.places) + '</p>' + places +
+        '<p class="landing__more"><a href="../layer3/examples/playground/index.html?class=' + esc(tab.class) + '">' + esc(s.labels.open) + kit.icon('arrow') + '</a></p></div></div></div>';
+    }).join('');
+    return kit.section('templates', s.title, '<p>' + kit.md(s.lead) + '</p><div class="showcase" data-showcase><div class="showcase__tabs" role="tablist" aria-label="' + esc(s.title) + '">' + tabs + '</div>' + panels + '</div>', s.id);
+  },
+
+  /**
+   * A page of ours that opens in an iframe when the reader asks for it (a button), and optionally a generated block
+   * under it (the component table). site.js makes the iframe from the placeholder's data-src, as for the showcase.
+   */
+  embed: (kit, s, ctx) => {
+    const to = sectionHref(kit, s.src, ctx);
+    let block = '';
+    if (s.block) {
+      if (!Object.prototype.hasOwnProperty.call(ctx.blocks, s.block)) throw new Error('site: unknown block ' + s.block);
+      block = '<h3>' + esc(s.blockTitle) + '</h3>' + ctx.blocks[s.block];
+    }
+    return kit.section('embed', s.title, '<p>' + kit.md(s.lead) + '</p><div class="embed" data-embed><p class="hero__actions"><button class="button button--primary" type="button" data-action="embed-show">' +
+      esc(s.show) + '</button><a class="button" href="' + to.href + '">' + esc(s.open) + kit.icon('arrow') + '</a></p>' +
+      '<div class="showcase__frame embed__frame" data-src="' + to.href + '" data-title="' + esc(s.frameTitle) + '" hidden></div></div>' + block, s.id);
+  }
+};
+
+const EXAMPLE_BASES = ['layer1/examples', 'layer2/examples'];
+
+/**
+ * An example for a showcase tab: the markup of the <main> of its index.html (the example title block of layer 1
+ * is left out) and its script files (app.js unless the tab names others), each without the license line.
+ * → { html, js (the first script), scripts: [{ name, text }] }
+ */
+export function exampleFiles(name, base, scripts) {
+  base = base || 'layer1/examples';
+  const names = scripts || ['app.js'];
+  if (EXAMPLE_BASES.indexOf(base) < 0 || !/^[\w-]+$/.test(name) || !existsSync(join(ROOT, base, name, 'index.html'))) throw new Error('site: showcase example not found: ' + base + '/' + name);
+  const dir = base + '/' + name + '/';
+  const main = /<main[^>]*>([\s\S]*?)<\/main>/.exec(read(dir + 'index.html'));
+  if (!main) throw new Error('site: ' + dir + 'index.html has no <main>');
+  const lines = main[1].replace(/\s*<header class="example__header">[\s\S]*?<\/header>\s*/, '\n').split('\n');
+  while (lines.length && !lines[0].trim()) lines.shift();
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => /^ */.exec(l)[0].length));
+  const files = names.map((file) => {
+    if (!/^[\w.-]+\.js$/.test(file) || !existsSync(join(ROOT, dir, file))) throw new Error('site: showcase file not found: ' + dir + file);
+    return { name: file, text: read(dir + file).replace(/^\/\/ SPDX[^\n]*\n/, '').trim() };
+  });
+  return { html: lines.map((l) => l.slice(indent)).join('\n'), js: files[0].text, scripts: files };
+}
+
+// ---- AI prompts (D-061, plan 3.6) ------------------------------------------------------------------
+
+/** A prompt of the kit (layer1/ai/<lang>/<name>.md, layer2, layer3): { file, heading, body } with the body as promptsBlock gives it (after the first ---). */
+export function kitPrompt(lang, name) {
+  if (!/^prompt-[\w-]+$/.test(name)) throw new Error('site: not a prompt name: ' + name);
+  for (const layer of ['layer1', 'layer2', 'layer3']) {
+    const path = layer + '/ai/' + lang + '/' + name + '.md';
+    if (!existsSync(join(ROOT, path))) continue;
+    const text = read(path);
+    const cut = text.indexOf('\n---\n');
+    return { file: name + '.md', path: path, heading: ((/^# (.+)$/m.exec(text) || [])[1] || name).replace(/`/g, ''), body: cut >= 0 ? text.slice(cut + 5).trim() : text.trim() };
+  }
+  throw new Error('site: no prompt ' + name + ' in ' + lang);
+}
+
+/** The shared texts of the prompt parts (site/products/_common/<lang>.json) merged under what a page gives. */
+export function promptCommon(lang) {
+  return json('site/products/_common/' + lang + '.json');
+}
+
+const h = (level, title) => '<h' + level + '>' + esc(title) + '</h' + level + '>';
+const codeWithSite = (kit, text, language) => kit.code(text, language).replace('<code>', '<code data-site-text>');
+
+/** "What to give first": the files of the layer (links to where the site serves them), the tools, and one block to copy. */
+export function promptGive(kit, give, common, level) {
+  const labels = common.give;
+  const rows = give.files.map((f) => '<tr><td>' + (f.local ? '<code>' + esc(f.path) + '</code>' : '<a href="../' + esc(f.path) + '"><code>' + esc(f.path) + '</code></a>') + '</td><td>' + kit.md(f.use) + '</td></tr>').join('');
+  const urls = give.files.filter((f) => f.copy).map((f) => '@SITE@/' + f.path);
+  const text = urls.join('\n') + '\n\n' + give.first;
+  return h(level, labels.title) + '<p>' + kit.md(give.lead) + '</p><div class="table"><table><thead><tr><th>' + esc(labels.head[0]) + '</th><th>' + esc(labels.head[1]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<p class="prompt-label">' + esc(labels.copyTitle) + '</p>' + codeWithSite(kit, text, 'text') + '<p class="muted">' + kit.md(labels.copyNote) + '</p>' +
+    '<p class="prompt-label">' + esc(labels.tools.title) + '</p><ul>' + labels.tools.items.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>';
+}
+
+/** The prompt cards: when, the prompt (read from the kit file by the build, folded, with a copy button that is always there), files, a checklist, a common mistake and the sentence to send. */
+export function promptCards(kit, cards, common, level) {
+  const L = common.labels;
+  const lang = kit.lang;
+  return h(level, cards.title) + (cards.lead ? '<p>' + kit.md(cards.lead) + '</p>' : '') + cards.items.map((c) => {
+    const prompt = kitPrompt(lang, c.kit);
+    return '<article class="prompt-card" data-copy-root><header class="prompt-card__head"><h' + (level + 1) + ' class="prompt-card__title">' + esc(c.title) + '</h' + (level + 1) + '>' +
+      '<button class="button" type="button" data-action="copy">' + esc(L.copyPrompt) + '</button></header>' +
+      '<p><strong>' + esc(L.when) + '</strong> ' + kit.md(c.when) + '</p>' +
+      '<p><strong>' + esc(L.files) + '</strong> ' + c.files.map((f) => kit.md(f)).join(' · ') + '</p>' +
+      '<details class="prompt-card__prompt"><summary>' + esc(L.show) + ' <span class="muted">' + esc(prompt.file) + '</span></summary><p><a href="../ai/' + lang + '/' + esc(prompt.file) + '">' + esc(L.kitFile) + '</a></p>' +
+      '<pre data-lang="md"><code>' + esc(prompt.body) + '</code></pre></details>' +
+      '<p class="prompt-label">' + esc(L.check) + '</p><ul class="prompt-card__check">' + c.check.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>' +
+      '<p><strong>' + esc(L.mistake) + '</strong> ' + kit.md(c.mistake) + '</p>' +
+      '<p class="prompt-label">' + esc(L.follow) + '</p>' + kit.code(c.follow, 'text') + '</article>';
+  }).join('');
+}
+
+/** The same request, three results: tabs with the request and the reference answer (never "AI output"), its lines and bytes counted by the build. */
+export function promptCompare(kit, compare, common, level) {
+  const set = 'sc' + kit.nextTabset();
+  const lang = kit.lang;
+  const L = compare.labels;
+  const source = (src) => {
+    if (typeof src.compare === 'number') return docCode(lang, 'compare', src.compare);
+    const path = String(src.file).replace('{lang}', lang);
+    if (!/^(site\/tutorial|layer1\/examples|layer2\/examples)\/[\w./-]+\.js$/.test(path) || path.indexOf('..') >= 0 || !existsSync(join(ROOT, path))) throw new Error('site: reference answer not found: ' + path);
+    return read(path).replace(/^\/\/ SPDX[^\n]*\n/, '').trim();
+  };
+  const tabs = compare.tabs.map((tab, i) => '<button class="showcase__tab" type="button" role="tab" id="' + set + '-tab-' + i + '" aria-controls="' + set + '-panel-' + i +
+    '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-action="tab">' + esc(tab.label) + '</button>').join('');
+  const panels = compare.tabs.map((tab, i) => {
+    const code = source(tab.source);
+    const lines = code.split('\n').filter((l) => l.trim()).length;
+    return '<div class="showcase__panel" role="tabpanel" id="' + set + '-panel-' + i + '" aria-labelledby="' + set + '-tab-' + i + '" tabindex="0"' + (i === 0 ? '' : ' hidden') + '>' +
+      '<p class="prompt-label">' + esc(L.request) + '</p>' + kit.code(tab.request, 'text') +
+      '<p class="prompt-label">' + esc(L.answer) + ' <span class="muted">· ' + lines + ' ' + esc(L.lines) + ' · ' + Buffer.byteLength(code) + ' ' + esc(L.bytes) + '</span></p>' + kit.code(code, 'js') +
+      (tab.note ? '<p class="muted">' + kit.md(tab.note) + '</p>' : '') + '</div>';
+  }).join('');
+  return h(level, compare.title) + '<p>' + kit.md(compare.lead) + '</p><div class="showcase" data-showcase><div class="showcase__tabs" role="tablist" aria-label="' + esc(compare.title) + '">' + tabs + '</div>' + panels + '</div>' +
+    '<p class="muted">' + kit.md(compare.note) + '</p>';
+}
+
+/** The latest results of the evaluation set: the numbers come from the build (landingNumbers), with the honest note on what it covers. */
+export function promptMeasured(kit, common, level) {
+  const m = common.measured;
+  return h(level, m.title) + '<p>' + kit.md(m.text) + '</p><p class="muted">' + kit.md(m.note) + '</p><p class="landing__more"><a href="' + kit.href(m.link.href) + '">' + esc(m.link.label) + kit.icon('arrow') + '</a></p>';
+}
+
+/** What to do with the code the AI gave back. */
+export function promptAfter(kit, common, level) {
+  const a = common.after;
+  return h(level, a.title) + '<ol>' + a.items.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ol><p><strong>' + kit.md(a.server) + '</strong></p>' +
+    '<p class="landing__more"><a href="../ai/' + kit.lang + '/anti-patterns.md">' + esc(a.link) + kit.icon('arrow') + '</a></p>';
+}
+
+/**
+ * The blocks of the docs page "ai" ({{ai-vfunc}}, {{ai-vfunc-ui}}, {{ai-vfunc-class}}, {{ai-compare}}, {{ai-measured}}, {{ai-after}}):
+ * the same parts and the same JSON as the product pages, at the heading level of a docs page.
+ */
+export function aiBlocks(lang, version, t, link) {
+  const common = promptCommon(lang);
+  const kit = renderKit(lang, version, t, link);
+  const blocks = {};
+  const prompts = {};
+  for (const slug of ['vfunc', 'vfunc-ui', 'vfunc-class']) {
+    prompts[slug] = json('site/products/' + slug + '/' + lang + '.json').sections.find((s) => s.type === 'prompts');
+    blocks['ai-' + slug] = promptGive(kit, prompts[slug].give, common, 3) + promptCards(kit, prompts[slug].cards, common, 3);
+  }
+  blocks['ai-compare'] = promptCompare(kit, prompts.vfunc.compare, common, 3);
+  blocks['ai-measured'] = promptMeasured(kit, common, 3);
+  blocks['ai-after'] = promptAfter(kit, common, 3);
+  return blocks;
+}
+
+/** The n-th ```js block of a docs page of this language (site/content/<lang>/<page>.md), as it is written there. */
+export function docCode(lang, page, index) {
+  const blocks = [...read('site/content/' + lang + '/' + page + '.md').matchAll(/^```js\n([\s\S]*?)^```$/gm)].map((m) => m[1].trimEnd());
+  if (!blocks[index]) throw new Error('site: ' + page + '.md has no js block ' + index);
+  return blocks[index];
+}
+
+/** The code snippet of a class for the vfunc-class page (site/products/vfunc-class/snippets/<Class>.js). */
+export function snippetFor(name) {
+  if (!/^V\w+$/.test(name) || !existsSync(join(SITE, 'products/vfunc-class/snippets', name + '.js'))) throw new Error('site: no snippet for ' + name);
+  return readFileSync(join(SITE, 'products/vfunc-class/snippets', name + '.js'), 'utf8').replace(/\r\n/g, '\n').trimEnd();
+}
+
+/**
+ * The places of a template as boxes, from the regions of its metadata: one box per place in order, a place named
+ * <x>Buttons beside the place <x> before it; a class with few places also lists its props.
+ */
+export function placesHtml(meta, labels) {
+  const names = (meta.regions || []).map((r) => r.name);
+  const rows = [];
+  for (const name of names) {
+    const last = rows[rows.length - 1];
+    if (/Buttons$/.test(name) && last && last[0] === name.replace(/Buttons$/, '')) last.push(name);
+    else rows.push([name]);
+  }
+  const cell = (name, cls) => '<span class="places__cell' + (cls ? ' places__cell--' + cls : '') + '">' + esc(name) + '</span>';
+  const keys = Object.keys(meta.props || {});
+  const props = names.length < 3 && keys.length ? '<div class="places__row places__row--props" role="group" aria-label="' + esc(labels.props) + '">' + keys.slice(0, 8).map((k) => cell(k, 'prop')).join('') + '</div>' : '';
+  return '<div class="places" role="group" aria-label="' + esc(labels.places + ': ' + (names.join(', ') || labels.none)) + '">' +
+    rows.map((row) => '<div class="places__row">' + row.map((name, i) => cell(name, i ? 'buttons' : '')).join('') + '</div>').join('') + props + '</div>';
+}
+
+/** The first line of the first prompt of the starter page (what to say to the AI tool first), from the Markdown itself. */
+export function starterPromptFor(lang) {
+  const m = /^```text\n([^\n]+)\n/m.exec(read('site/content/' + lang + '/starter.md'));
+  if (!m) throw new Error('site: starter.md has no prompt block');
+  return m[1];
+}
+
+/** A product page of a language from site/products/<slug>/<lang>.json → { html, title, description, headings }. */
+export function productPage(page, lang, version, t, link, pages) {
+  const P = json('site/products/' + page.slug + '/' + lang + '.json');
+  const kit = renderKit(lang, version, t, link);
+  const first = pages.find((p) => p.group === page.layer);
+  const base = installSnippets(lang, version);
+  const ui = installSnippetsUi(lang, version);
+  const cls = installSnippetsClass(lang, version);
+  const ctx = {
+    docsHref: (first ? first.slug : 'getting-started') + '.md',
+    snippets: { cdn: base.cdn, npm: base.npm, 'ui-cdn': ui.cdn, 'ui-data': ui.data, 'ui-npm': ui.npm, 'class-files': cls.files, 'class-npm': cls.npm },
+    blocks: { components: componentsBlock(lang) },
+    common: promptCommon(lang),
+    starterPrompt: starterPromptFor(lang),
+    version: version
+  };
+  const html = P.sections.map((s) => {
+    if (!Object.prototype.hasOwnProperty.call(SECTION_TYPES, s.type)) throw new Error('site: product ' + page.slug + ': unknown section type ' + s.type);
+    return SECTION_TYPES[s.type](kit, s, ctx);
+  }).join('');
+  return { html: html, title: P.title, description: P.description, headings: kit.headings };
+}
+
+// ---- search keys ---------------------------------------------------------------------------------
+
+/** An identifier written as inline code: letters, digits and . _ - / $, an optional trailing "()"; no sentences. */
+const KEY_RE = /^[A-Za-z_$][\w$./-]{0,38}(\(\))?$/;
+
+function codeKeys(text, into) {
+  for (const m of text.matchAll(/`([^`\n]+)`/g)) {
+    if (!KEY_RE.test(m[1])) continue;
+    const key = m[1].replace(/\(\)$/, '');
+    if (key.length > 1 && into.indexOf(key) < 0) into.push(key);
+  }
+}
+
+/**
+ * The names a reader may search for that are not in a heading: the inline code of each ## / ### section of a
+ * Markdown page (fenced code is skipped) and the names of a generated list ({{classes}}, {{components}}).
+ * → { page: keys before the first section, byId: { headingId: keys } }. `headings` are the page's, from markdown().
+ */
+export function markdownKeys(source, headings, blockNames) {
+  const sections = headings.filter((h) => h.level === 2 || h.level === 3);
+  const result = { page: [], byId: {} };
+  let target = result.page;
+  let next = 0;
+  let fence = false;
+  let buffer = '';
+  const flush = () => { codeKeys(buffer, target); buffer = ''; };
+  for (const line of source.split('\n')) {
+    if (/^```/.test(line)) { fence = !fence; continue; }
+    if (fence) continue;
+    const heading = /^(#{2,3}) /.exec(line);
+    if (heading && sections[next]) {
+      flush();
+      target = result.byId[sections[next].id] = [];
+      next++;
+      continue;
+    }
+    const block = /^\{\{([\w-]+)\}\}$/.exec(line);
+    if (block && blockNames && blockNames[block[1]]) for (const name of blockNames[block[1]]) if (target.indexOf(name) < 0) target.push(name);
+    buffer += line + '\n';
+  }
+  flush();
+  return result;
+}
+
+/** The same for a product page: the inline code of the texts of each section (the hero has no heading: page level). */
+function productKeys(page, lang, headings) {
+  const result = { page: [], byId: {} };
+  for (const s of json('site/products/' + page.slug + '/' + lang + '.json').sections) {
+    const target = s.title && s.type !== 'hero' ? (result.byId[slug(s.title)] = []) : result.page;
+    codeKeys(JSON.stringify(s).replace(/\\"/g, '"'), target);
+  }
+  return result;
+}
+
 // ---- pages --------------------------------------------------------------------------------------
 
+/** The docs side navigation (pages that have a group), one block per layer. */
 function navHtml(pages, lang, current, titles, t) {
   const groups = [];
-  for (const page of pages) {
+  for (const page of pages.filter((p) => p.group)) {
     let group = groups.find((g) => g.name === page.group);
     if (!group) groups.push(group = { name: page.group, items: [] });
     group.items.push(page);
@@ -392,6 +980,14 @@ function navHtml(pages, lang, current, titles, t) {
   return groups.map((g) => '      <p class="sidenav__group">' + esc(t.groups[g.name]) + '</p>\n      <ul class="sidenav__list">' +
     g.items.map((p) => '<li><a class="sidenav__link" href="./' + p.slug + '.html"' + (p.slug === current ? ' aria-current="page"' : '') +
       '>' + esc((p.nav && p.nav[lang]) || titles[p.slug]) + '</a></li>').join('') + '</ul>').join('\n');
+}
+
+/** The global navigation: the layers' pages, then Docs. The current page's item gets aria-current (every doc page marks Docs). */
+function gnbHtml(pages, page, t) {
+  const item = (href, label, current) => '      <a class="topbar__link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
+  const docs = pages.find((p) => p.slug === 'getting-started');
+  return pages.filter((p) => p.product).map((p) => item('./' + p.slug + '.html', p.slug, page.slug === p.slug)).join('\n') + '\n' +
+    item('./' + docs.slug + '.html', t.docs, !!page.group);
 }
 
 function tocHtml(headings, t) {
@@ -438,12 +1034,17 @@ export function buildSite(outDir) {
         titles[page.slug] = json('site/landing/' + lang + '.json').title;
         continue;
       }
+      if (page.product) {
+        titles[page.slug] = json('site/products/' + page.slug + '/' + lang + '.json').title;
+        continue;
+      }
       const file = 'site/content/' + lang + '/' + page.slug + '.md';
       if (!existsSync(join(ROOT, file))) throw new Error('site: missing ' + file);
       // @VERSION@ in the text becomes the package version (exact versions in every example).
       sources[page.slug] = read(file).replace(/@CLASS_VERSION@/g, CLASS_VERSION).replace(/@VERSION@/g, version);
       titles[page.slug] = (/^# (.+)$/m.exec(sources[page.slug]) || [])[1] || page.slug;
     }
+    const link = (href) => href.replace(/^([\w-]+)\.md(#.*)?$/, './$1.html$2');
     const blocks = {
       install: installBlock(lang, version, t),
       'class-install': classInstallBlock(lang, t),
@@ -454,16 +1055,29 @@ export function buildSite(outDir) {
       bench: benchBlock(lang),
       components: componentsBlock(lang),
       classes: classesBlock(lang),
+      ...aiBlocks(lang, version, t, link),
       ...tutorialBlocks(lang, version, t)
     };
     const search = [];
     mkdirSync(join(out, lang), { recursive: true });
-    const link = (href) => href.replace(/^([\w-]+)\.md(#.*)?$/, './$1.html$2');
+    // Render every page first: the page that kept the old anchors of a split page needs the headings of the others.
+    const docs = {};
     for (const page of config.pages) {
-      // The landing page (D-048) comes from site/landing/<lang>.json; every other page from Markdown.
-      const doc = page.landing ? landingPage(lang, version, t, link) : markdown(sources[page.slug], { blocks: blocks, copyLabel: t.copy, link: link });
+      // The landing page (D-048) comes from site/landing/<lang>.json, a product page (D-061) from
+      // site/products/<slug>/<lang>.json; every other page from Markdown.
+      docs[page.slug] = page.landing ? landingPage(lang, version, t, link)
+        : page.product ? productPage(page, lang, version, t, link, config.pages)
+          : markdown(sources[page.slug], { blocks: blocks, copyLabel: t.copy, link: link });
+    }
+    for (const page of config.pages) {
+      const doc = docs[page.slug];
+      const isDoc = !!page.group;
       const firstPara = (/<p>([\s\S]*?)<\/p>/.exec(doc.html) || [])[1] || '';
-      const description = page.landing ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
+      const description = page.landing || page.product ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
+      // Old anchors of a page that was split (class.html#…): id → the page that has the section now (site.js redirects).
+      const moved = {};
+      for (const p of config.pages.filter((x) => x.anchorsFrom === page.slug)) for (const h of docs[p.slug].headings) moved[h.id] = p.slug;
+      const sidenav = navHtml(config.pages, lang, page.slug, titles, t);
       const html = fill(template, {
         stamp: stamp,
         lang: lang,
@@ -477,22 +1091,44 @@ export function buildSite(outDir) {
         skip: esc(t.skip),
         search: esc(t.search),
         searchPlaceholder: esc(t.searchPlaceholder),
+        searchTitle: esc(t.searchTitle),
+        searchClose: esc(t.searchClose),
         source: esc(t.source),
         theme: esc(t.theme),
         menu: esc(t.menu),
+        siteNav: esc(t.siteNav),
+        docsNav: esc(t.docsNav),
         onThisPage: esc(t.onThisPage),
-        nav: navHtml(config.pages, lang, page.slug, titles, t),
-        layout: page.landing ? 'layout layout--landing' : 'layout',
-        main: page.landing ? 'page landing' : 'page',
+        // The layers' pages may embed our own examples (D-061), so only they open frame-src.
+        frameSrc: page.product ? "'self'" : "'none'",
+        bodyData: Object.keys(moved).length ? ' data-moved="' + esc(JSON.stringify(moved)) + '"' : '',
+        brandCurrent: page.landing ? ' aria-current="page"' : '',
+        gnb: gnbHtml(config.pages, page, t),
+        // The docs navigation: the side column on wide screens, the end of the menu panel on phones.
+        sidenav: isDoc ? '    <nav class="sidenav" id="site-nav" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
+        menuDocs: isDoc ? '    <nav class="menu__docs" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
+        layerLabel: isDoc ? '      <p class="page__layer">' + esc(t.groups[page.group]) + '</p>\n' : '',
+        layout: isDoc ? 'layout' : 'layout layout--landing',
+        main: page.landing ? 'page landing' : page.product ? 'page landing product' : 'page',
         docs: esc(t.docs),
         content: doc.html,
-        toc: page.landing ? '' : tocHtml(doc.headings, t),
+        toc: isDoc ? tocHtml(doc.headings, t) : '',
         footer: esc(t.footer),
         version: esc(version)
       });
       writeFileSync(join(out, lang, page.slug + '.html'), html);
       report.pages.push(lang + '/' + page.slug + '.html');
-      search.push({ url: page.slug + '.html', title: titles[page.slug], headings: doc.headings.filter((h) => h.level <= 3).map((h) => ({ id: h.id, text: h.text.replace(/`/g, '') })) });
+      const group = isDoc ? t.groups[page.group] : page.product ? t.groups[page.layer] + ' · ' + t.overview : '';
+      // k: the identifiers written as inline code in the section (and the names of a generated list), so a search
+      // for VSectionForm finds the page that documents it even though no heading has that name.
+      const keys = page.landing ? { page: [], byId: {} } : page.product ? productKeys(page, lang, doc.headings)
+        : markdownKeys(sources[page.slug], doc.headings, { classes: classList().map((c) => c.name), components: json('layer2/catalog.json').components.flatMap((c) => c.names) });
+      const entry = { url: page.slug + '.html', title: titles[page.slug], group: group, headings: doc.headings.filter((h) => h.level <= 3).map((h) => {
+        const k = keys.byId[h.id];
+        return k && k.length ? { id: h.id, text: h.text.replace(/`/g, ''), k: k } : { id: h.id, text: h.text.replace(/`/g, '') };
+      }) };
+      if (keys.page.length) entry.k = keys.page;
+      search.push(entry);
     }
     mkdirSync(join(out, 'assets'), { recursive: true });
     writeFileSync(join(out, 'assets', 'search-' + lang + '.json'), JSON.stringify({ noResults: t.noResults, pages: search }) + '\n');

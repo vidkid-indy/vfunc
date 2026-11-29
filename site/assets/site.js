@@ -31,7 +31,7 @@ vf.attach('#theme-toggle', {
   onMount: (inst) => inst.$node.setAttribute('data-state', document.documentElement.getAttribute('data-theme') || 'system')
 });
 
-// 2. Navigation on small screens. / 작은 화면의 메뉴
+// 2. The menu panel on phones: the same items as the top bar, then the docs navigation. / 휴대폰의 메뉴
 vf.attach('#nav-toggle', {
   delegates: [{
     selector: '[data-action="nav"]',
@@ -39,15 +39,30 @@ vf.attach('#nav-toggle', {
     onEvent: (e) => {
       const open = e.target.getAttribute('aria-expanded') !== 'true';
       e.target.setAttribute('aria-expanded', open ? 'true' : 'false');
-      document.getElementById('site-nav').setAttribute('data-state', open ? 'open' : 'closed');
+      document.getElementById('site-menu').setAttribute('data-state', open ? 'open' : 'closed');
     }
   }]
 });
+
+// 2b. A page that was split keeps its old anchors: class.html#<id> goes to the page that has the section now.
+// The build writes the map (id → page) in data-moved. / 나눈 페이지의 옛 앵커는 새 페이지의 같은 절로
+const moved = body.getAttribute('data-moved');
+if (moved && window.location.hash.length > 1) {
+  try {
+    const target = JSON.parse(moved)[decodeURIComponent(window.location.hash.slice(1))];
+    if (typeof target === 'string' && /^[\w-]+$/.test(target)) window.location.replace('./' + target + '.html' + window.location.hash);
+  } catch (e) { /* not an anchor of the map */ }
+}
 
 // 3. Remember the language when the reader switches. / 언어 전환을 기억
 const other = vf.$('[data-ref="other-lang"]');
 if (other) other.addEventListener('click', () => store.set('vf-site-lang', other.getAttribute('hreflang')));
 store.set('vf-site-lang', lang);
+
+// 3b. The addresses in the "give these first" block are of this site: @SITE@ becomes its root (this page's parent
+// folder), so the copied text works wherever the site is served. / "먼저 줄 것" 블록의 주소는 이 사이트의 것
+const siteRoot = new URL('../', window.location.href).href.replace(/\/$/, '');
+for (const el of vf.$$('[data-site-text]')) el.textContent = el.textContent.split('@SITE@').join(siteRoot);
 
 // 4. Copy buttons on every code block and prompt. / 코드 블록 복사 버튼
 vf.attach('#content', {
@@ -69,49 +84,176 @@ vf.attach('#content', {
   }]
 });
 
-// 5. Search: headings of every page in this language, loaded on first use. / 첫 입력 때 색인을 불러옴
+// 5. Search: an icon in the top bar (or the "/" key) opens a dialog at the top. The index has the titles
+// and headings of every page of this language with the layer each belongs to; it is loaded on first use.
+// / 검색: 상단 아이콘(또는 / 키)이 대화상자를 엽니다. 색인은 처음 열 때 불러옴
+const dialog = document.getElementById('search-dialog');
+const opener = document.getElementById('search-open');
+const queryInput = vf.$('[data-ref="query"]');
 let index = null;
+const loadIndex = () => (index ? Promise.resolve(index)
+  : fetch(new URL('search-' + lang + '.json', import.meta.url)).then((r) => r.json()).then((data) => (index = data)));
 // The aria-live element stays in the page; only its inside is rendered. / 알림 영역은 그대로, 안쪽만 그림
 const results = vf.attach('#search-results', {
   state: { query: '', hits: [], empty: '' },
   render: (s) => vf.html`
       ${!s.query ? '' : s.hits.length === 0 ? vf.html`<p class="search-results__empty">${s.empty}</p>` : vf.html`
         <ul class="search-results__list">${s.hits.map((h) => vf.html`
-          <li><a class="search-results__link" data-ref="hit" href="${h.href}">${h.title}${h.section ? vf.html` <span class="muted">· ${h.section}</span>` : ''}</a></li>`)}</ul>`}`,
+          <li><a class="search-results__link" data-ref="hit" href="${h.href}"><span class="search-results__title">${h.title}${h.section ? vf.html` <span class="muted">· ${h.section}</span>` : ''}${h.key ? vf.html` <span class="muted">— </span><code class="search-results__key">${h.key}</code>` : ''}</span>${h.group ? vf.html`<span class="search-results__group">${h.group}</span>` : ''}</a></li>`)}</ul>`}`,
   onUpdate: (inst) => inst.$node.setAttribute('data-state', inst.state.query ? 'open' : 'closed')
 });
 
 function search(query) {
   const q = query.trim().toLowerCase();
   if (!q) return results.setState({ query: '', hits: [] });
-  const load = index ? Promise.resolve(index)
-    : fetch(new URL('search-' + lang + '.json', import.meta.url)).then((r) => r.json()).then((data) => (index = data));
-  load.then((data) => {
-    const hits = [];
+  loadIndex().then((data) => {
+    const pages = [];
+    const sections = [];
+    const keyed = [];
+    // The best of a list of names (the inline code of a section): an exact match, then a prefix, then a substring.
+    const bestKey = (list) => {
+      let best = null;
+      for (const name of list || []) {
+        const at = name.toLowerCase().indexOf(q);
+        const rank = at < 0 ? -1 : name.length === q.length ? 0 : at === 0 ? 1 : 2;
+        if (rank >= 0 && (!best || rank < best.rank)) best = { rank: rank, name: name };
+      }
+      return best;
+    };
     for (const page of data.pages) {
-      if (page.title.toLowerCase().indexOf(q) >= 0) hits.push({ href: './' + page.url, title: page.title, section: '' });
+      if (page.title.toLowerCase().indexOf(q) >= 0) pages.push({ href: './' + page.url, title: page.title, section: '', group: page.group });
+      const pageKey = bestKey(page.k);
+      if (pageKey) keyed.push({ rank: pageKey.rank, hit: { href: './' + page.url, title: page.title, section: '', key: pageKey.name, group: page.group } });
       for (const h of page.headings) {
-        if (hits.length >= 12) break;
-        if (h.text.toLowerCase().indexOf(q) >= 0 && h.text !== page.title) hits.push({ href: './' + page.url + '#' + h.id, title: page.title, section: h.text });
+        if (h.text.toLowerCase().indexOf(q) >= 0 && h.text !== page.title) { sections.push({ href: './' + page.url + '#' + h.id, title: page.title, section: h.text, group: page.group }); continue; }
+        const key = bestKey(h.k);
+        if (key) keyed.push({ rank: key.rank, hit: { href: './' + page.url + '#' + h.id, title: page.title, section: h.text === page.title ? '' : h.text, key: key.name, group: page.group } });
       }
     }
-    results.setState({ query: q, hits: hits.slice(0, 12), empty: data.noResults });
+    // Page titles, then section headings, then names from the text (exact, prefix, substring; the order of the pages
+    // otherwise). Ignore an answer that a newer keystroke has replaced.
+    keyed.sort((a, b) => a.rank - b.rank);
+    const hits = pages.concat(sections, keyed.map((x) => x.hit)).slice(0, 12);
+    if (queryInput.value.trim().toLowerCase() === q) results.setState({ query: q, hits: hits, empty: data.noResults });
   });
 }
 
+function openSearch() {
+  if (!dialog || dialog.open) return;
+  if (typeof dialog.showModal === 'function') dialog.showModal();
+  else dialog.setAttribute('open', '');
+  queryInput.focus();
+  queryInput.select();
+  loadIndex().catch(() => {});
+}
+// Closing by any way (Esc, the button, a click outside, a chosen result) clears the box and returns focus to the icon.
+function resetSearch() {
+  queryInput.value = '';
+  results.setState({ query: '', hits: [] });
+  if (opener) opener.focus();
+}
+function closeSearch() {
+  if (!dialog || !dialog.open) return;
+  dialog.close();
+  resetSearch(); // the close event comes a moment later; do not wait for it
+}
+if (dialog) {
+  dialog.addEventListener('close', resetSearch); // the browser's own ways to close
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) closeSearch(); });
+}
+
+vf.attach('#search-open', {
+  delegates: [{ selector: '[data-action="search-open"]', eventType: 'click', onEvent: openSearch }]
+});
 vf.attach('#site-search', {
   delegates: [
     { selector: '[data-action="search"]', eventType: 'input', onEvent: (e) => search(e.event.target.value) },
     { selector: '[data-action="search"]', eventType: 'submit', onEvent: (e) => {
       e.event.preventDefault();
       const first = vf.$('[data-ref="hit"]');
-      if (first) window.location.href = first.getAttribute('href');
+      if (first) { closeSearch(); window.location.href = first.getAttribute('href'); }
+    } },
+    { selector: '[data-action="search-close"]', eventType: 'click', onEvent: closeSearch },
+    // A result on the page you are reading changes only the hash: close the dialog before the jump.
+    { selector: '[data-ref="hit"]', eventType: 'click', onEvent: closeSearch },
+    // Arrow keys: the box → the results → back; Enter follows the focused result (a link), or the first one from the box.
+    { selector: '[data-action="search"]', eventType: 'keydown', onEvent: (e) => {
+      const key = e.event.key;
+      if (key === 'Escape') { e.event.preventDefault(); closeSearch(); return; }
+      if (key !== 'ArrowDown' && key !== 'ArrowUp') return;
+      const list = vf.$$('[data-ref="hit"]');
+      const at = list.indexOf(document.activeElement);
+      const next = key === 'ArrowDown' ? list[at + 1] : at > 0 ? list[at - 1] : queryInput;
+      if (!list.length) return;
+      e.event.preventDefault();
+      if (next) next.focus();
     } }
   ]
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') results.setState({ query: '', hits: [] });
+  const target = event.target;
+  const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+  if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    openSearch();
+  }
 });
+
+// 5b. Showcase tabs on the product pages (WAI-ARIA tabs: arrow keys, Home, End). The result of an example is an
+// iframe made when its tab is first shown, so only the tabs that were opened load their example.
+// / 쇼케이스 탭. 결과 iframe은 탭을 처음 보일 때 만듭니다
+function makeFrame(holder) {
+  // No sandbox: the examples need scripts and the same origin (their CSP and module files), and a sandbox with both
+  // allow-scripts and allow-same-origin protects nothing (Chromium warns). The page is of this site (CSP frame-src 'self').
+  const frame = document.createElement('iframe');
+  frame.className = 'showcase__iframe';
+  frame.title = holder.getAttribute('data-title') || '';
+  frame.loading = 'lazy';
+  frame.src = holder.getAttribute('data-src');
+  holder.removeAttribute('data-src');
+  holder.appendChild(frame);
+}
+function showTab(root, tab) {
+  for (const other of vf.$$('[role="tab"]', root)) {
+    const on = other === tab;
+    other.setAttribute('aria-selected', on ? 'true' : 'false');
+    other.setAttribute('tabindex', on ? '0' : '-1');
+    const panel = document.getElementById(other.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !on;
+  }
+  const holder = vf.$('[data-src]', document.getElementById(tab.getAttribute('aria-controls')));
+  if (holder) makeFrame(holder);
+}
+// A page of ours shown only when the reader asks (the button): the gallery on the vfunc-ui page.
+for (const root of vf.$$('[data-embed]')) {
+  vf.attach(root, {
+    delegates: [{ selector: '[data-action="embed-show"]', eventType: 'click', onEvent: (e) => {
+      const holder = vf.$('[data-src]', root);
+      if (holder) { makeFrame(holder); holder.hidden = false; }
+      e.target.setAttribute('aria-expanded', 'true'); // the button stays (focus stays); a second click finds nothing to load
+    } }]
+  });
+}
+for (const root of vf.$$('[data-showcase]')) {
+  vf.attach(root, {
+    delegates: [
+      { selector: '[data-action="tab"]', eventType: 'click', onEvent: (e) => showTab(root, e.target) },
+      { selector: '[data-action="tab"]', eventType: 'keydown', onEvent: (e) => {
+        const tabs = vf.$$('[role="tab"]', root);
+        const at = tabs.indexOf(e.target);
+        const key = e.event.key;
+        const next = key === 'ArrowRight' || key === 'ArrowDown' ? tabs[(at + 1) % tabs.length]
+          : key === 'ArrowLeft' || key === 'ArrowUp' ? tabs[(at + tabs.length - 1) % tabs.length]
+            : key === 'Home' ? tabs[0] : key === 'End' ? tabs[tabs.length - 1] : null;
+        if (!next) return;
+        e.event.preventDefault();
+        next.focus();
+        showTab(root, next);
+      } }
+    ],
+    onMount: (inst) => { const first = vf.$('[role="tab"][aria-selected="true"]', inst.$node); if (first) showTab(inst.$node, first); }
+  });
+}
 
 // 6. The landing page demo: the component its code block shows, escaping included. The texts are the
 // page's own (data-* from site/landing/<lang>.json). / 랜딩 데모. 문구는 페이지의 data-* 속성

@@ -1,0 +1,44 @@
+{
+  "labels": {
+    "when": "언제 쓰나",
+    "files": "함께 줄 것",
+    "show": "프롬프트 보기",
+    "kitFile": "킷 파일 열기",
+    "copyPrompt": "프롬프트 복사",
+    "check": "결과에서 확인할 것",
+    "mistake": "자주 틀리는 점",
+    "follow": "이어서 보낼 말"
+  },
+  "give": {
+    "title": "먼저 AI에게 줄 것",
+    "head": ["파일", "용도"],
+    "copyTitle": "이 묶음 복사",
+    "copyNote": "복사하면 이 사이트의 주소로 된 파일 주소와 첫 지시 한 문장이 함께 복사됩니다. 주소를 읽지 못하는 도구라면 파일을 직접 첨부하세요.",
+    "tools": {
+      "title": "도구별 안내",
+      "items": [
+        "Claude Code, Codex, Cursor 같은 코딩 도구는 프로젝트 루트의 `AGENTS.md`(Claude Code는 `CLAUDE.md`)를 스스로 읽습니다. 레퍼런스 파일은 프로젝트 폴더에 두세요. 스타터에는 이미 들어 있습니다.",
+        "웹 채팅(ChatGPT, Claude 등)은 파일을 첨부하거나 위 주소를 줍니다. 주소를 열지 못하는 채팅이면 파일 내용을 붙여 넣으세요.",
+        "문맥이 작은 로컬 모델에는 `llms.txt`만 주고, `llms-full.txt`는 큰 문맥의 모델에 주세요."
+      ]
+    }
+  },
+  "measured": {
+    "title": "측정한 결과",
+    "text": "AI에게 평가 과제 {evalTasks}개를 한 번에 풀게 하고 자동으로 채점한 최근 결과입니다. {evalRuns}",
+    "note": "이 과제는 layer1과 layer2(vfunc, vfunc-ui)만 다룹니다. layer3(vfunc-class)는 아직 평가하지 않았습니다. 모델과 날짜에 따라 결과가 달라지므로, 자기 환경에서 같은 과제로 다시 돌려 보세요.",
+    "link": { "label": "평가 세트와 전체 결과", "href": "ai.md#평가-세트" }
+  },
+  "after": {
+    "title": "코드를 받은 뒤",
+    "items": [
+      "개발용 파일(`vfunc.js`, `.min.js`가 아님)로 열고 콘솔의 `[vfunc]` 경고와 오류를 읽습니다. 개발용 파일이 실수를 콘솔에 알려 줍니다.",
+      "스타터를 쓴다면 `node tools/design-check.mjs`로 디자인 규칙을 검사합니다. 원시 색, CSS 클래스 셀렉터, 이유 없는 `vf.unsafeHtml`, 토큰 대비를 봅니다. 저장소에서는 `node layer1/starter/tools/design-check.mjs`입니다.",
+      "위 카드의 확인 목록을 하나씩 점검합니다.",
+      "`vf.html` 밖에서 만든 HTML, `innerHTML`, 인라인 `onclick`이 없는지 찾아봅니다.",
+      "AI가 지어낸 API를 쓰면 콘솔 오류가 납니다. 그 문구를 그대로 AI에게 주고 고치게 합니다."
+    ],
+    "server": "화면의 권한 검사는 편의일 뿐입니다. 권한과 값 검사는 서버에서 다시 하세요.",
+    "link": "안티패턴 목록 열기"
+  }
+}

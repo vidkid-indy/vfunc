@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src {{frameSrc}}">
   <meta name="description" content="{{description}}">
   <title>{{title}} — vfunc.js</title>
   <link rel="icon" href="data:,">
@@ -14,28 +14,38 @@
   <link rel="stylesheet" href="{{root}}assets/site.css?v={{stamp}}">
   <script src="{{root}}assets/theme-early.js?v={{stamp}}"></script>
 </head>
-<body data-lang="{{lang}}" data-root="{{root}}" data-copied-label="{{copiedLabel}}">
+<body data-lang="{{lang}}" data-root="{{root}}" data-copied-label="{{copiedLabel}}"{{bodyData}}>
   <a class="skip" href="#content">{{skip}}</a>
   <header class="topbar">
-    <a class="topbar__brand" href="./index.html">vfunc<span class="topbar__dot">.js</span></a>
-    <form class="topbar__search" id="site-search" role="search" data-action="search">
-      <input class="topbar__search-input" type="search" data-ref="query" placeholder="{{searchPlaceholder}}" aria-label="{{search}}" autocomplete="off">
+    <a class="topbar__brand" href="./index.html"{{brandCurrent}}>vfunc<span class="topbar__dot">.js</span></a>
+    <button class="topbar__button topbar__menu" type="button" id="nav-toggle" data-action="nav" aria-expanded="false" aria-controls="site-menu"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg#menu"/></svg>{{menu}}</button>
+    <div class="topbar__panel" id="site-menu" data-state="closed">
+      <nav class="topbar__nav" aria-label="{{siteNav}}">
+{{gnb}}
+      </nav>
+      <div class="topbar__tools">
+        <button class="topbar__button topbar__search" type="button" id="search-open" data-action="search-open" aria-label="{{search}}" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg#search"/></svg><span class="topbar__label">{{search}}</span></button>
+        <a class="topbar__link" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}" data-ref="other-lang">{{other}}</a>
+        <a class="topbar__link" href="https://github.com/vidkid-indy/vfunc" rel="noopener">{{source}}</a>
+        <button class="topbar__button topbar__theme" type="button" id="theme-toggle" data-action="theme" aria-label="{{theme}}" data-state="system"><svg class="icon" data-icon="system" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-system"/></svg><svg class="icon" data-icon="light" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-light"/></svg><svg class="icon" data-icon="dark" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-dark"/></svg><span class="topbar__label">{{theme}}</span></button>
+      </div>
+{{menuDocs}}
+    </div>
+  </header>
+  <dialog class="search" id="search-dialog" aria-labelledby="search-title">
+    <form class="search__form" id="site-search" role="search" data-action="search">
+      <h2 class="search__title" id="search-title">{{searchTitle}}</h2>
+      <div class="search__bar">
+        <svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg#search"/></svg>
+        <input class="search__input" type="search" data-ref="query" placeholder="{{searchPlaceholder}}" aria-label="{{search}}" autocomplete="off">
+        <button class="topbar__button" type="button" data-action="search-close">{{searchClose}}</button>
+      </div>
       <div class="search-results" id="search-results" aria-live="polite"></div>
     </form>
-    <nav class="topbar__tools" aria-label="Site">
-      <a class="topbar__link" href="./getting-started.html">{{docs}}</a>
-      <a class="topbar__link" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}" data-ref="other-lang">{{other}}</a>
-      <a class="topbar__link" href="https://github.com/vidkid-indy/vfunc" rel="noopener">{{source}}</a>
-      <button class="topbar__button topbar__theme" type="button" id="theme-toggle" data-action="theme" aria-label="{{theme}}" data-state="system"><svg class="icon" data-icon="system" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-system"/></svg><svg class="icon" data-icon="light" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-light"/></svg><svg class="icon" data-icon="dark" aria-hidden="true"><use href="{{root}}assets/icons.svg#theme-dark"/></svg></button>
-      <button class="topbar__button topbar__menu" type="button" id="nav-toggle" data-action="nav" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true"><use href="{{root}}assets/icons.svg#menu"/></svg>{{menu}}</button>
-    </nav>
-  </header>
+  </dialog>
   <div class="{{layout}}">
-    <nav class="sidenav" id="site-nav" aria-label="Docs" data-state="closed">
-{{nav}}
-    </nav>
-    <main class="{{main}}" id="content" tabindex="-1">
-{{content}}
+{{sidenav}}    <main class="{{main}}" id="content" tabindex="-1">
+{{layerLabel}}{{content}}
     </main>
     <aside class="toc" aria-label="{{onThisPage}}">
 {{toc}}

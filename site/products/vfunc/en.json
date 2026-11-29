@@ -1,0 +1,248 @@
+{
+  "title": "vfunc — UI as functions",
+  "description": "vfunc (layer 1): a plain JavaScript UI engine with no build step. It adds behaviour to the HTML you have, and builds small SPAs.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer 1 · v{version}",
+      "title": "UI as functions",
+      "lead": "`vf.vfunc` makes a piece of the screen from one plain object with `state`, `render` and `delegates`. No build tool and no Virtual DOM; it is {engine}KB gzipped.",
+      "install": "npm i vfunc@{version}",
+      "note": "The CDN addresses and SRI are in [Install](#install) below.",
+      "actions": [
+        { "label": "Docs", "href": "@docs", "kind": "primary" },
+        { "label": "Tutorial", "href": "tutorial.md" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer1", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "Why vfunc",
+      "more": "Read more",
+      "items": [
+        { "icon": "bolt", "title": "No build", "text": "One `<script>` line is enough. No bundler, no JSX, no dependencies, so the code in the developer tools is the code you wrote.", "href": "getting-started.md" },
+        { "icon": "html", "title": "Attaches to the HTML you have", "text": "Keep the page your publisher made and attach behaviour with `vf.attach` only where you need control. The element keeps its attributes and listeners.", "href": "guide.md#existing-html-vfattach" },
+        { "icon": "shield", "title": "Safe by default", "text": "`vf.html` escapes a value for the place it lands in (text, attribute, URL) and refuses `on*` attributes and `javascript:` addresses.", "href": "guide.md#safe-html-vfhtml" },
+        { "icon": "pointer", "title": "One delegated listener", "text": "Bind events to attributes such as `data-action` and one listener on the root handles the whole list. No listener per row.", "href": "guide.md#events" },
+        { "icon": "route", "title": "Tools for a small SPA", "text": "A router (`vf.router`), shared state (`vf.store`), i18n (`vf.i18n`) and date and number formats (`vf.fmt`) are in the one file.", "href": "spa.md" },
+        { "icon": "history", "title": "A file for IE11", "text": "`vfunc.legacy.min.js` is for IE11 and Edge IE mode. The API is the same; the app code is written in ES5.", "href": "extend.md#ie11-edge-ie-mode" }
+      ]
+    },
+    {
+      "type": "showcase",
+      "title": "Try it",
+      "lead": "Each tab has the code of an example and its result. The code is taken as it is from the example files of the repository.",
+      "labels": { "html": "HTML", "result": "Result", "open": "Open the example" },
+      "tabs": [
+        { "label": "1 Basics", "example": "01-hello", "text": "Give `vf.vfunc` a `state`, a `render` and `delegates` and you have a component. `vf.html` escapes the input, so `<b>bold</b>` shows as text." },
+        { "label": "2 State", "example": "02-counter", "text": "Changing the state schedules a render. Changes in one tick are batched into one render, so the +10 button changes the state ten times and draws once." },
+        { "label": "3 List", "example": "03-todo", "text": "One delegated listener for the whole list. No listener or instance per row: rows are found by `data-action`. User input is escaped too." },
+        { "label": "4 Methods and refs", "example": "04-methods-refs", "text": "`methods` is the public API that can be called from outside, and `refs` finds the component's own elements by `data-ref`. Plain buttons on the page get behaviour with `vf.attach` and call the methods." },
+        { "label": "5 Composition", "example": "05-composition", "text": "Build a layout from components with `childs` and slots (`targetId`). Children keep their state when the layout renders again." }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "One widget, three ways",
+      "lead": "The [compare](compare.md) page has the code of an add-a-to-do list in Vanilla JS, vfunc and React. The line counts are counted from the code on that page (blank lines not counted). None is always better.",
+      "head": ["", "Vanilla", "vfunc", "React"],
+      "rows": [
+        ["Lines of code in this example", "{lineVanilla}", "{lineVfunc}", "{lineReact}"],
+        ["Build", "none", "none", "needed"],
+        ["Escaping", "by hand (missing in this example)", "automatic by position", "automatic"],
+        ["Only add behaviour to existing HTML", "by hand", "`vf.attach`", "hard"]
+      ],
+      "link": { "label": "The code of the three ways and the table", "href": "compare.md" }
+    },
+    {
+      "type": "steps",
+      "title": "Step by step: from published HTML to components",
+      "lead": "You do not have to rewrite everything at once. Change what moves, one place at a time.",
+      "items": [
+        { "title": "Keep the published HTML", "text": "Keep the markup of the page you received. Remove the unsafe parts such as inline scripts and `onclick`, and add only the hook attributes the behaviour needs. See the before and after.", "href": "../layer1/examples/14-before-after-conversion/index.html" },
+        { "title": "`vf.attach` only what moves", "text": "Attach where you need control, such as a search form or a table. The markup and the typed values stay; only behaviour is added.", "href": "../layer1/examples/06-attach-published-html/index.html" },
+        { "title": "Components where pieces repeat", "text": "Keep the logic and replace only the `render` markup with the published HTML. An example of merging published HTML that arrives later.", "href": "../layer1/examples/20-merge-published/index.html" }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "Build with AI",
+      "lead": "Give your AI coding tool the rules and the reference, then paste the prompt that fits the job. The prompts are taken as they are from the kit files, so the prompts on this site and in the npm package are always the same.",
+      "give": {
+        "lead": "For vfunc the summary `llms.txt` and the `AGENTS.md` at your project root are enough to start.",
+        "files": [
+          { "path": "llms.txt", "use": "What is needed to write code: the rules and the API. Korean: `llms.ko.txt`", "copy": true },
+          { "path": "llms-full.txt", "use": "For a large context: the summary + the full manual + the type declarations" },
+          { "path": "AGENTS.md", "local": true, "use": "The AI rules at your project root. The starter has one, and you can copy `ai/en/AGENTS.template.md`" }
+        ],
+        "first": "Read the files above first, and if the project root has an AGENTS.md follow its rules. Then handle the request I paste next."
+      },
+      "cards": {
+        "title": "Prompts by situation",
+        "lead": "Each card says when to use it, has the prompt to paste (folded, with a copy button that is always visible) and what to check in the result.",
+        "items": [
+          {
+            "kit": "prompt-html-to-vfunc",
+            "title": "Published HTML into an app",
+            "when": "When you add behaviour to static HTML a publisher made. Give one page at a time.",
+            "files": ["`llms.txt`", "the published HTML (and its CSS)"],
+            "check": [
+              "The markup of the static areas is unchanged and only hook attributes were added",
+              "Each `render` is on the smallest element whose content changes",
+              "No selector uses a publisher class",
+              "No inline scripts, inline handlers or `javascript:` URLs, and a CSP meta tag is there",
+              "Forms keep their typed values",
+              "The page opens in the development file with no console errors or warnings"
+            ],
+            "mistake": "It rewrites the whole published HTML in `render`, or selects by a publisher's class.",
+            "follow": "Do not rewrite the whole HTML: attach `vf.attach` only to the smallest elements whose content changes, wire behaviour to `data-action` and `data-ref`, and leave the other markup as it is."
+          },
+          {
+            "kit": "prompt-spa-scaffold",
+            "title": "An SPA skeleton from requirements",
+            "when": "When you start from requirements and want the skeleton of an app in the structure of the starter.",
+            "files": ["`llms.txt`", "`AGENTS.md`", "the starter folder"],
+            "check": [
+              "Every route has a page, including one for a path that is not found",
+              "Screens that read data have loading, error and empty states",
+              "Shared state changes only through functions of `store.js`",
+              "No visible text is hard-coded and both locale files have every key",
+              "No colors or sizes in JS; CSS uses only tokens",
+              "No console errors or warnings when you click through every screen"
+            ],
+            "mistake": "It gives code with React hooks (such as `useState`) or JSX.",
+            "follow": "Rewrite it without React hooks or JSX, with `state`, `render` and `delegates` of `vf.vfunc`."
+          },
+          {
+            "kit": "prompt-add-feature",
+            "title": "Add a feature",
+            "when": "When you add one feature to an app that exists.",
+            "files": ["`llms.txt`", "`AGENTS.md`", "the project files involved"],
+            "check": [
+              "Existing behaviour is unchanged (the screens you clicked through are listed)",
+              "New markup goes through `vf.html` and new events bind to `data-action`",
+              "New text is in every locale file and dates and numbers use `vf.fmt`",
+              "New timers, listeners and subscriptions are released in `onDestroy`",
+              "No design values in JS; CSS uses only tokens"
+            ],
+            "mistake": "It changes files that have nothing to do with the feature. The prompt asks for the smallest change.",
+            "follow": "Reduce the change: touch only the files the feature needs and leave the rest as it is."
+          },
+          {
+            "kit": "prompt-debug",
+            "title": "Find a bug",
+            "when": "When there is a symptom and you do not know the cause. Give the whole console output (warnings too) and the files involved.",
+            "files": ["`llms.txt`", "the whole console output", "the files involved"],
+            "check": [
+              "The cause is explained in a sentence or two with its evidence",
+              "The fix is for the cause, not the symptom, and is short",
+              "How to verify the fix and what else it may affect are written down",
+              "If the cause is unknown, what to log or try next is written down"
+            ],
+            "mistake": "You leave out the `[vfunc]` warnings of the console and give only the symptom.",
+            "follow": "I pasted every `[vfunc]` message of the console. Match them with the known causes in the prompt's table, say the cause first, and then fix it."
+          },
+          {
+            "kit": "prompt-migrate-from-react-vue",
+            "title": "Move from React or Vue",
+            "when": "When you move one component or screen to vfunc. One at a time.",
+            "files": ["`llms.txt`", "`AGENTS.md`", "the component to move"],
+            "check": [
+              "One delegated listener for the whole list, not a component per row",
+              "An input is not re-rendered on every key: the value is stored and drawn on submit or blur",
+              "The cleanup of timers and subscriptions is in `onDestroy`",
+              "All markup goes through `vf.html` and no `innerHTML` comes from data",
+              "No console errors or warnings"
+            ],
+            "mistake": "It makes a component for every row of a list and re-renders an input on every key.",
+            "follow": "Do not make an instance for every list row: put one delegated listener on the container. Do not call `setState` on every key; store the value."
+          },
+          {
+            "kit": "prompt-deploy-setup",
+            "title": "Deployment and cache setup",
+            "when": "When you put the app on a server (Apache, Nginx, IIS and so on) and want every release to reach every user.",
+            "files": ["`llms.txt`", "the name of the server and the path of the app"],
+            "check": [
+              "`index.html` and `version.json` are `no-cache`",
+              "If you use version folders, what is under them is cached long as `immutable`",
+              "`script-src` of the CSP has no `'unsafe-inline'`",
+              "A server directive it is not sure of is marked `VERIFY:`",
+              "There are `curl -I` commands to check the headers"
+            ],
+            "mistake": "It adds a Service Worker by default. The prompt says to add one only when the team asked for offline use.",
+            "follow": "Nobody asked for offline use, so leave out the Service Worker. Use `version.json` and the update plugin to get new releases out."
+          }
+        ]
+      },
+      "compare": {
+        "title": "One request, three results",
+        "lead": "The sentence to ask for the same to-do list in Vanilla JS, vfunc and vfunc-ui, with a **reference answer** for each. It is not code made by an AI; it is code a person wrote to show the shape the request aims at.",
+        "labels": { "request": "The request", "answer": "Reference answer", "lines": "lines", "bytes": "bytes" },
+        "note": "Lines are counted without blank lines and the answers do different amounts of work, so do not compare the numbers. The Vanilla and vfunc answers are the short code of the [Compare](compare.md) page, and the vfunc-ui answer is the app of step 5 of the [Tutorial](tutorial.md).",
+        "tabs": [
+          {
+            "label": "Vanilla",
+            "request": "Make a to-do list in plain JavaScript without a framework. When I type in the box and press [Add], the item appears at the bottom of the list and the box is emptied. Conditions: what the user types must not be read as HTML, no inline `onclick`, and no console errors.",
+            "source": { "compare": 0 },
+            "note": "This reference answer is the short example of the Compare page, so it does not meet the escaping condition (that is what the page shows). Ask for the same condition and you should get an answer that uses `textContent` or an escape function."
+          },
+          {
+            "label": "vfunc",
+            "request": "Make the same to-do list with vfunc.js. Follow the rules of `llms.txt` and `AGENTS.md`. When I type in the box and press [Add], the item appears in the list. Conditions: build markup only with `vf.html`, bind events to `data-action` with `delegates`, escape what the user types, and no console warnings.",
+            "source": { "compare": 1 },
+            "note": "`vf.html` escapes for the place a value lands in, and one delegated listener on the root handles the events."
+          },
+          {
+            "label": "vfunc-ui",
+            "request": "Make a to-do app with vfunc.js and vfunc-ui. I can add a to-do, mark it done and delete it, and the list is still there after a reload. Conditions: use `vsButton` for buttons, `vsEmptyState` for an empty list, `vfConfirm` to ask before deleting and `vfToast` for notices; use only names and props from `components.md`; build markup only with `vf.html`; no console warnings.",
+            "source": { "file": "site/tutorial/{lang}/05-components/app.js" },
+            "note": "The `app.js` of step 5 of the tutorial. It adds done marks, saving, a delete confirmation and notices, so it is longer than the two answers above."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "Install",
+      "items": [
+        { "title": "CDN `<script>`", "text": "In production pin the exact version and add SRI (`integrity`) and `crossorigin`. The build computes the hashes from the files.", "snippet": "cdn", "lang": "html" },
+        { "title": "npm", "text": "In a project with a bundler, take the package.", "snippet": "npm", "lang": "js" }
+      ],
+      "starter": {
+        "title": "Start from the starter",
+        "text": "An app skeleton with a router, i18n and themes, and the rules files for AI, in one folder.",
+        "steps": [
+          "Download the starter zip.",
+          "Unzip it and start a server in that folder with `python -m http.server 8080`.",
+          "Open the folder in an AI coding tool (Claude Code, Cursor, Codex and others).",
+          "Paste the first prompt."
+        ],
+        "download": "Download the starter",
+        "more": { "label": "Starter and AI", "href": "starter.md" }
+      }
+    },
+    {
+      "type": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Do I have to convert everything?", "a": "No. Keep the pages you have and attach behaviour with `vf.attach` only where you need control. Behaviour bound to `data-action`, `data-ref` and `id` survives when the publisher's classes change." },
+        { "q": "How is it different from React or Vue?", "a": "No build, no JSX and no Virtual DOM, and a component is an object with `state`, `render` and `delegates`. It is enough for most business screens and small SPAs, but a screen that updates thousands of rows often or a large app of a big team may suit React or Vue better. See [Compare](compare.md)." },
+        { "q": "Is layer 1 alone enough?", "a": "Components, safe HTML, a router, shared state, i18n and formats are in vfunc, so a small SPA can be built with it alone. When you need pieces such as buttons, forms and tables, add the optional [vfunc-ui](vfunc-ui.md)." },
+        { "q": "Can it live with server templates (JSP, PHP and so on)?", "a": "The basic premise is that a server or a static file makes the HTML and vfunc only adds behaviour. Search engines read that HTML. This site is built that way too." },
+        { "q": "There is no Virtual DOM. What about performance?", "a": "`render` replaces the markup inside the element with `innerHTML`, and `data-vf-keep` areas and child components are moved back and kept. Several state changes in one tick become one render. There is no keyed diff, so a large list where only a few rows change can be slow; for that use the official plugin [`vf.ext.list`](extend.md#official-plugin-vfextlist), which draws only the changed rows. The measurements are in the [FAQ](faq.md#how-slow-are-large-lists)." },
+        { "q": "Can I build an SPA with shared state without something like Redux?", "a": "`vf.router` (hash or history mode), `vf.store` (subscriptions, one notification per tick) and `vf.i18n` are in vfunc. A small SPA needs no other library. See the [SPA guide](spa.md)." },
+        { "q": "Does it run on IE11?", "a": "`vfunc.legacy.min.js` is for IE11 and Edge IE mode. The API is the same and it includes only a Promise polyfill, and the app code must be ES5 too (use `vf.tpl` instead of template literals). See [Extensions, plugins, IE](extend.md#ie11-edge-ie-mode)." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Get started",
+      "text": "Build a to-do app from three files, or start from the starter with a router and i18n.",
+      "actions": [
+        { "label": "Tutorial", "href": "tutorial.md", "kind": "primary" },
+        { "label": "Starter and AI", "href": "starter.md" }
+      ]
+    }
+  ]
+}

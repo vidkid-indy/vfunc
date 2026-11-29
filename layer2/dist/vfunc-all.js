@@ -1676,6 +1676,9 @@
       selectRow: "Select row {index}",
       range: "{from}–{to} of {total}"
     },
+    mark: {
+      builtWith: "Built with vfunc {name} (layer {n})"
+    },
     modal: {
       close: "Close"
     },
@@ -2146,12 +2149,29 @@
   }
   __name(vsBadge, "vsBadge");
 
-  // layer2/src/components/tag.js
+  // layer2/src/components/mark.js
   var html13 = vfunc_default.html;
+  var LAYERS = ["core", "ui", "class"];
+  function vsMark(layer, options) {
+    const o = options || {};
+    const name = oneOf("vsMark layer", layer, LAYERS);
+    return html13`<a ${attrs({
+      class: cls("vf-mark", o.className),
+      id: o.id,
+      "data-ref": o.ref,
+      "data-layer": name,
+      href: o.href || "https://github.com/vidkid-indy/vfunc",
+      title: msg("mark.builtWith", o.title, { name, n: LAYERS.indexOf(name) + 1 })
+    })} rel="noopener">vfunc ${name}</a>`;
+  }
+  __name(vsMark, "vsMark");
+
+  // layer2/src/components/tag.js
+  var html14 = vfunc_default.html;
   function vsTag(props) {
     const p = props || {};
     const text = typeof p.label === "string" || typeof p.label === "number" ? String(p.label) : p.value || "";
-    const remove = p.removable ? html13`<button ${attrs({
+    const remove = p.removable ? html14`<button ${attrs({
       type: "button",
       class: "vf-tag__remove",
       "data-action": p.removeAction || "remove",
@@ -2159,7 +2179,7 @@
       "aria-label": msg("tag.remove", p.removeLabel, { label: text }),
       disabled: !!p.disabled
     })}><span aria-hidden="true">&times;</span></button>` : "";
-    return html13`<span ${attrs({
+    return html14`<span ${attrs({
       class: cls("vf-tag", p.className),
       id: p.id,
       "data-ref": p.ref,
@@ -2170,7 +2190,7 @@
   __name(vsTag, "vsTag");
 
   // layer2/src/components/avatar.js
-  var html14 = vfunc_default.html;
+  var html15 = vfunc_default.html;
   var SIZES4 = ["md", "sm", "lg"];
   function initials(name) {
     const words = String(name == null ? "" : name).replace(/^\s+|\s+$/g, "").split(/\s+/);
@@ -2182,8 +2202,8 @@
   function vsAvatar(props) {
     const p = props || {};
     const label = present(p.alt) ? p.alt : p.name;
-    const inside = present(p.src) ? html14`<img alt="" ${attrs({ class: "vf-avatar__image", src: p.src })}>` : html14`<span class="vf-avatar__initials" aria-hidden="true">${initials(p.name)}</span>`;
-    return html14`<span ${attrs({
+    const inside = present(p.src) ? html15`<img alt="" ${attrs({ class: "vf-avatar__image", src: p.src })}>` : html15`<span class="vf-avatar__initials" aria-hidden="true">${initials(p.name)}</span>`;
+    return html15`<span ${attrs({
       class: cls("vf-avatar", p.className),
       id: p.id,
       "data-ref": p.ref,
@@ -2195,20 +2215,20 @@
   __name(vsAvatar, "vsAvatar");
 
   // layer2/src/components/alert.js
-  var html15 = vfunc_default.html;
+  var html16 = vfunc_default.html;
   var VARIANTS2 = ["info", "success", "warning", "danger"];
   function vsAlert(props) {
     const p = props || {};
     const variant = oneOf("vsAlert variant", p.variant, VARIANTS2);
-    const title = present(p.title) ? html15`<p class="vf-alert__title">${p.title}</p>` : "";
-    const message = present(p.message) ? html15`<div class="vf-alert__message">${p.message}</div>` : "";
-    const dismiss = p.dismissible ? html15`<button ${attrs({
+    const title = present(p.title) ? html16`<p class="vf-alert__title">${p.title}</p>` : "";
+    const message = present(p.message) ? html16`<div class="vf-alert__message">${p.message}</div>` : "";
+    const dismiss = p.dismissible ? html16`<button ${attrs({
       type: "button",
       class: "vf-alert__dismiss",
       "data-action": p.dismissAction || "dismiss",
       "aria-label": msg("alert.dismiss", p.dismissLabel)
     })}><span aria-hidden="true">&times;</span></button>` : "";
-    return html15`<div ${attrs({
+    return html16`<div ${attrs({
       class: cls("vf-alert", p.className),
       id: p.id,
       "data-ref": p.ref,
@@ -2221,7 +2241,7 @@
   __name(vsAlert, "vsAlert");
 
   // layer2/src/components/card.js
-  var html16 = vfunc_default.html;
+  var html17 = vfunc_default.html;
   function heading(level) {
     const n = Number(level);
     return "h" + (n >= 2 && n <= 6 ? Math.floor(n) : 3);
@@ -2230,30 +2250,30 @@
   function vsCard(props) {
     const p = props || {};
     const h = heading(p.headingLevel);
-    const head = present(p.title) || present(p.subtitle) || present(p.actions) ? html16`<div class="vf-card__header"><div class="vf-card__heading">${present(p.title) ? html16`<${h} class="vf-card__title">${p.title}</${h}>` : ""}${present(p.subtitle) ? html16`<p class="vf-card__subtitle">${p.subtitle}</p>` : ""}</div>${present(p.actions) ? html16`<div class="vf-card__actions">${p.actions}</div>` : ""}</div>` : "";
-    const body = present(p.body) ? html16`<div class="vf-card__body">${p.body}</div>` : "";
-    const footer = present(p.footer) ? html16`<div class="vf-card__footer">${p.footer}</div>` : "";
-    return html16`<div ${attrs({ class: cls("vf-card", p.className), id: p.id, "data-ref": p.ref })}>${head}${body}${footer}</div>`;
+    const head = present(p.title) || present(p.subtitle) || present(p.actions) ? html17`<div class="vf-card__header"><div class="vf-card__heading">${present(p.title) ? html17`<${h} class="vf-card__title">${p.title}</${h}>` : ""}${present(p.subtitle) ? html17`<p class="vf-card__subtitle">${p.subtitle}</p>` : ""}</div>${present(p.actions) ? html17`<div class="vf-card__actions">${p.actions}</div>` : ""}</div>` : "";
+    const body = present(p.body) ? html17`<div class="vf-card__body">${p.body}</div>` : "";
+    const footer = present(p.footer) ? html17`<div class="vf-card__footer">${p.footer}</div>` : "";
+    return html17`<div ${attrs({ class: cls("vf-card", p.className), id: p.id, "data-ref": p.ref })}>${head}${body}${footer}</div>`;
   }
   __name(vsCard, "vsCard");
 
   // layer2/src/components/descriptions.js
-  var html17 = vfunc_default.html;
+  var html18 = vfunc_default.html;
   function vsDescriptions(props) {
     const p = props || {};
     const columns = Math.max(1, Math.min(4, Math.floor(Number(p.columns) || 1)));
     const list3 = p.items || [];
     const items = [];
     for (let i = 0; i < list3.length; i++) {
-      items.push(html17`<div class="vf-descriptions__item"><dt class="vf-descriptions__label">${list3[i].label}</dt><dd class="vf-descriptions__value">${list3[i].value}</dd></div>`);
+      items.push(html18`<div class="vf-descriptions__item"><dt class="vf-descriptions__label">${list3[i].label}</dt><dd class="vf-descriptions__value">${list3[i].value}</dd></div>`);
     }
-    const title = present(p.title) ? html17`<p class="vf-descriptions__title">${p.title}</p>` : "";
-    return html17`<div ${attrs({ class: cls("vf-descriptions", p.className), id: p.id, "data-ref": p.ref, "data-columns": columns })}>${title}<dl class="vf-descriptions__list">${items}</dl></div>`;
+    const title = present(p.title) ? html18`<p class="vf-descriptions__title">${p.title}</p>` : "";
+    return html18`<div ${attrs({ class: cls("vf-descriptions", p.className), id: p.id, "data-ref": p.ref, "data-columns": columns })}>${title}<dl class="vf-descriptions__list">${items}</dl></div>`;
   }
   __name(vsDescriptions, "vsDescriptions");
 
   // layer2/src/components/stat-card.js
-  var html18 = vfunc_default.html;
+  var html19 = vfunc_default.html;
   function vsStatCard(props) {
     const p = props || {};
     const value = typeof p.value === "number" ? vfunc_default.fmt.number(p.value, p.format) : p.value;
@@ -2262,24 +2282,24 @@
       const trend = p.delta > 0 ? "up" : p.delta < 0 ? "down" : "flat";
       const text = (p.delta > 0 ? "+" : "") + vfunc_default.fmt.number(p.delta, { style: "percent", maximumFractionDigits: 1 });
       const word = trend === "up" ? msg("statCard.up") : trend === "down" ? msg("statCard.down") : "";
-      const said = word ? html18`<span class="vf-visually-hidden">${word} </span>` : "";
-      delta = html18`<p ${attrs({ class: "vf-stat-card__delta", "data-trend": trend })}>${said}<span class="vf-stat-card__change">${text}</span>${present(p.deltaLabel) ? html18` <span class="vf-stat-card__delta-label">${p.deltaLabel}</span>` : ""}</p>`;
+      const said = word ? html19`<span class="vf-visually-hidden">${word} </span>` : "";
+      delta = html19`<p ${attrs({ class: "vf-stat-card__delta", "data-trend": trend })}>${said}<span class="vf-stat-card__change">${text}</span>${present(p.deltaLabel) ? html19` <span class="vf-stat-card__delta-label">${p.deltaLabel}</span>` : ""}</p>`;
     }
-    const icon = present(p.icon) ? html18`<span class="vf-stat-card__icon" aria-hidden="true">${p.icon}</span>` : "";
-    const description = present(p.description) ? html18`<p class="vf-stat-card__description">${p.description}</p>` : "";
-    return html18`<div ${attrs({ class: cls("vf-stat-card", p.className), id: p.id, "data-ref": p.ref })}><p class="vf-stat-card__label">${icon}${p.label}</p><p class="vf-stat-card__value">${value}</p>${delta}${description}</div>`;
+    const icon = present(p.icon) ? html19`<span class="vf-stat-card__icon" aria-hidden="true">${p.icon}</span>` : "";
+    const description = present(p.description) ? html19`<p class="vf-stat-card__description">${p.description}</p>` : "";
+    return html19`<div ${attrs({ class: cls("vf-stat-card", p.className), id: p.id, "data-ref": p.ref })}><p class="vf-stat-card__label">${icon}${p.label}</p><p class="vf-stat-card__value">${value}</p>${delta}${description}</div>`;
   }
   __name(vsStatCard, "vsStatCard");
 
   // layer2/src/components/timeline.js
-  var html19 = vfunc_default.html;
+  var html20 = vfunc_default.html;
   function timeOf(value, format) {
     if (!present(value) && value !== 0) return "";
     const date = value instanceof Date ? value : new Date(value);
     const valid = !isNaN(date.getTime());
     const iso = valid ? date.toISOString() : null;
     const text = valid ? vfunc_default.fmt.date(date, format) : String(value);
-    return html19`<time ${attrs({ class: "vf-timeline__time", datetime: typeof value === "string" ? value : iso })}>${text}</time>`;
+    return html20`<time ${attrs({ class: "vf-timeline__time", datetime: typeof value === "string" ? value : iso })}>${text}</time>`;
   }
   __name(timeOf, "timeOf");
   function vsTimeline(props) {
@@ -2288,42 +2308,42 @@
     const items = [];
     for (let i = 0; i < list3.length; i++) {
       const item = list3[i] || {};
-      items.push(html19`<li ${attrs({ class: "vf-timeline__item", "data-variant": oneOf("vsTimeline variant", item.variant, TONES) })}><span class="vf-timeline__marker" aria-hidden="true"></span><div class="vf-timeline__content"><p class="vf-timeline__title">${item.title}</p>${timeOf(item.time, p.timeFormat)}${present(item.description) ? html19`<p class="vf-timeline__description">${item.description}</p>` : ""}</div></li>`);
+      items.push(html20`<li ${attrs({ class: "vf-timeline__item", "data-variant": oneOf("vsTimeline variant", item.variant, TONES) })}><span class="vf-timeline__marker" aria-hidden="true"></span><div class="vf-timeline__content"><p class="vf-timeline__title">${item.title}</p>${timeOf(item.time, p.timeFormat)}${present(item.description) ? html20`<p class="vf-timeline__description">${item.description}</p>` : ""}</div></li>`);
     }
-    return html19`<ol ${attrs({ class: cls("vf-timeline", p.className), id: p.id, "data-ref": p.ref })}>${items}</ol>`;
+    return html20`<ol ${attrs({ class: cls("vf-timeline", p.className), id: p.id, "data-ref": p.ref })}>${items}</ol>`;
   }
   __name(vsTimeline, "vsTimeline");
 
   // layer2/src/components/empty-state.js
-  var html20 = vfunc_default.html;
+  var html21 = vfunc_default.html;
   function vsEmptyState(props) {
     const p = props || {};
-    const icon = present(p.icon) ? html20`<div class="vf-empty-state__icon" aria-hidden="true">${p.icon}</div>` : "";
-    const description = present(p.description) ? html20`<p class="vf-empty-state__description">${p.description}</p>` : "";
-    const action = present(p.action) ? html20`<div class="vf-empty-state__action">${p.action}</div>` : "";
-    return html20`<div ${attrs({ class: cls("vf-empty-state", p.className), id: p.id, "data-ref": p.ref })}>${icon}<p class="vf-empty-state__title">${msg("emptyState.title", p.title)}</p>${description}${action}</div>`;
+    const icon = present(p.icon) ? html21`<div class="vf-empty-state__icon" aria-hidden="true">${p.icon}</div>` : "";
+    const description = present(p.description) ? html21`<p class="vf-empty-state__description">${p.description}</p>` : "";
+    const action = present(p.action) ? html21`<div class="vf-empty-state__action">${p.action}</div>` : "";
+    return html21`<div ${attrs({ class: cls("vf-empty-state", p.className), id: p.id, "data-ref": p.ref })}>${icon}<p class="vf-empty-state__title">${msg("emptyState.title", p.title)}</p>${description}${action}</div>`;
   }
   __name(vsEmptyState, "vsEmptyState");
 
   // layer2/src/components/skeleton.js
-  var html21 = vfunc_default.html;
+  var html22 = vfunc_default.html;
   var VARIANTS3 = ["text", "rect", "circle"];
   function vsSkeleton(props) {
     const p = props || {};
     const variant = oneOf("vsSkeleton variant", p.variant, VARIANTS3);
     const count = variant === "text" ? Math.max(1, Math.min(20, Math.floor(Number(p.lines) || 1))) : 1;
     const lines = [];
-    for (let i = 0; i < count; i++) lines.push(html21`<span class="vf-skeleton__line"></span>`);
-    return html21`<div ${attrs({ class: cls("vf-skeleton", p.className), id: p.id, "data-ref": p.ref, "data-variant": variant, "aria-hidden": true })}>${lines}</div>`;
+    for (let i = 0; i < count; i++) lines.push(html22`<span class="vf-skeleton__line"></span>`);
+    return html22`<div ${attrs({ class: cls("vf-skeleton", p.className), id: p.id, "data-ref": p.ref, "data-variant": variant, "aria-hidden": true })}>${lines}</div>`;
   }
   __name(vsSkeleton, "vsSkeleton");
 
   // layer2/src/components/spinner.js
-  var html22 = vfunc_default.html;
+  var html23 = vfunc_default.html;
   var SIZES5 = ["md", "sm", "lg"];
   function vsSpinner(props) {
     const p = props || {};
-    return html22`<span ${attrs({
+    return html23`<span ${attrs({
       class: cls("vf-spinner", p.className),
       id: p.id,
       "data-ref": p.ref,
@@ -2334,13 +2354,13 @@
   __name(vsSpinner, "vsSpinner");
 
   // layer2/src/components/tooltip.js
-  var html23 = vfunc_default.html;
+  var html24 = vfunc_default.html;
   var PLACEMENTS = ["top", "bottom", "start", "end"];
   function vsTooltip(props) {
     const p = props || {};
     const id = present(p.id) ? p.id : uid("tooltip");
     const trigger = typeof p.trigger === "function" ? p.trigger({ describedBy: id }) : p.trigger;
-    return html23`<span ${attrs({
+    return html24`<span ${attrs({
       class: cls("vf-tooltip", p.className),
       "data-ref": p.ref,
       "data-placement": oneOf("vsTooltip placement", p.placement, PLACEMENTS)
@@ -2405,7 +2425,7 @@
   __name(actionPart, "actionPart");
 
   // layer2/src/components/number-input.js
-  var html24 = vfunc_default.html;
+  var html25 = vfunc_default.html;
   function num(value) {
     if (value === "" || value == null) return null;
     const n = Number(value);
@@ -2430,7 +2450,7 @@
     const min = num(p.min);
     const max = num(p.max);
     const locked = !!p.disabled || !!p.readonly;
-    const box = html24`<div ${attrs(boxAttrs("vf-number-input", p, a, "vsNumberInput"))}><button ${attrs({
+    const box = html25`<div ${attrs(boxAttrs("vf-number-input", p, a, "vsNumberInput"))}><button ${attrs({
       type: "button",
       class: "vf-number-input__step",
       "data-action": "decrement",
@@ -2502,12 +2522,12 @@
   __name(vfNumberInput, "vfNumberInput");
 
   // layer2/src/components/search-input.js
-  var html25 = vfunc_default.html;
+  var html26 = vfunc_default.html;
   function vsSearchInput(props) {
     const p = props || {};
     const a = fieldIds(p, "search");
     const filled = present(p.value);
-    const box = html25`<div ${attrs(boxAttrs("vf-search-input", p, a, "vsSearchInput"))}><input ${attrs(inputAttrs("vf-search-input__input", p, a, {
+    const box = html26`<div ${attrs(boxAttrs("vf-search-input", p, a, "vsSearchInput"))}><input ${attrs(inputAttrs("vf-search-input__input", p, a, {
       type: "search",
       value: p.value,
       placeholder: msg("searchInput.placeholder", p.placeholder),
@@ -2620,12 +2640,12 @@
   __name(vfSearchInput, "vfSearchInput");
 
   // layer2/src/components/password-input.js
-  var html26 = vfunc_default.html;
+  var html27 = vfunc_default.html;
   function vsPasswordInput(props) {
     const p = props || {};
     const a = fieldIds(p, "password");
     const visible2 = !!p.visible;
-    const box = html26`<div ${attrs(boxAttrs("vf-password-input", p, a, "vsPasswordInput"))}><input ${attrs(inputAttrs("vf-password-input__input", p, a, {
+    const box = html27`<div ${attrs(boxAttrs("vf-password-input", p, a, "vsPasswordInput"))}><input ${attrs(inputAttrs("vf-password-input__input", p, a, {
       type: visible2 ? "text" : "password",
       value: p.value,
       placeholder: p.placeholder,
@@ -2691,7 +2711,7 @@
   __name(vfPasswordInput, "vfPasswordInput");
 
   // layer2/src/components/chips-input.js
-  var html27 = vfunc_default.html;
+  var html28 = vfunc_default.html;
   function list(value) {
     if (Object.prototype.toString.call(value) !== "[object Array]") return [];
     const out = [];
@@ -2707,10 +2727,10 @@
     const chips = [];
     const hidden = [];
     for (let i = 0; i < values.length; i++) {
-      chips.push(html27`<li class="vf-chips-input__chip">${vsTag({ label: values[i], value: values[i], removable: true, disabled: !!p.disabled })}</li>`);
-      if (p.name) hidden.push(html27`<input ${attrs({ type: "hidden", name: p.name, value: values[i] })}>`);
+      chips.push(html28`<li class="vf-chips-input__chip">${vsTag({ label: values[i], value: values[i], removable: true, disabled: !!p.disabled })}</li>`);
+      if (p.name) hidden.push(html28`<input ${attrs({ type: "hidden", name: p.name, value: values[i] })}>`);
     }
-    const box = html27`<div ${attrs({ class: controlClass("vf-chips-input", p, a), "data-state": p.disabled ? "disabled" : null })}>${chips.length ? html27`<ul class="vf-chips-input__list">${chips}</ul>` : ""}<input ${attrs(inputAttrs("vf-chips-input__input", p, a, {
+    const box = html28`<div ${attrs({ class: controlClass("vf-chips-input", p, a), "data-state": p.disabled ? "disabled" : null })}>${chips.length ? html28`<ul class="vf-chips-input__list">${chips}</ul>` : ""}<input ${attrs(inputAttrs("vf-chips-input__input", p, a, {
       type: "text",
       name: null,
       "data-action": null,
@@ -2796,7 +2816,7 @@
   __name(vfChipsInput, "vfChipsInput");
 
   // layer2/src/components/rating.js
-  var html28 = vfunc_default.html;
+  var html29 = vfunc_default.html;
   function clampMax(max) {
     return Math.max(1, Math.min(10, Math.floor(Number(max) || 5)));
   }
@@ -2807,8 +2827,8 @@
     const value = Math.max(0, Math.min(max, Math.round(Number(p.value) || 0)));
     const stars = [];
     if (p.readonly) {
-      for (let i = 1; i <= max; i++) stars.push(html28`<span ${attrs({ class: "vf-rating__star", "data-state": i <= value ? "on" : "off" })}>&#9733;</span>`);
-      return html28`<span ${attrs({
+      for (let i = 1; i <= max; i++) stars.push(html29`<span ${attrs({ class: "vf-rating__star", "data-state": i <= value ? "on" : "off" })}>&#9733;</span>`);
+      return html29`<span ${attrs({
         class: cls("vf-rating", p.className),
         id: p.id,
         "data-ref": p.ref,
@@ -2820,7 +2840,7 @@
     const a = fieldIds(p, "rating", true);
     const name = present(p.name) ? p.name : uid("rating-name");
     for (let i = 1; i <= max; i++) {
-      stars.push(html28`<label class="vf-rating__item"><input ${attrs({
+      stars.push(html29`<label class="vf-rating__item"><input ${attrs({
         type: "radio",
         class: "vf-rating__input vf-visually-hidden",
         name,
@@ -2831,7 +2851,7 @@
         required: !!p.required
       })}><span ${attrs({ class: "vf-rating__star", "data-state": i <= value ? "on" : "off", "aria-hidden": true })}>&#9733;</span><span class="vf-visually-hidden">${msg("rating.value", null, { value: i, max })}</span></label>`);
     }
-    return fieldset("vf-field vf-rating", p, a, msg("rating.label", p.label), html28`<div class="vf-rating__stars">${stars}</div>`);
+    return fieldset("vf-field vf-rating", p, a, msg("rating.label", p.label), html29`<div class="vf-rating__stars">${stars}</div>`);
   }
   __name(vsRating, "vsRating");
   function vfRating(props) {
@@ -2857,7 +2877,7 @@
   __name(vfRating, "vfRating");
 
   // layer2/src/components/select-button.js
-  var html29 = vfunc_default.html;
+  var html30 = vfunc_default.html;
   function vsSelectButton(props) {
     const p = props || {};
     const a = fieldIds(p, "select-button");
@@ -2867,7 +2887,7 @@
     for (let i = 0; i < options.length; i++) {
       const o = options[i];
       const on = hasValue(p.value, o.value);
-      buttons.push(html29`<button ${attrs({
+      buttons.push(html30`<button ${attrs({
         type: "button",
         class: "vf-select-button__option",
         "data-action": "select",
@@ -2875,10 +2895,10 @@
         "aria-pressed": on,
         disabled: !!p.disabled || o.disabled
       })}>${o.label}</button>`);
-      if (on && present(p.name)) hidden.push(html29`<input ${attrs({ type: "hidden", name: p.name, value: o.value })}>`);
+      if (on && present(p.name)) hidden.push(html30`<input ${attrs({ type: "hidden", name: p.name, value: o.value })}>`);
     }
     const labelId = a.wrapped && present(p.label) ? a.id + "-label" : null;
-    const group = html29`<div ${attrs({
+    const group = html30`<div ${attrs({
       class: controlClass("vf-select-button", p, a),
       role: "group",
       id: a.id,
@@ -2889,8 +2909,8 @@
       "aria-describedby": a.describedBy
     })}>${buttons}${hidden}</div>`;
     if (!a.wrapped) return group;
-    const label = labelId ? html29`<span ${attrs({ class: "vf-field__label", id: labelId })}>${p.label}</span>` : "";
-    return html29`<div ${attrs({ class: cls("vf-field", p.className), "data-state": a.invalid ? "invalid" : null })}>${label}${group}${fieldTexts(p, a)}</div>`;
+    const label = labelId ? html30`<span ${attrs({ class: "vf-field__label", id: labelId })}>${p.label}</span>` : "";
+    return html30`<div ${attrs({ class: cls("vf-field", p.className), "data-state": a.invalid ? "invalid" : null })}>${label}${group}${fieldTexts(p, a)}</div>`;
   }
   __name(vsSelectButton, "vsSelectButton");
   function vfSelectButton(props) {
@@ -2930,7 +2950,7 @@
   __name(vfSelectButton, "vfSelectButton");
 
   // layer2/src/components/masked-input.js
-  var html30 = vfunc_default.html;
+  var html31 = vfunc_default.html;
   var TOKENS = { "0": /[0-9]/, a: /[A-Za-z]/, "*": /[A-Za-z0-9]/ };
   function applyMask(value, mask) {
     const chars = String(value == null ? "" : value);
@@ -2972,7 +2992,7 @@
     base.maxlength = mask.length || null;
     base.inputmode = /^[^a*]*$/.test(mask) ? "numeric" : null;
     base["data-mask"] = mask;
-    return field(p, a, html30`<input ${attrs(base)}>`);
+    return field(p, a, html31`<input ${attrs(base)}>`);
   }
   __name(vsMaskedInput, "vsMaskedInput");
   function vfMaskedInput(props) {
@@ -3188,7 +3208,7 @@
   __name(vfTimePicker, "vfTimePicker");
 
   // layer2/src/components/date-range-picker.js
-  var html31 = vfunc_default.html;
+  var html32 = vfunc_default.html;
   function render(s) {
     const a = fieldIds(s, "date-range", true);
     const names = s.names || [];
@@ -3208,7 +3228,7 @@
       for (const key in extra) if (Object.prototype.hasOwnProperty.call(extra, key)) map[key] = extra[key];
       map.id = a.id + "-" + which;
       map["data-action"] = which;
-      return html31`<div class="vf-date-range__part"><label ${attrs({ class: "vf-date-range__label", for: map.id })}>${which === "start" ? msg("dateRangePicker.start", s.startLabel) : msg("dateRangePicker.end", s.endLabel)}</label><input ${attrs(map)}></div>`;
+      return html32`<div class="vf-date-range__part"><label ${attrs({ class: "vf-date-range__label", for: map.id })}>${which === "start" ? msg("dateRangePicker.start", s.startLabel) : msg("dateRangePicker.end", s.endLabel)}</label><input ${attrs(map)}></div>`;
     }
     __name(input, "input");
     const start = input("start", { name: names[0], value: s.start, min: s.min, max: s.max });
@@ -3218,7 +3238,7 @@
       s,
       a,
       s.label,
-      html31`<div class="vf-date-range__inputs">${start}<span class="vf-date-range__separator" aria-hidden="true">&ndash;</span>${end}</div>`,
+      html32`<div class="vf-date-range__inputs">${start}<span class="vf-date-range__separator" aria-hidden="true">&ndash;</span>${end}</div>`,
       { "aria-describedby": null }
     );
   }
@@ -3483,7 +3503,7 @@
   var list2 = list_default.install(vfunc_default);
 
   // layer2/src/components/list-view.js
-  var html32 = vfunc_default.html;
+  var html33 = vfunc_default.html;
   var SELECTABLE = ["none", "single", "multiple"];
   function keyOf(item, index, itemKey) {
     if (item != null && typeof item === "object" && item[itemKey] != null) return String(item[itemKey]);
@@ -3492,19 +3512,19 @@
   __name(keyOf, "keyOf");
   function defaultItem(item) {
     if (item == null || typeof item !== "object" || item instanceof vfunc_default.SafeHtml) return item;
-    return html32`<span class="vf-list-view__title">${item.title != null ? item.title : item.label}</span>${present(item.description) ? html32`<span class="vf-list-view__description">${item.description}</span>` : ""}${present(item.meta) ? html32`<span class="vf-list-view__meta">${item.meta}</span>` : ""}`;
+    return html33`<span class="vf-list-view__title">${item.title != null ? item.title : item.label}</span>${present(item.description) ? html33`<span class="vf-list-view__description">${item.description}</span>` : ""}${present(item.meta) ? html33`<span class="vf-list-view__meta">${item.meta}</span>` : ""}`;
   }
   __name(defaultItem, "defaultItem");
   function itemMarkup(content, option) {
-    return option ? html32`<li ${attrs(extend({ class: "vf-list-view__item", role: "option", "data-action": "select" }, option))}>${content}</li>` : html32`<li class="vf-list-view__item">${content}</li>`;
+    return option ? html33`<li ${attrs(extend({ class: "vf-list-view__item", role: "option", "data-action": "select" }, option))}>${content}</li>` : html33`<li class="vf-list-view__item">${content}</li>`;
   }
   __name(itemMarkup, "itemMarkup");
   function emptyMarkup(p) {
-    return html32`<div ${attrs({ class: cls("vf-list-view", p.className), id: p.id, "data-ref": p.ref, "data-state": "empty" })}>${vsEmptyState({ title: p.emptyText })}</div>`;
+    return html33`<div ${attrs({ class: cls("vf-list-view", p.className), id: p.id, "data-ref": p.ref, "data-state": "empty" })}>${vsEmptyState({ title: p.emptyText })}</div>`;
   }
   __name(emptyMarkup, "emptyMarkup");
   function listMarkup(p, mode, id, rows) {
-    return html32`<ul ${attrs({
+    return html33`<ul ${attrs({
       class: cls("vf-list-view", p.className),
       id,
       "data-ref": p.ref,
@@ -3736,7 +3756,7 @@
   __name(slotChilds, "slotChilds");
 
   // layer2/src/components/carousel.js
-  var html33 = vfunc_default.html;
+  var html34 = vfunc_default.html;
   function render2(s) {
     const items = markupOnly(s.items || [], "content");
     const total = items.length;
@@ -3744,8 +3764,8 @@
     const dots = [];
     for (let i = 0; i < total; i++) {
       const item = items[i] || {};
-      const content = present(item.src) ? html33`<img alt="${item.alt == null ? "" : item.alt}" ${attrs({ class: "vf-carousel__image", src: item.src })}>` : item.content;
-      slides.push(html33`<div ${attrs({
+      const content = present(item.src) ? html34`<img alt="${item.alt == null ? "" : item.alt}" ${attrs({ class: "vf-carousel__image", src: item.src })}>` : item.content;
+      slides.push(html34`<div ${attrs({
         class: "vf-carousel__slide",
         id: s.id + "-slide-" + i,
         role: "group",
@@ -3754,7 +3774,7 @@
         hidden: i !== s.index
       })}>${content}</div>`);
       if (s.showDots !== false) {
-        dots.push(html33`<button ${attrs({
+        dots.push(html34`<button ${attrs({
           type: "button",
           class: "vf-carousel__dot",
           "data-action": "go",
@@ -3764,9 +3784,9 @@
         })}></button>`);
       }
     }
-    const autoplay = s.autoplay > 0 ? html33`<button ${attrs({ type: "button", class: "vf-carousel__rotation", "data-action": "rotation" })}>${s.playing ? msg("carousel.pause") : msg("carousel.play")}</button>` : "";
+    const autoplay = s.autoplay > 0 ? html34`<button ${attrs({ type: "button", class: "vf-carousel__rotation", "data-action": "rotation" })}>${s.playing ? msg("carousel.pause") : msg("carousel.play")}</button>` : "";
     const loop = s.loop !== false;
-    return html33`<section ${attrs({
+    return html34`<section ${attrs({
       class: cls("vf-carousel", s.className),
       id: s.id,
       "data-ref": s.ref,
@@ -3790,7 +3810,7 @@
       class: "vf-carousel__slides",
       id: s.id + "-slides",
       "aria-live": s.playing ? "off" : "polite"
-    })}>${slides}</div>${dots.length > 1 ? html33`<div class="vf-carousel__dots">${dots}</div>` : ""}</section>`;
+    })}>${slides}</div>${dots.length > 1 ? html34`<div class="vf-carousel__dots">${dots}</div>` : ""}</section>`;
   }
   __name(render2, "render");
   function reducedMotion() {
@@ -3922,7 +3942,7 @@
   __name(vfCarousel, "vfCarousel");
 
   // layer2/src/components/breadcrumb.js
-  var html34 = vfunc_default.html;
+  var html35 = vfunc_default.html;
   function vsBreadcrumb(props) {
     const p = props || {};
     const list3 = p.items || [];
@@ -3930,15 +3950,15 @@
     for (let i = 0; i < list3.length; i++) {
       const item = list3[i] || {};
       const last = i === list3.length - 1;
-      const inner = last || !present(item.href) ? html34`<span ${attrs({ class: "vf-breadcrumb__current", "aria-current": last ? "page" : null })}>${item.label}</span>` : html34`<a ${attrs({ class: "vf-breadcrumb__link", href: item.href })}>${item.label}</a>`;
-      items.push(html34`<li class="vf-breadcrumb__item">${inner}</li>`);
+      const inner = last || !present(item.href) ? html35`<span ${attrs({ class: "vf-breadcrumb__current", "aria-current": last ? "page" : null })}>${item.label}</span>` : html35`<a ${attrs({ class: "vf-breadcrumb__link", href: item.href })}>${item.label}</a>`;
+      items.push(html35`<li class="vf-breadcrumb__item">${inner}</li>`);
     }
-    return html34`<nav ${attrs({ class: cls("vf-breadcrumb", p.className), id: p.id, "data-ref": p.ref, "aria-label": msg("breadcrumb.label", p.label) })}><ol class="vf-breadcrumb__list">${items}</ol></nav>`;
+    return html35`<nav ${attrs({ class: cls("vf-breadcrumb", p.className), id: p.id, "data-ref": p.ref, "aria-label": msg("breadcrumb.label", p.label) })}><ol class="vf-breadcrumb__list">${items}</ol></nav>`;
   }
   __name(vsBreadcrumb, "vsBreadcrumb");
 
   // layer2/src/components/pagination.js
-  var html35 = vfunc_default.html;
+  var html36 = vfunc_default.html;
   function pageCount(total, pageSize) {
     const size = Math.max(1, Math.floor(Number(pageSize) || 10));
     return Math.max(1, Math.ceil((Number(total) || 0) / size));
@@ -3966,7 +3986,7 @@
     const page = clampPage(p.page, pages);
     const siblings = p.siblings == null ? 1 : Math.max(0, Math.floor(Number(p.siblings) || 0));
     function button(target, text, label, current) {
-      return html35`<li><button ${attrs({
+      return html36`<li><button ${attrs({
         type: "button",
         class: "vf-pagination__button",
         "data-action": "page",
@@ -3977,14 +3997,14 @@
       })}>${text}</button></li>`;
     }
     __name(button, "button");
-    const items = [button(page - 1, html35`<span aria-hidden="true">&lsaquo;</span>`, msg("pagination.previous"))];
+    const items = [button(page - 1, html36`<span aria-hidden="true">&lsaquo;</span>`, msg("pagination.previous"))];
     const list3 = pageList(page, pages, siblings);
     for (let i = 0; i < list3.length; i++) {
       const n = list3[i];
-      items.push(n === 0 ? html35`<li><span class="vf-pagination__gap" aria-hidden="true">&hellip;</span></li>` : button(n, n, msg("pagination.page", null, { page: n }), n === page));
+      items.push(n === 0 ? html36`<li><span class="vf-pagination__gap" aria-hidden="true">&hellip;</span></li>` : button(n, n, msg("pagination.page", null, { page: n }), n === page));
     }
-    items.push(button(page + 1, html35`<span aria-hidden="true">&rsaquo;</span>`, msg("pagination.next")));
-    return html35`<nav ${attrs({ class: cls("vf-pagination", p.className), id: p.id, "data-ref": p.ref, "aria-label": msg("pagination.label", p.label) })}><ul class="vf-pagination__list">${items}</ul></nav>`;
+    items.push(button(page + 1, html36`<span aria-hidden="true">&rsaquo;</span>`, msg("pagination.next")));
+    return html36`<nav ${attrs({ class: cls("vf-pagination", p.className), id: p.id, "data-ref": p.ref, "aria-label": msg("pagination.label", p.label) })}><ul class="vf-pagination__list">${items}</ul></nav>`;
   }
   __name(vsPagination, "vsPagination");
   function vfPagination(props) {
@@ -4022,7 +4042,7 @@
   __name(vfPagination, "vfPagination");
 
   // layer2/src/components/tabs.js
-  var html36 = vfunc_default.html;
+  var html37 = vfunc_default.html;
   function activeIndex(tabs, active) {
     let first = -1;
     for (let i = 0; i < tabs.length; i++) {
@@ -4045,7 +4065,7 @@
     for (let i = 0; i < tabs.length; i++) {
       const t2 = tabs[i];
       const on = i === current;
-      buttons.push(html36`<button ${attrs({
+      buttons.push(html37`<button ${attrs({
         type: "button",
         role: "tab",
         class: "vf-tabs__tab",
@@ -4058,7 +4078,7 @@
         "data-index": i,
         disabled: !!t2.disabled
       })}>${t2.label}</button>`);
-      if (withPanels) panels.push(html36`<div ${attrs({
+      if (withPanels) panels.push(html37`<div ${attrs({
         role: "tabpanel",
         class: "vf-tabs__panel",
         id: base + "-panel-" + i,
@@ -4067,7 +4087,7 @@
         hidden: !on
       })}>${t2.content}</div>`);
     }
-    return html36`<div ${attrs({ class: cls("vf-tabs", p.className), id: base, "data-ref": p.ref, "data-orientation": vertical ? "vertical" : null })}><div ${attrs({ class: "vf-tabs__list", role: "tablist", "aria-label": p.label, "aria-orientation": vertical ? "vertical" : null })}>${buttons}</div>${panels}</div>`;
+    return html37`<div ${attrs({ class: cls("vf-tabs", p.className), id: base, "data-ref": p.ref, "data-orientation": vertical ? "vertical" : null })}><div ${attrs({ class: "vf-tabs__list", role: "tablist", "aria-label": p.label, "aria-orientation": vertical ? "vertical" : null })}>${buttons}</div>${panels}</div>`;
   }
   __name(vsTabs, "vsTabs");
   function vfTabs(props) {
@@ -4158,7 +4178,7 @@
   __name(vfTabs, "vfTabs");
 
   // layer2/src/components/accordion.js
-  var html37 = vfunc_default.html;
+  var html38 = vfunc_default.html;
   function vsAccordion(props) {
     const p = props || {};
     const base = present(p.id) ? String(p.id) : uid("accordion");
@@ -4168,7 +4188,7 @@
     for (let i = 0; i < list3.length; i++) {
       const item = list3[i];
       const open = !!item.open || hasValue(p.open, String(item.id));
-      items.push(html37`<div ${attrs({ class: "vf-accordion__item", "data-state": open ? "open" : "closed" })}><${h} class="vf-accordion__heading"><button ${attrs({
+      items.push(html38`<div ${attrs({ class: "vf-accordion__item", "data-state": open ? "open" : "closed" })}><${h} class="vf-accordion__heading"><button ${attrs({
         type: "button",
         class: "vf-accordion__trigger",
         id: base + "-trigger-" + i,
@@ -4185,7 +4205,7 @@
         hidden: !open
       })}>${item.content}</div></div>`);
     }
-    return html37`<div ${attrs({ class: cls("vf-accordion", p.className), id: base, "data-ref": p.ref })}>${items}</div>`;
+    return html38`<div ${attrs({ class: cls("vf-accordion", p.className), id: base, "data-ref": p.ref })}>${items}</div>`;
   }
   __name(vsAccordion, "vsAccordion");
   function vfAccordion(props) {
@@ -4263,7 +4283,7 @@
   __name(vfAccordion, "vfAccordion");
 
   // layer2/src/components/stepper.js
-  var html38 = vfunc_default.html;
+  var html39 = vfunc_default.html;
   function clampIndex(index, count) {
     return Math.max(0, Math.min(count - 1, Math.floor(Number(index) || 0)));
   }
@@ -4276,10 +4296,10 @@
     for (let i = 0; i < steps.length; i++) {
       const step = steps[i] != null && typeof steps[i] === "object" && !(steps[i] instanceof vfunc_default.SafeHtml) ? steps[i] : { label: steps[i] };
       const state = i < active ? "complete" : i === active ? "current" : "upcoming";
-      const inner = html38`<span class="vf-stepper__marker" aria-hidden="true">${state === "complete" ? html38`&#10003;` : i + 1}</span><span class="vf-stepper__text"><span class="vf-stepper__label">${step.label}</span>${state === "complete" ? html38`<span class="vf-visually-hidden"> ${msg("stepper.complete")}</span>` : ""}${present(step.description) ? html38`<span class="vf-stepper__description">${step.description}</span>` : ""}</span>`;
-      items.push(html38`<li ${attrs({ class: "vf-stepper__step", "data-state": state, "aria-current": state === "current" ? "step" : null })}>${p.clickable ? html38`<button ${attrs({ type: "button", class: "vf-stepper__button", "data-action": "step", "data-index": i })}>${inner}</button>` : html38`<span class="vf-stepper__button">${inner}</span>`}</li>`);
+      const inner = html39`<span class="vf-stepper__marker" aria-hidden="true">${state === "complete" ? html39`&#10003;` : i + 1}</span><span class="vf-stepper__text"><span class="vf-stepper__label">${step.label}</span>${state === "complete" ? html39`<span class="vf-visually-hidden"> ${msg("stepper.complete")}</span>` : ""}${present(step.description) ? html39`<span class="vf-stepper__description">${step.description}</span>` : ""}</span>`;
+      items.push(html39`<li ${attrs({ class: "vf-stepper__step", "data-state": state, "aria-current": state === "current" ? "step" : null })}>${p.clickable ? html39`<button ${attrs({ type: "button", class: "vf-stepper__button", "data-action": "step", "data-index": i })}>${inner}</button>` : html39`<span class="vf-stepper__button">${inner}</span>`}</li>`);
     }
-    return html38`<ol ${attrs({ class: cls("vf-stepper", p.className), id: p.id, "data-ref": p.ref, "aria-label": p.label })}>${items}</ol>`;
+    return html39`<ol ${attrs({ class: cls("vf-stepper", p.className), id: p.id, "data-ref": p.ref, "aria-label": p.label })}>${items}</ol>`;
   }
   __name(vsStepper, "vsStepper");
   function vfStepper(props) {
@@ -4412,7 +4432,7 @@
   __name(restoreFocus, "restoreFocus");
 
   // layer2/src/components/modal.js
-  var html39 = vfunc_default.html;
+  var html40 = vfunc_default.html;
   var SIZES6 = ["md", "sm", "lg"];
   var SIDES = ["end", "start", "bottom"];
   var OWN_ACTIONS = { close: 1, backdrop: 1 };
@@ -4420,10 +4440,10 @@
     const base = s.id;
     const titleId = base + "-title";
     const dismissible = s.dismissible !== false;
-    const close = dismissible ? html39`<button ${attrs({ type: "button", class: "vf-modal__close", "data-action": "close", "aria-label": msg("modal.close", s.closeLabel) })}><span aria-hidden="true">&times;</span></button>` : "";
-    const title = present(s.title) ? html39`<h2 ${attrs({ class: "vf-modal__title", id: titleId })}>${s.title}</h2>` : "";
-    const footer = present(s.footer) ? html39`<div class="vf-modal__footer">${s.footer}</div>` : "";
-    return html39`<div ${attrs({
+    const close = dismissible ? html40`<button ${attrs({ type: "button", class: "vf-modal__close", "data-action": "close", "aria-label": msg("modal.close", s.closeLabel) })}><span aria-hidden="true">&times;</span></button>` : "";
+    const title = present(s.title) ? html40`<h2 ${attrs({ class: "vf-modal__title", id: titleId })}>${s.title}</h2>` : "";
+    const footer = present(s.footer) ? html40`<div class="vf-modal__footer">${s.footer}</div>` : "";
+    return html40`<div ${attrs({
       class: cls(s.kind === "drawer" ? "vf-modal vf-drawer" : "vf-modal", s.className),
       id: base,
       "data-ref": s.ref,
@@ -4438,7 +4458,7 @@
       "aria-label": present(s.title) ? null : s.label,
       "aria-describedby": s.describedBy,
       tabindex: -1
-    })}>${title || close ? html39`<div class="vf-modal__header">${title}${close}</div>` : ""}<div ${attrs({ class: "vf-modal__body", id: base + "-body" })}>${isInstance(s.content) ? "" : s.content}</div>${footer}</div></div>`;
+    })}>${title || close ? html40`<div class="vf-modal__header">${title}${close}</div>` : ""}<div ${attrs({ class: "vf-modal__body", id: base + "-body" })}>${isInstance(s.content) ? "" : s.content}</div>${footer}</div></div>`;
   }
   __name(render3, "render");
   function createModal(p, kind, extra) {
@@ -4567,7 +4587,7 @@
   __name(vfDrawer, "vfDrawer");
 
   // layer2/src/components/confirm.js
-  var html40 = vfunc_default.html;
+  var html41 = vfunc_default.html;
   function vfConfirm(props) {
     const p = props || {};
     const danger = p.variant === "danger";
@@ -4581,8 +4601,8 @@
       title: p.title,
       className: p.className,
       size: "sm",
-      content: present(p.message) ? html40`<p class="vf-confirm__message" id="${messageId}">${p.message}</p>` : "",
-      footer: html40`${vsButton({ label: msg("confirm.cancel", p.cancelLabel), action: "cancel", ref: "cancel" })}${vsButton({
+      content: present(p.message) ? html41`<p class="vf-confirm__message" id="${messageId}">${p.message}</p>` : "",
+      footer: html41`${vsButton({ label: msg("confirm.cancel", p.cancelLabel), action: "cancel", ref: "cancel" })}${vsButton({
         label: msg("confirm.ok", p.confirmLabel),
         action: "confirm",
         ref: "confirm",
@@ -4618,20 +4638,20 @@
   __name(vfConfirm, "vfConfirm");
 
   // layer2/src/components/toast.js
-  var html41 = vfunc_default.html;
+  var html42 = vfunc_default.html;
   var POSITIONS = ["bottom-end", "bottom-start", "bottom-center", "top-end", "top-start", "top-center"];
   var VARIANTS4 = ["info", "success", "warning", "danger"];
   function renderItems(s) {
     const out = [];
     for (let i = 0; i < s.items.length; i++) {
       const t2 = s.items[i];
-      const action = t2.action && present(t2.action.label) ? html41`<button ${attrs({ type: "button", class: "vf-toast__action", "data-action": "toast-action", "data-value": t2.id })}>${t2.action.label}</button>` : "";
-      out.push(html41`<div ${attrs({
+      const action = t2.action && present(t2.action.label) ? html42`<button ${attrs({ type: "button", class: "vf-toast__action", "data-action": "toast-action", "data-value": t2.id })}>${t2.action.label}</button>` : "";
+      out.push(html42`<div ${attrs({
         class: "vf-toast",
         id: t2.id,
         "data-variant": t2.variant,
         role: t2.variant === "danger" || t2.variant === "warning" ? "alert" : null
-      })}><div class="vf-toast__body">${present(t2.title) ? html41`<p class="vf-toast__title">${t2.title}</p>` : ""}<p class="vf-toast__message">${t2.message}</p></div>${action}<button ${attrs({
+      })}><div class="vf-toast__body">${present(t2.title) ? html42`<p class="vf-toast__title">${t2.title}</p>` : ""}<p class="vf-toast__message">${t2.message}</p></div>${action}<button ${attrs({
         type: "button",
         class: "vf-toast__dismiss",
         "data-action": "dismiss",
@@ -4639,7 +4659,7 @@
         "aria-label": msg("toast.dismiss")
       })}><span aria-hidden="true">&times;</span></button></div>`);
     }
-    return html41`${out}`;
+    return html42`${out}`;
   }
   __name(renderItems, "renderItems");
   function vfToast(props) {
@@ -4862,7 +4882,7 @@
   __name(floatControl, "floatControl");
 
   // layer2/src/_internal/menu.js
-  var html42 = vfunc_default.html;
+  var html43 = vfunc_default.html;
   function menuMarkup(base, items, open, label) {
     const out = [];
     const list3 = items || [];
@@ -4870,10 +4890,10 @@
     for (let i = 0; i < list3.length; i++) {
       const item = list3[i] || {};
       if (item.separator) {
-        out.push(html42`<div class="vf-menu__separator" role="separator"></div>`);
+        out.push(html43`<div class="vf-menu__separator" role="separator"></div>`);
         continue;
       }
-      out.push(html42`<button ${attrs({
+      out.push(html43`<button ${attrs({
         type: "button",
         role: "menuitem",
         class: "vf-menu__item",
@@ -4886,7 +4906,7 @@
       })}>${item.label}</button>`);
       index += 1;
     }
-    return html42`<div ${attrs({ class: "vf-menu", role: "menu", id: base + "-menu", "aria-labelledby": label ? null : base + "-trigger", "aria-label": label, hidden: !open })}>${out}</div>`;
+    return html43`<div ${attrs({ class: "vf-menu", role: "menu", id: base + "-menu", "aria-labelledby": label ? null : base + "-trigger", "aria-label": label, hidden: !open })}>${out}</div>`;
   }
   __name(menuMarkup, "menuMarkup");
   function triggerAria(base, open) {
@@ -5019,10 +5039,10 @@
   __name(withMenu, "withMenu");
 
   // layer2/src/components/dropdown.js
-  var html43 = vfunc_default.html;
+  var html44 = vfunc_default.html;
   function render4(s) {
     const trigger = vsButton(extend({}, s.trigger, { id: s.id + "-trigger", action: "menu", aria: triggerAria(s.id, s.expanded) }));
-    return html43`<div ${attrs({ class: cls("vf-dropdown", s.className), id: s.id, "data-ref": s.ref })}>${trigger}${menuMarkup(s.id, s.items, s.expanded, s.label)}</div>`;
+    return html44`<div ${attrs({ class: cls("vf-dropdown", s.className), id: s.id, "data-ref": s.ref })}>${trigger}${menuMarkup(s.id, s.items, s.expanded, s.label)}</div>`;
   }
   __name(render4, "render");
   function vfDropdown(props) {
@@ -5041,7 +5061,7 @@
   __name(vfDropdown, "vfDropdown");
 
   // layer2/src/components/popover.js
-  var html44 = vfunc_default.html;
+  var html45 = vfunc_default.html;
   function render5(s) {
     const panelId = s.id + "-panel";
     const titleId = s.id + "-title";
@@ -5050,8 +5070,8 @@
       action: "popover",
       aria: { haspopup: "dialog", expanded: !!s.expanded, controls: panelId }
     }));
-    const title = present(s.title) ? html44`<p ${attrs({ class: "vf-popover__title", id: titleId })}>${s.title}</p>` : "";
-    return html44`<div ${attrs({ class: cls("vf-popover", s.className), id: s.id, "data-ref": s.ref })}>${trigger}<div ${attrs({
+    const title = present(s.title) ? html45`<p ${attrs({ class: "vf-popover__title", id: titleId })}>${s.title}</p>` : "";
+    return html45`<div ${attrs({ class: cls("vf-popover", s.className), id: s.id, "data-ref": s.ref })}>${trigger}<div ${attrs({
       class: "vf-popover__panel",
       id: panelId,
       role: "dialog",
@@ -5143,14 +5163,14 @@
   __name(vfPopover, "vfPopover");
 
   // layer2/src/components/split-button.js
-  var html45 = vfunc_default.html;
+  var html46 = vfunc_default.html;
   function vsSplitButton(props) {
     const p = props || {};
     const base = present(p.id) ? String(p.id) : uid("split");
     const shared = { variant: p.variant, size: p.size, disabled: !!p.disabled };
     const main = vsButton({ label: p.label, action: p.action, id: base + "-main", variant: shared.variant, size: shared.size, disabled: shared.disabled, className: "vf-split-button__main" });
     const more = vsButton({
-      label: html45`<span class="vf-split-button__caret" aria-hidden="true"></span>`,
+      label: html46`<span class="vf-split-button__caret" aria-hidden="true"></span>`,
       ariaLabel: msg("splitButton.more", p.menuLabel),
       id: base + "-trigger",
       action: "menu",
@@ -5160,7 +5180,7 @@
       disabled: shared.disabled,
       className: "vf-split-button__toggle"
     });
-    return html45`<div ${attrs({ class: cls("vf-split-button", p.className), id: base, "data-ref": p.ref, role: "group" })}>${main}${more}${menuMarkup(base, p.items, p.expanded)}</div>`;
+    return html46`<div ${attrs({ class: cls("vf-split-button", p.className), id: base, "data-ref": p.ref, role: "group" })}>${main}${more}${menuMarkup(base, p.items, p.expanded)}</div>`;
   }
   __name(vsSplitButton, "vsSplitButton");
   function vfSplitButton(props) {
@@ -5189,7 +5209,7 @@
   __name(vfSplitButton, "vfSplitButton");
 
   // layer2/src/components/table.js
-  var html46 = vfunc_default.html;
+  var html47 = vfunc_default.html;
   var ALIGNS = { start: 1, center: 1, end: 1 };
   function cellOf(column, row, index) {
     if (typeof column.render === "function") return column.render(row, index);
@@ -5212,17 +5232,17 @@
       const col = columns[c];
       const align = ALIGNS[col.align] ? col.align : null;
       const sorted = col.sortable && sort.key === col.key ? sort.dir === "desc" ? "descending" : "ascending" : col.sortable ? "none" : null;
-      const label = col.sortable ? html46`<button ${attrs({ type: "button", class: "vf-table__sort", "data-action": "sort", "data-value": col.key })}>${col.label}<span class="vf-table__sort-icon" aria-hidden="true"></span></button>` : col.label;
-      head.push(html46`<th ${attrs({ class: "vf-table__head", scope: "col", "data-align": align, "aria-sort": sorted })}>${label}</th>`);
+      const label = col.sortable ? html47`<button ${attrs({ type: "button", class: "vf-table__sort", "data-action": "sort", "data-value": col.key })}>${col.label}<span class="vf-table__sort-icon" aria-hidden="true"></span></button>` : col.label;
+      head.push(html47`<th ${attrs({ class: "vf-table__head", scope: "col", "data-align": align, "aria-sort": sorted })}>${label}</th>`);
     }
     const body = [];
     for (let r = 0; r < rows.length; r++) {
       const key = rowKeyOf(rows[r], base + r, p.rowKey);
       const cells = [];
       for (let c = 0; c < columns.length; c++) {
-        cells.push(html46`<td ${attrs({ class: "vf-table__cell", "data-align": ALIGNS[columns[c].align] ? columns[c].align : null })}>${cellOf(columns[c], rows[r], base + r)}</td>`);
+        cells.push(html47`<td ${attrs({ class: "vf-table__cell", "data-align": ALIGNS[columns[c].align] ? columns[c].align : null })}>${cellOf(columns[c], rows[r], base + r)}</td>`);
       }
-      body.push(html46`<tr ${attrs({
+      body.push(html47`<tr ${attrs({
         class: "vf-table__row",
         "data-value": key,
         "data-index": base + r,
@@ -5231,18 +5251,18 @@
       })}>${cells}</tr>`);
     }
     if (!rows.length) {
-      body.push(html46`<tr><td class="vf-table__empty" colspan="${columns.length || 1}">${p.loading ? html46`<span class="vf-table__loading">${msg("common.loading")}</span>` : vsEmptyState({ title: p.emptyText })}</td></tr>`);
+      body.push(html47`<tr><td class="vf-table__empty" colspan="${columns.length || 1}">${p.loading ? html47`<span class="vf-table__loading">${msg("common.loading")}</span>` : vsEmptyState({ title: p.emptyText })}</td></tr>`);
     }
-    return html46`<div ${attrs({ class: cls("vf-table", p.className), "data-ref": p.ref, "data-state": p.loading ? "loading" : null })}><table ${attrs({
+    return html47`<div ${attrs({ class: cls("vf-table", p.className), "data-ref": p.ref, "data-state": p.loading ? "loading" : null })}><table ${attrs({
       class: "vf-table__table",
       id: p.id,
       "aria-busy": p.loading ? true : null
-    })}>${present(p.caption) ? html46`<caption class="vf-table__caption">${p.caption}</caption>` : ""}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    })}>${present(p.caption) ? html47`<caption class="vf-table__caption">${p.caption}</caption>` : ""}<thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
   __name(vsTable, "vsTable");
 
   // layer2/src/components/sparkline.js
-  var html47 = vfunc_default.html;
+  var html48 = vfunc_default.html;
   var TYPES3 = ["line", "bar"];
   var W = 100;
   var H = 24;
@@ -5281,22 +5301,22 @@
       const step = values.length > 1 ? W / (values.length - 1) : 0;
       const points = [];
       for (let i = 0; i < values.length; i++) points.push(round(i * step) + "," + y(values[i]));
-      marks = html47`<polyline class="vf-sparkline__line" points="${points.join(" ")}"></polyline>`;
+      marks = html48`<polyline class="vf-sparkline__line" points="${points.join(" ")}"></polyline>`;
     } else if (values.length) {
       const band = W / values.length;
       const bars = [];
       for (let i = 0; i < values.length; i++) {
         const top = Math.min(y(values[i]), y(0));
         const height = Math.max(round(Math.abs(y(values[i]) - y(0))), 0.5);
-        bars.push(html47`<rect class="vf-sparkline__bar" x="${round(i * band + band * 0.15)}" y="${top}" width="${round(band * 0.7)}" height="${height}"></rect>`);
+        bars.push(html48`<rect class="vf-sparkline__bar" x="${round(i * band + band * 0.15)}" y="${top}" width="${round(band * 0.7)}" height="${height}"></rect>`);
       }
-      marks = html47`${bars}`;
+      marks = html48`${bars}`;
     }
     const f = /* @__PURE__ */ __name(function(n) {
       return vfunc_default.fmt.number(n, p.format);
     }, "f");
     const label = present(p.label) ? p.label : values.length ? msg("sparkline.summary", null, { first: f(values[0]), last: f(values[values.length - 1]), min: f(low), max: f(high) }) : msg("sparkline.empty");
-    return html47`<svg ${attrs({ class: cls("vf-sparkline", p.className), id: p.id, "data-ref": p.ref, "data-type": type, role: "img", "aria-label": label })} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false">${marks}</svg>`;
+    return html48`<svg ${attrs({ class: cls("vf-sparkline", p.className), id: p.id, "data-ref": p.ref, "data-type": type, role: "img", "aria-label": label })} viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" focusable="false">${marks}</svg>`;
   }
   __name(vsSparkline, "vsSparkline");
 
@@ -5315,6 +5335,7 @@
     vsProgress,
     vsButtonGroup,
     vsBadge,
+    vsMark,
     vsTag,
     vsAvatar,
     vsAlert,
@@ -5384,7 +5405,7 @@
   var ui_default = vfunc_default;
 
   // layer2/src/data/grid.js
-  var html48 = ui_default.html;
+  var html49 = ui_default.html;
   function keyOf2(row, index, rowKey) {
     const k = rowKey || "id";
     return row != null && typeof row === "object" && row[k] != null ? String(row[k]) : String(index);
@@ -5472,10 +5493,10 @@
     if (multiple || single) {
       columns.push({
         key: "",
-        label: multiple ? html48`<input ${attrs({ type: "checkbox", class: "vf-grid__check", "data-action": "select-all", "aria-label": msg("grid.selectAll"), checked: allOn })}>` : html48`<span class="vf-visually-hidden">${msg("grid.select")}</span>`,
+        label: multiple ? html49`<input ${attrs({ type: "checkbox", class: "vf-grid__check", "data-action": "select-all", "aria-label": msg("grid.selectAll"), checked: allOn })}>` : html49`<span class="vf-visually-hidden">${msg("grid.select")}</span>`,
         render: /* @__PURE__ */ __name(function(row, index) {
           const key = row.__vfKey;
-          return html48`<input ${attrs({
+          return html49`<input ${attrs({
             type: multiple ? "checkbox" : "radio",
             class: "vf-grid__check",
             name: single ? s.id + "-select" : null,
@@ -5491,7 +5512,7 @@
     const from = v.total ? (v.page - 1) * v.size + 1 : 0;
     const to = v.rows.length ? Math.min(v.total, from + v.rows.length - 1) : from;
     const pager = v.total > v.size ? ui_default.vsPagination({ total: v.total, page: v.page, pageSize: v.size, id: s.id + "-pages" }) : "";
-    return html48`<div ${attrs({ class: cls("vf-grid", s.className), id: s.id, "data-ref": s.ref, "data-mode": s.mode })}><div ${attrs({ class: "vf-grid__scroll", id: s.id + "-scroll", "data-height": present(s.height) ? true : null })}>${ui_default.vsTable({
+    return html49`<div ${attrs({ class: cls("vf-grid", s.className), id: s.id, "data-ref": s.ref, "data-mode": s.mode })}><div ${attrs({ class: "vf-grid__scroll", id: s.id + "-scroll", "data-height": present(s.height) ? true : null })}>${ui_default.vsTable({
       columns,
       data,
       sort: s.sort,
@@ -5699,7 +5720,7 @@
   __name(arcPath, "arcPath");
 
   // layer2/src/data/chart.js
-  var html49 = ui_default.html;
+  var html50 = ui_default.html;
   var TYPES4 = ["bar", "line", "area", "pie", "donut", "sparkline"];
   var COLORS = 8;
   var PAD = { top: 12, right: 12, bottom: 28, left: 48 };
@@ -5754,11 +5775,11 @@
     const out = [];
     for (let t2 = 0; t2 < axis.ticks.length; t2++) {
       const ty = y(axis.ticks[t2]);
-      out.push(html49`<line class="vf-chart__gridline" x1="${PAD.left}" x2="${W2 - PAD.right}" y1="${ty}" y2="${ty}"></line><text class="vf-chart__tick" x="${PAD.left - 6}" y="${ty}" text-anchor="end" dominant-baseline="middle">${ui_default.fmt.number(axis.ticks[t2], s.valueFormat)}</text>`);
+      out.push(html50`<line class="vf-chart__gridline" x1="${PAD.left}" x2="${W2 - PAD.right}" y1="${ty}" y2="${ty}"></line><text class="vf-chart__tick" x="${PAD.left - 6}" y="${ty}" text-anchor="end" dominant-baseline="middle">${ui_default.fmt.number(axis.ticks[t2], s.valueFormat)}</text>`);
     }
     const every = Math.ceil(n / Math.max(1, Math.floor(plotW / 48)));
     for (let i = 0; i < d.labels.length; i += every) {
-      out.push(html49`<text class="vf-chart__label" x="${r2(PAD.left + band * (i + 0.5))}" y="${H2 - 8}" text-anchor="middle">${d.labels[i]}</text>`);
+      out.push(html50`<text class="vf-chart__label" x="${r2(PAD.left + band * (i + 0.5))}" y="${H2 - 8}" text-anchor="middle">${d.labels[i]}</text>`);
     }
     const zero = y(Math.max(axis.min, Math.min(0, axis.max)));
     if (s.type === "bar") {
@@ -5769,7 +5790,7 @@
           const v = series.data[i];
           const top = Math.min(y(v), zero);
           const x = r2(PAD.left + band * i + band * 0.1 + inner * k);
-          out.push(html49`<rect ${attrs(markAttrs(s, series, i, d.labels[i], v, "vf-chart__mark vf-chart__bar"))} x="${x}" y="${top}" width="${r2(Math.max(inner - 1, 1))}" height="${r2(Math.max(Math.abs(y(v) - zero), 0.5))}"></rect>`);
+          out.push(html50`<rect ${attrs(markAttrs(s, series, i, d.labels[i], v, "vf-chart__mark vf-chart__bar"))} x="${x}" y="${top}" width="${r2(Math.max(inner - 1, 1))}" height="${r2(Math.max(Math.abs(y(v) - zero), 0.5))}"></rect>`);
         }
       }
     } else {
@@ -5782,11 +5803,11 @@
         for (let i = 1; i < pts.length; i++) line += " L " + pts[i][0] + " " + pts[i][1];
         if (s.type === "area") {
           const area = line + " L " + pts[pts.length - 1][0] + " " + zero + " L " + pts[0][0] + " " + zero + " Z";
-          out.push(html49`<path class="vf-chart__area" data-series="${color(series.index)}" d="${area}"></path>`);
+          out.push(html50`<path class="vf-chart__area" data-series="${color(series.index)}" d="${area}"></path>`);
         }
-        out.push(html49`<path class="vf-chart__line" data-series="${color(series.index)}" d="${line}"></path>`);
+        out.push(html50`<path class="vf-chart__line" data-series="${color(series.index)}" d="${line}"></path>`);
         for (let i = 0; i < pts.length; i++) {
-          out.push(html49`<circle ${attrs(markAttrs(s, series, i, d.labels[i], series.data[i], "vf-chart__mark vf-chart__point"))} cx="${pts[i][0]}" cy="${pts[i][1]}" r="4"></circle>`);
+          out.push(html50`<circle ${attrs(markAttrs(s, series, i, d.labels[i], series.data[i], "vf-chart__mark vf-chart__point"))} cx="${pts[i][0]}" cy="${pts[i][1]}" r="4"></circle>`);
         }
       }
     }
@@ -5808,7 +5829,7 @@
       if (s.hidden.indexOf(i) >= 0 || !v || !total) continue;
       const a1 = a + v / total * Math.PI * 2;
       const slice = { name: d.labels[i] != null ? String(d.labels[i]) : series.name, index: i };
-      out.push(html49`<path ${attrs(markAttrs(s, slice, i, d.labels[i], v, "vf-chart__mark vf-chart__slice"))} d="${arcPath(cx, cy, r2(radius), inner, a, a1)}"></path>`);
+      out.push(html50`<path ${attrs(markAttrs(s, slice, i, d.labels[i], v, "vf-chart__mark vf-chart__slice"))} d="${arcPath(cx, cy, r2(radius), inner, a, a1)}"></path>`);
       a = a1;
     }
     return out;
@@ -5823,10 +5844,10 @@
     const items = [];
     for (let i = 0; i < names.length; i++) {
       const shown = s.hidden.indexOf(names[i].index) < 0;
-      const swatch = html49`<span class="vf-chart__swatch" data-series="${color(names[i].index)}" aria-hidden="true"></span>`;
-      items.push(s.interactive ? html49`<li><button ${attrs({ type: "button", class: "vf-chart__toggle", "data-action": "toggle-series", "data-index": names[i].index, "aria-pressed": shown })}>${swatch}${names[i].name}</button></li>` : html49`<li class="vf-chart__entry">${swatch}${names[i].name}</li>`);
+      const swatch = html50`<span class="vf-chart__swatch" data-series="${color(names[i].index)}" aria-hidden="true"></span>`;
+      items.push(s.interactive ? html50`<li><button ${attrs({ type: "button", class: "vf-chart__toggle", "data-action": "toggle-series", "data-index": names[i].index, "aria-pressed": shown })}>${swatch}${names[i].name}</button></li>` : html50`<li class="vf-chart__entry">${swatch}${names[i].name}</li>`);
     }
-    return html49`<ul class="vf-chart__legend" aria-label="${msg("chart.legend")}">${items}</ul>`;
+    return html50`<ul class="vf-chart__legend" aria-label="${msg("chart.legend")}">${items}</ul>`;
   }
   __name(legend, "legend");
   function dataTable(s, d) {
@@ -5838,7 +5859,7 @@
       for (let i = 0; i < d.series.length; i++) row["s" + i] = ui_default.fmt.number(d.series[i].data[j] || 0, s.valueFormat);
       rows.push(row);
     }
-    return html49`<div class="vf-visually-hidden">${ui_default.vsTable({ columns, data: rows, caption: s.label || msg("chart.label") })}</div>`;
+    return html50`<div class="vf-visually-hidden">${ui_default.vsTable({ columns, data: rows, caption: s.label || msg("chart.label") })}</div>`;
   }
   __name(dataTable, "dataTable");
   function draw(s) {
@@ -5853,8 +5874,8 @@
     const visible2 = [];
     for (let i = 0; i < d.series.length; i++) if (st.hidden.indexOf(i) < 0) visible2.push(d.series[i]);
     const marks = type === "pie" || type === "donut" ? radial(st, d, W2, H2) : cartesian(st, d, visible2, W2, H2);
-    const tooltip = s.interactive ? html49`<div ${attrs({ class: "vf-chart__tooltip", id: s.id + "-tooltip", "aria-hidden": true, hidden: true })}></div>` : "";
-    return html49`<figure ${attrs({
+    const tooltip = s.interactive ? html50`<div ${attrs({ class: "vf-chart__tooltip", id: s.id + "-tooltip", "aria-hidden": true, hidden: true })}></div>` : "";
+    return html50`<figure ${attrs({
       class: cls("vf-chart", s.className),
       id: s.id,
       "data-ref": s.ref,
@@ -5997,7 +6018,7 @@
   __name(vfChart, "vfChart");
 
   // layer2/src/data/tree.js
-  var html50 = ui_default.html;
+  var html51 = ui_default.html;
   function kidsOf(item) {
     return item && item.children && item.children.length ? item.children : null;
   }
@@ -6097,7 +6118,7 @@
     const check = p.checkable ? checkState(item, p) : null;
     const inner = [];
     if (open) for (let i = 0; i < kids.length; i++) inner.push(node2(kids[i], level + 1, p, tab));
-    return html50`<li ${attrs({
+    return html51`<li ${attrs({
       class: "vf-tree__item",
       role: "treeitem",
       "aria-level": level,
@@ -6107,7 +6128,7 @@
       "aria-disabled": item.disabled ? true : null,
       tabindex: id === tab ? 0 : -1,
       "data-value": id
-    })}><div class="vf-tree__row"><span ${attrs({ class: "vf-tree__toggle", "data-action": kids ? "toggle" : null, "data-value": id, "data-state": kids ? open ? "open" : "closed" : null })}></span>${p.checkable ? html50`<span ${attrs({ class: "vf-tree__check", "data-action": item.disabled ? null : "check", "data-value": id, "data-state": check, "aria-hidden": true })}></span>` : ""}<span ${attrs({ class: "vf-tree__label", "data-action": p.checkable ? item.disabled ? null : "check" : "select", "data-value": id })}>${item.label}</span></div>${open ? html50`<ul class="vf-tree__group" role="group">${inner}</ul>` : ""}</li>`;
+    })}><div class="vf-tree__row"><span ${attrs({ class: "vf-tree__toggle", "data-action": kids ? "toggle" : null, "data-value": id, "data-state": kids ? open ? "open" : "closed" : null })}></span>${p.checkable ? html51`<span ${attrs({ class: "vf-tree__check", "data-action": item.disabled ? null : "check", "data-value": id, "data-state": check, "aria-hidden": true })}></span>` : ""}<span ${attrs({ class: "vf-tree__label", "data-action": p.checkable ? item.disabled ? null : "check" : "select", "data-value": id })}>${item.label}</span></div>${open ? html51`<ul class="vf-tree__group" role="group">${inner}</ul>` : ""}</li>`;
   }
   __name(node2, "node");
   function vsTree(props) {
@@ -6119,7 +6140,7 @@
     const items = [];
     const list3 = p.items || [];
     for (let i = 0; i < list3.length; i++) items.push(node2(list3[i], 1, p, tab));
-    return html50`<ul ${attrs({ class: cls("vf-tree", p.className), role: "tree", "aria-label": msg("tree.label", p.label), "aria-multiselectable": p.checkable ? true : null, id: p.id, "data-ref": p.ref })}>${items}</ul>`;
+    return html51`<ul ${attrs({ class: cls("vf-tree", p.className), role: "tree", "aria-label": msg("tree.label", p.label), "aria-multiselectable": p.checkable ? true : null, id: p.id, "data-ref": p.ref })}>${items}</ul>`;
   }
   __name(vsTree, "vsTree");
   function vfTree(props) {
@@ -6306,7 +6327,7 @@
   __name(vfTree, "vfTree");
 
   // layer2/src/data/transfer.js
-  var html51 = ui_default.html;
+  var html52 = ui_default.html;
   function keyOf3(item) {
     return String(item.key);
   }
@@ -6324,7 +6345,7 @@
     const boxes = [];
     for (let i = 0; i < rows.length; i++) {
       const item = rows[i].item;
-      boxes.push(html51`<li class="vf-transfer__item"><label class="vf-transfer__option"><input ${attrs({
+      boxes.push(html52`<li class="vf-transfer__item"><label class="vf-transfer__option"><input ${attrs({
         type: "checkbox",
         class: "vf-transfer__check",
         id: base + "-opt-" + rows[i].index,
@@ -6334,7 +6355,7 @@
         disabled: !!item.disabled
       })}><span>${item.label}</span></label></li>`);
     }
-    return html51`<div ${attrs({ class: "vf-transfer__panel", "data-side": side })}><p ${attrs({ class: "vf-transfer__title", id: base + "-" + side + "-title" })}>${title} <span class="vf-transfer__count">${ui_default.fmt.number(rows.length)}</span></p><ul ${attrs({ class: "vf-transfer__list", "aria-labelledby": base + "-" + side + "-title" })}>${boxes.length ? boxes : html51`<li class="vf-transfer__empty">${msg("transfer.empty")}</li>`}</ul></div>`;
+    return html52`<div ${attrs({ class: "vf-transfer__panel", "data-side": side })}><p ${attrs({ class: "vf-transfer__title", id: base + "-" + side + "-title" })}>${title} <span class="vf-transfer__count">${ui_default.fmt.number(rows.length)}</span></p><ul ${attrs({ class: "vf-transfer__list", "aria-labelledby": base + "-" + side + "-title" })}>${boxes.length ? boxes : html52`<li class="vf-transfer__empty">${msg("transfer.empty")}</li>`}</ul></div>`;
   }
   __name(panel, "panel");
   function vsTransfer(props) {
@@ -6349,7 +6370,7 @@
     for (let i = 0; i < sides.target.length; i++) if (!sides.target[i].item.disabled) anyToSource = true;
     for (let i = 0; i < sides.source.length; i++) if (hasValue(p.checked, keyOf3(sides.source[i].item))) toTarget = true;
     for (let i = 0; i < sides.target.length; i++) if (hasValue(p.checked, keyOf3(sides.target[i].item))) toSource = true;
-    return html51`<div ${attrs({ class: cls("vf-transfer", p.className), id: base, role: "group", "aria-label": p.label, "data-ref": p.ref })}>${panel(base, "source", sides.source, p)}<div class="vf-transfer__controls">${p.allButtons ? html51`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-target", "aria-label": msg("transfer.allToTarget"), id: base + "-all-to-target", disabled: !anyToTarget })}>&raquo;</button>` : ""}<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-target", "aria-label": msg("transfer.toTarget"), id: base + "-to-target", disabled: !toTarget })}>&rsaquo;</button><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-source", "aria-label": msg("transfer.toSource"), id: base + "-to-source", disabled: !toSource })}>&lsaquo;</button>${p.allButtons ? html51`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-source", "aria-label": msg("transfer.allToSource"), id: base + "-all-to-source", disabled: !anyToSource })}>&laquo;</button>` : ""}</div>${panel(base, "target", sides.target, p)}</div>`;
+    return html52`<div ${attrs({ class: cls("vf-transfer", p.className), id: base, role: "group", "aria-label": p.label, "data-ref": p.ref })}>${panel(base, "source", sides.source, p)}<div class="vf-transfer__controls">${p.allButtons ? html52`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-target", "aria-label": msg("transfer.allToTarget"), id: base + "-all-to-target", disabled: !anyToTarget })}>&raquo;</button>` : ""}<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-target", "aria-label": msg("transfer.toTarget"), id: base + "-to-target", disabled: !toTarget })}>&rsaquo;</button><button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "to-source", "aria-label": msg("transfer.toSource"), id: base + "-to-source", disabled: !toSource })}>&lsaquo;</button>${p.allButtons ? html52`<button ${attrs({ type: "button", class: "vf-transfer__move", "data-action": "all-to-source", "aria-label": msg("transfer.allToSource"), id: base + "-all-to-source", disabled: !anyToSource })}>&laquo;</button>` : ""}</div>${panel(base, "target", sides.target, p)}</div>`;
   }
   __name(vsTransfer, "vsTransfer");
   function vfTransfer(props) {

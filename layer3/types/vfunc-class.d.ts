@@ -1630,6 +1630,8 @@ export interface VApplicationProps {
   deniedRoute?: string;
   /** The sidebar starts closed. */
   collapsed?: boolean;
+  /** Show the vfunc mark (`vf.vsMark('class')`, layer 2) after the title: the app says it is built on layer 3. Default false. */
+  mark?: boolean;
 }
 
 /** What a form of a route gets as props. */

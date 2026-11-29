@@ -365,7 +365,7 @@ The menu as a tree of links: native list, links and buttons with aria-expanded a
 The shell of an app: header, menu, main area with a router, footer. canEnter(ctx) is asked before a form is loaded; no login is stored.
 
 - Extends: `VClass`
-- Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`)
+- Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`), `mark` (boolean, default `false`)
 - Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`, `showError(err?: unknown, options?: VErrorFormProps): VErrorForm`
 - Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event), `onUnauthorized` (event)
 - Places: `header`, `sidebar`, `main`, `footer`

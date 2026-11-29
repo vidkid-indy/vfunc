@@ -1,0 +1,44 @@
+{
+  "labels": {
+    "when": "When to use it",
+    "files": "Give with it",
+    "show": "Show the prompt",
+    "kitFile": "Open the kit file",
+    "copyPrompt": "Copy the prompt",
+    "check": "Check in the result",
+    "mistake": "A common mistake",
+    "follow": "A sentence to send next"
+  },
+  "give": {
+    "title": "What to give the AI first",
+    "head": ["File", "Use"],
+    "copyTitle": "Copy this bundle",
+    "copyNote": "Copying gives the file addresses on this site and one first instruction together. If your tool cannot read an address, attach the files yourself.",
+    "tools": {
+      "title": "By tool",
+      "items": [
+        "Coding tools such as Claude Code, Codex and Cursor read `AGENTS.md` at your project root themselves (Claude Code reads `CLAUDE.md`). Keep the reference files in the project folder; the starter already has them.",
+        "A web chat (ChatGPT, Claude and others) takes the files as attachments or the addresses above. If the chat cannot open an address, paste the contents.",
+        "Give a small local model only `llms.txt`, and give `llms-full.txt` to a model with a large context."
+      ]
+    }
+  },
+  "measured": {
+    "title": "Measured results",
+    "text": "The latest results of giving AI models the {evalTasks} tasks of our evaluation set once and grading the answers automatically. {evalRuns}",
+    "note": "The tasks cover layer 1 and layer 2 (vfunc, vfunc-ui) only. Layer 3 (vfunc-class) has not been evaluated yet. Results differ by model and date, so run the same tasks again in your own setup.",
+    "link": { "label": "The evaluation set and all results", "href": "ai.md#evaluation-set" }
+  },
+  "after": {
+    "title": "After you get the code",
+    "items": [
+      "Open it with the development file (`vfunc.js`, not `.min.js`) and read the `[vfunc]` warnings and errors in the console. The development file reports mistakes there.",
+      "If you use the starter, run `node tools/design-check.mjs` to check the design rules: raw colors, selectors on CSS classes, `vf.unsafeHtml` without a reason, token contrast. In the repository it is `node layer1/starter/tools/design-check.mjs`.",
+      "Go through the checklist of the card above, one item at a time.",
+      "Look for HTML built outside `vf.html`, `innerHTML` and inline `onclick`.",
+      "An API the AI made up gives a console error. Give that message to the AI as it is and have it fix the code."
+    ],
+    "server": "A permission check on the screen is only convenience. Check permissions and values again on the server.",
+    "link": "Open the anti-patterns list"
+  }
+}

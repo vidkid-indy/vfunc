@@ -51,6 +51,9 @@ export default {
     selectRow: '{index}행 선택',
     range: '{total}개 중 {from}–{to}'
   },
+  mark: {
+    builtWith: 'vfunc {name}(layer {n})로 만들었습니다'
+  },
   modal: {
     close: '닫기'
   },

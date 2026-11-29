@@ -65,19 +65,34 @@ test('the files of the vfunc package describe no class, so a change of layer 3 l
   }
 });
 
-test('the website page "class" exists in both languages with the class list block and the pilot table', () => {
+// The guide to class apps is four pages (D-061); the class list block and the table of the pilot are on "class-app".
+const CLASS_PAGES = ['class', 'class-controls', 'class-forms', 'class-app'];
+
+test('the website pages of layer 3 exist in both languages: the class list block and the pilot table are on class-app', () => {
   for (const lang of ['ko', 'en']) {
-    const page = read('site/content/' + lang + '/class.md');
+    const page = read('site/content/' + lang + '/class-app.md');
     assert.ok(page.indexOf('{{classes}}') >= 0, lang);
     assert.ok(/^\| [^|]*VClass[^|]*\|/m.test(page), lang + ' has the table of the pilot');
+    for (const slug of CLASS_PAGES.filter((s) => s !== 'class-app')) assert.ok(read('site/content/' + lang + '/' + slug + '.md').indexOf('{{classes}}') < 0, lang + ' ' + slug);
     const html = classesBlock(lang);
     for (const name of names) assert.ok(html.indexOf('<code>' + name + '</code>') >= 0, lang + ' lists ' + name);
   }
-  assert.ok(JSON.parse(read('site/pages.json')).pages.some((p) => p.slug === 'class'));
+  const pages = JSON.parse(read('site/pages.json')).pages;
+  assert.deepEqual(pages.filter((p) => p.group === 'vfunc-class').map((p) => p.slug), CLASS_PAGES);
+});
+
+test('llms-class-full.txt holds all four pages of the guide, in order', () => {
+  const text = read('layer3/ai/llms-class-full.txt');
+  let at = -1;
+  for (const title of ['## Class apps (layer 3)', '## V* controls and containers', '## Form templates', '## App shell and metadata']) {
+    const next = text.indexOf(title);
+    assert.ok(next > at, title + ' follows the one before');
+    at = next;
+  }
 });
 
 test('the kit files are in the npm package list and the example READMEs have both languages', () => {
-  for (const path of ['layer3/ai/en/classes.md', 'layer3/ai/ko/classes.md', 'layer3/ai/en/prompt-build-app.md', 'layer3/ai/ko/prompt-build-app.md']) assert.ok(existsSync(ROOT + path), path);
+  for (const path of ['layer3/ai/en/classes.md', 'layer3/ai/ko/classes.md'].concat(['build-app', 'build-screen', 'port-screen'].flatMap((n) => ['en', 'ko'].map((l) => 'layer3/ai/' + l + '/prompt-' + n + '.md')))) assert.ok(existsSync(ROOT + path), path);
   for (const name of ['admin-app', 'gallery', 'playground']) {
     const readme = read('layer3/examples/' + name + '/README.md');
     const lead = (readme.split('\n').find((line, i) => i > 0 && line.trim() && !/^[#|`-]/.test(line)) || '');

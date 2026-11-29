@@ -1,0 +1,173 @@
+{
+  "title": "vfunc-ui — components you take out where you need them",
+  "description": "vfunc-ui (layer 2): components such as buttons, forms, tables and dialogs, as HTML pieces (vs*) or live instances (vf*), used only where you need them.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer 2 · v{version}",
+      "title": "Components you take out where you need them",
+      "lead": "{components} components: buttons, forms, tables, dialogs, notifications and more. `vs*` returns a piece of HTML, `vf*` returns a live instance. The core is {ui}KB gzipped and the optional files load only on the pages that need them.",
+      "install": "npm i vfunc@{version}",
+      "note": "Layer 2 ships in the `vfunc` package. Load the engine `vfunc.js` first. The CDN addresses and SRI are in [Install](#install) below.",
+      "actions": [
+        { "label": "Docs", "href": "@docs", "kind": "primary" },
+        { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer2", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "tiers",
+      "title": "Tiers: not everything is made a pair",
+      "lead": "Each component gets the shape that fits it. The shape of the name tells the return type: `vs*` is always a string (SafeHtml) and `vf*` is always an instance, and no function changes its return type with its props. The code below is a real component of each tier.",
+      "items": [
+        { "tier": "S", "title": "`vs*` only", "text": "{tierS} components where markup is enough. It is a string, so put it in `vf.html` or `render` as it is; it is not escaped twice. There is no stateless `vf*` made just for form's sake.", "component": "vsButton" },
+        { "tier": "P", "title": "`vs*` + `vf*`", "text": "{tierP} components used both as markup and as a live instance. The `vf*` renders again with the `vs*`, so both give the same shape.", "component": "vfNumberInput" },
+        { "tier": "F", "title": "`vf*` only", "text": "{tierF} components such as `vfModal`, `vfToast`, `vfConfirm` and `vfGrid`, where opening and closing state and methods are the point. There is no string-shaped `vs*` beside them.", "component": "vfConfirm" }
+      ]
+    },
+    {
+      "type": "embed",
+      "id": "gallery",
+      "title": "Gallery and list",
+      "lead": "Touch every component on one page. You can switch between English and Korean, and the dark theme follows your OS. The list below is made by the build from the catalog.",
+      "show": "Show the gallery",
+      "open": "Open in a new window",
+      "frameTitle": "vfunc-ui gallery",
+      "src": "../layer2/examples/gallery/index.html",
+      "block": "components",
+      "blockTitle": "Component list"
+    },
+    {
+      "type": "cards",
+      "title": "The data file",
+      "lead": "The grid, charts, tree and transfer list are not in the core but in the optional file `vfunc-ui-data.js` ({uiData}KB gzipped). Load it after the core, only on a page that needs these components.",
+      "more": "See it in the list",
+      "items": [
+        { "icon": "components", "title": "`vfGrid`", "text": "A data grid with sorting, paging, filter, row selection, server mode and a fixed header.", "href": "components.md" },
+        { "icon": "engine", "title": "`vfChart`", "text": "SVG charts: bar, line, area, pie, donut and sparkline. Colours follow the `--vf-chart-*` tokens.", "href": "components.md" },
+        { "icon": "route", "title": "`vfTree`", "text": "A WAI-ARIA tree with open and close, selection and arrow keys.", "href": "components.md" },
+        { "icon": "app", "title": "`vfTransfer`", "text": "Two lists with checkboxes and move buttons, for assigning roles or rights.", "href": "components.md" }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Third-party adapters",
+      "lead": "Grids, charts and an editor you already use can be attached with the same props. An adapter does not bundle or redistribute the vendor library; the app loads the library. The versions below are the versions the adapters were checked with. On IE11 use the built-in `vfGrid` and `vfChart`.",
+      "head": ["Adapter", "Library", "Checked version", "License"],
+      "rows": [
+        ["`vfGridAg`", "AG Grid", "{v_ag_grid_community}", "{l_ag_grid_community}"],
+        ["`vfGridTabulator`", "Tabulator", "{v_tabulator_tables}", "{l_tabulator_tables}"],
+        ["`vfChartChartjs`", "Chart.js", "{v_chart_js}", "{l_chart_js}"],
+        ["`vfChartEcharts`", "ECharts", "{v_echarts}", "{l_echarts}"],
+        ["`vfEditorSun`", "SunEditor", "{v_suneditor}", "{l_suneditor}"]
+      ],
+      "link": { "label": "Third-party integration", "href": "third-party.md" }
+    },
+    {
+      "type": "cards",
+      "title": "Design and languages",
+      "more": "Read more",
+      "items": [
+        { "icon": "components", "title": "Design tokens", "text": "Colours, spacing, shape and fonts are `--vf-*` tokens. The component CSS reads only tokens, so changing the token file changes the look together.", "href": "design.md" },
+        { "icon": "html", "title": "DESIGN.md is the source", "text": "The design is written in `DESIGN.md` and the token file is derived from it. When the design arrives late, the logic does not change.", "href": "design.md" },
+        { "icon": "history", "title": "Dark mode", "text": "The dark theme follows the OS and can be forced with `<html data-theme=\"dark\">`. The main text and background pairs of the default skin pass WCAG AA in light and dark.", "href": "design.md" },
+        { "icon": "chat", "title": "Korean and English texts", "text": "The texts of the components are message keys `<component>.<key>`. English is built in, Korean is `vfunc-ui.locale.ko.js`, and you change them with props or `vf.i18n.add`.", "href": "components.md" }
+      ]
+    },
+    {
+      "type": "showcase",
+      "title": "Try it",
+      "lead": "Each tab has the code of an example and its result. The code is taken as it is from the example files of the repository.",
+      "labels": { "html": "HTML", "result": "Result", "open": "Open the example" },
+      "tabs": [
+        { "label": "1 Dashboard", "base": "layer2/examples", "example": "dashboard", "text": "The built-in grid and chart (`vfGrid`, `vfChart`) next to the Tabulator and Chart.js adapters with the same props and only the name changed. The adapters' libraries come from jsDelivr with an exact version and SRI, so this tab needs the network." },
+        { "label": "2 Settings form", "base": "layer2/examples", "example": "settings-form", "text": "`vs*` fields in one form component, a `vfChipsInput` kept through `childs`, `vfConfirm` before a reset and `vfToast` after saving." },
+        { "label": "3 Your components", "base": "layer2/examples", "example": "custom-component", "files": ["app.js", "shop-ui.js"], "text": "Your own components (`vsPriceTag`, `vfCartLine`) wrapped around the official ones. The brand colour and the shape of the buttons are set in `style.css` only." }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "Build with AI",
+      "lead": "For screens that use components, give the component list too and the AI fills in code with names and props that exist. The prompts are taken as they are from the kit files.",
+      "give": {
+        "lead": "Add the component list (`components.md`) to the files of vfunc. The build makes the list from the catalog and the type declarations, so it does not drift from the code.",
+        "files": [
+          { "path": "llms.txt", "use": "What is needed to write code: the rules and the API. Korean: `llms.ko.txt`", "copy": true },
+          { "path": "ai/en/components.md", "use": "The layer 2 component list: props, methods, examples", "copy": true },
+          { "path": "llms-full.txt", "use": "For a large context: the summary + the full manual + the type declarations" },
+          { "path": "AGENTS.md", "local": true, "use": "The AI rules at your project root. The starter has one" }
+        ],
+        "first": "Read the files above first, and if the project root has an AGENTS.md follow its rules. Use only names and props that are in components.md. Then handle the request I paste next."
+      },
+      "cards": {
+        "title": "Prompts by situation",
+        "lead": "Each card says when to use it, has the prompt to paste (folded, with a copy button that is always visible) and what to check in the result.",
+        "items": [
+          {
+            "kit": "prompt-html-to-components",
+            "title": "Published HTML into components",
+            "when": "When you replace hand-written buttons, forms, dialogs and tabs with `vs*` and `vf*` components.",
+            "files": ["`llms.txt`", "`ai/en/components.md`", "the HTML (or the `render`) and its CSS"],
+            "check": [
+              "Only names and props from `components.md`",
+              "`vs*` for markup and `vf*` for pieces with state, never both for one piece",
+              "The `id`, `data-ref` and `data-action` hooks are kept and no selector uses `vf-*` classes",
+              "The old overlay, focus and show/hide code and CSS that the components replace are removed",
+              "The `vfunc-ui` files are loaded in order and the data file only when needed",
+              "It works with the keyboard only and has no console errors"
+            ],
+            "mistake": "It makes up component names or props.",
+            "follow": "Do not use names or props that are not in `components.md`; mark what you need with `VERIFY:`."
+          },
+          {
+            "kit": "prompt-integrate-third-party",
+            "title": "Bring in a chart, grid or editor",
+            "when": "When you bring in a library such as AG Grid, Tabulator, Chart.js, ECharts, SunEditor or another one.",
+            "files": ["`llms.txt`", "the library name, version and documentation", "the adapter template `layer2/adapters/_template/vfunc-kind-vendor.js`"],
+            "check": [
+              "The license is allowed and the name and NOTICE are written down",
+              "CDN tags have the exact version, SRI and `crossorigin`",
+              "Vendor DOM is only inside `data-vf-keep`, made in `onMount` and destroyed in `onDestroy`",
+              "Callbacks receive `{ sender, event, data }`",
+              "Colors come from tokens and visible text from message keys",
+              "No console errors, and 100 create and destroy cycles stay clean"
+            ],
+            "mistake": "It makes the vendor widget in `render`, so it disappears at every redraw.",
+            "follow": "Make the vendor widget in `onMount`, not in `render`, keep it in a `data-vf-keep` area and destroy it in `onDestroy`."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "Install",
+      "items": [
+        { "title": "CDN", "text": "In production pin the exact version and add SRI (`integrity`) and `crossorigin`. The build computes the hashes from the files. vfunc-ui is in the `vfunc` package, and the engine is loaded first.", "snippet": "ui-cdn", "lang": "html", "wide": true },
+        { "title": "The data file (optional)", "text": "Load it after the core when you need the grid, charts, tree or transfer list.", "snippet": "ui-data", "lang": "html" },
+        { "title": "npm", "text": "The same `vfunc` package. Importing `vfunc/ui` adds the components to `vf`.", "snippet": "ui-npm", "lang": "js" }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        { "q": "Do I have to use every component?", "a": "No. Load the one file `vfunc-ui.js` and call only what you use. Leave plain HTML where you need no component. The grid, charts, tree and transfer list are in a separate file, `vfunc-ui-data.js`, so load it only on the pages that need it." },
+        { "q": "Should I use `vs*` or `vf*`?", "a": "Use `vs*` where drawing is enough. It is always a string, so put it in `vf.html`. Use `vf*` when you need behaviour such as value correction, callbacks or open and close. It is always an instance, so attach it with `.mount(el)` or put it in a parent's `childs`. Where both exist, the `vf*` renders with the `vs*`." },
+        { "q": "Can I use it with my own CSS?", "a": "The component CSS is inside `@layer vf.base, vf.components`, so your CSS written outside the layers wins without `!important`. Change colours with the `--vf-*` tokens (see the [custom components example](../layer2/examples/custom-component/index.html)). To add only vfunc's behaviour to a Bootstrap or Tailwind page, see the layer 1 examples [12](../layer1/examples/12-with-bootstrap/index.html) and [13](../layer1/examples/13-with-tailwind/index.html)." },
+        { "q": "Does it run on IE11?", "a": "There are `vfunc-ui.legacy.min.js`, `vfunc-ui-data.legacy.min.js` and `vfunc-ui.legacy.css`. The third-party adapter files have no legacy build: the current versions of the libraries they wrap do not support IE11, so use the built-in `vfGrid` and `vfChart` there." },
+        { "q": "How do I make my own component?", "a": "Make it in your own module. The `vf.*` root is reserved, so do not add to it; to share it across apps make a `vf.ext.<name>` plugin. Follow the same rules (`vs*` is SafeHtml, `vf*` is an instance), as in the [example](../layer2/examples/custom-component/index.html) and the [extension guide](extend.md)." },
+        { "q": "What about accessibility?", "a": "Only what the code really does. `vfModal` uses `aria-modal`, keeps the focus inside and returns it, and by default Escape closes only the top layer. `vfTabs` uses the tab and tabpanel roles and the arrow, Home and End keys, `vfTree` is a WAI-ARIA tree with arrow keys, and `vfToast` is a live region (`aria-live`) with `role=\"alert\"` for danger and warning toasts. This does not certify every component, so check on the screen yourself." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "Try it",
+      "text": "Read the full component list, or touch them in the gallery.",
+      "actions": [
+        { "label": "Component list", "href": "components.md", "kind": "primary" },
+        { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" }
+      ]
+    }
+  ]
+}

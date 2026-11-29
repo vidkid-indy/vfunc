@@ -203,6 +203,24 @@
       "example": "vf.vsBadge({ label: 'Active', variant: 'success', dot: true })"
     },
     {
+      "id": "mark",
+      "tier": "S",
+      "category": "display",
+      "names": [
+        "vsMark"
+      ],
+      "source": "layer2/src/components/mark.js",
+      "css": "layer2/css/components/mark.css",
+      "messages": [
+        "mark.builtWith"
+      ],
+      "summary": {
+        "en": "The vfunc mark: a small link naming the highest layer an app is built on (core, ui or class).",
+        "ko": "vfunc 마크: 앱이 쓰는 가장 높은 레이어(core, ui, class)를 알리는 작은 링크."
+      },
+      "example": "vf.vsMark('ui')"
+    },
+    {
       "id": "tag",
       "tier": "S",
       "category": "display",

@@ -125,6 +125,22 @@ export interface VsBadgeProps extends VsCommonProps {
 /** A `<span class="vf-badge">`. */
 export declare function vsBadge(props: VsBadgeProps): SafeHtml;
 
+/** The layer a vfunc mark names: 1, 2 or 3. */
+export type VsMarkLayer = 'core' | 'ui' | 'class';
+
+export interface VsMarkOptions {
+  /** The address (through `vf.safeUrl`). Default the project's page. */
+  href?: string;
+  /** The tooltip. Default the message `mark.builtWith`. */
+  title?: string;
+  id?: string;
+  ref?: string;
+  className?: string;
+}
+
+/** The vfunc mark: `<a class="vf-mark" data-layer="ui">vfunc ui</a>`. An unknown layer warns in development and gives 'core'. */
+export declare function vsMark(layer?: VsMarkLayer, options?: VsMarkOptions): SafeHtml;
+
 export interface VsTagProps {
   label: VsContent;
   /** Default 'neutral'. */
@@ -1109,6 +1125,7 @@ declare const ui: {
   readonly vsProgress: typeof vsProgress;
   readonly vsButtonGroup: typeof vsButtonGroup;
   readonly vsBadge: typeof vsBadge;
+  readonly vsMark: typeof vsMark;
   readonly vsTag: typeof vsTag;
   readonly vsAvatar: typeof vsAvatar;
   readonly vsAlert: typeof vsAlert;
@@ -1178,6 +1195,7 @@ declare module '../../layer1/types/vfunc' {
     readonly vsProgress: typeof vsProgress;
     readonly vsButtonGroup: typeof vsButtonGroup;
     readonly vsBadge: typeof vsBadge;
+    readonly vsMark: typeof vsMark;
     readonly vsTag: typeof vsTag;
     readonly vsAvatar: typeof vsAvatar;
     readonly vsAlert: typeof vsAlert;

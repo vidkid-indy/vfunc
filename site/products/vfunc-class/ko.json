@@ -1,0 +1,195 @@
+{
+  "title": "vfunc-class — 업무 화면을 클래스로",
+  "description": "vfunc-class(layer3): 화면마다 클래스 하나. V* 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer3 · vfunc-class v{classVersion} · 아직 게시 전",
+      "title": "업무 화면을 클래스로",
+      "lead": "함수로 충분한 곳은 함수로 두고, 화면이 커지는 곳은 클래스로 묶습니다. 클래스 {classes}개(`VClass`, `V*` 컨트롤, 화면 템플릿, 앱 쉘)가 gzip {app}KB입니다.",
+      "note": "아직 npm에 게시 전입니다. 지금은 저장소의 `layer3/dist/`를 직접 불러 씁니다([아래 설치](#설치)). vfunc와 layer2가 먼저 필요합니다.",
+      "actions": [
+        { "label": "문서", "href": "@docs", "kind": "primary" },
+        { "label": "갤러리 열기", "href": "../layer3/examples/gallery/index.html" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer3", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "철학",
+      "text": "함수로 충분한 곳은 함수로 둡니다. 화면 하나에 검색줄, 그리드, 대화상자, 라우트가 얽히기 시작하면 클래스로 묶습니다. `VClass`는 생명주기 훅과 소유하는 자식을 주고, 화면 템플릿은 자리(place)를 미리 정해 두며, 모든 클래스는 폼 편집기가 읽을 수 있는 메타데이터를 가집니다. 일반 HTML과 layer1·layer2로 충분한 앱은 그대로 두어도 됩니다.",
+      "link": { "label": "클래스 앱 시작하기", "href": "class.md" }
+    },
+    {
+      "type": "diagram",
+      "id": "lifecycle",
+      "title": "실행 순서",
+      "lead": "`mount()`는 `ready`를 기다립니다. 훅은 Promise를 돌려줄 수 있고, 던지면 `onError`로 가며 `ready`가 reject됩니다.",
+      "alt": "클래스의 훅은 이 순서로 불립니다",
+      "steps": [
+        { "name": "onInit", "label": "초기 상태", "text": "아무것도 그리기 전에 불립니다. 초기 상태를 더 돌려줄 수 있습니다." },
+        { "name": "template", "label": "첫 그리기", "text": "`template(state)`가 `vf.html`로 마크업을 만듭니다. 자식이 들어갈 자리(`slot`)를 둡니다." },
+        { "name": "makeControls", "label": "컨트롤 만들기", "text": "컨트롤을 만들어 `add`로 자리에 넣습니다." },
+        { "name": "makeLayout", "label": "배치", "text": "배치를 합니다. 화면 템플릿에서는 봉인되어 있어 덮으면 개발 경고가 납니다." },
+        { "name": "refreshControls", "label": "데이터 채우기", "text": "데이터를 읽어 컨트롤을 채웁니다. 검색 템플릿은 처음과 검색할 때마다 다시 부릅니다." },
+        { "name": "ready", "label": "Promise", "text": "위 세 훅이 끝나면 확정되는 Promise입니다. `mount()`가 이것을 기다립니다." }
+      ],
+      "side": {
+        "title": "순서 밖에서 불리는 훅",
+        "items": [
+          { "name": "onMount", "text": "화면에 붙은 뒤에 불립니다. 자식의 `onMount`가 먼저입니다." },
+          { "name": "onUpdate", "text": "그릴 때마다 불립니다." },
+          { "name": "onDestroy", "text": "`destroy()`에서 소유한 자식이 정리된 뒤, 루트가 아직 화면에 있을 때 불립니다." },
+          { "name": "onError", "text": "훅이 던졌을 때 불립니다. 기본은 콘솔에 알립니다." }
+        ]
+      },
+      "code": { "page": "class-forms", "block": 0, "caption": "서브클래스에서 훅 채우기 (VSearchBodyForm)" }
+    },
+    {
+      "type": "cards",
+      "title": "무엇을 하나",
+      "more": "자세히",
+      "items": [
+        { "icon": "components", "title": "화면 템플릿", "text": "`VSearchGridForm`처럼 자리가 정해진 틀입니다. 배치는 봉인되어 있고, 자리 훅이 컨트롤을 돌려주면 템플릿이 자식으로 소유합니다.", "href": "class-forms.md" },
+        { "icon": "html", "title": "`V*` 컨트롤", "text": "layer2 컴포넌트마다(vfunc 마크 제외) `V*` 컨트롤이 하나씩 있고 모양이 같습니다. `getProp`/`setProp`/`setProps`, `on`/`off`, `getValue`/`setValue`입니다.", "href": "class-controls.md" },
+        { "icon": "engine", "title": "앱 쉘 `VApplication`", "text": "헤더, 사이드바 메뉴, 본문, 푸터와 라우트입니다. `canEnter`는 화면 편의일 뿐이고 권한은 서버가 확인합니다. 폼을 불러오지 못하면 `VErrorForm`을 보여 줍니다.", "href": "class-app.md" },
+        { "icon": "app", "title": "등록부와 메타데이터", "text": "모든 클래스가 props, 메서드, 이벤트, 훅, 자리를 `static meta`로 가집니다. 폼 편집기가 이것으로 목록과 속성 패널을 그립니다.", "href": "class-app.md#편집기를-위한-메타데이터" }
+      ]
+    },
+    {
+      "type": "templates",
+      "title": "폼 템플릿",
+      "lead": "탭마다 클래스 하나의 설명, 자리 그림, 코드가 있습니다. 자리는 클래스 메타데이터의 `regions`이고, 코드는 테스트에서 실제로 실행해 확인한 것입니다.",
+      "labels": { "code": "코드", "places": "자리", "props": "props", "none": "자리 없음", "open": "플레이그라운드에서 열기" },
+      "tabs": [
+        { "class": "VSearchGridForm" },
+        { "class": "VSearchGridGridForm" },
+        { "class": "VTreeMasterForm" },
+        { "class": "VSectionForm" },
+        { "class": "VTabFrameForm" },
+        { "class": "VDashboardForm" },
+        { "class": "VRecordForm" },
+        { "class": "VLoginForm" },
+        { "class": "VErrorForm" }
+      ]
+    },
+    {
+      "type": "embed",
+      "id": "playground",
+      "title": "플레이그라운드",
+      "lead": "클래스 {classes}개를 하나씩 고르고, props를 바꾸고, 메서드를 부르고, 이벤트와 만드는 코드와 `toJSON()`을 봅니다. 클래스 외의 모든 것은 `VClass.get(name).meta`에서 그리므로 폼 편집기가 쓰는 방식과 같습니다.",
+      "show": "플레이그라운드 열기",
+      "open": "새 창에서 열기",
+      "frameTitle": "vfunc-class 플레이그라운드",
+      "src": "../layer3/examples/playground/index.html"
+    },
+    {
+      "type": "cards",
+      "title": "샘플 프로젝트",
+      "lead": "layer3로 만든 완성형 관리자 사이트와 그 백엔드입니다. 로그인, 사용자·역할·메뉴 관리, 게시물, 설정, 로그, 엑셀까지 있습니다. 이 사이트에는 올라가 있지 않으므로 저장소를 받아 실행합니다.",
+      "more": "GitHub에서 보기",
+      "items": [
+        { "icon": "app", "title": "SimpleFrontend01", "text": "서버 대신 페이지 안의 모의 서버(WebAssembly로 컴파일한 SQLite)가 답해서 백엔드 없이 실행됩니다. 서버로 가는 호출은 `js/api/client.js` 한 파일을 지납니다. 저장소 루트에서 `python -m http.server 8080`을 띄우고 `http://localhost:8080/projects/SimpleFrontend01/`을 엽니다.", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" },
+        { "icon": "engine", "title": "SimpleBackend01", "text": "Spring Boot와 MyBatis로 만든 짝 백엔드입니다. 기본은 메모리 H2이고 프런트가 부르는 67개 호출에 모두 답합니다. JDK 17 이상에서 `projects/SimpleBackend01`에 가서 `./gradlew bootRun`을 실행하면 `http://127.0.0.1:8080/`이 같은 서버에서 프런트를 열어 줍니다.", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleBackend01" }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "AI로 만들기",
+      "lead": "화면을 클래스로 만들 때는 클래스 목록과 layer3 요약을 함께 주면 실제 있는 클래스와 훅으로 채웁니다. 프롬프트는 킷 파일에서 가져온 그대로입니다.",
+      "give": {
+        "lead": "vfunc와 vfunc-ui의 파일에 layer3 요약(`llms-class`)과 클래스 목록(`classes.md`)을 더합니다. 클래스 목록은 카탈로그에서 빌드가 만듭니다.",
+        "files": [
+          { "path": "llms.ko.txt", "use": "엔진의 규칙과 API 요약(한국어). 영어는 `llms.txt`", "copy": true },
+          { "path": "ai/ko/components.md", "use": "layer2 컴포넌트 목록. `V*` 컨트롤이 감싸는 것", "copy": true },
+          { "path": "llms-class.ko.txt", "use": "layer3 요약: 클래스, 템플릿, 규칙(한국어). 영어는 `llms-class.txt`", "copy": true },
+          { "path": "ai/ko/classes.md", "use": "클래스 목록: props, 메서드, 이벤트, 훅, 자리", "copy": true },
+          { "path": "llms-class-full.txt", "use": "큰 문맥용: layer3 요약 + 안내 + 클래스 목록(영어)" },
+          { "path": "AGENTS.md", "local": true, "use": "프로젝트 루트의 AI 규칙" }
+        ],
+        "first": "위 파일을 먼저 읽고, 프로젝트 루트에 AGENTS.md가 있으면 그 규칙을 지키세요. classes.md와 components.md에 있는 클래스, props, 훅만 쓰세요. 그다음 내가 붙여 넣는 요청을 처리하세요."
+      },
+      "cards": {
+        "title": "상황별 프롬프트",
+        "lead": "카드마다 언제 쓰는지, 붙여 넣을 프롬프트(접혀 있고 복사 버튼은 늘 보입니다), 결과에서 확인할 것을 적었습니다.",
+        "items": [
+          {
+            "kit": "prompt-build-app",
+            "title": "업무 앱 전체",
+            "when": "메뉴, 라우트, 화면 여러 개가 있는 앱을 처음부터 만들 때.",
+            "files": ["`llms.ko.txt`", "`llms-class.ko.txt`", "`ai/ko/components.md`", "`ai/ko/classes.md`", "화면 설명"],
+            "check": [
+              "`classes.md`와 `components.md`에 있는 이름만 썼다",
+              "화면마다 클래스 하나이고 가장 가까운 템플릿 위에 있으며 `makeLayout()`을 건드리지 않았다",
+              "데이터는 `refreshControls()`에서 읽고 값은 `getValue`와 `setValue`로 다룬다",
+              "`canEnter`는 화면 편의일 뿐이고 토큰이나 역할을 `localStorage`에 두지 않는다",
+              "데이터 파일은 그리드, 차트, 트리를 쓸 때만 불렀다"
+            ],
+            "mistake": "`makeLayout()`을 덮어씁니다.",
+            "follow": "`makeLayout()`은 템플릿이 봉인해 두었으니 덮지 마세요. 컨트롤은 `makeControls()`에서 만들고 자리의 훅이 돌려주게 해 주세요."
+          },
+          {
+            "kit": "prompt-build-screen",
+            "title": "화면 하나를 템플릿으로",
+            "when": "화면 하나를 설명만으로 만들 때. 알맞은 폼 템플릿을 고르는 데서 시작합니다.",
+            "files": ["`llms.ko.txt`", "`llms-class.ko.txt`", "`ai/ko/components.md`", "`ai/ko/classes.md`", "화면 설명"],
+            "check": [
+              "고른 템플릿과 버린 후보, 이유가 적혀 있다",
+              "자리의 훅이 Promise가 아니라 바로 값을 돌려주고, 비동기는 `makeControls()`와 `refreshControls()`에 있다",
+              "`add`, `search`, `refresh` 같은 엔진 이름으로 메서드를 정의하지 않았다",
+              "마크업은 `vf.html`이고 훅은 `data-action`에 건다",
+              "서버가 확인해야 할 것이 적혀 있다"
+            ],
+            "mistake": "자리의 훅에서 Promise를 돌려줍니다.",
+            "follow": "자리의 훅은 컨트롤을 바로 돌려주고, 데이터를 기다리는 일은 `refreshControls()`나 데이터 훅(`getGridData()` 등)에 두세요."
+          },
+          {
+            "kit": "prompt-port-screen",
+            "title": "옛 화면 옮기기",
+            "when": "파일럿 vfunc 클래스, jQuery 페이지, JSP 화면을 옮길 때. 한 화면씩 맡기세요.",
+            "files": ["`llms.ko.txt`", "`llms-class.ko.txt`", "`ai/ko/components.md`", "`ai/ko/classes.md`", "옛 화면의 HTML과 코드"],
+            "check": [
+              "옛 화면의 동작이 새 클래스에 있거나 \"옮기지 않음\"에 적혀 있다",
+              "인라인 style, 원시 색, 문자열 핸들러, 인라인 스크립트가 남지 않았다",
+              "셀렉터가 CSS 클래스가 아니라 `data-action`, `data-ref`, `id`에 걸려 있다",
+              "로그인, 토큰, 역할을 `localStorage`에 두지 않고 서버가 검사한다",
+              "클래스 이름과 props가 `classes.md`에 있다"
+            ],
+            "mistake": "예약된 이름(`add`, `search`)으로 메서드를 정의합니다.",
+            "follow": "`add`, `remove`, `search`, `refresh` 같은 이름은 엔진이 쓰니 `addPost`, `searchUsers`처럼 바꿔 주세요."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "설치",
+      "items": [
+        { "title": "저장소의 파일", "text": "아직 npm에 게시 전이라 CDN 주소도 없습니다. 지금은 저장소의 `dist/` 파일을 불러 씁니다. 순서는 vfunc, vfunc-ui, vfunc-class입니다.", "snippet": "class-files", "lang": "html", "wide": true },
+        { "title": "게시 뒤에는 npm", "text": "게시된 뒤에 쓸 명령입니다. `vfunc-class`는 `vfunc` 1.3.0 이상이 필요합니다.", "snippet": "class-npm", "lang": "bash", "wide": true }
+      ]
+    },
+    {
+      "type": "faq",
+      "title": "자주 묻는 질문",
+      "items": [
+        { "q": "클래스를 꼭 써야 하나요?", "a": "아니요. 일반 HTML과 layer1·layer2로 충분한 곳은 그대로 두세요. layer3는 화면이 커지는 곳에서만 씁니다. [vfunc](vfunc.md)와 [vfunc-ui](vfunc-ui.md)만으로 만든 앱도 그대로 유효합니다." },
+        { "q": "`class` 키워드를 써야 하나요? IE11은요?", "a": "`class X extends vf.VClass`로 써도 되고, 소스가 `class` 키워드를 쓰지 않아 ES5에서는 `VClass.extend`로 상속할 수 있습니다. IE11은 `vfunc-class.legacy.min.js`와 `vfunc-class.legacy.css`(또는 `vfunc-full.legacy.min.js`)를 씁니다. 선택 파일 중 `-data`와 `-auth`에는 legacy 빌드가 있고, 써드파티 래퍼 파일에는 없습니다." },
+        { "q": "메서드 이름으로 쓰면 안 되는 이름이 있나요?", "a": "`add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`입니다. 엔진과 템플릿이 부르는 이름이라서, 정의한 클래스는 만들 때 `TypeError`로 바로 실패합니다(운영용 `.min.js`도 같습니다). `addPost`, `removeRows`처럼 다른 이름을 쓰세요." },
+        { "q": "로그인과 권한은 어디에 두나요?", "a": "서버입니다. `canEnter`와 라우트 가드는 화면 편의일 뿐 접근 통제가 아니고, 쉘은 로그인을 저장하지 않습니다. 세션은 HttpOnly 쿠키에, 잠금과 시도 제한은 서버에 두세요. `VLoginForm`은 비밀번호를 저장하지 않고 실패하면 지웁니다." },
+        { "q": "내 템플릿이나 컨트롤을 만들 수 있나요?", "a": "템플릿은 가까운 템플릿(`VSearchBodyForm` 등)을 상속해 훅을 채웁니다. 내 layer2형 함수를 `V*` 컨트롤로 감싸려면 `vf.VControl.define({ meta, tier })`입니다. 내 클래스는 `static meta`를 가져야 등록부에 올라갑니다. [컨트롤과 컨테이너](class-controls.md)를 보세요." },
+        { "q": "아직 없는 것은 무엇인가요?", "a": "단계별 마법사 폼과 월간 달력입니다. 위 부품으로 만들 수 있고, `SimpleFrontend01`이 보기입니다. 또 아직 게시 전(0.8.0)이라 1.0.0 전에는 새 MINOR 버전에서 API가 바뀔 수 있습니다." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "직접 열어 보세요",
+      "text": "모든 클래스를 보여 주는 갤러리와 클래스 앱의 설명을 먼저 보세요.",
+      "actions": [
+        { "label": "클래스 앱 문서", "href": "class.md", "kind": "primary" },
+        { "label": "갤러리 열기", "href": "../layer3/examples/gallery/index.html" }
+      ]
+    }
+  ]
+}

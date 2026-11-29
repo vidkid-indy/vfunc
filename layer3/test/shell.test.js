@@ -23,6 +23,29 @@ function host() {
   return el;
 }
 
+test('VApplication mark (D-062): vf.vsMark("class") after the title when mark is true, nothing otherwise', async () => {
+  const plain = new VApplication({ title: 'Admin <b>' });
+  await plain.mount(host());
+  assert.equal(plain.$node.querySelector('.vf-mark'), null, 'the default is no mark');
+  assert.equal(plain.$node.querySelector('.v-app__title').textContent, 'Admin <b>');
+  plain.destroy();
+  const marked = new VApplication({ title: 'Admin <b>', mark: true });
+  await marked.mount(host());
+  const title = marked.$node.querySelector('.v-app__title');
+  assert.equal(title.querySelector('b'), null, 'the title is still escaped');
+  const mark = title.querySelector('a.vf-mark');
+  assert.ok(mark, 'the mark is inside the title');
+  assert.equal(mark.getAttribute('data-layer'), 'class');
+  assert.equal(mark.textContent, 'vfunc class');
+  assert.equal(title.textContent, 'Admin <b> vfunc class');
+  assert.equal(title.firstChild.nodeType, 3, 'the title text comes first');
+  assert.equal(VApplication.meta.props.mark.default, false);
+  marked.setState({ title: 'Other' });
+  await flush();
+  assert.equal(marked.$node.querySelector('.v-app__title a.vf-mark') !== null, true, 'it stays through a new draw');
+  marked.destroy();
+});
+
 function key(target, name) {
   target.dispatchEvent(new window.KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
 }

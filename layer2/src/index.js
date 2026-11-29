@@ -21,6 +21,7 @@ import { vsSlider } from './components/slider.js';
 import { vsProgress } from './components/progress.js';
 import { vsButtonGroup } from './components/button-group.js';
 import { vsBadge } from './components/badge.js';
+import { vsMark } from './components/mark.js';
 import { vsTag } from './components/tag.js';
 import { vsAvatar } from './components/avatar.js';
 import { vsAlert } from './components/alert.js';
@@ -74,6 +75,7 @@ const members = {
   vsProgress: vsProgress,
   vsButtonGroup: vsButtonGroup,
   vsBadge: vsBadge,
+  vsMark: vsMark,
   vsTag: vsTag,
   vsAvatar: vsAvatar,
   vsAlert: vsAlert,
@@ -153,6 +155,7 @@ export {
   vsProgress,
   vsButtonGroup,
   vsBadge,
+  vsMark,
   vsTag,
   vsAvatar,
   vsAlert,

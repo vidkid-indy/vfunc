@@ -1,0 +1,248 @@
+{
+  "title": "vfunc — UI를 함수로",
+  "description": "vfunc(layer1): 빌드 없이 쓰는 순수 JavaScript UI 엔진. 있는 HTML에 동작을 붙이고, 작은 SPA도 만듭니다.",
+  "sections": [
+    {
+      "type": "hero",
+      "eyebrow": "layer1 · v{version}",
+      "title": "UI를 함수로",
+      "lead": "`vf.vfunc`는 `state`, `render`, `delegates`로 된 평범한 객체 하나로 화면 조각을 만듭니다. 빌드 도구도 Virtual DOM도 없고, 크기는 gzip {engine}KB입니다.",
+      "install": "npm i vfunc@{version}",
+      "note": "CDN 주소와 SRI는 [아래 설치](#설치)에 있습니다.",
+      "actions": [
+        { "label": "문서", "href": "@docs", "kind": "primary" },
+        { "label": "따라하기", "href": "tutorial.md" },
+        { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/layer1", "kind": "ghost" }
+      ]
+    },
+    {
+      "type": "cards",
+      "title": "왜 vfunc인가",
+      "more": "자세히",
+      "items": [
+        { "icon": "bolt", "title": "빌드가 없습니다", "text": "`<script>` 한 줄이면 됩니다. 번들러도 JSX도 의존성도 없어서, 개발자 도구에 보이는 코드가 직접 쓴 코드입니다.", "href": "getting-started.md" },
+        { "icon": "html", "title": "있는 HTML에 붙입니다", "text": "퍼블리셔가 만든 페이지를 다시 쓰지 않고, 제어가 필요한 곳에만 `vf.attach`로 동작을 붙입니다. 요소의 속성과 리스너는 그대로 남습니다.", "href": "guide.md#기존-html-제어-vfattach" },
+        { "icon": "shield", "title": "기본이 안전합니다", "text": "`vf.html`이 값이 들어가는 위치(본문, 속성, URL)에 맞게 이스케이프하고, `on*` 속성과 `javascript:` 주소는 거부합니다.", "href": "guide.md#안전한-html-vfhtml" },
+        { "icon": "pointer", "title": "이벤트는 위임 하나로", "text": "`data-action` 같은 속성에 이벤트를 걸면 루트의 리스너 하나가 목록 전체를 처리합니다. 행마다 리스너를 만들지 않습니다.", "href": "guide.md#이벤트" },
+        { "icon": "route", "title": "작은 SPA 도구", "text": "라우터(`vf.router`), 공용 상태(`vf.store`), 다국어(`vf.i18n`), 날짜·숫자 포맷(`vf.fmt`)이 한 파일에 있습니다.", "href": "spa.md" },
+        { "icon": "history", "title": "IE11용 파일도 있습니다", "text": "`vfunc.legacy.min.js`는 IE11과 Edge IE 모드를 위한 파일입니다. API는 같고, 앱 코드는 ES5로 씁니다.", "href": "extend.md#ie11edge-ie-모드" }
+      ]
+    },
+    {
+      "type": "showcase",
+      "title": "직접 해 보기",
+      "lead": "탭마다 예제의 코드와 실행 결과가 있습니다. 코드는 저장소의 예제 파일에서 가져온 그대로입니다.",
+      "labels": { "html": "HTML", "result": "결과", "open": "예제 열기" },
+      "tabs": [
+        { "label": "1 기본", "example": "01-hello", "text": "`vf.vfunc`에 `state`, `render`, `delegates`를 주면 컴포넌트가 됩니다. 입력값은 `vf.html`이 이스케이프하므로 `<b>굵게</b>`를 넣어도 글자로 나옵니다." },
+        { "label": "2 상태", "example": "02-counter", "text": "상태를 바꾸면 렌더가 예약됩니다. 한 tick 안의 변경은 렌더 한 번으로 묶여서, +10 버튼은 상태를 열 번 바꿔도 한 번만 그립니다." },
+        { "label": "3 목록", "example": "03-todo", "text": "목록 전체에 이벤트 위임 하나입니다. 행마다 리스너나 인스턴스를 만들지 않고 `data-action`으로 찾습니다. 사용자 입력도 이스케이프됩니다." },
+        { "label": "4 메서드와 refs", "example": "04-methods-refs", "text": "`methods`는 밖에서 부를 수 있는 공개 기능이고, `refs`는 `data-ref`로 자기 요소를 찾습니다. 페이지의 평범한 버튼은 `vf.attach`로 동작만 얻어 메서드를 부릅니다." },
+        { "label": "5 합성", "example": "05-composition", "text": "`childs`와 슬롯(`targetId`)으로 컴포넌트를 조립합니다. 레이아웃이 다시 그려져도 자식의 상태는 유지됩니다." }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "같은 위젯, 세 가지 방식",
+      "lead": "할 일 추가와 목록을 Vanilla JS, vfunc, React로 쓴 코드를 [비교](compare.md) 페이지에서 볼 수 있습니다. 줄 수는 그 페이지의 코드를 센 값입니다(빈 줄 제외). 어느 쪽이 항상 낫다는 뜻은 아닙니다.",
+      "head": ["", "Vanilla", "vfunc", "React"],
+      "rows": [
+        ["이 예의 코드 줄 수", "{lineVanilla}", "{lineVfunc}", "{lineReact}"],
+        ["빌드", "없음", "없음", "필요"],
+        ["이스케이프", "직접(이 예는 빠져 있음)", "위치별 자동", "자동"],
+        ["기존 HTML에 동작만 붙이기", "직접", "`vf.attach`", "어려움"]
+      ],
+      "link": { "label": "세 방식의 코드와 비교표", "href": "compare.md" }
+    },
+    {
+      "type": "steps",
+      "title": "점진적 전환: 퍼블리싱 HTML에서 컴포넌트까지",
+      "lead": "한 번에 다시 쓰지 않아도 됩니다. 움직이는 곳부터 하나씩 바꿉니다.",
+      "items": [
+        { "title": "퍼블리싱 HTML 그대로", "text": "받은 페이지의 마크업은 그대로 둡니다. 인라인 스크립트와 `onclick` 같은 안전하지 않은 부분은 걷어 내고, 동작에 쓸 훅 속성만 답니다. 전후 비교를 보세요.", "href": "../layer1/examples/14-before-after-conversion/index.html" },
+        { "title": "움직이는 곳만 `vf.attach`", "text": "검색창이나 표처럼 제어가 필요한 곳에만 붙입니다. 마크업과 입력값은 그대로이고 동작만 더해집니다.", "href": "../layer1/examples/06-attach-published-html/index.html" },
+        { "title": "반복되는 조각은 컴포넌트로", "text": "로직은 그대로 두고 `render` 마크업만 퍼블리싱 HTML로 바꿉니다. 나중에 도착한 퍼블리싱 HTML을 합치는 예입니다.", "href": "../layer1/examples/20-merge-published/index.html" }
+      ]
+    },
+    {
+      "type": "prompts",
+      "id": "ai",
+      "title": "AI로 만들기",
+      "lead": "AI 코딩 도구에 규칙과 레퍼런스를 주고 용도에 맞는 프롬프트를 붙여 넣으세요. 프롬프트는 킷 파일에서 가져온 그대로라서 사이트와 npm 패키지의 프롬프트가 늘 같습니다.",
+      "give": {
+        "lead": "vfunc는 요약 `llms.ko.txt`와 프로젝트 루트의 `AGENTS.md`면 시작할 수 있습니다.",
+        "files": [
+          { "path": "llms.ko.txt", "use": "코드를 쓰는 데 필요한 요약: 규칙과 API(한국어). 영어는 `llms.txt`", "copy": true },
+          { "path": "llms-full.txt", "use": "큰 문맥용: 요약 + 전체 매뉴얼 + 타입 선언(영어)" },
+          { "path": "AGENTS.md", "local": true, "use": "프로젝트 루트의 AI 규칙. 스타터에 들어 있고, `ai/ko/AGENTS.template.md`를 복사해도 됩니다" }
+        ],
+        "first": "위 파일을 먼저 읽고, 프로젝트 루트에 AGENTS.md가 있으면 그 규칙을 지키세요. 그다음 내가 붙여 넣는 요청을 처리하세요."
+      },
+      "cards": {
+        "title": "상황별 프롬프트",
+        "lead": "카드마다 언제 쓰는지, 붙여 넣을 프롬프트(접혀 있고 복사 버튼은 늘 보입니다), 결과에서 확인할 것을 적었습니다.",
+        "items": [
+          {
+            "kit": "prompt-html-to-vfunc",
+            "title": "퍼블리싱 HTML을 앱으로",
+            "when": "퍼블리셔가 만든 정적 HTML에 동작을 붙일 때. 한 페이지씩 맡기세요.",
+            "files": ["`llms.ko.txt`", "퍼블리싱 HTML(과 CSS)"],
+            "check": [
+              "정적 영역의 마크업이 그대로이고 훅 속성만 더해졌다",
+              "`render`는 내용이 바뀌는 가장 작은 요소에만 붙었다",
+              "퍼블리셔의 클래스에 거는 셀렉터가 없다",
+              "인라인 스크립트, 인라인 핸들러, `javascript:`가 없고 CSP 메타 태그가 있다",
+              "폼의 입력값이 유지된다",
+              "개발용 파일로 열어도 콘솔에 오류와 경고가 없다"
+            ],
+            "mistake": "퍼블리싱 HTML 전체를 `render`로 다시 쓰거나 퍼블리셔의 클래스를 셀렉터로 씁니다.",
+            "follow": "HTML 전체를 다시 쓰지 말고, 내용이 바뀌는 가장 작은 요소에만 `vf.attach`를 붙이세요. 동작은 `data-action`과 `data-ref`에 연결하고 나머지 마크업은 그대로 두세요."
+          },
+          {
+            "kit": "prompt-spa-scaffold",
+            "title": "요구사항으로 SPA 뼈대",
+            "when": "요구사항에서 시작해 스타터 구조로 앱 골격을 만들 때.",
+            "files": ["`llms.ko.txt`", "`AGENTS.md`", "스타터 폴더"],
+            "check": [
+              "모든 라우트에 페이지가 있고 없는 경로를 위한 화면도 있다",
+              "데이터를 읽는 화면에 로딩, 오류, 빈 상태가 있다",
+              "공용 상태는 `store.js`의 함수로만 바뀐다",
+              "보이는 문구가 하드코딩되지 않았고 두 로케일 파일에 키가 모두 있다",
+              "JS에 색과 크기가 없고 CSS는 토큰만 쓴다",
+              "모든 화면을 눌러 보아도 콘솔에 오류와 경고가 없다"
+            ],
+            "mistake": "React의 훅(`useState` 같은)이나 JSX를 쓰는 코드를 줍니다.",
+            "follow": "React의 훅이나 JSX 없이 `vf.vfunc`의 `state`, `render`, `delegates`로 다시 써 주세요."
+          },
+          {
+            "kit": "prompt-add-feature",
+            "title": "기능 추가",
+            "when": "있는 앱에 기능 하나를 더할 때.",
+            "files": ["`llms.ko.txt`", "`AGENTS.md`", "관련 프로젝트 파일"],
+            "check": [
+              "기존 동작이 그대로다(눌러 본 화면을 적었다)",
+              "새 마크업은 `vf.html`을 거치고 새 이벤트는 `data-action`에 건다",
+              "새 문구가 모든 로케일 파일에 있고 날짜와 숫자는 `vf.fmt`로 쓴다",
+              "새 타이머, 리스너, 구독은 `onDestroy`에서 해제한다",
+              "JS에 디자인 값이 없고 CSS는 토큰만 쓴다"
+            ],
+            "mistake": "기능과 상관없는 파일까지 고칩니다. 프롬프트는 바꾸는 범위를 최소로 하라고 요구합니다.",
+            "follow": "바꾼 범위를 줄여 주세요. 기능에 꼭 필요한 파일만 고치고 나머지는 그대로 두세요."
+          },
+          {
+            "kit": "prompt-debug",
+            "title": "버그 찾기",
+            "when": "증상은 있는데 원인을 모를 때. 콘솔 출력(경고 포함)과 관련 파일을 함께 주세요.",
+            "files": ["`llms.ko.txt`", "콘솔 출력 전체", "관련 파일"],
+            "check": [
+              "원인이 한두 문장과 증거로 설명되어 있다",
+              "수정이 증상이 아니라 원인을 고치고 줄 수가 적다",
+              "고친 뒤 확인하는 방법과 영향받을 곳이 적혀 있다",
+              "원인을 모르면 무엇을 로그로 찍을지 적혀 있다"
+            ],
+            "mistake": "콘솔의 `[vfunc]` 경고를 빼고 증상만 줍니다.",
+            "follow": "콘솔의 `[vfunc]` 메시지를 모두 붙였습니다. 프롬프트 표의 알려진 원인과 맞춰 보고, 원인을 먼저 말한 뒤 고쳐 주세요."
+          },
+          {
+            "kit": "prompt-migrate-from-react-vue",
+            "title": "React·Vue에서 옮기기",
+            "when": "컴포넌트나 화면 하나를 vfunc로 옮길 때. 한 번에 하나씩.",
+            "files": ["`llms.ko.txt`", "`AGENTS.md`", "옮길 컴포넌트"],
+            "check": [
+              "행마다 컴포넌트가 아니라 목록 전체에 위임 리스너 하나다",
+              "입력은 키마다 다시 그리지 않고 값을 저장해 두었다가 제출이나 blur에 그린다",
+              "타이머와 구독의 정리가 `onDestroy`에 있다",
+              "마크업은 모두 `vf.html`을 거치고 데이터로 `innerHTML`을 쓰지 않는다",
+              "콘솔에 오류와 경고가 없다"
+            ],
+            "mistake": "목록 행마다 컴포넌트를 만들고 입력을 키마다 다시 그립니다.",
+            "follow": "목록 행마다 인스턴스를 만들지 말고 컨테이너에 위임 리스너 하나를 두세요. 입력은 키마다 `setState`하지 말고 값을 저장해 두세요."
+          },
+          {
+            "kit": "prompt-deploy-setup",
+            "title": "배포·캐시 설정",
+            "when": "서버(Apache, Nginx, IIS 등)에 올리고 새 릴리스가 모든 사용자에게 가게 할 때.",
+            "files": ["`llms.ko.txt`", "서버 이름과 앱 경로"],
+            "check": [
+              "`index.html`과 `version.json`은 `no-cache`다",
+              "버전 폴더를 쓴다면 그 아래는 `immutable`로 길게 캐시한다",
+              "CSP의 `script-src`에 `'unsafe-inline'`이 없다",
+              "확신 없는 서버 지시문에 `VERIFY:`가 붙어 있다",
+              "`curl -I`로 헤더를 확인하는 명령이 있다"
+            ],
+            "mistake": "Service Worker를 기본으로 넣습니다. 프롬프트는 팀이 오프라인을 요구했을 때만 넣으라고 합니다.",
+            "follow": "오프라인 요구가 없으니 Service Worker는 빼 주세요. 대신 `version.json`과 업데이트 플러그인으로 새 릴리스가 가게 하세요."
+          }
+        ]
+      },
+      "compare": {
+        "title": "같은 요청, 세 가지 결과",
+        "lead": "같은 할 일 목록을 Vanilla JS, vfunc, vfunc-ui로 요청하는 문장과 **기준 답안**입니다. AI가 만든 코드가 아니라, 요청이 겨냥하는 모양을 보여 주려고 사람이 쓴 코드입니다.",
+        "labels": { "request": "요청 문장", "answer": "기준 답안", "lines": "줄", "bytes": "바이트" },
+        "note": "줄 수는 빈 줄을 뺀 값이고 기능 범위가 달라서 서로 견주는 값이 아닙니다. Vanilla와 vfunc 답안은 [비교](compare.md) 페이지의 짧은 코드이고, vfunc-ui 답안은 [따라하기](tutorial.md) 5단계의 앱입니다.",
+        "tabs": [
+          {
+            "label": "Vanilla",
+            "request": "프레임워크 없이 순수 JavaScript로 할 일 목록을 만들어 주세요. 입력칸에 글을 쓰고 [추가]를 누르면 목록 맨 아래에 항목이 생기고 입력칸은 비워집니다. 조건: 사용자가 쓴 글은 HTML로 해석되지 않아야 하고, 인라인 `onclick`을 쓰지 않으며, 콘솔에 오류가 없어야 합니다.",
+            "source": { "compare": 0 },
+            "note": "이 기준 답안은 compare 페이지의 짧은 예라서 이스케이프 조건을 지키지 않습니다(그 페이지가 보여 주려는 점입니다). 같은 조건을 요구하면 `textContent`나 이스케이프 함수를 쓰는 답이 와야 합니다."
+          },
+          {
+            "label": "vfunc",
+            "request": "vfunc.js로 같은 할 일 목록을 만들어 주세요. `llms.txt`와 `AGENTS.md`의 규칙을 따릅니다. 입력칸에 글을 쓰고 [추가]를 누르면 목록에 항목이 생깁니다. 조건: 마크업은 `vf.html`로만 만들고, 이벤트는 `data-action`에 `delegates`로 걸고, 사용자가 쓴 글은 이스케이프되어야 하며, 콘솔에 경고가 없어야 합니다.",
+            "source": { "compare": 1 },
+            "note": "`vf.html`이 위치에 맞게 이스케이프하고, 이벤트는 루트의 위임 하나가 처리합니다."
+          },
+          {
+            "label": "vfunc-ui",
+            "request": "vfunc.js와 vfunc-ui로 할 일 앱을 만들어 주세요. 할 일을 추가하고, 완료 표시를 하고, 삭제할 수 있어야 하며 새로고침해도 목록이 남아야 합니다. 조건: 버튼은 `vsButton`, 빈 목록은 `vsEmptyState`, 삭제 전 확인은 `vfConfirm`, 알림은 `vfToast`를 쓰고, `components.md`에 있는 이름과 props만 쓰며, 마크업은 `vf.html`로만 만들고, 콘솔에 경고가 없어야 합니다.",
+            "source": { "file": "site/tutorial/{lang}/05-components/app.js" },
+            "note": "따라하기 5단계의 `app.js`입니다. 완료 표시, 저장, 삭제 확인, 알림이 더해져 있어서 위 두 답안보다 깁니다."
+          }
+        ]
+      }
+    },
+    {
+      "type": "install",
+      "title": "설치",
+      "items": [
+        { "title": "CDN `<script>`", "text": "운영에서는 정확한 버전과 SRI(`integrity`), `crossorigin`을 붙입니다. 해시는 빌드가 파일에서 계산합니다.", "snippet": "cdn", "lang": "html" },
+        { "title": "npm", "text": "번들러를 쓰는 프로젝트에서는 패키지로 받습니다.", "snippet": "npm", "lang": "js" }
+      ],
+      "starter": {
+        "title": "스타터로 시작",
+        "text": "라우터, 다국어, 테마가 들어 있는 앱 골격과 AI용 규칙 파일이 폴더 하나에 있습니다.",
+        "steps": [
+          "스타터 zip을 받습니다.",
+          "압축을 풀고 그 폴더에서 `python -m http.server 8080`으로 서버를 켭니다.",
+          "폴더를 AI 코딩 도구(Claude Code, Cursor, Codex 등)로 엽니다.",
+          "첫 프롬프트를 붙여 넣습니다."
+        ],
+        "download": "스타터 받기",
+        "more": { "label": "스타터와 AI", "href": "starter.md" }
+      }
+    },
+    {
+      "type": "faq",
+      "title": "자주 묻는 질문",
+      "items": [
+        { "q": "전부 바꿔야 하나요?", "a": "아니요. 이미 있는 페이지는 그대로 두고, 제어가 필요한 곳에만 `vf.attach`로 동작을 붙입니다. `data-action`, `data-ref`, `id`에 건 동작은 퍼블리셔의 클래스가 바뀌어도 유지됩니다." },
+        { "q": "React나 Vue와 무엇이 다른가요?", "a": "빌드, JSX, Virtual DOM이 없고 컴포넌트는 `state`, `render`, `delegates`로 된 객체입니다. 대부분의 업무 화면과 작은 SPA에는 충분하지만, 수천 행을 자주 갱신하는 화면이나 큰 팀의 대규모 앱은 React·Vue가 더 맞을 수 있습니다. [비교](compare.md)를 보세요." },
+        { "q": "layer1만으로 충분한가요?", "a": "컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어, 포맷이 vfunc에 있어서 작은 SPA는 이것만으로 만들 수 있습니다. 버튼, 폼, 표 같은 화면 조각이 필요하면 선택 파일인 [vfunc-ui](vfunc-ui.md)를 더합니다." },
+        { "q": "서버 템플릿(JSP, PHP 등)과 같이 쓸 수 있나요?", "a": "서버나 정적 파일이 HTML을 만들고 vfunc가 동작만 붙이는 방식이 기본 전제입니다. 검색 엔진은 그 HTML을 읽습니다. 이 사이트도 그렇게 만들었습니다." },
+        { "q": "Virtual DOM이 없는데 성능은요?", "a": "`render`는 요소 안쪽 마크업을 `innerHTML`로 통째로 바꾸고, `data-vf-keep` 영역과 자식 컴포넌트는 옮겨 붙여 유지합니다. 한 tick의 여러 상태 변경은 렌더 한 번으로 묶입니다. keyed diff가 없어서 몇 행만 바뀌는 큰 목록은 느려질 수 있고, 그럴 때는 바뀐 행만 그리는 공식 플러그인 [`vf.ext.list`](extend.md#공식-플러그인-vfextlist)를 씁니다. 측정값은 [FAQ](faq.md#큰-목록은-얼마나-느린가요)에 있습니다." },
+        { "q": "Redux 같은 것 없이 SPA와 공용 상태를 만들 수 있나요?", "a": "`vf.router`(해시 또는 history 모드), `vf.store`(구독, 한 tick에 한 번 알림), `vf.i18n`이 vfunc에 들어 있습니다. 별도 라이브러리 없이 작은 SPA를 만들 수 있습니다. [SPA 가이드](spa.md)를 보세요." },
+        { "q": "IE11도 되나요?", "a": "`vfunc.legacy.min.js`가 IE11과 Edge IE 모드용입니다. API는 같고 Promise 폴리필만 들어 있으며, 앱 코드도 ES5로 써야 합니다(템플릿 리터럴 대신 `vf.tpl`). [확장, 플러그인, IE](extend.md#ie11edge-ie-모드)를 보세요." }
+      ]
+    },
+    {
+      "type": "cta",
+      "title": "시작해 보세요",
+      "text": "파일 세 개로 할 일 앱을 만들어 보거나, 라우터와 다국어가 들어 있는 스타터로 시작하세요.",
+      "actions": [
+        { "label": "따라하기", "href": "tutorial.md", "kind": "primary" },
+        { "label": "스타터와 AI", "href": "starter.md" }
+      ]
+    }
+  ]
+}

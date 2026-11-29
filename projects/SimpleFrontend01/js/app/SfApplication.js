@@ -59,7 +59,7 @@ export class SfApplication extends vf.VApplication {
   static async create(user, handlers) {
     const tree = await call('menus.mine');
     const { menu, routes, allowed } = build(tree);
-    const app = new SfApplication({ title: vf.t('app.title'), menu, routes, notFound: NotFoundForm, deniedRoute: '/denied', user, handlers });
+    const app = new SfApplication({ title: vf.t('app.title'), mark: true, menu, routes, notFound: NotFoundForm, deniedRoute: '/denied', user, handlers });
     app.allowed = allowed;
     return app;
   }

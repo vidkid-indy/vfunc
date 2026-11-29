@@ -19,9 +19,9 @@
   },
   "layers": {
     "title": "Three files",
-    "engine": { "name": "vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "size": "{engine} KB gzipped" },
-    "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "size": "{ui} KB gzipped" },
-    "app": { "name": "vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "size": "{app} KB gzipped" }
+    "engine": { "name": "vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "more": { "label": "Learn more", "href": "vfunc.md" }, "size": "{engine} KB gzipped" },
+    "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "more": { "label": "Learn more", "href": "vfunc-ui.md" }, "size": "{ui} KB gzipped" },
+    "app": { "name": "vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "more": { "label": "Learn more", "href": "vfunc-class.md" }, "size": "{app} KB gzipped" }
   },
   "features": {
     "title": "What is different",
@@ -49,6 +49,7 @@
     "lead": "`vs*` returns a piece of HTML; `vf*` returns a live instance. Texts come in English and Korean; colors follow the design tokens.",
     "image": "The component gallery",
     "link": { "label": "The full list", "href": "components.md" },
+    "more": { "label": "About vfunc-ui", "href": "vfunc-ui.md" },
     "gallery": { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" }
   },
   "app": {
@@ -60,7 +61,8 @@
       "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."
     ],
     "link": { "label": "How layer 3 works", "href": "class.md" },
-    "sample": { "label": "The sample project", "href": "class.md#the-sample-project" },
+    "more": { "label": "About vfunc-class", "href": "vfunc-class.md" },
+    "sample": { "label": "The sample project", "href": "class-app.md#the-sample-project" },
     "source": { "label": "Source on GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {
@@ -71,6 +73,7 @@
       "Latest results of AI solving the {evalTasks} evaluation tasks in one go: {evalRuns}"
     ],
     "link": { "label": "Build apps with the starter and AI", "href": "starter.md" },
+    "more": { "label": "Prompts by layer and measured results", "href": "vfunc.md#ai" },
     "kit": { "label": "Prompt kit", "href": "ai.md" }
   },
   "start": {
@@ -81,6 +84,20 @@
       { "title": "Give the AI the rules", "text": "Hand `AGENTS.md` and `llms.txt` to your AI tool.", "href": "starter.md#first-setup" },
       { "title": "Ask for one screen at a time", "text": "Start with one of the ten practice projects.", "href": "starter.md#ten-practice-projects" }
     ]
+  },
+  "mark": {
+    "title": "The vfunc mark",
+    "lead": "An app built with vfunc can carry a small mark beside its title that says which layer it is built on. It is optional, and you may change how it looks. The mark beside the title at the top of SimpleFrontend01 is this one.",
+    "items": [
+      { "name": "vfunc core", "text": "Layer 1. Only `vfunc.js`." },
+      { "name": "vfunc ui", "text": "Layer 2. The components of `vfunc-ui` as well." },
+      { "name": "vfunc class", "text": "Layer 3. Screens made of the classes and form templates of `vfunc-class`." }
+    ],
+    "rule": "Show only the highest layer. An app on layer 3 also uses layers 1 and 2, so it shows `vfunc class`.",
+    "easy": "The easy ways come first.",
+    "class": "Layer 3: one property of the app shell shows `vfunc class` after the title.",
+    "ui": "Layer 2: `vf.vsMark('ui')` returns the mark as markup (`'core'` and `'class'` work the same way); put it in any `vf.html`. Its look is the class `vf-mark` of `vfunc-ui.css`.",
+    "copy": "An app that uses only `vfunc.js` (layer 1) has no components, so copy the HTML and CSS below. The CSS uses only vfunc design tokens, so it takes the colours of your app. It is the same rule as `vf-mark` in `vfunc-ui.css`."
   },
   "faq": {
     "title": "Questions",

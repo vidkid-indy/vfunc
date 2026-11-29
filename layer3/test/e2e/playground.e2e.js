@@ -146,6 +146,29 @@ test('the shell runs inside the stage and the container loads a form', async () 
   assert.deepEqual(problems, []);
 });
 
+test('?class=Name opens that class (the website links to it); an unknown name opens VButton', async () => {
+  for (const name of ['VSectionForm', 'VSearchGridGridForm', 'VTreeMasterForm', 'VTabFrameForm', 'VDashboardForm', 'VRecordForm', 'VLoginForm', 'VErrorForm', 'VSearchGridForm']) {
+    const own = await context.newPage();
+    const seen = [];
+    own.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') seen.push(msg.text()); });
+    own.on('pageerror', (err) => seen.push(err.message));
+    await own.goto(server.origin + '/layer3/examples/playground/?class=' + name, { waitUntil: 'load' });
+    await own.waitForFunction((n) => document.getElementById('stage-title').textContent === n, name);
+    await own.waitForFunction((n) => {
+      const line = document.querySelector('[data-ref="log"] li:last-child');
+      return line && line.textContent.indexOf(n + ' ') === 0 && /ready|failed/.test(line.textContent);
+    }, name);
+    assert.match(await own.locator('[data-ref="log"] li:last-child').innerText(), / ready$/, name);
+    assert.equal(await own.locator('[data-action="pick"][data-name="' + name + '"]').getAttribute('aria-pressed'), 'true', name + ' is the picked one in the list');
+    assert.deepEqual(seen, [], name);
+    await own.close();
+  }
+  const unknown = await context.newPage();
+  await unknown.goto(server.origin + '/layer3/examples/playground/?class=Nope%3Cb%3E', { waitUntil: 'load' });
+  await unknown.waitForFunction(() => document.getElementById('stage-title').textContent === 'VButton');
+  await unknown.close();
+});
+
 test('the finder narrows the list and the summary shows English with the Korean in parentheses', async () => {
   await page.fill('#find', 'splitter');
   await page.waitForFunction(() => document.querySelectorAll('[data-action="pick"]').length === 1);

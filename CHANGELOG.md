@@ -8,6 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [1.3.0] - 2026-11-12
 
 ### Added
+- Layer 2: `vf.vsMark(layer, options?)` (Tier S), the vfunc mark: a small link `<a class="vf-mark" data-layer="ui">vfunc ui</a>` that names the highest layer an app is built on (`'core'`, `'ui'`, `'class'`), for beside its title. The label is a product name; the tooltip is the message `mark.builtWith` (en and ko). Optional; `options.href` goes through `vf.safeUrl` (D-062).
 - Layer 3 is released as an npm package of its own, `vfunc-class`, with its own version and changelog (`layer3/CHANGELOG.md`). It needs this version of `vfunc` or newer; its files are not in the package `vfunc`.
 - Layer 2: `vsAlert` with neither a title nor a message is `hidden` (no empty coloured bar).
 - `vsTree` / `vfTree` (a WAI-ARIA tree: select, open and close, roving tabindex, arrow keys, Home, End) and `vsTransfer` / `vfTransfer` (two lists of checkboxes with move buttons; the second list is the value) in `vfunc-ui-data.js` (layer 2), with the messages `tree.label` and `transfer.*` (en and ko).
@@ -21,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `vfEditorSun` / `VEditorSun`: `getText()` and `isEmpty()`.
 
 ### Changed
+- `vsMark` is in the core file `vfunc-ui.min.js`, an exception to the rule that new components go into optional files, approved for this one small function (D-062). The budget stays 25 KB gzip.
 - Size budget of `vfunc-ui.min.js`: 25 KB gzip (was 24 KB). The extra kilobyte is for fixes and accessibility only; new components go into optional files such as `vfunc-ui-data.js`, not the core file (`CONTRIBUTING.md`).
 - Docs: `vfunc-ui.js` contains the list plugin, so `vf.vfListView` is already keyed; load `plugins/list.min.js` only for lists you build yourself.
 

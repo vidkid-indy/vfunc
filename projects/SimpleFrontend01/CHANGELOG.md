@@ -4,6 +4,9 @@ This sample has its own version (not published to npm). It runs against the `dis
 
 ## [Unreleased]
 
+### Added
+- The vfunc mark `vfunc class` beside the app title says the app is built on layer 3. It is `mark: true` on the `VApplication` of the sample (optional for apps, D-062; see the vfunc mark section of the site's first page).
+
 ### Changed
 - The sign-in form, the button rows, the record forms and the 403 / 404 screens use the layer 3 classes `VLoginForm`, `VToolbar`, `VRecordForm` and `VErrorForm` (their own `toolbar.js` and `RecordBody.js` are gone). The password field is cleared after a refused sign-in, required fields are checked on the screen before a record is sent, and a password is no longer trimmed. Needs `vfunc-class-auth.js`.
 

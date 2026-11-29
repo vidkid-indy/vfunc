@@ -69,6 +69,51 @@ test('vsBadge and vsTag: tones, dot, a remove button with action, value and a tr
   await vf.i18n.set('en');
 });
 
+test('vsMark (D-062): a link naming layer 1, 2 or 3; the label is a name, the tooltip is a message', async () => {
+  for (const [layer, n] of [['core', 1], ['ui', 2], ['class', 3]]) {
+    const mark = parse(vf.vsMark(layer));
+    assert.equal(mark.tagName, 'A');
+    assert.equal(mark.getAttribute('class'), 'vf-mark');
+    assert.equal(mark.getAttribute('data-layer'), layer);
+    assert.equal(mark.textContent, 'vfunc ' + layer);
+    assert.equal(mark.getAttribute('href'), 'https://github.com/vidkid-indy/vfunc');
+    assert.equal(mark.getAttribute('rel'), 'noopener');
+    assert.equal(mark.getAttribute('title'), 'Built with vfunc ' + layer + ' (layer ' + n + ')');
+  }
+  assert.equal(parse(vf.vsMark()).getAttribute('data-layer'), 'core', 'no layer: layer 1');
+  // the options: href through vf.safeUrl, className, id, ref and a title of your own; all escaped
+  const mine = parse(vf.vsMark('ui', { href: 'https://example.com/?a=1&b="2"', className: 'brand', id: 'm1', ref: 'mark', title: EVIL }));
+  assert.equal(mine.getAttribute('href'), 'https://example.com/?a=1&b="2"');
+  assert.equal(mine.getAttribute('class'), 'vf-mark brand');
+  assert.equal(mine.getAttribute('id'), 'm1');
+  assert.equal(mine.getAttribute('data-ref'), 'mark');
+  assert.equal(mine.getAttribute('title'), EVIL);
+  assert.equal(mine.querySelector('img'), null, 'the title is an attribute value, not markup');
+  assert.equal(parse(vf.vsMark('ui', { href: 'javascript:alert(1)' })).getAttribute('href'), '#');
+  // the tooltip follows the language; the label does not
+  await vf.i18n.setup({ locale: 'ko', locales: ['en', 'ko'] });
+  const ko = parse(vf.vsMark('class'));
+  assert.equal(ko.getAttribute('title'), 'vfunc class(layer 3)로 만들었습니다');
+  assert.equal(ko.textContent, 'vfunc class');
+  await vf.i18n.set('en');
+});
+
+test('vsMark: an unknown layer warns in development and gives layer 1', () => {
+  const warnings = [];
+  const original = console.warn;
+  console.warn = (text) => warnings.push(String(text));
+  try {
+    const mark = parse(vf.vsMark('plugin'));
+    assert.equal(mark.getAttribute('data-layer'), 'core');
+    assert.equal(mark.textContent, 'vfunc core');
+    assert.equal(parse(vf.vsMark(EVIL)).querySelector('img'), null, 'a layer is never markup');
+  } finally {
+    console.warn = original;
+  }
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /vsMark layer "plugin" is not one of core, ui, class; using "core"/);
+});
+
 test('vsAvatar: initials without src, a safe image URL, the accessible name', () => {
   const initials = parse(vsAvatar({ name: 'ada lovelace' }));
   assert.equal(initials.getAttribute('role'), 'img');

@@ -62,6 +62,7 @@
           ${vf.vsTag({ label: 'urgent', value: 'urgent', removable: true, variant: 'warning' })}
           ${vf.vsAvatar({ name: 'Ada Lovelace' })}
           ${vf.vsAvatar({ name: '홍길동', size: 'lg' })}
+          ${vf.vsMark('ui')}
         </div>
         ${vf.vsAlert({ variant: 'warning', title: 'Check', message: 'You have unsaved changes.', dismissible: true })}
         <div class="gallery__grid">

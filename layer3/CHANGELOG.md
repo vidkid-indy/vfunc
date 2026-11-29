@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- `VApplication` prop `mark` (default false): `true` shows the vfunc mark (`vf.vsMark('class')` of layer 2) after the title (D-062).
+- `ai/{en,ko}/prompt-build-screen.md` (one screen on the right layout template) and `ai/{en,ko}/prompt-port-screen.md` (move an old screen: a pilot class, jQuery, JSP), next to `prompt-build-app.md`.
+
 ## [0.8.0] - 2026-11-27
 
 The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may still change in a new minor version.

@@ -311,4 +311,6 @@ async function show(name) {
   refreshOutputs();
 }
 
-show('VButton');
+// ?class=VSectionForm opens that class (the website's page of vfunc-class links to it); an unknown name opens VButton.
+const wanted = new URLSearchParams(window.location.search).get('class');
+show(wanted && Object.prototype.hasOwnProperty.call(entries, wanted) ? wanted : 'VButton');

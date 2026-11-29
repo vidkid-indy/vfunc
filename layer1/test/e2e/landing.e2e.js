@@ -54,7 +54,14 @@ for (const lang of ['ko', 'en']) {
       const n = landingNumbers(lang);
       const text = await page.innerText('#content');
       for (const value of [n.engine, n.ui, n.app, n.components, n.classes]) assert.ok(text.indexOf(value) >= 0, 'shows ' + value);
-      assert.equal(await page.locator('#content h2').count(), 9);
+      assert.equal(await page.locator('#content h2').count(), 10);
+      // The vfunc mark section (D-062): one mark per layer, the HTML and the CSS to copy.
+      assert.equal(await page.locator('.landing__marks .vf-mark').count(), 3);
+      // the easy ways first: layer 3 and layer 2 each have a code block, then the HTML and CSS for layer 1 only
+      assert.equal(await page.locator('.landing__section--mark .code').count(), 4);
+      assert.match(await page.locator('.landing__section--mark .code').nth(0).innerText(), /mark: true/);
+      assert.match(await page.locator('.landing__section--mark .code').nth(1).innerText(), /vf\.vsMark\('ui'\)/);
+      assert.match(await page.locator('.landing__section--mark .code').nth(2).innerText(), /class="vf-mark"/);
       assert.deepEqual(problems, []);
     } finally {
       await context.close();
@@ -62,9 +69,10 @@ for (const lang of ['ko', 'en']) {
 
     const phone = await open('/' + lang + '/index.html', { viewport: { width: 360, height: 740 } });
     try {
-      assert.equal(await phone.page.isVisible('#site-nav'), false);
+      assert.equal(await phone.page.isVisible('#site-menu'), false);
       await phone.page.click('#nav-toggle');
-      assert.equal(await phone.page.isVisible('#site-nav'), true, 'the menu opens the docs navigation');
+      assert.equal(await phone.page.isVisible('#site-menu'), true, 'the menu opens the site navigation');
+      assert.equal(await phone.page.isVisible('.topbar__nav a >> nth=0'), true);
       assert.deepEqual(phone.problems, []);
     } finally {
       await phone.context.close();
@@ -99,7 +107,7 @@ test('landing: full width from a phone to a desktop, no sideways scroll', async 
 test('the component and class lists fit a phone without sideways scrolling', async () => {
   const { page, context, problems } = await open('/ko/components.html', { viewport: { width: 360, height: 740 } });
   try {
-    for (const name of ['components', 'class']) {
+    for (const name of ['components', 'class-app']) {
       await page.goto(server.origin + '/ko/' + name + '.html');
       const hidden = await page.locator('.table--stack').evaluate((box) => box.scrollWidth - box.clientWidth);
       assert.ok(hidden <= 0, name + ' hides ' + hidden + 'px');

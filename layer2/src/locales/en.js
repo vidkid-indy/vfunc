@@ -51,6 +51,9 @@ export default {
     selectRow: 'Select row {index}',
     range: '{from}–{to} of {total}'
   },
+  mark: {
+    builtWith: 'Built with vfunc {name} (layer {n})'
+  },
   modal: {
     close: 'Close'
   },

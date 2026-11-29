@@ -69,7 +69,7 @@ proto.rootAttrs = function (state) {
 proto.template = function (state) {
   if (this.makeLayout !== VApplication.prototype.makeLayout) layoutOverridden(this);
   const label = msg('app.toggleMenu');
-  return vf.html`<header class="v-app__header"><button type="button" class="v-app__toggle" data-action="toggle-menu" aria-expanded="${state.collapsed ? 'false' : 'true'}" aria-label="${label}"><span class="v-app__toggle-icon" aria-hidden="true"></span></button><span class="v-app__title">${state.title}</span>${this.slot('header', 'v-app__header-end')}</header><div class="v-app__body"><div class="v-app__sidebar">${this.slot('sidebar', 'v-app__sidebar-slot')}</div><main class="v-app__main" id="${this._mainId}">${this.slot('main', 'v-app__main-slot')}</main></div>${this.slot('footer', 'v-app__footer')}`;
+  return vf.html`<header class="v-app__header"><button type="button" class="v-app__toggle" data-action="toggle-menu" aria-expanded="${state.collapsed ? 'false' : 'true'}" aria-label="${label}"><span class="v-app__toggle-icon" aria-hidden="true"></span></button><span class="v-app__title">${state.title}${state.mark ? vf.html` ${vf.vsMark('class')}` : ''}</span>${this.slot('header', 'v-app__header-end')}</header><div class="v-app__body"><div class="v-app__sidebar">${this.slot('sidebar', 'v-app__sidebar-slot')}</div><main class="v-app__main" id="${this._mainId}">${this.slot('main', 'v-app__main-slot')}</main></div>${this.slot('footer', 'v-app__footer')}`;
 };
 
 proto.delegates = function () {
