@@ -4,7 +4,7 @@ This sample has its own version (not published to npm). It runs against the `dis
 
 ## [Unreleased]
 
-## [0.8.0] - 2026-11-27
+## [0.8.0] - 2026-11-29
 
 The first version. Uses vfunc 1.3.0 and vfunc-class 0.8.0.
 

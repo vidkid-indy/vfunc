@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-11-12
+## [1.3.0] - 2026-11-29
 
 ### Added
 - Layer 2: `vf.vsMark(layer, options?)` (Tier S), the vfunc mark: a small link `<a class="vf-mark" data-layer="ui">vfunc ui</a>` that names the highest layer an app is built on (`'core'`, `'ui'`, `'class'`), for beside its title. The label is a product name; the tooltip is the message `mark.builtWith` (en and ko). Optional; `options.href` goes through `vf.safeUrl` (D-062).

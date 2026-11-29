@@ -4,11 +4,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Added
-- `VApplication` prop `mark` (default false): `true` shows the vfunc mark (`vf.vsMark('class')` of layer 2) after the title (D-062).
-- `ai/{en,ko}/prompt-build-screen.md` (one screen on the right layout template) and `ai/{en,ko}/prompt-port-screen.md` (move an old screen: a pilot class, jQuery, JSP), next to `prompt-build-app.md`.
-
-## [0.8.0] - 2026-11-27
+## [0.8.0] - 2026-11-29
 
 The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may still change in a new minor version.
 
@@ -29,6 +25,8 @@ The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may
 - A `VToolbar` button that had the focus gets it back after its work (a dialog it opened would leave it nowhere). The error boxes of `VRecordForm` and `VLoginForm` have `data-ref="error"`. `VLoginForm` makes the code step only when `auth.verifyCode` is given.
 
 - `VToolbar` items take `busy: false`: no busy look while the promise of `onClick` runs (for a button that opens a dialog); it still does not run twice.
+- `VApplication` prop `mark` (default false): `true` shows the vfunc mark (`vf.vsMark('class')` of layer 2) after the title (D-062).
+- `ai/{en,ko}/prompt-build-screen.md` (one screen on the right layout template) and `ai/{en,ko}/prompt-port-screen.md` (move an old screen: a pilot class, jQuery, JSP), next to `prompt-build-app.md`.
 
 ### Security
 - `VLoginForm`: an answer that is not a user never counts as a sign-in. A second step (`{ next: 'code' }`) without `auth.verifyCode`, an unknown step, or an empty answer of `login` or `verifyCode` is a failure (with a development warning for the missing `verifyCode`). After a sign-in the code and what the second step needed are cleared.
