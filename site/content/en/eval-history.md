@@ -33,5 +33,5 @@ After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: th
 - Each task ran once. These are not averages of several runs.
 - Nothing here compares vfunc with another library, or with a run without the kit.
 - Runs up to 2026-09-27 used Claude Code subagents; the run of 2026-12-07 used the Claude Code CLI with no tools. We do not know how much that difference affected the results.
-- The manual scores are given by the maintainer's AI assistant. Those up to 2026-09-27 were reviewed by the maintainer; those of 2026-12-07 are not reviewed yet.
+- The manual scores are given by the maintainer's AI assistant and reviewed by the maintainer. Those of the run of 2026-12-07 were reviewed on 2026-12-09.
 - Some runs were cut off by a usage limit. The settings of each result say how that was handled.

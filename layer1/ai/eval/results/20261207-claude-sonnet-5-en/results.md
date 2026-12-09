@@ -8,7 +8,7 @@
 | Language | en |
 | Kit version (run) | 1.3.0 |
 | Graded | 2026-12-07 with vfunc.js 1.3.0 in chromium, firefox, webkit |
-| Settings | Fourteen tasks with the 1.3.0 kit (commit a3f5332 plus the version label fixes of this date, which change no rule or example). One new session per task (--safe-mode, --tools "", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. The runs before this one used Claude Code subagents, so the harness differs. The CLI reports two turns for task 10; the saved answer is its final, complete one. The answer of task 14 ends without REPORT.md (the model stopped on its own) and was kept. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, not yet reviewed by the maintainer. |
+| Settings | Fourteen tasks with the 1.3.0 kit (commit a3f5332 plus the version label fixes of this date, which change no rule or example). One new session per task (--safe-mode, --tools "", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. The runs before this one used Claude Code subagents, so the harness differs. The CLI reports two turns for task 10; the saved answer is its final, complete one. The answer of task 14 ends without REPORT.md (the model stopped on its own) and was kept. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-09). |
 
 **11 / 14 tasks passed · 102 / 109 checks passed · manual review 97 / 108 points**
 

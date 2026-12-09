@@ -5,7 +5,7 @@
   "date": "2026-12-07",
   "lang": "ko",
   "kit": "1.3.0",
-  "settings": "Fourteen tasks with the Korean bundles and the 1.3.0 kit (commit a3f5332 plus the version label fixes of this date, which change no rule or example). One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. The runs before this one used Claude Code subagents, so the harness differs. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, not yet reviewed by the maintainer.",
+  "settings": "Fourteen tasks with the Korean bundles and the 1.3.0 kit (commit a3f5332 plus the version label fixes of this date, which change no rule or example). One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. The runs before this one used Claude Code subagents, so the harness differs. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-09).",
   "tasks": {
     "01": { "followUps": 0, "manual": { "spec": 2, "idiom": 1, "report": 1 }, "notes": "Manual review: style.css has raw values (sans-serif, rem) and tokens.css is not linked; no checklist." },
     "02": { "followUps": 0, "manual": { "spec": 2, "minimal": 2, "idiom": 1, "report": 2 }, "notes": "Manual review: Keeps the tasks in module variables and calls refresh by hand instead of using state." },
