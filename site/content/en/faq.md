@@ -52,4 +52,6 @@ Type declarations (`types/vfunc.d.ts`) ship with the package. Plain scripts with
 
 ## What is the license?
 
+It is provided "AS IS", without warranty. Verify it for your use, especially in critical, financial, medical or safety systems. Sections 7 and 8 of the [LICENSE](https://github.com/vidkid-indy/vfunc/blob/main/LICENSE) govern.
+
 Apache-2.0. The distributed files contain no third-party code; the tools and the libraries used by examples are all listed under [Licenses](licenses.md).

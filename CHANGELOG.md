@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Website home (both languages): the AI section comes right after the hero, with a text to paste, links to the kit files and the date and kit version of the evaluation results; a quick start with `vf.attach`; the pinned CDN tag before `npm i`; the vfunc mark section is a summary and its HTML and CSS are on the design page.
+- Website home: the demo has tabs that make two components from one function (reuse) share it as a module (`greeter.js` imported by `app.js`) and control two of them from an outer component (`childs`). The guide has the same code.
+- Website: the top menu shows the layer of `vfunc`, `vfunc-ui` and `vfunc-class` with a small mark after the name (L1 green, L2 yellow, L3 red) and a bar between them.
+- Website: a new page "Evaluation history" with every run; the table moved there from the AI page.
+- LLM evaluation set (repository only): a run with the 1.3.0 kit and Claude Sonnet 5 on 2026-12-07 passed 11 of 14 tasks in English (13 before) and 8 of 14 in Korean (10 before). It ran through the Claude Code CLI instead of subagents.
+- Website footer, READMEs and FAQ: a short "AS IS, without warranty" note that points to sections 7 and 8 of the LICENSE.
+
+### Fixed
+- AI kit: `llms.txt`, `llms.ko.txt`, `AGENTS.template.md` and `DESIGN.template.md` (both languages) said "vfunc.js 1.0" and the `llms` files called the SRI value in their script tag the one of 1.2.0; they now say 1.x and name the version of the URL. The value itself was already right.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added

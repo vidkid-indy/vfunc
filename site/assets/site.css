@@ -43,6 +43,21 @@ a { color: var(--vf-color-primary); }
 .topbar__dot { color: var(--vf-color-primary); }
 .topbar__panel { display: flex; flex: 1; align-items: center; gap: var(--vf-space-3); min-inline-size: 0; }
 .topbar__nav { display: flex; align-items: center; gap: var(--vf-space-1); }
+/* The menu: each layer's name with its mark after it (the vf-mark shape, smaller), a bar between the layers. */
+.topbar__nav .topbar__link { display: inline-flex; align-items: center; gap: var(--vf-space-1); white-space: nowrap; }
+.topbar__sep { color: var(--vf-color-border-strong); }
+.vf-mark.topbar__layer { padding-inline: calc(var(--vf-space-1) * 0.75); font-size: calc(var(--vf-font-size-xs) * 0.7); line-height: 1.35; }
+/* Like a traffic light: layer 1 green, layer 2 yellow, layer 3 red (the status tokens, light and dark). */
+.vf-mark.topbar__layer[data-layer="1"] { border-color: var(--vf-color-success); background: var(--vf-color-success-soft); color: var(--vf-color-success-text); }
+.vf-mark.topbar__layer[data-layer="2"] { border-color: var(--vf-color-warning); background: var(--vf-color-warning-soft); color: var(--vf-color-warning-text); }
+.vf-mark.topbar__layer[data-layer="3"] { border-color: var(--vf-color-danger); background: var(--vf-color-danger-soft); color: var(--vf-color-danger-text); }
+/* The full layer name, shown at once while the menu item is pointed at or has the keyboard focus. */
+.topbar__layer { position: relative; }
+.topbar__link:hover .topbar__layer::after, .topbar__link:focus-visible .topbar__layer::after {
+  content: attr(data-tip); position: absolute; inset-block-start: calc(100% + var(--vf-space-2)); inset-inline-start: 50%; transform: translateX(-50%); z-index: var(--vf-z-popover);
+  padding: var(--vf-space-1) var(--vf-space-2); border-radius: var(--vf-radius-sm); background: var(--vf-color-text); color: var(--vf-color-bg); box-shadow: var(--vf-shadow-2);
+  font-size: var(--vf-font-size-xs); font-weight: var(--vf-font-weight-normal); white-space: nowrap; pointer-events: none;
+}
 .topbar__tools { display: flex; align-items: center; gap: var(--vf-space-1); margin-inline-start: auto; }
 .topbar__link {
   display: inline-block; padding: var(--vf-space-1) var(--vf-space-2); border-radius: var(--vf-radius-sm);
@@ -248,6 +263,14 @@ a { color: var(--vf-color-primary); }
 
 .landing__split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--vf-space-4); align-items: start; }
 .landing__split .code, .landing__split .demo { margin: 0; }
+.demo-stack { display: grid; gap: var(--vf-space-3); }
+.demo-panel { margin-block-end: var(--vf-space-4); }
+.demo-panel__options { display: flex; gap: var(--vf-space-4); margin-block: 0 var(--vf-space-3); }
+.demo-panel__option { display: inline-flex; align-items: center; gap: var(--vf-space-1); }
+.demo-panel__list { display: flex; flex-direction: column; gap: var(--vf-space-3); }
+.demo-panel__list[data-layout="row"] { flex-direction: row; flex-wrap: wrap; }
+.demo-panel__list[data-layout="row"] > * { flex: 1 1 15rem; min-inline-size: 0; }
+.demo-panel__list .demo { margin: 0; }
 .landing__hint { margin-top: var(--vf-space-3); color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); }
 .landing__grid { display: grid; gap: var(--vf-space-4); }
 .landing__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -518,6 +541,9 @@ a { color: var(--vf-color-primary); }
   .topbar__panel { display: none; flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: var(--vf-space-3); max-block-size: calc(100vh - 4rem); overflow-y: auto; padding-block: var(--vf-space-2) var(--vf-space-3); }
   .topbar__panel[data-state="open"] { display: flex; }
   .topbar__nav { flex-direction: column; align-items: stretch; }
+  .topbar__nav .topbar__link { display: flex; gap: var(--vf-space-3); }
+  .topbar__sep { display: none; }
+  .topbar__link .topbar__layer::after { display: none; }
   .topbar__tools { flex-wrap: wrap; margin-inline-start: 0; }
   .topbar__label { display: inline; }
   .topbar__link, .topbar__button { padding-block: var(--vf-space-2); }
@@ -553,3 +579,6 @@ a { color: var(--vf-color-primary); }
   .table--stack td:nth-child(2) { color: var(--vf-color-text-muted); }
   .page .table--stack td code { overflow-wrap: anywhere; }
 }
+
+/* The CDN tag in the hero wraps instead of being cut off. */
+.hero .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,7 +1,7 @@
 # AGENTS.md — vfunc.js 프로젝트의 AI 에이전트 규칙
 
 > 이 파일을 프로젝트 루트에 복사하세요. `AGENTS.md`는 Codex, Cursor 등 여러 도구가 읽습니다. Claude Code에는 `CLAUDE.md`로, GitHub Copilot에는 `.github/copilot-instructions.md`로 복사하거나 연결하세요. 0절을 채우고 해당하지 않는 내용은 지우세요.
-> 템플릿 버전: vfunc.js 1.0 · 영어판: `en/AGENTS.template.md`
+> 템플릿 버전: vfunc.js 1.x · 영어판: `en/AGENTS.template.md`
 
 ## 0. 이 프로젝트
 

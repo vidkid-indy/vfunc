@@ -255,22 +255,45 @@ for (const root of vf.$$('[data-showcase]')) {
   });
 }
 
-// 6. The landing page demo: the component its code block shows, escaping included. The texts are the
-// page's own (data-* from site/landing/<lang>.json). / 랜딩 데모. 문구는 페이지의 data-* 속성
-const demoRoot = vf.$('#home-demo');
-if (demoRoot) {
-  const L = { name: demoRoot.getAttribute('data-name'), hello: demoRoot.getAttribute('data-hello'), clicks: demoRoot.getAttribute('data-clicks') };
-  vf.attach(demoRoot, {
-    state: { name: 'vfunc', count: 0 },
-    render: (s) => vf.html`
-        <label class="demo__field">${L.name} <input class="demo__input" id="demo-name" value="${s.name}" data-action="name" autocomplete="off"></label>
+// 6. The landing page demos: the components the code blocks show, escaping included. One greeter, used alone,
+// twice in the reuse and module tabs, and twice inside an outer component that lays them out. The texts are the
+// page's own (data-* from site/landing/<lang>.json). / 랜딩 데모. 같은 컴포넌트를 여러 곳에서 씁니다. 문구는 페이지의 data-* 속성
+const demoTexts = (root) => ({ name: root.getAttribute('data-name'), hello: root.getAttribute('data-hello'), clicks: root.getAttribute('data-clicks') });
+const greeterOptions = (L, start, id) => ({
+  state: { name: start, count: 0 },
+  render: (s) => vf.html`
+        <label class="demo__field">${L.name} <input class="demo__input" id="${id}" name="name" value="${s.name}" data-action="name" autocomplete="off"></label>
         <p class="demo__output" data-ref="greeting">${L.hello}, <strong>${s.name}</strong>!</p>
         <p><button class="demo__button" type="button" data-action="add">+1</button> <span data-ref="count">${s.count}</span>${lang === 'ko' ? '' : ' '}${L.clicks}</p>`,
-    onMount: (inst) => inst.$node.setAttribute('data-state', 'live'),
-    delegates: [
-      { selector: '[data-action="name"]', eventType: 'input', onEvent: (e) => { e.sender.name = e.target.value; } },
-      { selector: '[data-action="add"]', eventType: 'click', onEvent: (e) => { e.sender.count++; } }
-    ]
+  delegates: [
+    { selector: '[data-action="name"]', eventType: 'input', onEvent: (e) => { e.sender.name = e.target.value; } },
+    { selector: '[data-action="add"]', eventType: 'click', onEvent: (e) => { e.sender.count++; } }
+  ]
+});
+const live = (inst) => inst.$node.setAttribute('data-state', 'live');
+for (const selector of ['#home-demo', '#home-demo1', '#home-demo2', '#home-demo3', '#home-demo4']) {
+  const root = vf.$(selector);
+  // Ids stay unique: each box makes its own from its own id.
+  if (root) vf.attach(root, Object.assign({ onMount: live }, greeterOptions(demoTexts(root), root.getAttribute('data-start'), root.id + '-name')));
+}
+const panelRoot = vf.$('#home-panel');
+if (panelRoot) {
+  const L = demoTexts(panelRoot);
+  const child = (n, start) => vf.vfunc(Object.assign({ opts: { className: 'demo', id: 'home-child' + n } }, greeterOptions(L, start, 'home-child' + n + '-name')));
+  const greeter1 = child(1, 'vfunc');
+  const greeter2 = child(2, panelRoot.getAttribute('data-second'));
+  const radio = (value, layout) => vf.html`<label class="demo-panel__option"><input type="radio" id="home-layout-${value}" name="home-layout" value="${value}" data-action="layout" ${layout === value ? 'checked' : ''}> ${panelRoot.getAttribute('data-' + value)}</label>`;
+  vf.attach(panelRoot, {
+    state: { layout: 'column' },
+    render: (s) => vf.html`
+        <p class="demo-panel__options">${radio('row', s.layout)} ${radio('column', s.layout)}</p>
+        <div class="demo-panel__list" data-layout="${s.layout}">
+          <div id="home-slot1"></div>
+          <div id="home-slot2"></div>
+        </div>`,
+    childs: [{ targetId: 'home-slot1', component: greeter1 }, { targetId: 'home-slot2', component: greeter2 }],
+    onMount: live,
+    delegates: [{ selector: '[data-action="layout"]', eventType: 'change', onEvent: (e) => { e.sender.layout = e.target.value; } }]
   });
 }
 

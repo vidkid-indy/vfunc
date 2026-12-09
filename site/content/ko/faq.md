@@ -51,4 +51,6 @@ vfunc는 이미 있는 HTML을 그대로 쓰는 것을 전제로 합니다. 서�
 
 ## 라이선스는요?
 
+보증 없이 있는 그대로(AS IS) 제공합니다. 특히 중요·금융·의료·안전 시스템에서는 직접 검증한 뒤 사용하세요. 정확한 조건은 [LICENSE](https://github.com/vidkid-indy/vfunc/blob/main/LICENSE) 7·8조를 따릅니다.
+
 Apache-2.0입니다. 배포 파일에는 서드파티 코드가 들어 있지 않고, 쓰는 도구와 예제의 라이브러리는 [라이선스](licenses.md)에 모두 적었습니다.

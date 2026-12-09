@@ -75,6 +75,158 @@ const results = vf.attach('#results', { state: { items: [] }, render: (s) => vf.
 
 `childs: [{ targetId: 'main', component: child }]`는 자식을 `id="main"` 요소에 붙이고, 부모가 다시 그려도 자식을 옮겨 붙여 상태를 유지합니다. 자식 인스턴스는 부모가 페이지에 들어갈 때 `onMount`를 받고, 부모를 `destroy()`하면 함께 정리됩니다. `childs`에 넣지 않고 직접 만들어 붙인 인스턴스는 부모의 `onDestroy`에서 `destroy()`하세요.
 
+## 재사용과 조합
+
+[첫 화면](index.md)의 데모와 같은 코드입니다. 모두 layer 1(`vfunc.js`)만 씁니다.
+
+### 하나 만들기
+
+상태(`state`), 그리는 함수(`render`), 위임 이벤트(`delegates`)가 한 객체에 있습니다.
+
+```js
+const demo = vf.vfunc({
+  state: { name: 'vfunc', count: 0 },
+  render: (s) => vf.html`
+    <label>이름
+      <input id="demo-name" value="${s.name}" data-action="name">
+    </label>
+    <p>안녕하세요, <strong>${s.name}</strong>!</p>
+    <button type="button" data-action="add">+1</button> ${s.count}번 눌렀습니다`,
+  delegates: [
+    { selector: '[data-action="name"]', eventType: 'input',
+      onEvent: (e) => { e.sender.name = e.target.value; } },
+    { selector: '[data-action="add"]', eventType: 'click',
+      onEvent: (e) => { e.sender.count++; } }
+  ]
+});
+demo.mount('#demo');
+```
+
+### 함수로 감싸 여러 개 만들기
+
+만드는 코드를 함수로 감싸면 몇 개든 만듭니다. 상태는 인스턴스마다 따로입니다. 여러 개를 만들 때는 `id` 대신 `name`을 써서 같은 `id`가 두 번 생기지 않게 합니다.
+
+```js
+const greeter = (name) => vf.vfunc({
+  state: { name: name, count: 0 },
+  render: (s) => vf.html`
+    <label>이름
+      <input name="name" value="${s.name}" data-action="name">
+    </label>
+    <p>안녕하세요, <strong>${s.name}</strong>!</p>
+    <button type="button" data-action="add">+1</button> ${s.count}번 눌렀습니다`,
+  delegates: [
+    { selector: '[data-action="name"]', eventType: 'input',
+      onEvent: (e) => { e.sender.name = e.target.value; } },
+    { selector: '[data-action="add"]', eventType: 'click',
+      onEvent: (e) => { e.sender.count++; } }
+  ]
+});
+
+const demo1 = greeter('vfunc');
+const demo2 = greeter('바니');
+demo1.mount('#demo1');
+demo2.mount('#demo2');
+```
+
+### 공통 모듈로 나누기
+
+함수를 `greeter.js`에 두고 `import`합니다. `vfunc.esm.min.js`는 `lib/` 폴더에 복사합니다. 모듈은 웹 서버로 열어야 동작합니다.
+
+`greeter.js`
+
+```js
+import vf from './lib/vfunc.esm.min.js';
+
+export function greeter(name) {
+  return vf.vfunc({
+    state: { name: name, count: 0 },
+    render: (s) => vf.html`
+      <label>이름
+        <input name="name" value="${s.name}" data-action="name">
+      </label>
+      <p>안녕하세요, <strong>${s.name}</strong>!</p>
+      <button type="button" data-action="add">+1</button> ${s.count}번 눌렀습니다`,
+    delegates: [
+      { selector: '[data-action="name"]', eventType: 'input',
+        onEvent: (e) => { e.sender.name = e.target.value; } },
+      { selector: '[data-action="add"]', eventType: 'click',
+        onEvent: (e) => { e.sender.count++; } }
+    ]
+  });
+}
+```
+
+`app.js`
+
+```js
+import { greeter } from './greeter.js';
+
+greeter('vfunc').mount('#demo1');
+greeter('바니').mount('#demo2');
+```
+
+`index.html`
+
+```html
+<meta charset="utf-8">
+<div id="demo1"></div>
+<div id="demo2"></div>
+<script type="module" src="app.js"></script>
+```
+
+### 안쪽 컴포넌트 제어하기
+
+바깥 컴포넌트가 안쪽 인스턴스를 변수로 들고 `childs`로 붙입니다. 바깥을 다시 그려도 안쪽 인스턴스는 새로 만들지 않고 옮기므로 입력한 값이 남습니다. 라디오에는 각각 `id`를 주어 다시 그린 뒤에도 포커스가 제자리에 남게 합니다.
+
+`panel.js`
+
+```js
+import vf from './lib/vfunc.esm.min.js';
+import { greeter } from './greeter.js';
+
+export function greeterPanel() {
+  const greeter1 = greeter('vfunc');
+  const greeter2 = greeter('바니');
+
+  return vf.vfunc({
+    state: { layout: 'column' },
+    render: (s) => vf.html`
+      <label><input type="radio" id="layout-row" name="layout" value="row"
+        data-action="layout" ${s.layout === 'row' ? 'checked' : ''}> 가로</label>
+      <label><input type="radio" id="layout-column" name="layout" value="column"
+        data-action="layout" ${s.layout === 'column' ? 'checked' : ''}> 세로</label>
+      <div class="greeters" data-layout="${s.layout}">
+        <div id="slot1"></div>
+        <div id="slot2"></div>
+      </div>`,
+    childs: [
+      { targetId: 'slot1', component: greeter1 },
+      { targetId: 'slot2', component: greeter2 }
+    ],
+    delegates: [
+      { selector: '[data-action="layout"]', eventType: 'change',
+        onEvent: (e) => { e.sender.layout = e.target.value; } }
+    ]
+  });
+}
+```
+
+`app.js`
+
+```js
+import { greeterPanel } from './panel.js';
+
+greeterPanel().mount('#demo');
+```
+
+`style.css`
+
+```css
+.greeters { display: flex; flex-direction: column; gap: 1rem; }
+.greeters[data-layout="row"] { flex-direction: row; }
+```
+
 ## 폼
 
 `vf.form.values(form)`은 id가 있는 입력의 값을 `{ id: value }`로 읽습니다(체크박스는 boolean). `vf.form.reset(form)`은 값을 비웁니다. 값을 로그로 남기지 말고, 화면에 보일 때는 `{ skipPassword: true }`로 비밀번호를 빼세요.

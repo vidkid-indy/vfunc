@@ -56,3 +56,38 @@ node tools/design-check.mjs ../other --tokens css/vfunc.tokens.css
 - `vf.unsafeHtml` without a comment saying why
 - Token contrast (WCAG AA): 4.5:1 for text, 3:1 for the focus color, light and dark; the app's own `:root` overrides count.
 - Where a finding is intended, add `design-check-ignore` to the line (or `design-check-ignore-file` to the file) with the reason.
+
+## The vfunc mark
+
+An app built with vfunc can put a small mark beside its title that names the layer it is built on. It is optional and you may change its look. Show only the highest layer.
+
+A layer 3 app turns it on with one option of the app shell ([the app shell](class-app.md)).
+
+Layer 2: `vf.vsMark('ui')` returns the mark as markup (`'core'` and `'class'` work the same way). Put it inside any `vf.html`. Its look is the `vf-mark` class of `vfunc-ui.css`.
+
+```js
+const header = vf.html`
+  <h1>My app ${vf.vsMark('ui')}</h1>`;
+```
+
+An app that uses only `vfunc.js` (layer 1) has no components, so copy the HTML and CSS below. The CSS uses only vfunc design tokens, so it follows the colours of the app.
+
+```html
+<a class="vf-mark" data-layer="core" href="https://github.com/vidkid-indy/vfunc" rel="noopener" title="Built with vfunc core (layer 1)">vfunc core</a>
+```
+
+```css
+.vf-mark {
+  display: inline-block;
+  padding-inline: var(--vf-space-2);
+  border: 1px solid var(--vf-color-primary);
+  border-radius: var(--vf-radius-full);
+  color: var(--vf-color-primary);
+  font-size: var(--vf-font-size-xs);
+  font-weight: var(--vf-font-weight-strong);
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.vf-mark:hover { background: var(--vf-color-primary-soft); }
+```

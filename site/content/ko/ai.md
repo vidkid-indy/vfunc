@@ -48,7 +48,7 @@ AI 모델에 과제 14개를 주고 답을 자동으로 채점합니다. 엔진 
 
 과제, 채점기, 저장한 답은 모두 [layer1/ai/eval](https://github.com/vidkid-indy/vfunc/tree/main/layer1/ai/eval)에 있습니다. 누구나 다른 모델로 과제를 돌려 볼 수 있습니다.
 
-{{eval}}
+지난 실행을 포함한 결과 표와 무엇이 좋아졌는지는 [평가 이력](eval-history.md)에 있습니다.
 
 ## 모든 프롬프트
 

@@ -338,7 +338,7 @@ export function landingNumbers(lang) {
     const run = json('layer1/ai/eval/results/' + name + '/run.json');
     if (latest[run.lang]) continue;
     const s = json('layer1/ai/eval/results/' + name + '/results.json').summary;
-    latest[run.lang] = { model: run.model, text: s.tasksPassed + '/' + s.tasks };
+    latest[run.lang] = { model: run.model, text: s.tasksPassed + '/' + s.tasks, date: run.date, kit: run.kit };
     tasks = Math.max(tasks, s.tasks);
   }
   const names = lang === 'ko' ? { en: '영어', ko: '한국어' } : { en: 'English', ko: 'Korean' };
@@ -346,7 +346,10 @@ export function landingNumbers(lang) {
   const langs = Object.keys(names).filter((l) => latest[l]);
   const models = langs.map((l) => latest[l].model).filter((m, i, all) => all.indexOf(m) === i);
   const evalRuns = models.map((m) => m + ' — ' + langs.filter((l) => latest[l].model === m).map((l) => names[l] + ' ' + latest[l].text).join(', ')).join('; ');
+  const unique = (key) => langs.map((l) => latest[l][key]).filter((v, i, all) => all.indexOf(v) === i).join(', ');
   return {
+    evalDate: unique('date'),
+    evalKit: unique('kit'),
     engine: gzipKB('layer1/dist/vfunc.min.js'),
     ui: gzipKB('layer2/dist/vfunc-ui.min.js'),
     app: gzipKB('layer3/dist/vfunc-class.min.js'),
@@ -412,14 +415,23 @@ export function landingPage(lang, version, t, link) {
   const { headings, fillNumbers, md, href, icon, section, code } = kit;
   const more = (l) => '<p class="landing__more"><a href="' + href(l.href) + '">' + esc(l.label) + icon('arrow') + '</a></p>';
 
+  // The pinned CDN tag with the SRI of the built file, in the hero and in the quick start.
+  const cdnTag = '<script src="https://cdn.jsdelivr.net/npm/vfunc@' + version + '/dist/vfunc.min.js"\n' +
+    '        integrity="' + sri('layer1/dist/vfunc.min.js') + '" crossorigin="anonymous"></' + 'script>';
+
   const h = L.hero;
   const hero = '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content"><p class="hero__eyebrow">' + esc(h.eyebrow) + ' · v' + esc(version) + '</p>' +
     '<h1 class="hero__title">' + h.title.split('\n').map(esc).join('<br>') + '</h1><p class="hero__lead">' + md(h.lead) + '</p>' +
     '<p class="hero__actions"><a class="button button--primary" href="' + href(h.primary.href) + '">' + esc(h.primary.label) + icon('arrow') + '</a>' +
-    '<a class="button" href="' + href(h.secondary.href) + '">' + esc(h.secondary.label) + '</a>' +
-    '<a class="button button--ghost" href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a></p>' +
-    code('npm i vfunc@' + version, 'bash') + '<p class="hero__note">' + md(h.install) + '</p></div>' +
+    '<a class="button" href="' + esc(h.secondary.href) + '" rel="noopener">' + esc(h.secondary.label) + '</a></p>' +
+    code(cdnTag, 'html') + code('npm i vfunc@' + version, 'bash') + '<p class="hero__note">' + md(h.install) + '</p></div>' +
     '<figure class="hero__visual"><img class="hero__art" width="880" height="657" src="../assets/img/vani/vani-hero.webp" alt="' + esc(h.imageAlt) + '" decoding="async"></figure></div></section>';
+
+  const s = L.quick;
+  const quickHtml = ['<meta charset="utf-8">', '<button type="button" id="hello">' + s.button + '</button>', cdnTag, '<script src="app.js"></' + 'script>'].join('\n');
+  const quickJs = ["vf.attach('#hello', {", "  events: [{ eventType: 'click', onEvent: () => alert('" + s.alert + "') }]", '});'].join('\n');
+  const quick = section('quick', s.title, '<p>' + md(s.lead) + '</p><p><code>index.html</code></p>' + code(quickHtml, 'html') +
+    '<p><code>app.js</code></p>' + code(quickJs, 'js'));
 
   const d = L.demo;
   const demoCode = [
@@ -440,9 +452,70 @@ export function landingPage(lang, version, t, link) {
     '});',
     "demo.mount('#demo');"
   ].join('\n');
-  const demo = section('demo', d.title, '<p>' + md(d.lead) + '</p><div class="landing__split">' + code(demoCode, 'js') +
-    '<div class="demo" id="home-demo" data-state="static" data-name="' + esc(d.name) + '" data-hello="' + esc(d.hello) + '" data-clicks="' +
-    esc(d.clicks) + '"></div></div><p class="landing__hint">' + md(d.hint) + '</p>');
+  // Reuse: the same component inside a function. `name` instead of `id`, since there are two of them.
+  const reuseCode = ['const greeter = (name) => vf.vfunc({', "  state: { name: name, count: 0 },"]
+    .concat(demoCode.split('\n').slice(2, -2).map((line) => line.replace('id="demo-name"', 'name="name"')))
+    .concat(['});', '', "const demo1 = greeter('vfunc');", "const demo2 = greeter('" + d.second + "');", "demo1.mount('#demo1');", "demo2.mount('#demo2');"])
+    .join('\n');
+  // The same greeter as a module of its own: another file imports it. The library is a local copy, since an
+  // import cannot carry an SRI value.
+  const moduleFiles = [
+    ['greeter.js', 'js', ["import vf from './lib/vfunc.esm.min.js';", '', 'export function greeter(name) {', '  return vf.vfunc({', '    state: { name: name, count: 0 },']
+      .concat(demoCode.split('\n').slice(2, -2).map((line) => '  ' + line.replace('id="demo-name"', 'name="name"')))
+      .concat(['  });', '}']).join('\n')],
+    ['app.js', 'js', ["import { greeter } from './greeter.js';", '', "greeter('vfunc').mount('#demo1');", "greeter('" + d.second + "').mount('#demo2');"].join('\n')],
+    ['index.html', 'html', ['<meta charset="utf-8">', '<div id="demo1"></div>', '<div id="demo2"></div>', '<script type="module" src="app.js"></' + 'script>'].join('\n')]
+  ];
+  const files = '<div>' + moduleFiles.map((f) => '<p class="showcase__file">' + esc(f[0]) + '</p>' + code(f[2], f[1])).join('') + '</div>';
+  // An outer component that holds two greeters in variables and lays them out (childs).
+  const radio = (value, label) => '      <label><input type="radio" id="layout-' + value + '" name="layout" value="' + value + '"\n        data-action="layout" ${s.layout === \'' + value + '\' ? \'checked\' : \'\'}> ' + label + '</label>';
+  const panelFiles = [
+    ['panel.js', 'js', [
+      "import vf from './lib/vfunc.esm.min.js';",
+      "import { greeter } from './greeter.js';",
+      '',
+      'export function greeterPanel() {',
+      "  const greeter1 = greeter('vfunc');",
+      "  const greeter2 = greeter('" + d.second + "');",
+      '',
+      '  return vf.vfunc({',
+      "    state: { layout: 'column' },",
+      '    render: (s) => vf.html`',
+      radio('row', d.row),
+      radio('column', d.column),
+      '      <div class="greeters" data-layout="${s.layout}">',
+      '        <div id="slot1"></div>',
+      '        <div id="slot2"></div>',
+      '      </div>`,',
+      '    childs: [',
+      "      { targetId: 'slot1', component: greeter1 },",
+      "      { targetId: 'slot2', component: greeter2 }",
+      '    ],',
+      '    delegates: [',
+      "      { selector: '[data-action=\"layout\"]', eventType: 'change',",
+      '        onEvent: (e) => { e.sender.layout = e.target.value; } }',
+      '    ]',
+      '  });',
+      '}'
+    ].join('\n')],
+    ['app.js', 'js', ["import { greeterPanel } from './panel.js';", '', "greeterPanel().mount('#demo');"].join('\n')],
+    ['style.css', 'css', ['.greeters { display: flex; flex-direction: column; gap: 1rem; }', '.greeters[data-layout="row"] { flex-direction: row; }'].join('\n')]
+  ];
+  const panelCode = panelFiles.map((f) => '<p class="showcase__file">' + esc(f[0]) + '</p>' + code(f[2], f[1])).join('');
+  const box = (id, name) => '<div class="demo" id="' + id + '" data-state="static" data-start="' + esc(name) + '" data-name="' + esc(d.name) +
+    '" data-hello="' + esc(d.hello) + '" data-clicks="' + esc(d.clicks) + '"></div>';
+  const tabs = [d.tabOne, d.tabReuse, d.tabModule, d.tabPanel].map((label, i) => '<button class="showcase__tab" type="button" role="tab" id="demo-tab-' + i + '" aria-controls="demo-panel-' + i +
+    '" aria-selected="' + (i === 0 ? 'true' : 'false') + '" tabindex="' + (i === 0 ? '0' : '-1') + '" data-action="tab">' + esc(label) + '</button>').join('');
+  const panel = (i, lead, left, result, hint) => '<div class="showcase__panel" role="tabpanel" id="demo-panel-' + i + '" aria-labelledby="demo-tab-' + i + '" tabindex="0"' +
+    (i === 0 ? '' : ' hidden') + '><p>' + md(lead) + '</p><div class="landing__split">' + left + result + '</div><p class="landing__hint">' + md(hint) + '</p></div>';
+  const demo = section('demo', d.title, '<div class="showcase" data-showcase><div class="showcase__tabs" role="tablist" aria-label="' + esc(d.title) + '">' + tabs + '</div>' +
+    panel(0, d.lead, code(demoCode, 'js'), box('home-demo', 'vfunc'), d.hint) +
+    panel(1, d.reuseLead, code(reuseCode, 'js'), '<div class="demo-stack">' + box('home-demo1', 'vfunc') + box('home-demo2', d.second) + '</div>', d.reuseHint) +
+    panel(2, d.moduleLead, files, '<div class="demo-stack">' + box('home-demo3', 'vfunc') + box('home-demo4', d.second) + '</div>', d.moduleHint) +
+    '<div class="showcase__panel" role="tabpanel" id="demo-panel-3" aria-labelledby="demo-tab-3" tabindex="0" hidden><p>' + md(d.panelLead) + '</p>' +
+    '<div class="demo-panel" id="home-panel" data-state="static" data-name="' + esc(d.name) + '" data-hello="' + esc(d.hello) + '" data-clicks="' + esc(d.clicks) +
+    '" data-row="' + esc(d.row) + '" data-column="' + esc(d.column) + '" data-second="' + esc(d.second) + '"></div>' +
+    panelCode + '<p class="landing__hint">' + md(d.panelHint) + '</p></div>' + '</div>');
 
   const card = (iconId, title, text, extra) => '<div class="landing__card">' + icon(iconId, 'icon--lg') + '<h3>' + esc(title) + '</h3><p>' + md(text) + '</p>' + (extra || '') + '</div>';
   // Each layer card ends with a link to the page of that layer (D-061).
@@ -470,6 +543,9 @@ export function landingPage(lang, version, t, link) {
 
   const a = L.ai;
   const ai = section('ai', a.title, '<div class="ai-callout"><div class="ai-callout__body"><ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+    code(fillNumbers(a.prompt), 'text') +
+    // Plain links: the kit files are served as they are, and md() would turn .md into .html.
+    '<p class="landing__links"><a href="../ai/' + lang + '/AGENTS.template.md">' + esc(a.rules) + icon('arrow') + '</a> <a href="../llms' + (lang === 'ko' ? '.ko' : '') + '.txt">' + esc(a.reference) + icon('arrow') + '</a> <a href="' + href(a.history.href) + '">' + esc(a.history.label) + icon('arrow') + '</a></p>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
     esc(a.kit.label) + icon('arrow') + '</a></p></div>' +
     '<figure class="ai-callout__visual"><img class="ai-callout__art" width="680" height="508" loading="lazy" src="../assets/img/vani/vani-ai.webp" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
@@ -479,47 +555,15 @@ export function landingPage(lang, version, t, link) {
 
   // The vfunc mark (D-062): an optional badge an app puts beside its title, naming the highest layer it uses.
   const m = L.mark;
-  const markClass = [
-    'const app = new vf.VApplication({',
-    "  title: 'My app',",
-    '  mark: true,                      // ' + (lang === 'ko' ? '제목 뒤에 vfunc class' : 'vfunc class after the title'),
-    '  menu: [...], routes: {...}',
-    '});'
-  ].join('\n');
-  const markUi = [
-    'const header = vf.html`',
-    '  <h1>My app ${vf.vsMark(\'ui\')}</h1>`;'
-  ].join('\n');
-  const markHtml = '<a class="vf-mark" data-layer="core" href="https://github.com/vidkid-indy/vfunc" rel="noopener" title="Built with vfunc core (layer 1)">vfunc core</a>';
-  const markCss = [
-    '.vf-mark {',
-    '  display: inline-block;',
-    '  padding-inline: var(--vf-space-2);',
-    '  border: 1px solid var(--vf-color-primary);',
-    '  border-radius: var(--vf-radius-full);',
-    '  color: var(--vf-color-primary);',
-    '  font-size: var(--vf-font-size-xs);',
-    '  font-weight: var(--vf-font-weight-strong);',
-    '  line-height: 1.6;',
-    '  white-space: nowrap;',
-    '  text-decoration: none;',
-    '}',
-    '.vf-mark:hover { background: var(--vf-color-primary-soft); }'
-  ].join('\n');
   const mark = section('mark', m.title, '<p>' + md(m.lead) + '</p><ul class="landing__marks">' +
     m.items.map((x) => '<li><span class="vf-mark">' + esc(x.name) + '</span><span>' + md(x.text) + '</span></li>').join('') + '</ul>' +
-    '<p>' + md(m.rule) + ' ' + md(m.easy) + '</p>' +
-    '<div class="mark-grid">' +
-    '<div class="mark-card"><p>' + md(m.class) + '</p>' + code(markClass, 'js') + '</div>' +
-    '<div class="mark-card"><p>' + md(m.ui) + '</p>' + code(markUi, 'js') + '</div>' +
-    '<div class="mark-card mark-card--wide"><p>' + md(m.copy) + '</p><div class="mark-card__pair">' + code(markHtml, 'html') + code(markCss, 'css') + '</div></div>' +
-    '</div>');
+    '<p>' + md(m.rule) + '</p>' + more(m.link));
 
   const q = L.faq;
   const faq = section('faq', q.title, q.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + md(x.a) + '</p></details>').join('') + more(q.link));
 
   return {
-    html: hero + demo + layers + features + compare + components + app + ai + start + mark + faq,
+    html: hero + ai + quick + demo + layers + features + compare + components + app + start + mark + faq,
     title: L.title,
     description: L.description,
     headings: headings
@@ -1077,11 +1121,14 @@ function navHtml(pages, lang, current, titles, t) {
       '>' + esc((p.nav && p.nav[lang]) || titles[p.slug]) + '</a></li>').join('') + '</ul>').join('\n');
 }
 
-/** The global navigation: the layers' pages, then Docs. The current page's item gets aria-current (every doc page marks Docs). */
+/** The global navigation: the layers' pages (each with the vfunc mark naming its layer), then Docs. The current page's item gets aria-current (every doc page marks Docs). */
 function gnbHtml(pages, page, t) {
-  const item = (href, label, current) => '      <a class="topbar__link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(label) + '</a>';
+  const full = (layer) => 'layer ' + layer + ' · vfunc ' + ['core', 'ui', 'class'][layer - 1];
+  const item = (href, label, current, layer) => '      <a class="topbar__link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(label) +
+    (layer ? ' <span class="vf-mark topbar__layer" data-layer="' + layer + '" data-tip="' + full(layer) + '" role="img" aria-label="' + full(layer) + '">L' + layer + '</span>' : '') + '</a>';
   const docs = pages.find((p) => p.slug === 'getting-started');
-  return pages.filter((p) => p.product).map((p) => item('./' + p.slug + '.html', p.slug, page.slug === p.slug)).join('\n') + '\n' +
+  // The product pages are listed in the order of their layers.
+  return pages.filter((p) => p.product).map((p, i) => item('./' + p.slug + '.html', p.slug, page.slug === p.slug, i + 1)).join('\n      <span class="topbar__sep" aria-hidden="true">|</span>\n') + '\n' +
     item('./' + docs.slug + '.html', t.docs, !!page.group);
 }
 
@@ -1229,7 +1276,7 @@ export function buildSite(outDir) {
         docs: esc(t.docs),
         content: doc.html,
         toc: isDoc ? tocHtml(doc.headings, t) : '',
-        footer: esc(t.footer),
+        footer: esc(t.footer) + '<br>' + esc(t.disclaimer) + ' <a href="https://github.com/vidkid-indy/vfunc/blob/main/LICENSE" rel="noopener">LICENSE</a>',
         version: esc(version)
       });
       writeFileSync(join(out, lang, page.slug + '.html'), html);

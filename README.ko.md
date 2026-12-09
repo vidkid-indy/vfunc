@@ -108,4 +108,6 @@ layer3는 버전이 따로인 패키지입니다(`npm install vfunc vfunc-class`
 
 ## 라이선스
 
-[Apache License 2.0](LICENSE). vfunc.js를 재배포할 때는 배포 파일의 헤더 주석과 [NOTICE](NOTICE) 파일을 유지해 주세요.
+[Apache License 2.0](LICENSE). vfunc.js는 보증 없이 있는 그대로(AS IS) 제공합니다. 특히 중요·금융·의료·안전 시스템에서는 직접 검증한 뒤 사용하세요. 정확한 조건은 [LICENSE](LICENSE) 7·8조를 따릅니다.
+
+vfunc.js를 재배포할 때는 배포 파일의 헤더 주석과 [NOTICE](NOTICE) 파일을 유지해 주세요.

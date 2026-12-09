@@ -48,7 +48,7 @@ We give AI models fourteen tasks and grade their answers automatically. The ten 
 
 The tasks, the grader and every saved answer are in [layer1/ai/eval](https://github.com/vidkid-indy/vfunc/tree/main/layer1/ai/eval). Anyone can run the tasks with another model.
 
-{{eval}}
+The table of every run, past ones included, and what got better are in the [evaluation history](eval-history.md).
 
 ## All prompts
 

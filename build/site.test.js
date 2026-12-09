@@ -236,9 +236,10 @@ test('built pages: the global navigation and its current item, the docs groups, 
       const nav = (html) => (/<nav class="topbar__nav"[^>]*>([\s\S]*?)<\/nav>/.exec(html) || [])[1];
       for (const p of config.pages) {
         const html = page(p.slug);
-        const links = [...nav(html).matchAll(/<a class="topbar__link" href="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)];
+        const links = [...nav(html).matchAll(/<a class="topbar__link" href="([^"]+)"( aria-current="page")?>([^<]+)(?:<span class="vf-mark topbar__layer"[^>]*>.*?<\/span>)?<\/a>/g)];
         assert.deepEqual(links.map((m) => m[1]), ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html'], lang + '/' + p.slug + ' GNB order');
         assert.equal(links[3][3], texts[lang].docs);
+        assert.deepEqual([...nav(html).matchAll(/class="vf-mark topbar__layer" data-layer="\d" data-tip="([^"]+)" role="img" aria-label="[^"]+">([^<]+)</g)].map((m) => m[2] + ' = ' + m[1]), ['L1 = layer 1 · vfunc core', 'L2 = layer 2 · vfunc ui', 'L3 = layer 3 · vfunc class'], lang + '/' + p.slug + ' layer marks');
         const current = links.filter((m) => m[2]).map((m) => m[1]);
         assert.deepEqual(current, p.product ? ['./' + p.slug + '.html'] : p.group ? ['./getting-started.html'] : [], lang + '/' + p.slug + ' current item');
         const galleryMatch = /id="search-open"[\s\S]*?<a class="topbar__link" href="\.\/vani\.html" data-ref="vani-gallery"( aria-current="page")?>/.exec(html);
@@ -430,11 +431,11 @@ test('the built vfunc-class page: the diagram, the places from the metadata, no 
       const label = /<svg class="diagram__svg diagram__svg--wide"[^>]*aria-label="([^"]+)"/.exec(html)[1];
       assert.match(label, /onInit → template → makeControls → makeLayout → refreshControls → ready/);
       assert.match(label, /onMount, onUpdate, onDestroy, onError/);
-      assert.equal((html.match(/role="img"/g) || []).length, 2);
       const order = [...html.matchAll(/<text class="diagram__name" x="[\d.]+" y="[\d.]+" text-anchor="middle">(\w+)<\/text>/g)].map((m) => m[1]);
       assert.deepEqual(order.slice(0, 6), ['onInit', 'template', 'makeControls', 'makeLayout', 'refreshControls', 'ready']);
       const diagramHtml = (/<section class="landing__section landing__section--diagram"[\s\S]*?<\/section>/.exec(html) || [])[0] || '';
       assert.doesNotMatch(diagramHtml, /<image|<img/, 'diagram uses inline svg, no external picture');
+      assert.equal((diagramHtml.match(/role="img"/g) || []).length, 2); // the two drawings (the menu has its own marks)
       // the places of each tab are the regions of the class metadata, in order
       const panels = html.split('role="tabpanel"').slice(1);
       assert.equal(panels.length, 9);

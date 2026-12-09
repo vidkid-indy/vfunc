@@ -6,9 +6,15 @@
     "title": "Keep your HTML.\nControl or reuse\nonly what you need.",
     "lead": "One `<script>` tag, no build tools. Add behaviour to pages you already have, and turn repeated parts of the screen into components you use again. Small SPAs work from scratch too.",
     "primary": { "label": "Tutorial", "href": "tutorial.md" },
-    "secondary": { "label": "Get started", "href": "getting-started.md" },
-    "install": "The CDN address with SRI is in [Get started](getting-started.md).",
+    "secondary": { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc" },
+    "install": "The development files and the ES module are in [Getting started](getting-started.md).",
     "imageAlt": "vani, the vfunc.js mascot"
+  },
+  "quick": {
+    "title": "Quick start",
+    "lead": "Make `index.html` and `app.js` in one folder and open the page. Nothing to install or build.",
+    "button": "Greet",
+    "alert": "Hello"
   },
   "demo": {
     "title": "Code and result",
@@ -16,33 +22,40 @@
     "name": "Name",
     "hello": "Hello",
     "clicks": "clicks",
-    "hint": "Type `<b>bold</b>`: it shows up as text."
+    "hint": "Type `<b>bold</b>`: it shows up as text.",
+    "tabOne": "Make one",
+    "tabReuse": "Reuse: make two",
+    "reuseLead": "Wrap the same code in a function and make as many as you like. Each instance keeps its own state: try both.",
+    "reuseHint": "When you make several, use `name` instead of `id`, so the same `id` never appears twice.",
+    "second": "Vani",
+    "tabModule": "Share it as a module",
+    "moduleLead": "Keep it in `greeter.js` and `import` it. Other screens use the same file, and there is one place to change.",
+    "moduleHint": "Copy `vfunc.esm.min.js` into a `lib/` folder. Modules do not run from a double-clicked file, so open the page through a web server. [Getting started](getting-started.md) shows how to install.",
+    "tabPanel": "Control child components",
+    "panelLead": "The outer component keeps two `greeter`s in variables and changes their layout with radio buttons. Type a name, click, then switch between side by side and stacked: the values stay.",
+    "panelHint": "Drawing the outer component again moves the instances in `childs`, it does not make new ones. Each radio has its own `id`, so the focus stays where it was after the redraw. `greeter.js` is the file of the tab before.",
+    "row": "Side by side",
+    "column": "Stacked"
   },
   "layers": {
     "title": "Three files",
-    "engine": { "name": "vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "more": { "label": "Learn more", "href": "vfunc.md" }, "size": "{engine} KB gzipped" },
-    "ui": { "name": "vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "more": { "label": "Learn more", "href": "vfunc-ui.md" }, "size": "{ui} KB gzipped" },
-    "app": { "name": "vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "more": { "label": "Learn more", "href": "vfunc-class.md" }, "size": "{app} KB gzipped" }
+    "engine": { "name": "layer1 · vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "more": { "label": "Learn more", "href": "vfunc.md" }, "size": "{engine} KB gzipped" },
+    "ui": { "name": "layer2 · vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "more": { "label": "Learn more", "href": "vfunc-ui.md" }, "size": "{ui} KB gzipped" },
+    "app": { "name": "layer3 · vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "more": { "label": "Learn more", "href": "vfunc-class.md" }, "size": "{app} KB gzipped" }
   },
   "features": {
     "title": "What is different",
     "items": [
       { "icon": "bolt", "title": "No build step", "text": "No bundler and no JSX. The code in the browser's developer tools is the code you wrote." },
       { "icon": "html", "title": "Works with the HTML you have", "text": "Pages from a designer stay as they are. Add behaviour only where it is needed, such as a search box or a table, with `vf.attach`." },
-      { "icon": "shield", "title": "Safe by default", "text": "`vf.html` escapes each value for where it goes. `onclick` attributes and `javascript:` addresses are blocked." },
-      { "icon": "chat", "title": "Fewer AI mistakes", "text": "A component is a plain object of `state`, `render` and `delegates`. Rules and a reference for AI tools come with it." }
+      { "icon": "shield", "title": "Values are escaped for where they go", "text": "`vf.html` escapes each value for where it goes. `onclick` attributes and `javascript:` addresses are blocked." },
+      { "icon": "chat", "title": "Rules you can give your AI", "text": "A component is a plain object of `state`, `render` and `delegates`. Rules and a reference for AI tools come with it." }
     ]
   },
   "compare": {
     "title": "Compared with other ways",
     "head": ["", "Vanilla", "vfunc.js", "React / Vue"],
-    "rows": [
-      ["Build step", "none", "none", "needed"],
-      ["Size (gzip)", "0", "about {engine} KB", "about 34–45 KB + app"],
-      ["Add behaviour to existing HTML", "by hand", "`vf.attach`", "hard"],
-      ["Lists of hundreds of rows", "optimize by hand", "`vfList` plugin", "strong"],
-      ["IE11", "by hand", "legacy build", "hard"]
-    ],
+    "rows": [["Build step", "none", "none", "needed"], ["Size (gzip)", "0", "about {engine} KB", "about 34–45 KB + app"], ["Add behaviour to existing HTML", "by hand", "`vf.attach`", "hard"], ["Lists of hundreds of rows", "optimize by hand", "`vfList` plugin", "strong"], ["IE11", "by hand", "legacy build", "hard"]],
     "link": { "label": "The same feature in code", "href": "compare.md" }
   },
   "components": {
@@ -54,52 +67,36 @@
     "gallery": { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" }
   },
   "app": {
-    "title": "A whole app on layer 3",
+    "title": "For business apps: a complete app on layer 3",
     "lead": "SimpleFrontend01 is an admin site with sign-in, users, roles, menus, posts with an HTML editor, settings, logs and Excel files: more than twenty screens. It runs from the repository without a build or a network.",
-    "items": [
-      "A screen is a class on a template: a search bar over a grid is `VSearchGridForm`, a list with its detail is `VSearchGridGridForm`.",
-      "The front end calls the server through one file (`js/api/client.js`). A mock server with SQLite in the page answers until a real back end does.",
-      "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."
-    ],
+    "items": ["A screen is a class on a template: a search bar over a grid is `VSearchGridForm`, a list with its detail is `VSearchGridGridForm`.", "The front end calls the server through one file (`js/api/client.js`). A mock server with SQLite in the page answers until a real back end does.", "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."],
     "link": { "label": "How layer 3 works", "href": "class.md" },
     "more": { "label": "About vfunc-class", "href": "vfunc-class.md" },
     "sample": { "label": "The sample project", "href": "class-app.md#the-sample-project" },
     "source": { "label": "Source on GitHub", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/SimpleFrontend01" }
   },
   "ai": {
-    "title": "With AI coding tools",
+    "title": "Before you hand it to an AI, give it two files",
     "imageAlt": "vani holding AI coding rules",
-    "items": [
-      "Give the AI the rules file `AGENTS.md` and the reference `llms.txt`.",
-      "Prompts for adding screens, converting published HTML and debugging.",
-      "Latest results of AI solving the {evalTasks} evaluation tasks in one go: {evalRuns}"
-    ],
+    "items": ["Give your AI the rules file `AGENTS.md` and the reference `llms.txt`, then paste the text below.", "Latest results of {evalTasks} evaluation tasks solved in one shot: {evalRuns} (measured {evalDate} with the kit of vfunc {evalKit}). This is not a comparison with other libraries."],
     "link": { "label": "Build apps with the starter and AI", "href": "starter.md" },
     "more": { "label": "Prompts by layer and measured results", "href": "vfunc.md#ai" },
-    "kit": { "label": "Prompt kit", "href": "ai.md" }
+    "kit": { "label": "Prompt kit", "href": "ai.md" },
+    "prompt": "Build <the screen> with vfunc.js {version}, with no build step.\nFollow the attached AGENTS rules and llms.txt.\nKeep index.html and app.js separate, with no inline script.\nUse state, render and delegates, and put data into markup only through vf.html.",
+    "rules": "Open the rules file",
+    "reference": "Open the reference",
+    "history": { "label": "Evaluation history", "href": "eval-history.md" }
   },
   "start": {
     "title": "Where to start",
-    "steps": [
-      { "title": "Tutorial", "text": "Build a to-do app from three files and learn the basics.", "href": "tutorial.md" },
-      { "title": "Get the starter", "text": "An app skeleton with a router, two languages and themes.", "href": "starter.md#get-the-starter" },
-      { "title": "Give the AI the rules", "text": "Hand `AGENTS.md` and `llms.txt` to your AI tool.", "href": "starter.md#first-setup" },
-      { "title": "Ask for one screen at a time", "text": "Start with one of the ten practice projects.", "href": "starter.md#ten-practice-projects" }
-    ]
+    "steps": [{ "title": "Tutorial", "text": "Build a to-do app from three files and learn the basics.", "href": "tutorial.md" }, { "title": "Get the starter", "text": "An app skeleton with a router, two languages and themes.", "href": "starter.md#get-the-starter" }, { "title": "Give the AI the rules", "text": "Hand `AGENTS.md` and `llms.txt` to your AI tool.", "href": "starter.md#first-setup" }, { "title": "Ask for one screen at a time", "text": "Start with one of the ten practice projects.", "href": "starter.md#ten-practice-projects" }]
   },
   "mark": {
     "title": "The vfunc mark",
-    "lead": "An app built with vfunc can carry a small mark beside its title that says which layer it is built on. It is optional, and you may change how it looks. The mark beside the title at the top of SimpleFrontend01 is this one.",
-    "items": [
-      { "name": "vfunc core", "text": "Layer 1. Only `vfunc.js`." },
-      { "name": "vfunc ui", "text": "Layer 2. The components of `vfunc-ui` as well." },
-      { "name": "vfunc class", "text": "Layer 3. Screens made of the classes and form templates of `vfunc-class`." }
-    ],
+    "lead": "An app built with vfunc can put a small mark beside its title that names the layer it is built on. It is optional.",
+    "items": [{ "name": "vfunc core", "text": "Layer 1. Only `vfunc.js`." }, { "name": "vfunc ui", "text": "Layer 2. The components of `vfunc-ui` as well." }, { "name": "vfunc class", "text": "Layer 3. Screens made of the classes and form templates of `vfunc-class`." }],
     "rule": "Show only the highest layer. An app on layer 3 also uses layers 1 and 2, so it shows `vfunc class`.",
-    "easy": "The easy ways come first.",
-    "class": "Layer 3: one property of the app shell shows `vfunc class` after the title.",
-    "ui": "Layer 2: `vf.vsMark('ui')` returns the mark as markup (`'core'` and `'class'` work the same way); put it in any `vf.html`. Its look is the class `vf-mark` of `vfunc-ui.css`.",
-    "copy": "An app that uses only `vfunc.js` (layer 1) has no components, so copy the HTML and CSS below. The CSS uses only vfunc design tokens, so it takes the colours of your app. It is the same rule as `vf-mark` in `vfunc-ui.css`."
+    "link": { "label": "How to add the mark", "href": "design.md#the-vfunc-mark" }
   },
   "faq": {
     "title": "Questions",

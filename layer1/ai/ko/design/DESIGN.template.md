@@ -1,7 +1,7 @@
 # DESIGN.md — `<제품 이름>`
 
 > 이 프로젝트 디자인의 단일 원본입니다(기획 K-3). `styles/tokens.css`는 아래 `tokens` 블록에서 파생됩니다. 이 파일을 먼저 고친 뒤 토큰을 다시 만드세요(프롬프트 `prompt-apply-design.md`).
-> vfunc.js 1.0용 템플릿입니다. 아래 값은 `vfunc.tokens.css`의 중립 기본값입니다. 추정한 값은 `TBD:`로 표시하세요.
+> vfunc.js 1.x용 템플릿입니다. 아래 값은 `vfunc.tokens.css`의 중립 기본값입니다. 추정한 값은 `TBD:`로 표시하세요.
 
 ## 1. 브랜드와 톤
 - 성격: `<차분함, 정확함, 친근함 …>`

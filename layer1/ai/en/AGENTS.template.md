@@ -1,7 +1,7 @@
 # AGENTS.md — rules for AI agents in a vfunc.js project
 
 > Copy this file to your project root. Tools read it as `AGENTS.md` (Codex, Cursor, many others); for Claude Code copy or link it as `CLAUDE.md`, for GitHub Copilot as `.github/copilot-instructions.md`. Fill in section 0 and delete what does not apply.
-> Template version: vfunc.js 1.0 · Korean version: `ko/AGENTS.template.md`
+> Template version: vfunc.js 1.x · Korean version: `ko/AGENTS.template.md`
 
 ## 0. This project
 

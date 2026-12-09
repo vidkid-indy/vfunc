@@ -99,7 +99,7 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 
     // home demo, escaping included
     await page.waitForSelector('#home-demo[data-state="live"]');
-    await page.fill('#demo-name', '<b>Kim</b>');
+    await page.fill('#home-demo-name', '<b>Kim</b>');
     await page.waitForFunction(() => /Kim/.test(document.querySelector('[data-ref="greeting"]').textContent));
     assert.equal(await page.locator('[data-ref="greeting"] b').count(), 0);
     await page.click('#home-demo [data-action="add"]');
@@ -128,7 +128,9 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 });
 
 test('GNB: the order, the current item on the landing, a product page and a doc page, the layer label', async () => {
-  const expected = { ko: ['vfunc', 'vfunc-ui', 'vfunc-class', '문서'], en: ['vfunc', 'vfunc-ui', 'vfunc-class', 'Docs'] };
+  // Each layer's item also carries the vfunc mark with its layer number.
+  const layers = ['vfunc L1', 'vfunc-ui L2', 'vfunc-class L3'];
+  const expected = { ko: layers.concat('문서'), en: layers.concat('Docs') };
   const hrefs = ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html'];
   const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['vani', null]];
   for (const lang of ['ko', 'en']) {

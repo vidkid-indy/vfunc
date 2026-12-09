@@ -56,3 +56,38 @@ node tools/design-check.mjs ../other --tokens css/vfunc.tokens.css
 - 사유 주석 없는 `vf.unsafeHtml`
 - 토큰 대비(WCAG AA): 글자 4.5:1, 포커스 색 3:1, 라이트·다크 모두. 앱 CSS의 `:root` 덮어쓰기도 반영합니다.
 - 의도한 곳은 이유와 함께 줄에 `design-check-ignore`, 파일 전체는 `design-check-ignore-file`을 적습니다.
+
+## vfunc 마크
+
+vfunc로 만든 앱의 제목 옆에 어느 레이어로 만들었는지 작은 표시를 달 수 있습니다. 달지 않아도 되고 모양을 바꿔도 됩니다. 가장 높은 레이어 하나만 답니다.
+
+layer3 앱은 앱 쉘의 옵션 하나로 답니다([앱 쉘](class-app.md)).
+
+layer2: `vf.vsMark('ui')`는 마크를 마크업으로 돌려줍니다(`'core'`, `'class'`도 같습니다). 아무 `vf.html` 안에나 넣으세요. 모양은 `vfunc-ui.css`의 `vf-mark` 클래스입니다.
+
+```js
+const header = vf.html`
+  <h1>My app ${vf.vsMark('ui')}</h1>`;
+```
+
+`vfunc.js`(layer1)만 쓰는 앱에는 컴포넌트가 없으므로 아래 HTML과 CSS를 복사합니다. CSS는 vfunc 디자인 토큰만 쓰므로 앱의 색을 따릅니다.
+
+```html
+<a class="vf-mark" data-layer="core" href="https://github.com/vidkid-indy/vfunc" rel="noopener" title="Built with vfunc core (layer 1)">vfunc core</a>
+```
+
+```css
+.vf-mark {
+  display: inline-block;
+  padding-inline: var(--vf-space-2);
+  border: 1px solid var(--vf-color-primary);
+  border-radius: var(--vf-radius-full);
+  color: var(--vf-color-primary);
+  font-size: var(--vf-font-size-xs);
+  font-weight: var(--vf-font-weight-strong);
+  line-height: 1.6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.vf-mark:hover { background: var(--vf-color-primary-soft); }
+```

@@ -108,4 +108,6 @@ Layer 3 is a package of its own with its own version (`npm install vfunc vfunc-c
 
 ## License
 
-[Apache License 2.0](LICENSE). If you redistribute vfunc.js, keep the header comment in the distributed files and the [NOTICE](NOTICE) file.
+[Apache License 2.0](LICENSE). vfunc.js is provided "AS IS", without warranty: verify it for your use, especially in critical, financial, medical or safety systems. Sections 7 and 8 of the [LICENSE](LICENSE) govern.
+
+If you redistribute vfunc.js, keep the header comment in the distributed files and the [NOTICE](NOTICE) file.

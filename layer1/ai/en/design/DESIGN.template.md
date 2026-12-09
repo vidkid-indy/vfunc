@@ -1,7 +1,7 @@
 # DESIGN.md — `<product name>`
 
 > The single source of design for this project (plan K-3). `styles/tokens.css` is derived from the `tokens` block below; change this file first, then regenerate the tokens (prompt `prompt-apply-design.md`).
-> Template for vfunc.js 1.0. Values below are the neutral defaults of `vfunc.tokens.css`. Mark guesses with `TBD:`.
+> Template for vfunc.js 1.x. Values below are the neutral defaults of `vfunc.tokens.css`. Mark guesses with `TBD:`.
 
 ## 1. Brand and tone
 - Personality: `<calm, precise, friendly …>`

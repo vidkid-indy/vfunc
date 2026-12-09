@@ -25,6 +25,7 @@
     { "slug": "class-app", "group": "vfunc-class", "anchorsFrom": "class" },
     { "slug": "examples", "group": "common" },
     { "slug": "ai", "group": "common" },
+    { "slug": "eval-history", "group": "common" },
     { "slug": "faq", "group": "common" },
     { "slug": "roadmap", "group": "common" },
     { "slug": "licenses", "group": "common" },

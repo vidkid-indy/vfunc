@@ -1,0 +1,37 @@
+# Evaluation history
+
+Every past result of the [evaluation set](ai.md#evaluation-set), where AI models write vfunc code from the AI kit alone. We run it again when the kit changes and never edit past results.
+
+## All runs
+
+Read the date and the kit version with each row: a result is what that kit and that model did on that day. `details` has the results per task, the failed checks and the manual scores.
+
+{{eval}}
+
+## How it changed
+
+The set grew from ten tasks to fourteen, so this compares only tasks 01 to 10, which were there from the start (all runs with Claude Sonnet 5).
+
+| Run date | Kit | English | Korean | Changed before this run |
+|---|---|---|---|---|
+| 2026-09-24 | 1.0.0-rc.5 | 3 | — | First trial run |
+| 2026-09-25 | 1.0.0-rc.6 | 6, 8 (two runs) | — | Engine and kit changes, `onUpdate` for components without `render`, hook arguments explained |
+| 2026-09-25 | 1.0.0-rc.7 | 7 | 8 | Stressed tokens in new CSS and `render` on the smallest changing element. First Korean run |
+| 2026-09-26 | 1.0.0-rc.8 | 9 | 6 | A layer 2 section in `llms.txt`, four layer 2 tasks added |
+| 2026-09-27 | 1.0.0 | 9 | 7 | Common mistakes added to `llms.txt` |
+| 2026-12-07 | 1.3.0 | 8 | 6 | The Korean reference additions of 1.0.1, the new features of 1.1.0 to 1.3.0. The harness changed too (below) |
+
+- In English, from 3 in the first trial to 8 or 9 since 2026-09-26.
+- In Korean they went 8, 6, 7, 6. We cannot say it got better.
+- The latest run is lower than the one before: on all fourteen tasks, English 13 to 11 and Korean 10 to 8.
+- The same kit (rc.6) once passed 6 and once 8. A difference of one or two tasks between single runs can be chance.
+
+After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: the Korean reference had no router or i18n code examples and no token list. In the Korean run of 2026-12-07, task 07, which had written raw values instead of tokens, passed, and tasks 04, 05, 11 and 12 failed for the first time.
+
+## How to read this
+
+- Each task ran once. These are not averages of several runs.
+- Nothing here compares vfunc with another library, or with a run without the kit.
+- Runs up to 2026-09-27 used Claude Code subagents; the run of 2026-12-07 used the Claude Code CLI with no tools. We do not know how much that difference affected the results.
+- The manual scores are given by the maintainer's AI assistant. Those up to 2026-09-27 were reviewed by the maintainer; those of 2026-12-07 are not reviewed yet.
+- Some runs were cut off by a usage limit. The settings of each result say how that was handled.
