@@ -349,7 +349,9 @@ test('VApplication: canEnter false refuses (onDenied empties the main area), a p
   await flush();
   assert.equal(app.current().path, '/', 'sent to the path canEnter returned');
   app.go('/users/3');
-  await new Promise((resolve) => setTimeout(resolve, 40));
+  // The router answers a moment after go(), and canEnter takes 10 ms more: wait for the page, not for a fixed time
+  // (a fixed 40 ms failed now and then on a busy machine).
+  for (let waited = 0; waited < 2000 && !/^Users/.test(pageText(app) || ''); waited += 5) await new Promise((resolve) => setTimeout(resolve, 5));
   assert.match(pageText(app), /^Users/);
   assert.ok(asked.indexOf('/users/3') >= 0);
   app.destroy();
