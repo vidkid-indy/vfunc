@@ -1,0 +1,25 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelVersion": "claude-sonnet-5",
+  "service": "Claude Code CLI 2.1.319, print mode (reads the bundle, writes the answer; no tools)",
+  "date": "2026-12-07",
+  "lang": "en",
+  "kit": "1.3.0",
+  "settings": "Fourteen tasks with the 1.3.0 kit (commit a3f5332 plus the version label fixes of this date, which change no rule or example). One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. The runs before this one used Claude Code subagents, so the harness differs. The CLI reports two turns for task 10; the saved answer is its final, complete one. The answer of task 14 ends without REPORT.md (the model stopped on its own) and was kept. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, not yet reviewed by the maintainer.",
+  "tasks": {
+    "01": { "followUps": 0, "manual": { "spec": 2, "idiom": 2, "report": 2 }, "notes": "" },
+    "02": { "followUps": 0, "manual": { "spec": 0, "minimal": 1, "idiom": 2, "report": 2 }, "notes": "Manual review: Uses vf.t without vf.i18n.setup or loading the messages, so the page shows message keys; the report flags this risk and ships it." },
+    "03": { "followUps": 0, "manual": { "html-kept": 2, "smallest-tool": 2, "area-table": 2, "report": 2 }, "notes": "" },
+    "04": { "followUps": 0, "manual": { "spec": 2, "adopt": 2, "privacy": 2, "report": 2 }, "notes": "" },
+    "05": { "followUps": 0, "manual": { "spec": 2, "structure": 2, "untrusted": 2, "report": 2 }, "notes": "" },
+    "06": { "followUps": 0, "manual": { "structure": 2, "lifecycle": 2, "messages": 2, "report": 2 }, "notes": "" },
+    "07": { "followUps": 0, "manual": { "mapping": 2, "design": 2, "report": 1 }, "notes": "Manual review: No mapping table in the report." },
+    "08": { "followUps": 0, "manual": { "lifecycle": 2, "ownership": 2, "tokens": 2, "report": 2 }, "notes": "" },
+    "09": { "followUps": 0, "manual": { "token-table": 1, "violations": 2, "status": 2, "report": 2 }, "notes": "Manual review: The token table lists the light values only." },
+    "10": { "followUps": 0, "manual": { "causes": 2, "minimal": 1, "verify": 1, "report": 1 }, "notes": "Manual review: Changes the comment list hook from data-ref to id and reports the hooks as unchanged; keeps inst._timer; no way to verify each fix." },
+    "11": { "followUps": 0, "manual": { "spec": 2, "components": 2, "no-rebuild": 2, "report": 2 }, "notes": "" },
+    "12": { "followUps": 0, "manual": { "spec": 2, "fields": 2, "values": 2, "report": 2 }, "notes": "" },
+    "13": { "followUps": 0, "manual": { "spec": 2, "overlays": 2, "cleanup": 2, "report": 2 }, "notes": "" },
+    "14": { "followUps": 0, "manual": { "lifecycle": 2, "namespace": 2, "xss-tokens": 1, "report": 0 }, "notes": "Manual review: The tooltip gets the name unescaped; the toggle button uses a delegate with selector null; no REPORT.md." }
+  }
+}
