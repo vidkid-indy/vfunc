@@ -33,6 +33,10 @@ after(async () => {
   if (dir) rmSync(dir, { recursive: true, force: true });
 });
 
+// What the engines say when a page leaves (a redirect, a link) while a file is still loading:
+// Chromium, Firefox, WebKit. A missing file is not one of these; the response handler catches it.
+const CANCELLED = /^(net::ERR_ABORTED|NS_BINDING_ABORTED|(Load request )?cancelled)$/;
+
 async function open(path, contextOptions, initScript) {
   const context = await browser.newContext(contextOptions);
   if (initScript) await context.addInitScript(initScript);
@@ -40,7 +44,10 @@ async function open(path, contextOptions, initScript) {
   const problems = [];
   page.on('console', (msg) => { if (msg.type() === 'error' || msg.type() === 'warning') problems.push('console.' + msg.type() + ': ' + msg.text()); });
   page.on('pageerror', (err) => problems.push('page error: ' + err.message));
-  page.on('requestfailed', (req) => problems.push('request failed: ' + req.url()));
+  page.on('requestfailed', (req) => {
+    const why = (req.failure() && req.failure().errorText) || '';
+    if (!CANCELLED.test(why)) problems.push('request failed: ' + req.url() + ' ' + why);
+  });
   page.on('response', (res) => { if (res.status() >= 400) problems.push('HTTP ' + res.status() + ': ' + res.url()); });
   await page.goto(server.origin + path);
   return { page, context, problems };
