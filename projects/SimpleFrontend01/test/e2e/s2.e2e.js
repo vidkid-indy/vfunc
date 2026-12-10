@@ -394,7 +394,12 @@ test('menus: the tree, the form of a menu, a new folder and a screen in it, the 
   await dialog().getByRole('button', { name: 'Delete' }).click();
   await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 25);
   await page.locator('main [role="tree"] >> text=Reports').click();
+  // The move reads the tree again afterwards: wait for the new order, or the redraw can swallow the next click.
+  const position = () => page.locator('main [role="treeitem"]').evaluateAll((items) => items.findIndex((el) => el.textContent.trim().startsWith('Reports')));
+  const before = await position();
   await page.getByRole('button', { name: 'Up', exact: true }).click();
+  for (let waited = 0; waited < 5000 && await position() === before; waited += 50) await page.waitForTimeout(50);
+  assert.notEqual(await position(), before, 'the folder moved up');
   await page.getByRole('button', { name: 'Delete' }).click();
   await dialog().getByRole('button', { name: 'Delete' }).click();
   await page.waitForFunction(() => document.querySelectorAll('main [role="treeitem"]').length === 24);
