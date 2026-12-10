@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-10
+
+### Changed
+- `dist/vfunc-full.*` holds `vfunc` 1.4.0 (it held 1.3.0): `delegates` hear `blur` and `focus`, and `mount()` on a `vf.attach` instance that is already in the page only warns. The classes of vfunc-class did not change, and it still runs on `vfunc` 1.3.0 or newer.
+
 ## [0.8.0] - 2026-11-29
 
 The first release. Needs `vfunc` 1.3.0 or newer. Before 1.0.0 the public API may still change in a new minor version.

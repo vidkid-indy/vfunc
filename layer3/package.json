@@ -1,6 +1,6 @@
 {
   "name": "vfunc-class",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Classes for business apps on vfunc.js: VClass, V* controls, layout templates and an app shell. No build needed.",
   "private": true,
   "type": "module",

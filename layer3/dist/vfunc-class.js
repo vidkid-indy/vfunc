@@ -1,4 +1,4 @@
-/*! vfunc-class (vfunc.js layer 3) v0.8.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.8.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
@@ -2809,7 +2809,7 @@
   // layer3/src/index.js
   ui_default.i18n.add("en", en_default, { defaults: true });
   Object.defineProperty(VClass, "version", {
-    value: true ? "0.8.0" : "0.0.0-dev",
+    value: true ? "0.8.1" : "0.0.0-dev",
     enumerable: false,
     writable: true,
     configurable: true

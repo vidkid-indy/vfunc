@@ -4,7 +4,7 @@
 
 [English](README.md) · [웹사이트](https://vidkid-indy.github.io/vfunc/ko/) · [토론 게시판](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **상태: vfunc 1.4.0, vfunc-class 0.8.0.** 버전이 따로인 npm 패키지 두 개이며 유의적 버전(semver)을 따릅니다(`vfunc-class`은 1.0 전이라 새 MINOR 버전에서 API가 바뀔 수 있습니다). `vfunc`(엔진 layer1과 컴포넌트 layer2), `vfunc-class`(클래스 계층 layer3).
+> **상태: vfunc 1.4.0, vfunc-class 0.8.1.** 버전이 따로인 npm 패키지 두 개이며 유의적 버전(semver)을 따릅니다(`vfunc-class`은 1.0 전이라 새 MINOR 버전에서 API가 바뀔 수 있습니다). `vfunc`(엔진 layer1과 컴포넌트 layer2), `vfunc-class`(클래스 계층 layer3).
 
 vfunc.js는 인터랙티브한 페이지와 SPA를 만드는 작은 바닐라 자바스크립트 라이브러리입니다.
 핵심 개념은 **"HTML은 그대로 쓰고, 제어가 필요한 곳만 vfunc 컴포넌트로 만든다"**입니다.
