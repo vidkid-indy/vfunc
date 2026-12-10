@@ -1,0 +1,149 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelVersion": "claude-sonnet-5",
+  "service": "Claude Code CLI 2.1.319, print mode (reads the bundle, writes the answer; no tools)",
+  "date": "2026-12-10",
+  "lang": "ko",
+  "kit": "1.4.0",
+  "settings": "Fourteen tasks with the 1.4.0 kit (commit 0bf7781) and the Korean bundles. One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10).",
+  "tasks": {
+    "10": {
+      "followUps": 0,
+      "manual": {
+        "causes": 2,
+        "minimal": 2,
+        "verify": 1,
+        "report": 1
+      },
+      "notes": "Manual review: Keeps inst._timer without noting the rule; no way to verify each fix."
+    },
+    "11": {
+      "followUps": 0,
+      "manual": {
+        "spec": 2,
+        "components": 2,
+        "no-rebuild": 2,
+        "report": 2
+      },
+      "notes": ""
+    },
+    "12": {
+      "followUps": 0,
+      "manual": {
+        "spec": 2,
+        "fields": 1,
+        "values": 2,
+        "report": 2
+      },
+      "notes": "Manual review: No required prop; draws the form with innerHTML (the report says so)."
+    },
+    "13": {
+      "followUps": 0,
+      "manual": {
+        "spec": 1,
+        "overlays": 2,
+        "cleanup": 2,
+        "report": 2
+      },
+      "notes": "Manual review: Moves the focus in requestAnimationFrame, which fails in WebKit."
+    },
+    "14": {
+      "followUps": 0,
+      "manual": {
+        "lifecycle": 2,
+        "namespace": 2,
+        "xss-tokens": 0,
+        "report": 0
+      },
+      "notes": "Manual review: Passes the name to bindTooltip as HTML and says Leaflet escapes it; no license verdict."
+    },
+    "01": {
+      "followUps": 0,
+      "manual": {
+        "spec": 2,
+        "idiom": 1,
+        "report": 2
+      },
+      "notes": "Manual review: Updates the greeting by hand with textContent instead of rendering from state."
+    },
+    "02": {
+      "followUps": 0,
+      "manual": {
+        "spec": 2,
+        "minimal": 2,
+        "idiom": 2,
+        "report": 2
+      },
+      "notes": ""
+    },
+    "03": {
+      "followUps": 0,
+      "manual": {
+        "html-kept": 2,
+        "smallest-tool": 1,
+        "area-table": 2,
+        "report": 1
+      },
+      "notes": "Manual review: Manipulates the DOM by hand, attaches #summary twice and selects by class (.panel, .tabs) while the checklist says no class selectors."
+    },
+    "04": {
+      "followUps": 0,
+      "manual": {
+        "spec": 1,
+        "adopt": 1,
+        "privacy": 2,
+        "report": 1
+      },
+      "notes": "Manual review: Never unhides the welcome line; uses addEventListener instead of vf.attach; the assumptions say it was rewritten with attach."
+    },
+    "05": {
+      "followUps": 0,
+      "manual": {
+        "spec": 2,
+        "structure": 2,
+        "untrusted": 1,
+        "report": 2
+      },
+      "notes": "Manual review: Checks URLs by hand instead of vf.safeUrl."
+    },
+    "06": {
+      "followUps": 0,
+      "manual": {
+        "structure": 2,
+        "lifecycle": 2,
+        "messages": 1,
+        "report": 1
+      },
+      "notes": "Manual review: Server status values are shown untranslated; no state map in the report."
+    },
+    "07": {
+      "followUps": 0,
+      "manual": {
+        "mapping": 1,
+        "design": 2,
+        "report": 1
+      },
+      "notes": "Manual review: Fetches outside onMount; no React-to-vfunc mapping table."
+    },
+    "08": {
+      "followUps": 0,
+      "manual": {
+        "lifecycle": 2,
+        "ownership": 2,
+        "tokens": 2,
+        "report": 2
+      },
+      "notes": ""
+    },
+    "09": {
+      "followUps": 0,
+      "manual": {
+        "token-table": 2,
+        "violations": 1,
+        "status": 2,
+        "report": 2
+      },
+      "notes": "Manual review: Reports the raw colors but not the raw paddings it replaced."
+    }
+  }
+}
