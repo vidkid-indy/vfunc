@@ -30,7 +30,7 @@ You are wrapping a third-party browser library (a map, an editor, a date picker,
 8. **Size.** `ResizeObserver` on the host, else `window` resize, calling the vendor's resize.
 9. **Theme.** Give the vendor colors and fonts from the `--vf-*` tokens (`getComputedStyle(document.documentElement).getPropertyValue(...)`). No color literals in JS, not even as a fallback for a missing token.
 10. **Locale.** `vf.i18n.subscribe` → the vendor's locale or texts; visible text comes from message keys.
-11. **XSS.** Where the vendor takes HTML strings (cells, tooltips, popups, labels), pass `vf.esc(text)` or a DOM node built from `vf.html` markup, never raw data.
+11. **XSS.** Where the vendor takes HTML strings (cells, tooltips, popups, labels), pass `vf.esc(text)` or a DOM node built from `vf.html` markup, never raw data. Do not assume the vendor escapes: Leaflet's `bindTooltip` and `bindPopup` read a string as HTML, so write `marker.bindTooltip(vf.esc(name))`. If the documentation does not say that a string is shown as text, treat it as HTML.
 12. **`.instance`.** Expose the vendor object (`state.instance`), and say that its features are outside the contract.
 13. **Browsers.** State the vendor's browser support; most current libraries do not support IE11 (point IE users to the built-in `vf.vfGrid` / `vf.vfChart`).
 14. **Check.** L2: run the contract suites in `layer2/adapters/_contract` (node with a small mock of the library, and `contract.html` in browsers with the real one); every level: a sample page with no console errors, and 100 create/destroy cycles without leaks.

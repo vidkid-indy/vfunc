@@ -30,7 +30,7 @@ vfunc.js 앱에서 쓸 수 있도록 서드파티 브라우저 라이브러리(�
 8. **크기.** 호스트에 `ResizeObserver`, 없으면 `window` resize로 벤더의 resize를 부릅니다.
 9. **테마.** 색과 글꼴은 `--vf-*` 토큰에서 읽어 벤더에 줍니다(`getComputedStyle(document.documentElement).getPropertyValue(...)`). JS에 색 값을 쓰지 않습니다. 토큰이 없을 때의 대체 값으로도 쓰지 않습니다.
 10. **다국어.** `vf.i18n.subscribe` → 벤더 로케일이나 문구. 화면 문구는 메시지 키에서 가져옵니다.
-11. **XSS.** 벤더가 HTML 문자열을 받는 곳(셀, 툴팁, 팝업, 라벨)에는 `vf.esc(text)`나 `vf.html` 마크업으로 만든 DOM 노드를 넘기고, 원본 데이터를 그대로 넘기지 않습니다.
+11. **XSS.** 벤더가 HTML 문자열을 받는 곳(셀, 툴팁, 팝업, 라벨)에는 `vf.esc(text)`나 `vf.html` 마크업으로 만든 DOM 노드를 넘기고, 원본 데이터를 그대로 넘기지 않습니다. 벤더가 알아서 이스케이프한다고 가정하지 않습니다. Leaflet의 `bindTooltip`과 `bindPopup`은 문자열을 HTML로 읽으므로 `marker.bindTooltip(vf.esc(name))`으로 씁니다. 문서에 "글자 그대로 보여 준다"고 적혀 있지 않으면 HTML로 보고 처리합니다.
 12. **`.instance`.** 벤더 객체를 노출하고(`state.instance`), 그 기능은 계약 밖이라고 적습니다.
 13. **브라우저.** 벤더의 지원 범위를 적습니다. 요즘 라이브러리는 대부분 IE11을 지원하지 않습니다(IE 사용자에게는 기본 `vf.vfGrid` / `vf.vfChart`를 안내).
 14. **검증.** L2: `layer2/adapters/_contract`의 계약 테스트(작은 모의 라이브러리로 node에서, 실제 라이브러리로 브라우저의 `contract.html`에서). 모든 수준: 콘솔 오류 없는 샘플 페이지, 생성·파괴 100회에 누수 없음.
