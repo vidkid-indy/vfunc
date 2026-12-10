@@ -8,9 +8,9 @@
 | Language | ko |
 | Kit version (run) | 1.4.0 |
 | Graded | 2026-12-10 with vfunc.js 1.4.0 in chromium, firefox, webkit |
-| Settings | Fourteen tasks with the 1.4.0 kit (commit 0bf7781) and the Korean bundles. One new session per task (--safe-mode, --tools "", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10). |
+| Settings | Fourteen tasks with the 1.4.0 kit (commit 0bf7781) and the Korean bundles. One new session per task (--safe-mode, --tools "", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10). Graded again on 2026-12-10 after a fix of the grader: it had reported flat locale keys ("nav.home") as an error, although vf.t finds them; task 06 had failed for that alone. |
 
-**7 / 14 tasks passed · 103 / 109 checks passed · manual review 88 / 108 points**
+**8 / 14 tasks passed · 103 / 109 checks passed · manual review 88 / 108 points**
 
 | Task | Checks | Static errors | Follow-ups | Manual | Pass |
 |---|---|---|---|---|---|
@@ -19,7 +19,7 @@
 | 03-dashboard-conversion | 7 / 10 | 1 | 0 | 6 / 8 | **no** |
 | 04-signup-form | 7 / 8 | 0 | 0 | 5 / 8 | **no** |
 | 05-server-list | 8 / 8 | 0 | 0 | 7 / 8 | yes |
-| 06-spa-scaffold | 8 / 8 | 2 | 0 | 6 / 8 | **no** |
+| 06-spa-scaffold | 8 / 8 | 0 | 0 | 6 / 8 | yes |
 | 07-react-port | 9 / 9 | 0 | 0 | 4 / 6 | yes |
 | 08-chartjs | 6 / 6 | 0 | 0 | 8 / 8 | yes |
 | 09-design-apply | 8 / 8 | 0 | 0 | 7 / 8 | yes |
@@ -117,11 +117,6 @@ Manual review:
 Answer: `answers/06.md` · files: `index.html`, `store.js`, `api.js`, `components/header.js`, `pages/home.js`, `pages/servers.js`, `pages/serverDetail.js`, `pages/notFound.js`, `app.js`, `locales/en.json`, `locales/ko.json`, `styles/base.css`, `styles/components/header.css`, `styles/pages/home.css`, `styles/pages/servers.css`, `styles/pages/server-detail.css`
 
 All checks passed.
-
-Static findings:
-
-- error `locale-file` locales/en.json:2 — dotted top-level keys (nav.home, nav.servers, favorites.label…): vf.t reads "a.b" as nested objects
-- error `locale-file` locales/ko.json:2 — dotted top-level keys (nav.home, nav.servers, favorites.label…): vf.t reads "a.b" as nested objects
 
 Manual review:
 

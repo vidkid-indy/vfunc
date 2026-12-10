@@ -236,17 +236,13 @@ function checkCss(file, src, add, strict) {
   });
 }
 
-/** vf.t('a.b') looks up nested objects, so a top-level key with a dot is never found. */
+/** Only the JSON itself: vf.t('a.b') finds both a flat "a.b" key and nested objects. */
 function checkLocale(file, src, add) {
-  let data;
   try {
-    data = JSON.parse(src);
+    JSON.parse(src);
   } catch (err) {
     add('locale-file', 'error', file, 1, 'not valid JSON');
-    return;
   }
-  const dotted = Object.keys(data || {}).filter((k) => k.indexOf('.') >= 0);
-  if (dotted.length) add('locale-file', 'error', file, lineOf(src, src.indexOf(JSON.stringify(dotted[0]))), 'dotted top-level keys (' + dotted.slice(0, 3).join(', ') + '…): vf.t reads "a.b" as nested objects');
 }
 
 /**

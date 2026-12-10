@@ -222,7 +222,8 @@ test('static checks: each rule fires on its mistake and not on correct code', ()
   assert.deepEqual(rules(js('onMount: (inst) => { inst._timer = setInterval(f, 100); }')), ['instance-property']);
   assert.deepEqual(staticCheck(js('cache._last = 1;')).map((f) => f.rule + ':' + f.severity), ['instance-property:warn']);
   assert.deepEqual(rules(js('const orders = [{ id: "#1042" }, { id: "#104" }];')), ['design-in-js'], '"#104" looks like a color, "#1042" does not');
-  assert.deepEqual(rules([{ path: 'locales/en.json', content: '{ "nav.home": "Home" }' }]), ['locale-file']);
+  assert.deepEqual(rules([{ path: 'locales/en.json', content: '{ "nav.home": "Home" }' }]), [], 'vf.t finds flat keys');
+  assert.deepEqual(rules([{ path: 'locales/en.json', content: '{ "nav.home": }' }]), ['locale-file']);
   assert.deepEqual(rules([{ path: 'locales/en.json', content: '{ "nav": { "home": "Home" } }' }]), []);
   assert.deepEqual(rules([{ path: 'data/items.json', content: '{ "a.b": 1 }' }]), [], 'only locale files');
 

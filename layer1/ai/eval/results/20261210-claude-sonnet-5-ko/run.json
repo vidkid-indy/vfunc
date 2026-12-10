@@ -5,7 +5,7 @@
   "date": "2026-12-10",
   "lang": "ko",
   "kit": "1.4.0",
-  "settings": "Fourteen tasks with the 1.4.0 kit (commit 0bf7781) and the Korean bundles. One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10).",
+  "settings": "Fourteen tasks with the 1.4.0 kit (commit 0bf7781) and the Korean bundles. One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10). Graded again on 2026-12-10 after a fix of the grader: it had reported flat locale keys (\"nav.home\") as an error, although vf.t finds them; task 06 had failed for that alone.",
   "tasks": {
     "10": {
       "followUps": 0,

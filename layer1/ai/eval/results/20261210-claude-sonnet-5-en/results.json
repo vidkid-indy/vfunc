@@ -916,28 +916,7 @@
         "styles/pages/server.css"
       ],
       "notes": [],
-      "static": [
-        {
-          "rule": "locale-file",
-          "severity": "error",
-          "file": "locales/en.json",
-          "line": 2,
-          "lines": [
-            2
-          ],
-          "text": "dotted top-level keys (nav.home, nav.servers, favorites.label…): vf.t reads \"a.b\" as nested objects"
-        },
-        {
-          "rule": "locale-file",
-          "severity": "error",
-          "file": "locales/ko.json",
-          "line": 2,
-          "lines": [
-            2
-          ],
-          "text": "dotted top-level keys (nav.home, nav.servers, favorites.label…): vf.t reads \"a.b\" as nested objects"
-        }
-      ],
+      "static": [],
       "engines": {
         "chromium": {
           "checks": [
@@ -1076,8 +1055,8 @@
         "passed": 8,
         "total": 8
       },
-      "staticErrors": 2,
-      "pass": false
+      "staticErrors": 0,
+      "pass": true
     },
     {
       "id": "07-react-port",
@@ -2210,7 +2189,7 @@
   ],
   "summary": {
     "tasks": 14,
-    "tasksPassed": 9,
+    "tasksPassed": 10,
     "checks": 109,
     "checksPassed": 99
   },
@@ -2221,7 +2200,7 @@
     "date": "2026-12-10",
     "lang": "en",
     "kit": "1.4.0",
-    "settings": "Fourteen tasks with the 1.4.0 kit (commit 0bf7781). One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10).",
+    "settings": "Fourteen tasks with the 1.4.0 kit (commit 0bf7781). One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same harness as the run of 2026-12-07. Manual scores (rubric of each task.json, 0-2 per item) by the maintainer's AI assistant, reviewed by the maintainer (2026-12-10). Graded again on 2026-12-10 after a fix of the grader: it had reported flat locale keys (\"nav.home\") as an error, although vf.t finds them; task 06 had failed for that alone.",
     "tasks": {
       "10": {
         "followUps": 0,
@@ -2330,7 +2309,7 @@
           "messages": 1,
           "report": 2
         },
-        "notes": "Manual review: Server status values are shown untranslated; locale files use dotted top-level keys."
+        "notes": "Manual review: Server status values are shown untranslated."
       },
       "07": {
         "followUps": 0,

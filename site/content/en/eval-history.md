@@ -20,16 +20,16 @@ The set grew from ten tasks to fourteen, so this compares only tasks 01 to 10, w
 | 2026-09-26 | 1.0.0-rc.8 | 9 | 6 | A layer 2 section in `llms.txt`, four layer 2 tasks added |
 | 2026-09-27 | 1.0.0 | 9 | 7 | Common mistakes added to `llms.txt` |
 | 2026-12-07 | 1.3.0 | 8 | 6 | The Korean reference additions of 1.0.1, the new features of 1.1.0 to 1.3.0. The harness changed too (below) |
-| 2026-12-10 | 1.4.0 | 6 | 6 | `blur` and `focus` in `delegates`, a warning for `mount()` on a `vf.attach` instance, `router.current()` explained |
+| 2026-12-10 | 1.4.0 | 7 | 7 | `blur` and `focus` in `delegates`, a warning for `mount()` on a `vf.attach` instance, `router.current()` explained |
 
-- In English, from 3 in the first trial up to 8 or 9, then 6 on 2026-12-10.
-- In Korean they went 8, 6, 7, 6, 6. We cannot say it got better.
-- The latest run is lower than the one before: on all fourteen tasks, English 11 to 9 and Korean 8 to 7.
+- In English, from 3 in the first trial up to 8 or 9, then 7 on 2026-12-10.
+- In Korean they went 8, 6, 7, 6, 7. We cannot say it got better.
+- In the latest run, on all fourteen tasks, English went from 11 to 10 and Korean stayed at 8.
 - The same kit (rc.6) once passed 6 and once 8. A difference of one or two tasks between single runs can be chance.
 
 After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: the Korean reference had no router or i18n code examples and no token list. In the Korean run of 2026-12-07, task 07, which had written raw values instead of tokens, passed, and tasks 04, 05, 11 and 12 failed for the first time.
 
-1.4.0 fixed three places where the run of 2026-12-07 failed. On 2026-12-10 the browser checks of both languages went from 194 to 202 of 218, but the tasks passed went from 19 to 16 of 28. Most new failures came from other places, and these results do not show that the fixes made a difference.
+1.4.0 fixed three places where the run of 2026-12-07 failed. On 2026-12-10 the browser checks of both languages went from 194 to 202 of 218, but the tasks passed went from 19 to 18 of 28. Most new failures came from other places, and these results do not show that the fixes made a difference.
 
 ## How to read this
 
@@ -37,4 +37,5 @@ After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: th
 - Nothing here compares vfunc with another library, or with a run without the kit.
 - Runs up to 2026-09-27 used Claude Code subagents; the runs since 2026-12-07 used the Claude Code CLI with no tools. We do not know how much that difference affected the results.
 - The manual scores are given by the maintainer's AI assistant and reviewed by the maintainer. Those of the run of 2026-12-07 were reviewed on 2026-12-09, those of 2026-12-10 on 2026-12-10.
+- The run of 2026-12-10 was corrected the same day. The grader had reported flat locale keys such as `"nav.home"` as an error, although `vf.t` finds them. Task 06 had failed in both languages for that alone and now passes. The answers and the browser checks are unchanged.
 - Some runs were cut off by a usage limit. The settings of each result say how that was handled.
