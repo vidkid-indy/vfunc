@@ -38,10 +38,10 @@ Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. Yo
 ### Loading
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc.min.js"
-        integrity="sha384-zs6nHoXPKvXXhqVHeNJ0TK0YM6N2w0wb/kBjujI41Cxg9ZV0vAvOKbub67LbDwrw" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc-ui.min.js"
-        integrity="sha384-KDw4Ud01JJrjpQ/LWGLzCz27fddV9a8fMn+cj6eSANtsg2+q3eIY8u5uRfhDJheA" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vfunc@1.4.0/dist/vfunc.min.js"
+        integrity="sha384-XiI7advM9tMX0zvWGUD01s+dlDYuWFFh4zWZsbIc4lcfAfhvD+F6TGutyjsYY+3m" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/vfunc@1.4.0/dist/vfunc-ui.min.js"
+        integrity="sha384-jJ1NuxI1PmSqbZwA70BsHrb+n4WU6t/+igZBGFG2yAjDH0ryuH+CWOFmO1ZepXmI" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/vfunc-class@0.8.0/dist/vfunc-class.min.js"
         integrity="sha384-zEiaAd9czUL9bQEy3f97Tz/K7WAc0jKvlzn2Sy4EzLw07/xy5fikoX9Ww5acWFYA" crossorigin="anonymous"></script>
 ```

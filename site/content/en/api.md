@@ -16,12 +16,12 @@ Creates a component (`new` optional). Options:
 | `replaceRoot` | `false` (default): the root is a `tag` element (for `vf.attach`, the target itself) and the markup is its inside; `true`: the first element of the markup is the root |
 | `state`, `methods` | state and methods; also reachable as `inst.key`, `inst.method()` |
 | `events` | `[{ id?, eventType, onEvent? }]` direct listeners on the element with that `id` inside the root, or on the root when `id` is omitted |
-| `delegates` | `[{ selector, eventType, onEvent? }]` delegated listeners |
+| `delegates` | `[{ selector, eventType, onEvent? }]` delegated listeners; `blur` and `focus` work too |
 | `childs` | child instances or nodes, `{ targetId, component }` slots |
 | `onEvent`, `onError` | fallback handler, error report (the engine does not recover) |
 | `onMount`, `onUpdate`, `onDestroy` | lifecycle; instances in `childs` also get `onMount` once, before their parent |
 
-Instance: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)` (shallow merge, one render per tick), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise`, `destroy()`, `toString()`. `ids` and `refs` hold elements inside the root only (use `vf.$` outside it). `destroy()` destroys the instances in `childs` first. Reserved names (`state`, `refresh`, `mount` … and names starting with `_`) cannot be used as shortcut names for state keys, methods or ids. Do not add your own properties to an instance; keep listener functions and timers in a closure.
+Instance: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)` (shallow merge, one render per tick), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise` (not for `vf.attach` instances, which are already in the page), `destroy()`, `toString()`. `ids` and `refs` hold elements inside the root only (use `vf.$` outside it). `destroy()` destroys the instances in `childs` first. Reserved names (`state`, `refresh`, `mount` … and names starting with `_`) cannot be used as shortcut names for state keys, methods or ids. Do not add your own properties to an instance; keep listener functions and timers in a closure.
 
 ### `vf.attach(target, options)`
 Turns an element already in the page into a component. The options are those of `vf.vfunc`. The element is the root and keeps its attributes and listeners. Without `render` its markup and typed values stay as they are. With `render`, return **only the inside** of the element; it is parsed as content of the element's own tag, so rows can go straight into a `<tbody>`. Set state-dependent attributes of the root in `onMount`/`onUpdate`. `replaceRoot: true` replaces the element with the first element of the markup. Returns `null` when the target is missing. `destroy()` keeps the element in the page, releases the listeners and removes only what `render`/`innerHTML` drew, so the element can be attached again.
@@ -78,7 +78,7 @@ A DocumentFragment with every top-level node.
 ## SPA
 
 ### `vf.router(options)`
-`{ mode: 'hash' | 'history', base, routes, notFound, onChange, linkSelector, focus }` → `start()`, `stop()`, `go(path, { replace })`, `replace(path)`, `current()`, `href(path)`. Follows only app paths starting with `/`.
+`{ mode: 'hash' | 'history', base, routes, notFound, onChange, linkSelector, focus }` → `start()`, `stop()`, `go(path, { replace })`, `replace(path)`, `current()`, `href(path)`. Follows only app paths starting with `/`. `current()` returns `{ path, params, query, route }`, the same object that `routes`, `notFound` and `onChange` receive, not a path string.
 
 ### `vf.store(initial)`
 `get(key?)` (the whole state without a key), `set(patch | (state) => patch)` (shallow merge: other keys stay; one notification per tick), `subscribe(fn)` (receives the new state) → an unsubscribe function.

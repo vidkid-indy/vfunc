@@ -151,7 +151,10 @@ export interface VfuncBase<S extends object = Record<string, any>, M extends obj
   scheduleRefresh(): void;
   /** Render again now. */
   refresh(): void;
-  /** Append to an element or selector and call onMount (instances in `childs` first). */
+  /**
+   * Append to an element or selector and call onMount (instances in `childs` first).
+   * A vf.attach instance whose element is already in the page is not moved: it only warns.
+   */
   mount(parent: Element | string): Promise<this>;
   /**
    * Destroy the instances in `childs`, call onDestroy, release listeners, remove the root, clear

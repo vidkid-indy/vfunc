@@ -5,7 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
 ### Changed
+- `delegates` hear `blur` and `focus`: these two events do not bubble, so the root now listens for them in the capture phase. A delegate for them never ran before for an element inside the root.
+- `mount()` on a `vf.attach` instance whose element is already in the page does nothing but warn (before, it moved the element of the page into the new parent). Moving an adopted element is now plain DOM: `parent.appendChild(inst.$node)`.
+- AI kit and API page: say that `router.current()` returns the route context `{ path, params, query, route }`, not a path string.
 - Website home (both languages): the AI section comes right after the hero, with a text to paste, links to the kit files and the date and kit version of the evaluation results; a quick start with `vf.attach`; the pinned CDN tag before `npm i`; the vfunc mark section is a summary and its HTML and CSS are on the design page.
 - Website home: the demo has tabs that make two components from one function (reuse) share it as a module (`greeter.js` imported by `app.js`) and control two of them from an outer component (`childs`). The guide has the same code.
 - Website: the top menu shows the layer of `vfunc`, `vfunc-ui` and `vfunc-class` with a small mark after the name (L1 green, L2 yellow, L3 red) and a bar between them.

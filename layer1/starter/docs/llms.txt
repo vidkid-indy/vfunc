@@ -6,7 +6,7 @@ For vfunc.js 1.x. The full reference is llms-full.txt (this file + the website g
 
 ## Load
 
-- Script tag: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.3.0/dist/vfunc.min.js" integrity="sha384-zs6nHoXPKvXXhqVHeNJ0TK0YM6N2w0wb/kBjujI41Cxg9ZV0vAvOKbub67LbDwrw" crossorigin="anonymous"></script>` → global `vf`. Pin the exact version and add SRI in production; the integrity value differs per version and file (this one is for the vfunc.min.js of the version in this URL). `dist/vfunc.js` is the development build with warnings.
+- Script tag: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.4.0/dist/vfunc.min.js" integrity="sha384-XiI7advM9tMX0zvWGUD01s+dlDYuWFFh4zWZsbIc4lcfAfhvD+F6TGutyjsYY+3m" crossorigin="anonymous"></script>` → global `vf`. Pin the exact version and add SRI in production; the integrity value differs per version and file (this one is for the vfunc.min.js of the version in this URL). `dist/vfunc.js` is the development build with warnings.
 - ES module: `import vf from 'vfunc'` or `import { vfunc, html, router } from 'vfunc'`; a copied file works the same (`import vf from './lib/vfunc.esm.min.js'`). The ES modules never touch `window.vf`.
 - IE11 / Edge IE mode: `dist/vfunc.legacy.min.js` (same API; includes only a Promise polyfill). The app code must be ES5: no arrow functions, const/let, template literals or classes; use `vf.tpl('<b>{name}</b>', data)` instead of vf.html template literals. Polyfill anything else the app needs (Object.assign, fetch, …) yourself. Load pattern: `<script type="module" src="app.js">` + `<script nomodule src="vfunc.legacy.min.js">` + `<script nomodule src="app.es5.js">`.
 
@@ -22,7 +22,7 @@ For vfunc.js 1.x. The full reference is llms-full.txt (this file + the website g
 
 ## vf.vfunc(options) — a component (with or without `new`)
 
-Options: `tag` ('div'), `opts` (root properties; innerHTML/outerHTML/srcdoc and string on* refused), `innerHTML` (trusted initial markup), `render(state)` → vf.html result (`this` is the instance), `replaceRoot` (default false: the root is a `tag` element — for vf.attach the target itself — and the markup is its inside; true: the first element of the markup is the root), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]` (`id` of an element inside the root; without `id` the listener is on the root itself), `delegates: [{ selector, eventType, onEvent? }]`, `childs: [instance | node | { targetId, component }]`, `onEvent`, `onError`, `onMount(inst)`, `onUpdate(inst)` (after each render; without `render`, after each state change — write the state to the adopted markup there), `onDestroy(inst)` — the hooks get the instance, not the state.
+Options: `tag` ('div'), `opts` (root properties; innerHTML/outerHTML/srcdoc and string on* refused), `innerHTML` (trusted initial markup), `render(state)` → vf.html result (`this` is the instance), `replaceRoot` (default false: the root is a `tag` element — for vf.attach the target itself — and the markup is its inside; true: the first element of the markup is the root), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]` (`id` of an element inside the root; without `id` the listener is on the root itself), `delegates: [{ selector, eventType, onEvent? }]` (`blur` and `focus` work here too), `childs: [instance | node | { targetId, component }]`, `onEvent`, `onError`, `onMount(inst)`, `onUpdate(inst)` (after each render; without `render`, after each state change — write the state to the adopted markup there), `onDestroy(inst)` — the hooks get the instance, not the state.
 
 Event object `e`: `sender` (instance), `event`, `eventType`, `target` (bound or matched element), `id`, `data`.
 
@@ -71,6 +71,8 @@ const r = vf.router({
   notFound: notFound, onChange: (ctx) => {}, linkSelector: 'a[data-link]', focus: 'main'
 });
 r.start(); r.go('/users/7'); r.replace('/'); r.current(); r.href('/x');
+// ctx (routes, notFound, onChange) and r.current() are the same object, not a path string:
+// { path: '/users/7', params: { id: '7' }, query: {}, route: '/users/:id' } -> compare r.current().path
 ```
 `go` accepts only app paths starting with "/". Links: `<a data-link href="#/users/7">`.
 
@@ -138,7 +140,7 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - With a CSP, no inline `style="…"` or inline `<script>`: use files (show/hide with the `hidden` attribute).
 - Table rows must be parsed inside a table: a `vf.vfunc` that renders `<tbody>`/`<tr>` uses `tag: 'table'` (or `'tbody'`); `vf.attach` on a `<tbody>` needs nothing. `vf.node` / `vf.frag` parse in a `<div>`, so not for rows.
 - Resolve data and locale URLs from the module (`new URL('./data/x.json', import.meta.url)`), so they still work inside a version folder.
-- A `vf.attach` instance is already in the page: never call `mount()` on it (that puts the element inside itself). `mount()` is for `vf.vfunc` instances only.
+- A `vf.attach` instance is already in the page: never call `mount()` on it (it only warns). `mount()` is for `vf.vfunc` instances only.
 - The target of `vf.attach` and `vf.$` is found like any hook: `'#id'` or `'[data-ref="x"]'`, never a class (`vf.$('.topbar__user')` breaks when the design changes).
 - A list of `vf.html` items goes into the template as is (`${items}`); `.join('')` turns it into a plain string, and putting that in `innerHTML` is string-built markup. Re-render with `render` instead.
 - No color literal in JS, not even as a fallback when a token is missing (`value || '#1d4ed8'`): the token file is always loaded.

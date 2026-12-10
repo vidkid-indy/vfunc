@@ -16,12 +16,12 @@
 | `replaceRoot` | `false`(기본): 루트는 `tag` 요소(`vf.attach`는 대상 요소 자체)이고 마크업은 그 안쪽, `true`: 마크업의 첫 요소가 루트 |
 | `state`, `methods` | 상태와 메서드. `inst.key`, `inst.method()`로도 접근 |
 | `events` | `[{ id?, eventType, onEvent? }]` 루트 안에서 그 `id`를 가진 요소에, `id`가 없으면 루트에 거는 직접 리스너 |
-| `delegates` | `[{ selector, eventType, onEvent? }]` 위임 리스너 |
+| `delegates` | `[{ selector, eventType, onEvent? }]` 위임 리스너. `blur`와 `focus`도 동작 |
 | `childs` | 자식 인스턴스·노드, `{ targetId, component }` 슬롯 |
 | `onEvent`, `onError` | 기본 핸들러, 오류 알림(엔진은 복구하지 않음) |
 | `onMount`, `onUpdate`, `onDestroy` | 라이프사이클. `childs`의 인스턴스도 부모보다 먼저 `onMount`를 한 번 받습니다 |
 
-인스턴스: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)`(얕은 병합, 한 tick에 한 번 렌더), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise`, `destroy()`, `toString()`. `ids`·`refs`는 루트 안쪽 요소만 담습니다(루트 밖은 `vf.$`). `destroy()`는 `childs`의 인스턴스를 먼저 destroy합니다. 예약어(`state`, `refresh`, `mount` 등과 `_`로 시작하는 이름)는 상태 키·메서드·id의 바로 접근 이름으로 쓸 수 없습니다. 인스턴스에 직접 속성을 붙이지 말고, 리스너 함수와 타이머는 클로저에 둡니다.
+인스턴스: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)`(얕은 병합, 한 tick에 한 번 렌더), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise`(이미 페이지에 있는 `vf.attach` 인스턴스에는 쓰지 않음), `destroy()`, `toString()`. `ids`·`refs`는 루트 안쪽 요소만 담습니다(루트 밖은 `vf.$`). `destroy()`는 `childs`의 인스턴스를 먼저 destroy합니다. 예약어(`state`, `refresh`, `mount` 등과 `_`로 시작하는 이름)는 상태 키·메서드·id의 바로 접근 이름으로 쓸 수 없습니다. 인스턴스에 직접 속성을 붙이지 말고, 리스너 함수와 타이머는 클로저에 둡니다.
 
 ### `vf.attach(target, options)`
 이미 페이지에 있는 요소를 컴포넌트로 만듭니다. 옵션은 `vf.vfunc`와 같습니다. 그 요소가 루트가 되고 속성과 리스너가 유지됩니다. `render`가 없으면 마크업과 입력값도 그대로입니다. `render`가 있으면 요소의 **안쪽만** 돌려줍니다. 요소 자신의 태그 안으로 파싱하므로 `<tbody>`에 바로 행을 그릴 수 있습니다. 상태에 따라 바뀌는 루트 속성은 `onMount`/`onUpdate`에서 설정합니다. `replaceRoot: true`면 마크업의 첫 요소가 요소를 대체합니다. 대상이 없으면 `null`. `destroy()`는 요소를 페이지에 남기고 리스너를 해제하며, `render`/`innerHTML`로 그린 안쪽만 지웁니다. 같은 요소에 다시 attach할 수 있습니다.
@@ -78,7 +78,7 @@
 ## SPA
 
 ### `vf.router(options)`
-`{ mode: 'hash' | 'history', base, routes, notFound, onChange, linkSelector, focus }` → `start()`, `stop()`, `go(path, { replace })`, `replace(path)`, `current()`, `href(path)`. `/`로 시작하는 앱 경로만 따릅니다.
+`{ mode: 'hash' | 'history', base, routes, notFound, onChange, linkSelector, focus }` → `start()`, `stop()`, `go(path, { replace })`, `replace(path)`, `current()`, `href(path)`. `/`로 시작하는 앱 경로만 따릅니다. `current()`는 `routes`·`notFound`·`onChange`가 받는 것과 같은 `{ path, params, query, route }` 객체를 돌려줍니다. 경로 문자열이 아닙니다.
 
 ### `vf.store(initial)`
 `get(key?)`(키가 없으면 전체 상태), `set(patch | (state) => patch)`(얕은 병합: 다른 키는 유지, tick당 한 번 알림), `subscribe(fn)`(새 상태를 받음) → 해제 함수.

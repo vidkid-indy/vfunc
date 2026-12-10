@@ -1162,16 +1162,16 @@ proto._defineIdAccessors = function () {
 
 // --- listeners --------------------------------------------------------------------------------
 
-proto._listen = function (element, type, fn) {
-  element.addEventListener(type, fn);
-  this._listeners.push({ el: element, type: type, fn: fn });
+proto._listen = function (element, type, fn, capture) {
+  element.addEventListener(type, fn, !!capture);
+  this._listeners.push({ el: element, type: type, fn: fn, capture: !!capture });
 };
 
 proto._releaseListeners = function (predicate) {
   const kept = [];
   for (let i = 0; i < this._listeners.length; i++) {
     const entry = this._listeners[i];
-    if (!predicate || predicate(entry)) entry.el.removeEventListener(entry.type, entry.fn);
+    if (!predicate || predicate(entry)) entry.el.removeEventListener(entry.type, entry.fn, entry.capture);
     else kept.push(entry);
   }
   this._listeners = kept;
@@ -1224,7 +1224,8 @@ proto._bindDelegates = function (isRefresh, rootReplaced) {
           sender: self, event: event, eventType: event.type,
           id: matched.id || '', target: matched, data: {}
         });
-      });
+        // blur and focus do not bubble, so the root only sees them in the capture phase.
+      }, spec.eventType === 'blur' || spec.eventType === 'focus');
     })(delegates[i]);
   }
 };
@@ -1276,10 +1277,15 @@ proto._mountHook = function (own) {
 /**
  * Appends the root element to a parent and calls `onMount` (first for the instances in `childs`
  * that have not had it). Calling it again with the same parent does nothing.
+ * An instance of vf.attach whose element is already in the page is not moved: it warns instead.
  * @param {Element|string} parent - An element or a selector.
  * @returns {Promise<vfunc>} Resolves with the instance (same signature as layer 3's VClass.mount).
  */
 proto.mount = function (parent) {
+  if (this._adopted && this.$node.parentNode) {
+    if (DEV) warn('mount: a vf.attach instance is already in the page; mount() is for vf.vfunc.');
+    return Promise.resolve(this);
+  }
   const target = resolveElement(parent);
   if (!target) {
     if (DEV) warn('mount: parent element not found.');

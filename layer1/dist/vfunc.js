@@ -1,10 +1,10 @@
-/*! vfunc.js v1.3.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc.js v1.4.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.3.0";
+  var VERSION = false ? "0.0.0-dev" : "1.4.0";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {
@@ -924,15 +924,15 @@
       })(key);
     }
   };
-  proto._listen = function(element, type, fn) {
-    element.addEventListener(type, fn);
-    this._listeners.push({ el: element, type, fn });
+  proto._listen = function(element, type, fn, capture) {
+    element.addEventListener(type, fn, !!capture);
+    this._listeners.push({ el: element, type, fn, capture: !!capture });
   };
   proto._releaseListeners = function(predicate) {
     const kept = [];
     for (let i = 0; i < this._listeners.length; i++) {
       const entry = this._listeners[i];
-      if (!predicate || predicate(entry)) entry.el.removeEventListener(entry.type, entry.fn);
+      if (!predicate || predicate(entry)) entry.el.removeEventListener(entry.type, entry.fn, entry.capture);
       else kept.push(entry);
     }
     this._listeners = kept;
@@ -988,7 +988,7 @@
             target: matched,
             data: {}
           });
-        });
+        }, spec.eventType === "blur" || spec.eventType === "focus");
       })(delegates[i]);
     }
   };
@@ -1025,6 +1025,10 @@
     this._hook("onMount");
   };
   proto.mount = function(parent) {
+    if (this._adopted && this.$node.parentNode) {
+      if (DEV) warn("mount: a vf.attach instance is already in the page; mount() is for vf.vfunc.");
+      return Promise.resolve(this);
+    }
     const target = resolveElement(parent);
     if (!target) {
       if (DEV) warn("mount: parent element not found.");
