@@ -1,0 +1,75 @@
+{
+  "title": "바니 패밀리 — vfunc로 만든 앱",
+  "description": "vfunc.js로 만든 앱과 샘플을 모았습니다. 식구마다 같은 바니가 대표 소품 하나를 들고 있습니다.",
+  "hero": {
+    "eyebrow": "vfunc로 만든 앱과 샘플",
+    "title": "바니 패밀리",
+    "lead": "vfunc로 만든 앱과 샘플입니다. 식구마다 같은 바니가 대표 소품 하나를 들고 있습니다. 이름 옆의 마크는 그 앱이 쓴 가장 높은 레이어입니다."
+  },
+  "labels": {
+    "prop": "대표 소품",
+    "howto": "실행 방법"
+  },
+  "membersTitle": "식구들",
+  "members": [
+    {
+      "id": "vani",
+      "name": "vfunc 바니",
+      "image": "../assets/img/vani/vani-icon.png",
+      "layer": "core",
+      "badges": ["맏이"],
+      "summary": "vfunc.js의 마스코트이자 모든 식구의 원형입니다. 레이어별 일러스트와 3면도는 갤러리에 있습니다.",
+      "prop": "코드 태그 블록, 바닐라 꽃, 작은 방패",
+      "actions": [
+        { "label": "바니 갤러리", "href": "vani.md", "kind": "primary" }
+      ],
+      "howto": []
+    },
+    {
+      "id": "learn",
+      "name": "바니랑 vfunc 배우기",
+      "image": "../assets/img/family/learn.svg",
+      "layer": "ui",
+      "badges": ["브라우저에서 바로", "베타"],
+      "summary": "새 라이브러리 공부가 귀찮아도 괜찮습니다. 한 칸에 3~5분씩, 게임의 스킬 트리처럼 vfunc를 배우고 AI에게 시킨 결과를 판정합니다.",
+      "prop": "펼친 책에서 자라는 스킬 트리, 캐러멜 스카프, 길잡이 깃발",
+      "actions": [
+        { "label": "열어 보기", "href": "../projects/LearnVfuncWithVani/index.html", "kind": "primary" },
+        { "label": "소스", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/LearnVfuncWithVani", "kind": "" },
+        { "label": "캐릭터 스펙", "href": "https://github.com/vidkid-indy/vfunc/blob/main/projects/LearnVfuncWithVani/design/vani-guide-spec.md", "kind": "" }
+      ],
+      "howto": []
+    },
+    {
+      "id": "vanimemo",
+      "name": "바니메모",
+      "image": "../assets/img/family/vanimemo.png",
+      "layer": "ui",
+      "badges": ["Node 서버 필요", "공개 준비 중"],
+      "summary": "웹 글과 유튜브 영상을 맥락과 근거를 살린 심층 정리 마크다운으로 바꾸고, 폴더·메모·즐겨찾기로 관리합니다.",
+      "prop": "노란 연필, 스프링 메모장, 재생 배지",
+      "actions": [],
+      "howto": [
+        "Node.js를 설치합니다. 서버가 글과 자막을 가져오고 파일을 저장하므로 정적 호스팅에서는 동작하지 않습니다.",
+        "소스는 공개를 준비하고 있습니다. 공개하면 이 카드에 주소를 답니다.",
+        "받은 폴더에서 `npm install`, `npm start`를 차례로 실행하고 `http://localhost:3500`을 엽니다.",
+        "설정에서 LLM(Gemini API 키 또는 로컬 Ollama)을 고릅니다."
+      ]
+    }
+  ],
+  "rules": {
+    "title": "식구가 되는 조건",
+    "items": [
+      { "title": "원형은 같게", "text": "약 2.5등신, 바닐라 크림 털, 분홍 볼, 도톰한 갈색 외곽선." },
+      { "title": "대표 소품 하나", "text": "식구마다 다른 소품 하나로 알아봅니다. 다른 서비스의 로고는 넣지 않습니다." },
+      { "title": "vfunc 마크", "text": "그 앱이 쓴 가장 높은 레이어 하나를 답니다." },
+      { "title": "두 언어", "text": "설명과 화면은 한국어와 영어를 함께 둡니다." }
+    ]
+  },
+  "gallery": {
+    "title": "바니를 더 보기",
+    "text": "원형 바니의 일러스트, 감정 포즈, 색 팔레트는 바니 갤러리에 있습니다.",
+    "label": "바니 갤러리 열기",
+    "href": "vani.md"
+  }
+}

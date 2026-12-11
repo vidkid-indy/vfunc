@@ -582,3 +582,20 @@ a { color: var(--vf-color-primary); }
 
 /* The CDN tag in the hero wraps instead of being cut off. */
 .hero .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---- the vani family page (D-064) / 바니 패밀리 */
+.family-lineup { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vf-space-4); list-style: none; margin: 0; padding: var(--vf-space-5); color: var(--site-swatch-outline); }
+.family-lineup li { display: grid; justify-items: center; gap: var(--vf-space-2); font-size: var(--vf-font-size-sm); }
+.family-lineup__img { display: block; inline-size: 6rem; block-size: 6rem; object-fit: contain; }
+.family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--vf-space-4); }
+.family-card { display: flex; flex-direction: column; gap: var(--vf-space-2); min-inline-size: 0; padding: var(--vf-space-4); background: var(--vf-color-surface); border: 1px solid var(--vf-color-border); border-radius: var(--vf-radius-lg); }
+.family-card__head { display: flex; align-items: center; gap: var(--vf-space-3); }
+.family-card__img { flex: none; inline-size: 4rem; block-size: 4rem; object-fit: contain; background: var(--site-art-bg); border: 1px solid var(--site-art-border); border-radius: var(--vf-radius-lg); }
+.page .family-card__name { margin: 0; }
+.page .family-card__badges { display: flex; flex-wrap: wrap; gap: var(--vf-space-1); margin: var(--vf-space-1) 0 0; }
+.family-card__badge { padding-inline: var(--vf-space-2); border: 1px solid var(--vf-color-border-strong); border-radius: var(--vf-radius-full); font-size: var(--vf-font-size-xs); color: var(--vf-color-text-muted); }
+.page .family-card__prop { font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
+.family-card__howto summary { cursor: pointer; font-weight: var(--vf-font-weight-strong); }
+.page .family-card__actions { display: flex; flex-wrap: wrap; gap: var(--vf-space-2); margin: auto 0 0; padding-top: var(--vf-space-2); }
+.family-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--vf-space-4); list-style: none; padding: 0; }
+.family-rules li { display: grid; gap: var(--vf-space-1); align-content: start; padding-top: var(--vf-space-2); border-top: 3px solid var(--vf-color-primary); }

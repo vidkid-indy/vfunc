@@ -79,8 +79,20 @@ test('gallery pages have the same keys in every language and all images exist', 
   }
 });
 
+test('the vani family page: the same keys in every language, pictures exist (D-064)', () => {
+  assert.equal(config.pages.filter((p) => p.family).length, 1);
+  const data = config.languages.map((lang) => JSON.parse(read('site/family/' + lang + '.json')));
+  assert.deepEqual(shape(data[1], ''), shape(data[0], ''));
+  for (const doc of data) {
+    for (const m of doc.members) {
+      assert.ok(['core', 'ui', 'class'].indexOf(m.layer) >= 0, m.id + ' layer');
+      assert.ok(existsSync(ROOT + 'site/' + m.image.slice(3)), m.image);
+    }
+  }
+});
+
 test('every page exists in every language, with the same sections', () => {
-  for (const page of config.pages.filter((p) => !p.landing && !p.product && !p.gallery)) {
+  for (const page of config.pages.filter((p) => !p.landing && !p.product && !p.gallery && !p.family)) {
     const counts = config.languages.map((lang) => {
       const path = 'site/content/' + lang + '/' + page.slug + '.md';
       assert.ok(existsSync(ROOT + path), path);
@@ -152,9 +164,10 @@ test('the site palette over the library tokens meets WCAG AA in light and dark (
 
 test('site pages use SVG icons, not symbol characters (D-048)', () => {
   const files = ['site/templates/page.html', 'site/templates/root.html'].concat(
-    config.languages.flatMap((lang) => config.pages.filter((p) => !p.landing && !p.product && !p.gallery).map((p) => 'site/content/' + lang + '/' + p.slug + '.md'))
+    config.languages.flatMap((lang) => config.pages.filter((p) => !p.landing && !p.product && !p.gallery && !p.family).map((p) => 'site/content/' + lang + '/' + p.slug + '.md'))
       .concat(config.languages.map((lang) => 'site/landing/' + lang + '.json'))
       .concat(config.languages.map((lang) => 'site/gallery/' + lang + '.json'))
+      .concat(config.languages.map((lang) => 'site/family/' + lang + '.json'))
       .concat(config.languages.flatMap((lang) => config.pages.filter((p) => p.product).map((p) => 'site/products/' + p.slug + '/' + lang + '.json'))));
   for (const file of files) assert.doesNotMatch(read(file), /[①-⓿■-◿☀-➿⭐⭕]|[\ud83c-\ud83e][\udc00-\udfff]/u, file);
 });
@@ -237,11 +250,11 @@ test('built pages: the global navigation and its current item, the docs groups, 
       for (const p of config.pages) {
         const html = page(p.slug);
         const links = [...nav(html).matchAll(/<a class="topbar__link" href="([^"]+)"( aria-current="page")?>([^<]+)(?:<span class="vf-mark topbar__layer"[^>]*>.*?<\/span>)?<\/a>/g)];
-        assert.deepEqual(links.map((m) => m[1]), ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html'], lang + '/' + p.slug + ' GNB order');
+        assert.deepEqual(links.map((m) => m[1]), ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html'], lang + '/' + p.slug + ' GNB order');
         assert.equal(links[3][3], texts[lang].docs);
         assert.deepEqual([...nav(html).matchAll(/class="vf-mark topbar__layer" data-layer="\d" data-tip="([^"]+)" role="img" aria-label="[^"]+">([^<]+)</g)].map((m) => m[2] + ' = ' + m[1]), ['L1 = layer 1 · vfunc core', 'L2 = layer 2 · vfunc ui', 'L3 = layer 3 · vfunc class'], lang + '/' + p.slug + ' layer marks');
         const current = links.filter((m) => m[2]).map((m) => m[1]);
-        assert.deepEqual(current, p.product ? ['./' + p.slug + '.html'] : p.group ? ['./getting-started.html'] : [], lang + '/' + p.slug + ' current item');
+        assert.deepEqual(current, p.product ? ['./' + p.slug + '.html'] : p.group ? ['./getting-started.html'] : p.family ? ['./family.html'] : [], lang + '/' + p.slug + ' current item');
         const galleryMatch = /id="search-open"[\s\S]*?<a class="topbar__link" href="\.\/vani\.html" data-ref="vani-gallery"( aria-current="page")?>/.exec(html);
         assert.ok(galleryMatch, lang + '/' + p.slug + ' gallery link after search');
         assert.equal(Boolean(galleryMatch[1]), !!p.gallery, lang + '/' + p.slug + ' gallery current');

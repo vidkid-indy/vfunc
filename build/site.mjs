@@ -649,6 +649,52 @@ export function galleryPage(lang, version, t, link) {
   };
 }
 
+/**
+ * The vani family page (site/family/<lang>.json, D-064) → { html, title, description, headings }:
+ * the apps built with vfunc, each with its own vani. No script: "How to run it" is a <details>.
+ */
+export function familyPage(lang, version, t, link) {
+  const F = json('site/family/' + lang + '.json');
+  const kit = renderKit(lang, version, t, link);
+  const { headings, md, href, icon, section } = kit;
+
+  const h = F.hero;
+  const lineup = '<ul class="family-lineup">' + F.members.map((m) =>
+    '<li><img class="family-lineup__img" width="96" height="96" src="' + esc(m.image) + '" alt="" decoding="async"><span>' + esc(m.name) + '</span></li>').join('') + '</ul>';
+  const hero = '<section class="hero hero--split"><div class="hero__grid"><div class="hero__content">' +
+    '<p class="hero__eyebrow">' + esc(h.eyebrow) + '</p>' +
+    '<h1 class="hero__title">' + esc(h.title) + '</h1>' +
+    '<p class="hero__lead">' + md(h.lead) + '</p></div>' +
+    '<div class="hero__visual">' + lineup + '</div></div></section>';
+
+  const action = (a) => '<a class="button' + (a.kind === 'primary' ? ' button--primary' : '') + '" href="' + href(a.href) + '"' +
+    (/^https:/.test(a.href) ? ' rel="noopener"' : '') + '>' + esc(a.label) + (a.kind === 'primary' ? icon('arrow') : '') + '</a>';
+  const card = (m) => '<article class="family-card" data-ref="family-card" id="member-' + esc(m.id) + '">' +
+    '<div class="family-card__head"><img class="family-card__img" width="64" height="64" src="' + esc(m.image) + '" alt="" decoding="async">' +
+    '<div><h3 class="family-card__name">' + esc(m.name) + '</h3><p class="family-card__badges"><span class="vf-mark" data-layer="' + esc(m.layer) + '">vfunc ' + esc(m.layer) + '</span>' +
+    m.badges.map((b) => '<span class="family-card__badge">' + esc(b) + '</span>').join('') + '</p></div></div>' +
+    '<p>' + md(m.summary) + '</p>' +
+    '<p class="family-card__prop"><strong>' + esc(F.labels.prop) + '</strong> ' + esc(m.prop) + '</p>' +
+    (m.howto.length ? '<details class="family-card__howto"><summary>' + esc(F.labels.howto) + '</summary><ol>' + m.howto.map((s) => '<li>' + md(s) + '</li>').join('') + '</ol></details>' : '') +
+    (m.actions.length ? '<p class="family-card__actions">' + m.actions.map(action).join('') + '</p>' : '') +
+    '</article>';
+  const members = section('family', F.membersTitle, '<div class="family-grid">' + F.members.map(card).join('') + '</div>', 'members');
+
+  const rules = section('family-rules', F.rules.title, '<ul class="family-rules">' + F.rules.items.map((r) =>
+    '<li><strong>' + esc(r.title) + '</strong><span>' + md(r.text) + '</span></li>').join('') + '</ul>', 'rules');
+
+  const G = F.gallery;
+  const more = section('cta', G.title, '<div class="product__cta"><p>' + md(G.text) + '</p><p class="hero__actions">' +
+    '<a class="button button--primary" href="' + href(G.href) + '">' + esc(G.label) + icon('arrow') + '</a></p></div>', 'more');
+
+  return {
+    html: hero + members + rules + more,
+    title: F.title,
+    description: F.description,
+    headings: headings
+  };
+}
+
 // ---- product pages (D-061) -----------------------------------------------------------------------
 
 /** A link of a product section: a page of the site (x.md), a relative path or an https address; "@docs" is the layer's docs. */
@@ -1121,15 +1167,16 @@ function navHtml(pages, lang, current, titles, t) {
       '>' + esc((p.nav && p.nav[lang]) || titles[p.slug]) + '</a></li>').join('') + '</ul>').join('\n');
 }
 
-/** The global navigation: the layers' pages (each with the vfunc mark naming its layer), then Docs. The current page's item gets aria-current (every doc page marks Docs). */
-function gnbHtml(pages, page, t) {
+/** The global navigation: the layers' pages (each with the vfunc mark naming its layer), Docs, then the vani family (D-064). The current page's item gets aria-current (every doc page marks Docs). */
+function gnbHtml(pages, page, t, lang) {
   const full = (layer) => 'layer ' + layer + ' · vfunc ' + ['core', 'ui', 'class'][layer - 1];
   const item = (href, label, current, layer) => '      <a class="topbar__link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + '>' + esc(label) +
     (layer ? ' <span class="vf-mark topbar__layer" data-layer="' + layer + '" data-tip="' + full(layer) + '" role="img" aria-label="' + full(layer) + '">L' + layer + '</span>' : '') + '</a>';
   const docs = pages.find((p) => p.slug === 'getting-started');
   // The product pages are listed in the order of their layers.
   return pages.filter((p) => p.product).map((p, i) => item('./' + p.slug + '.html', p.slug, page.slug === p.slug, i + 1)).join('\n      <span class="topbar__sep" aria-hidden="true">|</span>\n') + '\n' +
-    item('./' + docs.slug + '.html', t.docs, !!page.group);
+    item('./' + docs.slug + '.html', t.docs, !!page.group) +
+    pages.filter((p) => p.family).map((p) => '\n' + item('./' + p.slug + '.html', p.nav[lang], page.slug === p.slug)).join('');
 }
 
 /** The gallery link in the top-right tools bar, right after the search icon. */
@@ -1199,6 +1246,10 @@ export function buildSite(outDir) {
         titles[page.slug] = json('site/gallery/' + lang + '.json').title;
         continue;
       }
+      if (page.family) {
+        titles[page.slug] = json('site/family/' + lang + '.json').title;
+        continue;
+      }
       const file = 'site/content/' + lang + '/' + page.slug + '.md';
       if (!existsSync(join(ROOT, file))) throw new Error('site: missing ' + file);
       // @VERSION@ in the text becomes the package version (exact versions in every example).
@@ -1229,13 +1280,14 @@ export function buildSite(outDir) {
       docs[page.slug] = page.landing ? landingPage(lang, version, t, link)
         : page.product ? productPage(page, lang, version, t, link, config.pages)
           : page.gallery ? galleryPage(lang, version, t, link)
+          : page.family ? familyPage(lang, version, t, link)
             : markdown(sources[page.slug], { blocks: blocks, copyLabel: t.copy, link: link });
     }
     for (const page of config.pages) {
       const doc = docs[page.slug];
       const isDoc = !!page.group;
       const firstPara = (/<p>([\s\S]*?)<\/p>/.exec(doc.html) || [])[1] || '';
-      const description = page.landing || page.product || page.gallery ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
+      const description = page.landing || page.product || page.gallery || page.family ? esc(doc.description) : firstPara.replace(/<[^>]+>/g, '').slice(0, 160);
       // Old anchors of a page that was split (class.html#…): id → the page that has the section now (site.js redirects).
       const moved = {};
       for (const p of config.pages.filter((x) => x.anchorsFrom === page.slug)) for (const h of docs[p.slug].headings) moved[h.id] = p.slug;
@@ -1265,14 +1317,14 @@ export function buildSite(outDir) {
         frameSrc: page.product ? "'self'" : "'none'",
         bodyData: Object.keys(moved).length ? ' data-moved="' + esc(JSON.stringify(moved)) + '"' : '',
         brandCurrent: page.landing ? ' aria-current="page"' : '',
-        gnb: gnbHtml(config.pages, page, t),
+        gnb: gnbHtml(config.pages, page, t, lang),
         galleryLink: galleryLinkHtml(config.pages, page, lang),
         // The docs navigation: the side column on wide screens, the end of the menu panel on phones.
         sidenav: isDoc ? '    <nav class="sidenav" id="site-nav" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
         menuDocs: isDoc ? '    <nav class="menu__docs" aria-label="' + esc(t.docsNav) + '">\n' + sidenav + '\n    </nav>\n' : '',
         layerLabel: isDoc ? '      <p class="page__layer">' + esc(t.groups[page.group]) + '</p>\n' : '',
         layout: isDoc ? 'layout' : 'layout layout--landing',
-        main: page.landing ? 'page landing' : page.product ? 'page landing product' : page.gallery ? 'page landing vani-page' : 'page',
+        main: page.landing ? 'page landing' : page.product ? 'page landing product' : page.gallery ? 'page landing vani-page' : page.family ? 'page landing family-page' : 'page',
         docs: esc(t.docs),
         content: doc.html,
         toc: isDoc ? tocHtml(doc.headings, t) : '',
@@ -1281,10 +1333,10 @@ export function buildSite(outDir) {
       });
       writeFileSync(join(out, lang, page.slug + '.html'), html);
       report.pages.push(lang + '/' + page.slug + '.html');
-      const group = isDoc ? t.groups[page.group] : page.product ? t.groups[page.layer] + ' · ' + t.overview : page.gallery ? ((page.nav && page.nav[lang]) || page.slug) : '';
+      const group = isDoc ? t.groups[page.group] : page.product ? t.groups[page.layer] + ' · ' + t.overview : page.gallery || page.family ? ((page.nav && page.nav[lang]) || page.slug) : '';
       // k: the identifiers written as inline code in the section (and the names of a generated list), so a search
       // for VSectionForm finds the page that documents it even though no heading has that name.
-      const keys = page.landing || page.gallery ? { page: [], byId: {} } : page.product ? productKeys(page, lang, doc.headings)
+      const keys = page.landing || page.gallery || page.family ? { page: [], byId: {} } : page.product ? productKeys(page, lang, doc.headings)
         : markdownKeys(sources[page.slug], doc.headings, { classes: classList().map((c) => c.name), components: json('layer2/catalog.json').components.flatMap((c) => c.names) });
       const entry = { url: page.slug + '.html', title: titles[page.slug], group: group, headings: doc.headings.filter((h) => h.level <= 3).map((h) => {
         const k = keys.byId[h.id];
@@ -1326,6 +1378,8 @@ export function buildSite(outDir) {
   // Layer 3: the built files (and the editor data) and the examples (D-049).
   copyDir(join(ROOT, 'layer3/dist'), join(out, 'layer3/dist'));
   copyDir(join(ROOT, 'layer3/examples'), join(out, 'layer3/examples'));
+  // The vani family's learning app runs on the site, at the same place beside layer1/ and layer2/ (D-064).
+  copyDir(join(ROOT, 'projects/LearnVfuncWithVani'), join(out, 'projects/LearnVfuncWithVani'), (name) => name === 'test');
   // The evaluation set is repository tooling: the site shows its results table only (D-024).
   copyDir(join(ROOT, 'layer1/ai'), join(out, 'ai'), (name, path) => name === 'eval' && dirname(path) === join(ROOT, 'layer1/ai'));
   // The layer 2 kit joins the same language folders, as in the npm package (D-034 9).

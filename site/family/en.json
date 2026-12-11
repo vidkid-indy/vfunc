@@ -1,0 +1,75 @@
+{
+  "title": "Vani family — apps made with vfunc",
+  "description": "Apps and samples built with vfunc.js. In each of them the same vani holds one signature prop.",
+  "hero": {
+    "eyebrow": "Apps and samples made with vfunc",
+    "title": "The vani family",
+    "lead": "Apps and samples built with vfunc. In each of them the same vani holds one signature prop. The mark beside a name is the highest layer that app uses."
+  },
+  "labels": {
+    "prop": "Signature prop",
+    "howto": "How to run it"
+  },
+  "membersTitle": "The members",
+  "members": [
+    {
+      "id": "vani",
+      "name": "vfunc vani",
+      "image": "../assets/img/vani/vani-icon.png",
+      "layer": "core",
+      "badges": ["The original"],
+      "summary": "The mascot of vfunc.js and the model for every member. The layer artwork and the turnaround sheet are in the gallery.",
+      "prop": "Code tag blocks, a vanilla blossom, a little shield",
+      "actions": [
+        { "label": "vani gallery", "href": "vani.md", "kind": "primary" }
+      ],
+      "howto": []
+    },
+    {
+      "id": "learn",
+      "name": "Learn vfunc with Vani",
+      "image": "../assets/img/family/learn.svg",
+      "layer": "ui",
+      "badges": ["Runs in the browser", "Beta"],
+      "summary": "Learning a new library feels like a chore? Three to five minutes a step: learn vfunc like a skill tree in a game, and judge what your AI writes.",
+      "prop": "A skill tree growing from an open book, a caramel scarf, a guide flag",
+      "actions": [
+        { "label": "Open it", "href": "../projects/LearnVfuncWithVani/index.html", "kind": "primary" },
+        { "label": "Source", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/LearnVfuncWithVani", "kind": "" },
+        { "label": "Character spec", "href": "https://github.com/vidkid-indy/vfunc/blob/main/projects/LearnVfuncWithVani/design/vani-guide-spec.md", "kind": "" }
+      ],
+      "howto": []
+    },
+    {
+      "id": "vanimemo",
+      "name": "VaniMemo",
+      "image": "../assets/img/family/vanimemo.png",
+      "layer": "ui",
+      "badges": ["Needs a Node server", "Not public yet"],
+      "summary": "Turns web articles and YouTube videos into deep Markdown notes that keep the context and the evidence, kept in folders with memos and favorites.",
+      "prop": "A yellow pencil, a spiral notebook, a play badge",
+      "actions": [],
+      "howto": [
+        "Install Node.js. The server fetches pages and transcripts and saves files, so it does not run on static hosting.",
+        "The source is being prepared for release. This card gets the address when it is public.",
+        "In the downloaded folder run `npm install`, then `npm start`, and open `http://localhost:3500`.",
+        "Pick an LLM in the settings (a Gemini API key, or a local Ollama)."
+      ]
+    }
+  ],
+  "rules": {
+    "title": "What makes a member",
+    "items": [
+      { "title": "The same vani", "text": "About 2.5 heads tall, vanilla cream fur, pink cheeks, a thick warm brown outline." },
+      { "title": "One signature prop", "text": "Each member is told apart by one prop. No other service's logo." },
+      { "title": "The vfunc mark", "text": "It shows the highest layer the app uses." },
+      { "title": "Two languages", "text": "The text and the screens come in Korean and English." }
+    ]
+  },
+  "gallery": {
+    "title": "More of vani",
+    "text": "The original vani's artwork, poses and color palette are in the vani gallery.",
+    "label": "Open the vani gallery",
+    "href": "vani.md"
+  }
+}

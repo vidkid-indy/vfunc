@@ -137,9 +137,9 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 test('GNB: the order, the current item on the landing, a product page and a doc page, the layer label', async () => {
   // Each layer's item also carries the vfunc mark with its layer number.
   const layers = ['vfunc L1', 'vfunc-ui L2', 'vfunc-class L3'];
-  const expected = { ko: layers.concat('문서'), en: layers.concat('Docs') };
-  const hrefs = ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html'];
-  const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['vani', null]];
+  const expected = { ko: layers.concat('문서', '바니 패밀리'), en: layers.concat('Docs', 'Vani family') };
+  const hrefs = ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html'];
+  const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['family', 4], ['vani', null]];
   for (const lang of ['ko', 'en']) {
     for (const [slug, current] of cases) {
       const { page, context, problems } = await open('/' + lang + '/' + slug + '.html');
@@ -151,9 +151,9 @@ test('GNB: the order, the current item on the landing, a product page and a doc 
         assert.equal(await page.getAttribute('.topbar__brand', 'href'), './index.html');
         assert.equal(await page.getAttribute('.topbar__brand', 'aria-current'), slug === 'index' ? 'page' : null);
         assert.equal(await page.getAttribute('[data-ref="vani-gallery"]', 'aria-current'), slug === 'vani' ? 'page' : null);
-        // brand | layers | Docs | search | gallery | language | GitHub | theme, in this order
+        // brand | layers | Docs | vani family | search | gallery | language | GitHub | theme, in this order
         const order = await page.$$eval('.topbar__brand, .topbar__nav a, .topbar__tools > *', (els) => els.map((e) => e.id || e.getAttribute('data-ref') || e.getAttribute('href') || e.className));
-        assert.deepEqual(order.slice(5), ['search-open', 'vani-gallery', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+        assert.deepEqual(order.slice(6), ['search-open', 'vani-gallery', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
         const label = await page.locator('.page__layer').count();
         assert.equal(label, ['guide', 'class-forms', 'privacy'].indexOf(slug) >= 0 ? 1 : 0, slug + ' layer label');
         if (slug === 'class-forms') assert.equal(await page.textContent('.page__layer'), 'vfunc-class');
@@ -182,8 +182,8 @@ test('phone: only the brand and the menu button; the panel has the same items, t
       assert.equal(await page.isVisible('#site-nav'), false);
       await page.click('#nav-toggle');
       assert.equal(await page.getAttribute('#nav-toggle', 'aria-expanded'), 'true');
-      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 9).map((e) => e.getAttribute('href') || e.id));
-      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', 'search-open', './vani.html', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 10).map((e) => e.getAttribute('href') || e.id));
+      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', 'search-open', './vani.html', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
       assert.equal(await page.locator('.menu__docs .sidenav__link').first().isVisible(), docs, 'docs navigation follows on doc pages');
       if (docs) assert.equal(await page.locator('.menu__docs [aria-current="page"]').count(), 1);
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
@@ -728,5 +728,40 @@ test('the vani gallery page: images load, category filter works, lightbox opens,
     assert.deepEqual(problems, []);
   } finally {
     await context.close();
+  }
+});
+test('the vani family page: three members with their pictures and marks, and the learning app opens from its card (D-064)', async () => {
+  for (const [lang, openLabel] of [['ko', '열어 보기'], ['en', 'Open it']]) {
+    const { page, context, problems } = await open('/' + lang + '/family.html', { locale: lang === 'ko' ? 'ko-KR' : 'en-US' });
+    try {
+      const cards = page.locator('[data-ref="family-card"]');
+      assert.equal(await cards.count(), 3);
+      assert.deepEqual(await page.$$eval('[data-ref="family-card"] .vf-mark', (els) => els.map((e) => e.getAttribute('data-layer'))), ['core', 'ui', 'ui']);
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
+      // VaniMemo has no button yet, only the steps to run it
+      assert.equal(await page.locator('#member-vanimemo a.button').count(), 0);
+      await page.click('#member-vanimemo summary');
+      assert.equal(await page.locator('#member-vanimemo li').first().isVisible(), true);
+      await page.click('#member-learn >> text=' + openLabel);
+      await page.waitForSelector('#node-l1-html');
+      assert.equal(await page.locator('.node').count(), 83);
+      assert.equal(await page.getAttribute('[data-ref="family"]', 'href'), '../../' + lang + '/family.html');
+      await page.click('[data-ref="family"]');
+      await page.waitForSelector('[data-ref="family-card"]');
+      assert.deepEqual(problems, []);
+    } finally {
+      await context.close();
+    }
+  }
+});
+
+test('the top bar fits beside the new item: no sideways scroll from a tablet to a wide screen', async () => {
+  for (const width of [390, 761, 900, 1024, 1280]) {
+    const { page, context } = await open('/ko/family.html', { viewport: { width: width, height: 800 } });
+    try {
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'width ' + width);
+    } finally {
+      await context.close();
+    }
   }
 });

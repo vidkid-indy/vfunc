@@ -1,5 +1,5 @@
 {
-  "$comment": "Site pages (build/site.mjs, D-020, D-061). Each doc slug has site/content/ko/<slug>.md (original) and site/content/en/<slug>.md. group: the docs side navigation section (start, vfunc, vfunc-ui, vfunc-class, common); nav: optional short menu label per language (default: the page's # title); landing: built from site/landing/<lang>.json instead of Markdown (D-048); product: a layer's page built from site/products/<slug>/<lang>.json (sections), with layer = the group of its docs. anchorsFrom: this page now holds sections that used to be on that page, so old anchors (class.html#...) are sent here (site.js). Landing and product pages are not in the docs side navigation.",
+  "$comment": "Site pages (build/site.mjs, D-020, D-061). Each doc slug has site/content/ko/<slug>.md (original) and site/content/en/<slug>.md. group: the docs side navigation section (start, vfunc, vfunc-ui, vfunc-class, common); nav: optional short menu label per language (default: the page's # title); landing: built from site/landing/<lang>.json instead of Markdown (D-048); product: a layer's page built from site/products/<slug>/<lang>.json (sections), with layer = the group of its docs. anchorsFrom: this page now holds sections that used to be on that page, so old anchors (class.html#...) are sent here (site.js). family: the vani family page, built from site/family/<lang>.json and listed in the top bar after Docs (D-064). Landing, product, gallery and family pages are not in the docs side navigation.",
   "languages": ["ko", "en"],
   "pages": [
     { "slug": "index", "landing": true, "nav": { "ko": "홈", "en": "Home" } },
@@ -7,6 +7,7 @@
     { "slug": "vfunc-ui", "product": true, "layer": "vfunc-ui" },
     { "slug": "vfunc-class", "product": true, "layer": "vfunc-class" },
     { "slug": "vani", "gallery": true, "nav": { "ko": "바니 갤러리", "en": "vani Gallery" } },
+    { "slug": "family", "family": true, "nav": { "ko": "바니 패밀리", "en": "Vani family" } },
     { "slug": "getting-started", "group": "start" },
     { "slug": "tutorial", "group": "start", "nav": { "ko": "따라하기", "en": "Tutorial" } },
     { "slug": "starter", "group": "start", "nav": { "ko": "스타터와 AI", "en": "Starter and AI" } },
