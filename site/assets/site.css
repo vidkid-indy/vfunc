@@ -403,6 +403,8 @@ a { color: var(--vf-color-primary); }
 .prompt-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--vf-space-3); flex-wrap: wrap; }
 .page .prompt-card__title { margin: 0; font-size: 1.1rem; }
 .page .prompt-label { margin: var(--vf-space-3) 0 var(--vf-space-1); color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); font-weight: var(--vf-font-weight-strong); }
+/* An item's name in a card: tinted, so a first-time reader sees it is a label and not a sentence. */
+.field-tag { display: inline-block; margin-inline-end: var(--vf-space-1); padding: 0 var(--vf-space-2); background: var(--vf-color-primary-soft); color: var(--vf-color-primary-active); border: 1px solid var(--vf-color-border-strong); border-radius: var(--vf-radius-sm); font-size: var(--vf-font-size-sm); font-weight: var(--vf-font-weight-strong); line-height: 1.6; }
 .prompt-card__prompt { margin: 0 0 var(--vf-space-2); }
 .prompt-card__prompt summary { cursor: pointer; }
 .prompt-card__prompt pre { max-block-size: 28rem; overflow: auto; margin: var(--vf-space-2) 0 0; padding: var(--vf-space-3); background: var(--vf-color-surface-muted); border-radius: var(--vf-radius-md); font-size: var(--vf-font-size-sm); white-space: pre-wrap; overflow-wrap: anywhere; }

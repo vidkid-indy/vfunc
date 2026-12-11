@@ -674,7 +674,7 @@ export function familyPage(lang, version, t, link) {
     '<div><h3 class="family-card__name">' + esc(m.name) + '</h3><p class="family-card__badges"><span class="vf-mark" data-layer="' + esc(m.layer) + '">vfunc ' + esc(m.layer) + '</span>' +
     m.badges.map((b) => '<span class="family-card__badge">' + esc(b) + '</span>').join('') + '</p></div></div>' +
     '<p>' + md(m.summary) + '</p>' +
-    '<p class="family-card__prop"><strong>' + esc(F.labels.prop) + '</strong> ' + esc(m.prop) + '</p>' +
+    '<p class="family-card__prop">' + fieldTag(F.labels.prop) + ' ' + esc(m.prop) + '</p>' +
     (m.howto.length ? '<details class="family-card__howto"><summary>' + esc(F.labels.howto) + '</summary><ol>' + m.howto.map((s) => '<li>' + md(s) + '</li>').join('') + '</ol></details>' : '') +
     (m.actions.length ? '<p class="family-card__actions">' + m.actions.map(action).join('') + '</p>' : '') +
     '</article>';
@@ -948,6 +948,8 @@ export function promptCommon(lang) {
 }
 
 const h = (level, title) => '<h' + level + '>' + esc(title) + '</h' + level + '>';
+/** The name of an item in a card ("When to use it"), shown on a tinted background so it does not read as part of the text. */
+const fieldTag = (text) => '<span class="field-tag">' + esc(text) + '</span>';
 const codeWithSite = (kit, text, language) => kit.code(text, language).replace('<code>', '<code data-site-text>');
 
 /** "What to give first": the files of the layer (links to where the site serves them), the tools, and one block to copy. */
@@ -957,8 +959,8 @@ export function promptGive(kit, give, common, level) {
   const urls = give.files.filter((f) => f.copy).map((f) => '@SITE@/' + f.path);
   const text = urls.join('\n') + '\n\n' + give.first;
   return h(level, labels.title) + '<p>' + kit.md(give.lead) + '</p><div class="table"><table><thead><tr><th>' + esc(labels.head[0]) + '</th><th>' + esc(labels.head[1]) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '<p class="prompt-label">' + esc(labels.copyTitle) + '</p>' + codeWithSite(kit, text, 'text') + '<p class="muted">' + kit.md(labels.copyNote) + '</p>' +
-    '<p class="prompt-label">' + esc(labels.tools.title) + '</p><ul>' + labels.tools.items.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>';
+    '<p class="prompt-label">' + fieldTag(labels.copyTitle) + '</p>' + codeWithSite(kit, text, 'text') + '<p class="muted">' + kit.md(labels.copyNote) + '</p>' +
+    '<p class="prompt-label">' + fieldTag(labels.tools.title) + '</p><ul>' + labels.tools.items.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>';
 }
 
 /** The prompt cards: when, the prompt (read from the kit file by the build, folded, with a copy button that is always there), files, a checklist, a common mistake and the sentence to send. */
@@ -969,13 +971,13 @@ export function promptCards(kit, cards, common, level) {
     const prompt = kitPrompt(lang, c.kit);
     return '<article class="prompt-card" data-copy-root><header class="prompt-card__head"><h' + (level + 1) + ' class="prompt-card__title">' + esc(c.title) + '</h' + (level + 1) + '>' +
       '<button class="button" type="button" data-action="copy">' + esc(L.copyPrompt) + '</button></header>' +
-      '<p><strong>' + esc(L.when) + '</strong> ' + kit.md(c.when) + '</p>' +
-      '<p><strong>' + esc(L.files) + '</strong> ' + c.files.map((f) => kit.md(f)).join(' · ') + '</p>' +
+      '<p>' + fieldTag(L.when) + ' ' + kit.md(c.when) + '</p>' +
+      '<p>' + fieldTag(L.files) + ' ' + c.files.map((f) => kit.md(f)).join(' · ') + '</p>' +
       '<details class="prompt-card__prompt"><summary>' + esc(L.show) + ' <span class="muted">' + esc(prompt.file) + '</span></summary><p><a href="../ai/' + lang + '/' + esc(prompt.file) + '">' + esc(L.kitFile) + '</a></p>' +
       '<pre data-lang="md"><code>' + esc(prompt.body) + '</code></pre></details>' +
-      '<p class="prompt-label">' + esc(L.check) + '</p><ul class="prompt-card__check">' + c.check.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>' +
-      '<p><strong>' + esc(L.mistake) + '</strong> ' + kit.md(c.mistake) + '</p>' +
-      '<p class="prompt-label">' + esc(L.follow) + '</p>' + kit.code(c.follow, 'text') + '</article>';
+      '<p class="prompt-label">' + fieldTag(L.check) + '</p><ul class="prompt-card__check">' + c.check.map((x) => '<li>' + kit.md(x) + '</li>').join('') + '</ul>' +
+      '<p>' + fieldTag(L.mistake) + ' ' + kit.md(c.mistake) + '</p>' +
+      '<p class="prompt-label">' + fieldTag(L.follow) + '</p>' + kit.code(c.follow, 'text') + '</article>';
   }).join('');
 }
 
@@ -996,8 +998,8 @@ export function promptCompare(kit, compare, common, level) {
     const code = source(tab.source);
     const lines = code.split('\n').filter((l) => l.trim()).length;
     return '<div class="showcase__panel" role="tabpanel" id="' + set + '-panel-' + i + '" aria-labelledby="' + set + '-tab-' + i + '" tabindex="0"' + (i === 0 ? '' : ' hidden') + '>' +
-      '<p class="prompt-label">' + esc(L.request) + '</p>' + kit.code(tab.request, 'text') +
-      '<p class="prompt-label">' + esc(L.answer) + ' <span class="muted">· ' + lines + ' ' + esc(L.lines) + ' · ' + Buffer.byteLength(code) + ' ' + esc(L.bytes) + '</span></p>' + kit.code(code, 'js') +
+      '<p class="prompt-label">' + fieldTag(L.request) + '</p>' + kit.code(tab.request, 'text') +
+      '<p class="prompt-label">' + fieldTag(L.answer) + ' <span class="muted">· ' + lines + ' ' + esc(L.lines) + ' · ' + Buffer.byteLength(code) + ' ' + esc(L.bytes) + '</span></p>' + kit.code(code, 'js') +
       (tab.note ? '<p class="muted">' + kit.md(tab.note) + '</p>' : '') + '</div>';
   }).join('');
   return h(level, compare.title) + '<p>' + kit.md(compare.lead) + '</p><div class="showcase" data-showcase><div class="showcase__tabs" role="tablist" aria-label="' + esc(compare.title) + '">' + tabs + '</div>' + panels + '</div>' +
