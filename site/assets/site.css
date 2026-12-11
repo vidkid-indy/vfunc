@@ -534,6 +534,10 @@ a { color: var(--vf-color-primary); }
 @media (max-width: 600px) {
   .vani-grid { grid-template-columns: minmax(0, 1fr); }
 }
+/* Just above the phone menu the bar is full since the vani family item (D-064): the layer marks and their bars give way. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .topbar__sep, .vf-mark.topbar__layer { display: none; }
+}
 @media (max-width: 760px) {
   .layout { grid-template-columns: minmax(0, 1fr); padding: 0 var(--vf-space-4); }
   .topbar { flex-wrap: wrap; padding: var(--vf-space-2) var(--vf-space-4); }
