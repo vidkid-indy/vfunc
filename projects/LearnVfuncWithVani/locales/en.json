@@ -142,7 +142,12 @@
     "bossTodo": "Beat the boss to earn this mark: the badge you put next to your app's title.",
     "demoNote": "The vfunc on this page drew these two just now. Click only one of them.",
     "cheer": "Vani cheering with both arms up after a layer",
-    "since": "This feature is in vfunc {version} and later."
+    "since": "This feature is in vfunc {version} and later.",
+    "files": "Folder: files to add",
+    "request": "The request: changed lines",
+    "steps": "Steps",
+    "judgeCode": "Code: wrong and right",
+    "openTutorial": "Open the tutorial"
   },
   "version": {
     "core": "{version} or later ({major}.x)",
@@ -199,7 +204,14 @@
       "k1": "Events are bound on data-action, data-ref or id (not CSS classes)",
       "k2": "There are no on* attributes such as onclick",
       "k3": "There is no inline script; code is in app.js",
-      "k4": "The CDN address has an exact version and integrity"
+      "k4": "The CDN address has an exact version and integrity",
+      "q": "Why is the removed line above wrong?",
+      "o0": "It has two buttons",
+      "o1": "The value is not escaped and it uses onclick",
+      "o2": "It uses an arrow function",
+      "w0": "There is one button.",
+      "w1": "It should use vf.html and data-action.",
+      "w2": "Arrow functions are fine."
     },
     "l1-ai-spot": {
       "why": "In the AI era the skill left to people is judging more than writing. Click the lines you think are wrong, then check.",
@@ -208,6 +220,126 @@
       "b5": "The markup is a plain string, not vf.html, so values are not escaped.",
       "b6": "The rules and the CSP block onclick attributes. Use data-action and delegates.",
       "b7": "The event is bound to a CSS class, so a redesign breaks it. Bind it to [data-action=\"add\"]."
+    },
+    "l1-mount": {
+      "why": "Hand one place of the HTML to vfunc and its content is made from values. The rest of the HTML stays.",
+      "q": "What decides the name shown on screen?",
+      "o0": "The text written in index.html",
+      "o1": "The selector in mount('#app')",
+      "o2": "name in state",
+      "w0": "#app is empty; vfunc fills it.",
+      "w1": "The selector only says where to attach.",
+      "w2": "render takes state and makes the screen."
+    },
+    "l1-state": {
+      "why": "You never edit the screen. Change a value and vfunc draws again.",
+      "q": "When the last two lines run one after the other, how many times is the screen redrawn?",
+      "o0": "Once",
+      "o1": "Twice",
+      "o2": "Not at all",
+      "w0": "Changes in the same tick are gathered and drawn once.",
+      "w1": "It does not draw on each change; it gathers them.",
+      "w2": "Both assigning and setState redraw."
+    },
+    "l1-events": {
+      "why": "No listener per button: the component has one on its root, and data-action tells which button.",
+      "q": "A redraw makes a new button. Why does the click still work?",
+      "o0": "The button has onclick",
+      "o1": "The listener is on the root",
+      "o2": "The button is not redrawn",
+      "w0": "onclick attributes are not used.",
+      "w1": "The root stays, and the pressed element is found by data-action.",
+      "w2": "When render runs, the button is made again."
+    },
+    "l1-safe": {
+      "why": "A value a person typed may contain tags, and must show as text. vf.html does that.",
+      "q": "What does the screen show after switching to vf.html?",
+      "o0": "The word \"bold\" in bold",
+      "o1": "Nothing",
+      "o2": "The text with its tags, as typed",
+      "w0": "That is what a plain string does: the unsafe way.",
+      "w1": "The value is not removed; it is escaped.",
+      "w2": "The value goes in as text, not as tags."
+    },
+    "l1-two": {
+      "why": "Components do not touch each other's screen. They call the methods the other one offers.",
+      "q": "How does the button component change the list?",
+      "o0": "It calls list.add()",
+      "o1": "It appends an li to the list's ul",
+      "o2": "It puts the item in its own state",
+      "w0": "The list changes its own state and redraws itself.",
+      "w1": "An li added by hand is gone at the next redraw.",
+      "w2": "The list does not read the button's state."
+    },
+    "l1-module": {
+      "why": "Move the function into a file and many screens use the same thing. There is one place to fix.",
+      "q": "Which file do you edit to change the greeting?",
+      "o0": "The two lines in app.js",
+      "o1": "greeter.js, in one place",
+      "o2": "The HTML file",
+      "w0": "app.js only makes and attaches them.",
+      "w1": "Both screens use the same function.",
+      "w2": "The HTML only has the places."
+    },
+    "l1-list": {
+      "why": "A list is drawn from an array. With data-id on each row, one listener knows which row it was.",
+      "q": "With 1000 items, how many checkbox listeners are there?",
+      "o0": "1000",
+      "o1": "Twice the number of items",
+      "o2": "1",
+      "w0": "They are not bound per row.",
+      "w1": "It does not depend on the rows.",
+      "w2": "One delegate on the root handles every row."
+    },
+    "l1-refs": {
+      "why": "Gather actions in methods, and name the elements you need with data-ref.",
+      "q": "Inside the component, which code finds the element with data-ref=\"input\"?",
+      "o0": "document.querySelector('.input')",
+      "o1": "this.refs.input",
+      "o2": "this.state.input",
+      "w0": "Finding by CSS class breaks when the design changes.",
+      "w1": "The name in data-ref is the name in refs.",
+      "w2": "state holds values, not elements."
+    },
+    "l1-life": {
+      "why": "Say what to do when the component reaches the page and each time it redraws. Then the text survives a reload.",
+      "q": "Where is the right place to load the saved text?",
+      "o0": "onMount",
+      "o1": "render",
+      "o2": "onDestroy",
+      "w0": "It runs once, right after the component reaches the page.",
+      "w1": "render runs at every draw and could overwrite what was typed.",
+      "w2": "onDestroy is for cleaning up at the end."
+    },
+    "l1-ai-rules": {
+      "why": "vfunc is new, so an AI hardly knows it. Give the rules and the reference first and it writes the vfunc way.",
+      "q": "What tends to happen when you ask without the rule files?",
+      "o0": "The AI refuses to answer",
+      "o1": "It writes the way of another library it knows",
+      "o2": "It is always correct anyway",
+      "w0": "It usually does not refuse; it writes plausible code.",
+      "w1": "onclick and string HTML slip in.",
+      "w2": "It guesses what it does not know."
+    },
+    "l1-ai-ask": {
+      "why": "An AI knows only what you write. Name the screen, the data and the limits and you will ask again less.",
+      "q": "Which three belong in a request?",
+      "o0": "App name, color, font",
+      "o1": "Praise, deadline, model name",
+      "o2": "The screen, the data, the limits",
+      "w0": "Design can be changed later with tokens.",
+      "w1": "None of these decide the result.",
+      "w2": "These three shape the code."
+    },
+    "l1-boss": {
+      "why": "Build a small app to the end with what you have learned. Once it has an address you can show it.",
+      "q": "What do you change before putting it online?",
+      "o0": "Use the min files, with integrity",
+      "o1": "Delete all of state",
+      "o2": "Remove the CSP line",
+      "w0": "The development files carry warning texts and are larger.",
+      "w1": "state holds what the app uses.",
+      "w2": "The CSP is a security setting; keep it."
     }
   },
   "node": {

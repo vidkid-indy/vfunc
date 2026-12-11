@@ -2,6 +2,8 @@
 // Written-out content for the sample nodes: code with the changed lines marked, the quiz answer,
 // the bug hunt. Each line is [mark, text]: '+' added, '-' removed, ' ' unchanged.
 // The explanations, questions and choices live in locales/<lang>.json under ex.<id>.
+// The rest of the first-timer path is in lessons.js.
+import { LESSONS, REVIEW } from './lessons.js';
 
 const reuse = (hello, clicks, second) => [
   ['-', 'const demo = vf.vfunc({'],
@@ -44,6 +46,7 @@ const html = (name, hello, clicks) => [
 ];
 
 export const EXTRAS = {
+  ...LESSONS,
   'l1-html': {
     code: { ko: html('이름', '안녕하세요,', '번 눌렀습니다'), en: html('Name', 'Hello,', 'clicks') },
     quiz: 1
@@ -57,7 +60,7 @@ export const EXTRAS = {
     code: { ko: control('바니'), en: control('vani') },
     quiz: 1
   },
-  'l1-ai-review': { checks: 5 },
+  'l1-ai-review': Object.assign({ checks: 5 }, REVIEW),
   'l1-ai-spot': {
     // The code an AI might write without the rule files. Lines with a key are the four bugs.
     bugs: [

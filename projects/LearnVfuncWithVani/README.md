@@ -19,7 +19,7 @@ Open `http://localhost:8080/projects/LearnVfuncWithVani/`. Add `?vfdebug=1` for 
 - **83 nodes / 83노드**: L1 vfunc core 38, L2 vfunc ui 22, L3 vfunc class 23. Six branches per layer and a boss per layer; a node sits one row below its prerequisites. Nothing is locked. / 레이어마다 가지 6개와 보스, 노드는 선행 노드 아래 줄에, 잠금 없음.
 - **Paths / 직업 선택**: all, first-timer (16 nodes), publisher, SPA, business apps, fast with AI, with the time left. Vani raises a flag beside the next node. / 남은 시간과 다음 추천 노드의 바니.
 - **Node card / 노드 카드**: concept, worth seeing first, see, code (changed lines), touch, ask (copy an AI request and the checks), judge (a question), mark as done, ask an AI tutor. / 개념, 먼저 볼 것, 보기, 코드, 만지기, 시키기, 판정, 완료, AI 튜터.
-- **Fully written nodes / 본문을 다 쓴 노드**: Plain HTML, Reuse a vfunc (two live greeters), A vfunc controls vfuncs, Judge AI code, Spot the bugs. The others have the concept, the mission and the material. / 나머지는 개념, 미션, 재료.
+- **Fully written nodes / 본문을 다 쓴 노드**: the whole first-timer path (16 nodes: code with the changed lines, a question) and Spot the bugs. The other nodes have the concept, the mission and the material. The code of the lessons is run by the tests. / 처음 온 개발자 경로 16노드 전부(바뀐 줄을 표시한 코드, 질문)와 버그 찾기. 나머지 노드는 개념, 미션, 재료. 레슨의 코드는 테스트가 실제로 실행합니다.
 - **Rewards / 보상**: beating a layer's boss gives its vfunc mark (`vf.vsMark`) and a cheering vani. / 보스를 깨면 그 레이어의 vfunc 마크.
 - Korean and English, light and dark, phones (bottom sheet), an address per node (`#/n/l1-reuse`). Progress stays in this browser (`localStorage`). / 한국어·영어, 라이트·다크, 휴대폰, 노드 주소, 진행은 이 브라우저에만.
 
@@ -54,6 +54,7 @@ js/versions.js             version wording from vf.version and vfunc-class.meta.
 js/ui.js                   toast (vfToast), confirm (vfConfirm), copy
 js/data/tree.js            node metadata (no language) and pure functions
 js/data/extras.js          code, answers and bug lines of the fully written nodes
+js/data/lessons.js         the lessons of the first-timer path (runnable ones are tested)
 js/components/*.js         paths, overall, tree, card, greeter
 locales/ko.json, en.json   screen and node texts (the same keys)
 assets/vani/*.svg          the four vani guide pictures

@@ -30,13 +30,16 @@ function seeStep(n, ex) {
     return vf.html`<div class="card__demo" data-vf-keep="demo"><div class="card__greeter" data-ref="demo1"></div><div class="card__greeter" data-ref="demo2"></div></div>
       <p class="card__note">${vf.t('card.demoNote')}</p>`;
   }
-  return vf.html`<p>${vf.t('card.source', { s: nt(n.id, 's') })}</p>${ex.code ? '' : vf.html`<p class="card__note">${vf.t('card.pending')}</p>`}`;
+  const lang = vf.i18n.locale() === 'ko' ? 'ko' : 'en';
+  return vf.html`<p>${vf.t('card.source', { s: nt(n.id, 's') })}</p>
+    ${ex.link ? vf.html`<p><a class="card__link" href="../../${lang}/${ex.link}.html" data-ref="lesson-link">${vf.t('card.openTutorial')}</a></p>` : ''}
+    ${ex.code ? '' : vf.html`<p class="card__note">${vf.t('card.pending')}</p>`}`;
 }
 
 function codeStep(ex, lang) {
   if (!ex.code) return '';
   const lines = ex.code[lang] || ex.code.en;
-  return vf.html`<section class="card__step"><h3 class="card__h">${vf.t('card.code')}</h3>
+  return vf.html`<section class="card__step"><h3 class="card__h">${vf.t(ex.label || 'card.code')}</h3>
     <pre class="card__code"><code>${lines.map((l) => vf.html`<span class="card__line" data-diff="${l[0] === '+' ? 'add' : l[0] === '-' ? 'del' : 'same'}">${(l[0] === ' ' ? '  ' : l[0] + ' ') + l[1]}</span>`)}</code></pre></section>`;
 }
 

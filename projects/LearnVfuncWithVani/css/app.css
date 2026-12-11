@@ -109,6 +109,7 @@ a { color: var(--vf-color-primary); }
 .card__step { margin-top: var(--vf-space-3); padding-top: var(--vf-space-3); border-top: var(--app-line) solid var(--vf-color-border); }
 .card__step p { margin: 0 0 var(--vf-space-2); font-size: var(--vf-font-size-md); }
 .card__h { margin: 0 0 var(--vf-space-2); font-size: var(--vf-font-size-md); font-weight: 800; color: var(--layer); }
+.card__link { color: var(--layer); font-weight: var(--vf-font-weight-strong); }
 .card__note { color: var(--vf-color-text-muted); }
 .card__code { margin: 0; padding: var(--vf-space-2) 0; overflow-x: auto; background: var(--app-code-bg); border: var(--app-line) solid var(--vf-color-border); border-radius: var(--vf-radius-md); font-family: var(--vf-font-mono); font-size: var(--vf-font-size-sm); line-height: 1.55; }
 .card__line { display: block; padding: 0 var(--vf-space-3); white-space: pre; }

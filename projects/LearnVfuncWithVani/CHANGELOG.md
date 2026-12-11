@@ -4,6 +4,10 @@ This sample has its own version (not published to npm). It runs against the `dis
 
 ## [Unreleased]
 
+### Added
+- Full lessons for the rest of the first-timer path, so all of its 16 nodes now have code (the changed lines marked) and a question, in Korean and English: HTML area to vfunc, state, events, safe HTML, two vfuncs, shared module, lists, methods and refs, lifecycle, the two AI rule files, asking for a screen, and the boss (with a link to the tutorial). Judge AI code gained code and a question.
+- Tests that run the code of every runnable lesson with the repository's vfunc, in both languages.
+
 ## [0.1.0] - 2026-12-11
 
 The first version, a member of the vani family (D-064). Uses vfunc 1.4.0 (layer 1 and vfunc-ui).
