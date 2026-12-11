@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">vani guide: cheers with both arms up after finishing a layer</title>
+  <!-- vani skill tree edition, pose 3 (cheer). Shown when a boss is beaten and a vfunc mark is earned. -->
+  <!-- sparkles -->
+  <g fill="#E9C27A" stroke="#3E3A35" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M30 70 l5 13 l13 5 l-13 5 l-5 13 l-5 -13 l-13 -5 l13 -5 z"/>
+    <path d="M208 64 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z"/>
+  </g>
+  <g fill="#FFB7B2"><circle cx="40" cy="150" r="5"/><circle cx="204" cy="140" r="5"/><circle cx="214" cy="110" r="3.5"/></g>
+  <g stroke="#3E3A35" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="94" cy="50" rx="16" ry="38" fill="#FDF6E2" transform="rotate(-8 94 50)"/>
+    <ellipse cx="146" cy="50" rx="16" ry="38" fill="#FDF6E2" transform="rotate(8 146 50)"/>
+    <ellipse cx="94" cy="54" rx="7" ry="24" fill="#FFB7B2" stroke="none" transform="rotate(-8 94 54)"/>
+    <ellipse cx="146" cy="54" rx="7" ry="24" fill="#FFB7B2" stroke="none" transform="rotate(8 146 54)"/>
+    <!-- both arms up -->
+    <ellipse cx="62" cy="142" rx="13" ry="22" fill="#FDF6E2" transform="rotate(-42 62 142)"/>
+    <ellipse cx="178" cy="142" rx="13" ry="22" fill="#FDF6E2" transform="rotate(42 178 142)"/>
+    <ellipse cx="98" cy="214" rx="17" ry="11" fill="#FDF6E2"/>
+    <ellipse cx="142" cy="214" rx="17" ry="11" fill="#FDF6E2"/>
+    <ellipse cx="120" cy="178" rx="46" ry="40" fill="#FDF6E2"/>
+    <ellipse cx="120" cy="188" rx="25" ry="22" fill="#FFFDF7" stroke="none"/>
+    <ellipse cx="120" cy="110" rx="64" ry="54" fill="#FDF6E2"/>
+    <path d="M78 152 Q120 172 162 152" fill="none" stroke="#7A4A1F" stroke-width="11"/>
+    <!-- the mark medal -->
+    <path d="M110 166 L104 182 M130 166 L136 182" stroke="#7A4A1F" stroke-width="6"/>
+    <circle cx="120" cy="190" r="14" fill="#E9C27A"/>
+    <path d="M120 181 l3 6 l6.5 1 l-4.7 4.5 l1.1 6.5 l-5.9 -3.1 l-5.9 3.1 l1.1 -6.5 l-4.7 -4.5 l6.5 -1 z" fill="#FFFDF7" stroke="none"/>
+  </g>
+  <!-- face: closed happy eyes, open smile, rosier cheeks -->
+  <path d="M88 114 q8 -10 16 0 M136 114 q8 -10 16 0" fill="none" stroke="#2C2C2C" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="78" cy="128" rx="13" ry="8" fill="#FFB7B2"/><ellipse cx="162" cy="128" rx="13" ry="8" fill="#FFB7B2"/>
+  <path d="M110 122 q10 14 20 0 z" fill="#2C2C2C" stroke="#2C2C2C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M114 127 q6 4 12 0" fill="#FFB7B2"/>
+</svg>

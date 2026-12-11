@@ -1,0 +1,713 @@
+{
+  "app": {
+    "title": "Learn vfunc with Vani",
+    "docTitle": "Learn vfunc with Vani - a vfunc skill tree, one step at a time",
+    "home": "Learn vfunc with Vani home"
+  },
+  "topbar": {
+    "lang": "Language",
+    "site": "vfunc site",
+    "family": "Vani family"
+  },
+  "intro": {
+    "title": "A vfunc skill tree, one step at a time",
+    "lead": "Learning a new library feels like a chore? One concept per node, 3 to 5 minutes. See it, touch it, ask an AI to do it, then judge the result, from vfunc core up to vfunc class. Progress stays in this browser only.",
+    "vani": "Vani waving, holding a book with a skill tree growing from it",
+    "done": "{done} of {total} nodes done",
+    "marks": "Marks earned",
+    "noMarks": "None yet. Beat a layer's boss to earn its mark."
+  },
+  "paths": {
+    "label": "Pick a path",
+    "count": "{count} nodes",
+    "summary": "{path} path: {done} of {total} nodes done, about {left} minutes left",
+    "next": "Next up: {title}",
+    "allDone": "You finished this path",
+    "reset": "Reset progress"
+  },
+  "path": {
+    "all": "All",
+    "f": "First-timer",
+    "u": "Publisher",
+    "s": "SPA",
+    "e": "Business apps",
+    "a": "Fast with AI"
+  },
+  "reset": {
+    "title": "Clear all progress?",
+    "message": "Every done mark goes away. It is kept in this browser only.",
+    "ok": "Clear",
+    "done": "Progress cleared"
+  },
+  "tree": {
+    "label": "vfunc skill tree",
+    "rootCon": "Keep your HTML, use vfunc only where you need control",
+    "layerDone": "{done} of {total} done",
+    "pre": "First: {list}",
+    "boss": "Boss",
+    "reward": "Reward {mark}",
+    "next": "Next up",
+    "done": "done",
+    "guide": "The next node, where vani points",
+    "legendConcept": "Concept",
+    "legendPractice": "Practice",
+    "legendAi": "AI mission",
+    "legendBoss": "Boss (earns the layer's mark)",
+    "legendState": "Filled nodes are done; vani stands by the next one"
+  },
+  "layer": {
+    "core": {
+      "name": "vfunc core",
+      "con": "One engine: components, safe HTML, router, shared state, i18n"
+    },
+    "ui": {
+      "name": "vfunc ui",
+      "con": "54 components you load only on the pages that need them"
+    },
+    "class": {
+      "name": "vfunc class",
+      "con": "Dozens of business screens from classes and form templates"
+    }
+  },
+  "branch": {
+    "core": {
+      "first": "First component",
+      "data": "Lists and data",
+      "attach": "Attach to HTML",
+      "spa": "SPA",
+      "design": "Design and ops",
+      "ai": "With AI"
+    },
+    "ui": {
+      "basic": "Basics",
+      "form": "Inputs and forms",
+      "layout": "Screen layout",
+      "data": "Data",
+      "look": "Look and extend",
+      "ai": "With AI"
+    },
+    "class": {
+      "basic": "Class basics",
+      "controls": "Controls and containers",
+      "forms": "Form templates",
+      "shell": "App shell",
+      "real": "Real backends",
+      "ai": "With AI"
+    }
+  },
+  "kind": {
+    "c": "Concept",
+    "p": "Practice",
+    "a": "AI mission",
+    "x": "Boss"
+  },
+  "card": {
+    "minutes": "{n} min",
+    "pre": "Worth seeing first",
+    "see": "See",
+    "source": "Material: {s}",
+    "pending": "This node's full lesson (live example, code, question) is in progress. For now you get the concept, the mission and the material.",
+    "code": "Code: changed lines",
+    "touch": "Touch",
+    "ask": "Ask",
+    "askTpl": "Using {lib} with no build step, please do this: {mission}.\nFollow the attached {kit}. Keep index.html and app.js separate, and use no inline script and no on* attributes. Show only the lines you changed.",
+    "lib1": "vfunc {core}",
+    "lib3": "vfunc {core} and vfunc-class {cls}",
+    "kit1": "AGENTS.md and llms.txt",
+    "kit2": "AGENTS.md, llms.txt and components.md",
+    "kit3": "AGENTS.md, llms.txt and llms-class.txt",
+    "copyAsk": "Copy the request",
+    "checks": "Check in the result",
+    "check0": "Values go in through vf.html",
+    "check1": "Events are bound on data-action",
+    "check2": "The mission's result shows on screen",
+    "judge": "Judge",
+    "quizTodo": "The question is in progress.",
+    "correct": "Right. {why}",
+    "wrong": "Think again. {why}",
+    "markDone": "Mark as done",
+    "unmark": "Undo done",
+    "tutor": "Ask an AI tutor",
+    "tutorTpl": "I am learning the \"{title}\" node of the vfunc skill tree.\nConcept: {concept}\nMission: {mission}\nExplain only this concept, briefly, and lead me with questions so I do the mission myself. Do not give me the answer first. End with one check question.",
+    "close": "Close",
+    "copied": "Copied. Paste it into your AI tool.",
+    "copyFail": "Could not copy. Please select the text and copy it yourself.",
+    "pick": "Touch: pick the wrong lines",
+    "grade": "Check my picks",
+    "graded": "You found {hit} of {total}.",
+    "gradedWrong": "You marked {wrong} correct line(s) as wrong.",
+    "line": "Line {n}",
+    "reward": "Reward",
+    "bossDone": "You earned the {mark} mark. You can put it next to your app's title.",
+    "bossTodo": "Beat the boss to earn this mark: the badge you put next to your app's title.",
+    "demoNote": "The vfunc on this page drew these two just now. Click only one of them.",
+    "cheer": "Vani cheering with both arms up after a layer",
+    "since": "This feature is in vfunc {version} and later."
+  },
+  "version": {
+    "core": "{version} or later ({major}.x)",
+    "class": "{line}.x ({version} or later)"
+  },
+  "toast": {
+    "done": "Done: {title}",
+    "mark": "You earned the {mark} mark"
+  },
+  "demo": {
+    "name": "Name",
+    "hello": "Hello,",
+    "clicks": "clicks"
+  },
+  "footer": {
+    "made": "This page is built with vfunc {version} and vfunc-ui, with no build step.",
+    "family": "A member of the vani family.",
+    "license": "Apache-2.0"
+  },
+  "ex": {
+    "l1-html": {
+      "why": "vfunc sits on top of HTML. You always start from plain HTML.",
+      "q": "What happens when you click +1 in this HTML?",
+      "o0": "The number goes up",
+      "o1": "Nothing happens",
+      "o2": "An error shows in the console",
+      "w0": "No code is attached to it yet.",
+      "w1": "The next node hands this area to vfunc.",
+      "w2": "Plain HTML does not even raise an error."
+    },
+    "l1-reuse": {
+      "why": "When two places need the same piece of screen, make a function instead of copying. Then there is one place to fix.",
+      "q": "You make two greeters and click +1 on the first. What happens?",
+      "o0": "Both numbers go up",
+      "o1": "Only the clicked one goes up",
+      "o2": "The same id appears twice and it fails",
+      "w0": "Each instance has its own state, so they do not move together.",
+      "w1": "Each call makes a new instance with new state.",
+      "w2": "That is why it uses name instead of id. No id appears twice."
+    },
+    "l1-control": {
+      "why": "When the layout changes, what you typed in the inner components should stay. The outer component just holds the inner instances.",
+      "q": "The outer component switches between row and column and redraws. What happens to the name you typed in an inner greeter?",
+      "o0": "It is cleared back to the first value",
+      "o1": "It stays",
+      "o2": "Two more greeters appear",
+      "w0": "Instances in childs are moved, not made again.",
+      "w1": "Redrawing the outer component keeps the inner instances.",
+      "w2": "There are only the two instances the outer component made."
+    },
+    "l1-ai-review": {
+      "why": "AI code looks plausible. Check five things and most breaks from the vfunc rules show up.",
+      "k0": "Markup in render is made with vf.html",
+      "k1": "Events are bound on data-action, data-ref or id (not CSS classes)",
+      "k2": "There are no on* attributes such as onclick",
+      "k3": "There is no inline script; code is in app.js",
+      "k4": "The CDN address has an exact version and integrity"
+    },
+    "l1-ai-spot": {
+      "why": "In the AI era the skill left to people is judging more than writing. Click the lines you think are wrong, then check.",
+      "intro": "This is code an AI might write when asked only \"make a list with an add button\" and given no rule files. It works, but four lines break the rules.",
+      "b0": "A range address (vfunc@1) with no integrity. Use an exact version, SRI and crossorigin.",
+      "b5": "The markup is a plain string, not vf.html, so values are not escaped.",
+      "b6": "The rules and the CSP block onclick attributes. Use data-action and delegates.",
+      "b7": "The event is bound to a CSS class, so a redesign breaks it. Bind it to [data-action=\"add\"]."
+    }
+  },
+  "node": {
+    "l1-html": {
+      "t": "Plain HTML",
+      "c": "Start from a screen made without vfunc",
+      "m": "Open the greeting screen from the landing demo as plain HTML",
+      "s": "Landing demo, tab 1"
+    },
+    "l1-mount": {
+      "t": "Hand an HTML area to vfunc",
+      "c": "state and render take over one area; mount puts it on the page",
+      "m": "Move the greeting's name into state",
+      "s": "Example 01-hello, tutorial step 1"
+    },
+    "l1-state": {
+      "t": "State changes redraw",
+      "c": "Assigning a value schedules a redraw; changes in one tick draw once",
+      "m": "Change hello.name in the console and watch the screen follow",
+      "s": "Example 02-counter"
+    },
+    "l1-events": {
+      "t": "Events by delegation",
+      "c": "One listener on the root; data-action picks the target",
+      "m": "Add a -1 button next to +1",
+      "s": "Core concepts: events"
+    },
+    "l1-safe": {
+      "t": "Safe HTML",
+      "c": "vf.html escapes each value for the place it goes",
+      "m": "Type <b>bold</b> as the name and see it shown as text",
+      "s": "Core concepts: safe HTML"
+    },
+    "l1-reuse": {
+      "t": "Reuse a vfunc",
+      "c": "Wrap the making code in a function to make as many as you like, each with its own state",
+      "m": "Make three greeters",
+      "s": "Landing demo, tab 2"
+    },
+    "l1-two": {
+      "t": "Two vfuncs together",
+      "c": "Two different components call each other through methods",
+      "m": "Make the input component call the list component's add",
+      "s": "Example 04-methods-refs"
+    },
+    "l1-module": {
+      "t": "Split into a shared module",
+      "c": "Move the component function into a file and import it; one place to fix",
+      "m": "Make greeter.js and use it from two screens",
+      "s": "Landing demo, tab 3"
+    },
+    "l1-control": {
+      "t": "A vfunc controls vfuncs",
+      "c": "The outer component holds the inner instances and attaches them with childs; values survive redraws",
+      "m": "Switch row and column and check the typed values stay",
+      "s": "Landing demo, tab 4; example 05-composition"
+    },
+    "l1-list": {
+      "t": "Draw a list",
+      "c": "map over the array, data-id on each row, one delegate",
+      "m": "Add a done checkbox to the to-do list",
+      "s": "Tutorial steps 2 and 3, example 03-todo"
+    },
+    "l1-refs": {
+      "t": "methods and refs",
+      "c": "Gather actions in methods; find elements by data-ref",
+      "m": "After adding, find the input through refs and clear it",
+      "s": "Example 04-methods-refs"
+    },
+    "l1-life": {
+      "t": "Lifecycle",
+      "c": "Load in onMount, save in onUpdate, clean up in onDestroy",
+      "m": "Save the list to localStorage",
+      "s": "Tutorial step 4"
+    },
+    "l1-fetch": {
+      "t": "Server data",
+      "c": "Draw three states: loading, error, empty",
+      "m": "Break the address and look at the error screen",
+      "s": "Example 08-fetch-list"
+    },
+    "l1-keep": {
+      "t": "Keep outside widgets",
+      "c": "A data-vf-keep area is moved, not made again, on redraw",
+      "m": "Check a Chart.js chart survives a state change",
+      "s": "Example 15-with-chartjs"
+    },
+    "l1-biglist": {
+      "t": "Long lists",
+      "c": "Past a few hundred rows, the vfList plugin redraws only the rows that changed",
+      "m": "Change one row out of 1000",
+      "s": "Extending: vf.ext.list"
+    },
+    "l1-attach": {
+      "t": "Adopt existing HTML",
+      "c": "vf.attach adds behavior to published markup without rewriting it",
+      "m": "Attach only a submit action to a search box's HTML",
+      "s": "Example 06-attach-published-html"
+    },
+    "l1-attach-render": {
+      "t": "Draw only the result area",
+      "c": "With render, the element stays and only its inside is filled",
+      "m": "Draw the search results area from state",
+      "s": "Core concepts: vf.attach"
+    },
+    "l1-form": {
+      "t": "Read form values",
+      "c": "vf.form.values reads the inputs that have an id into an object",
+      "m": "Read a sign-up form and show it without the password",
+      "s": "Example 07-form"
+    },
+    "l1-convert": {
+      "t": "Move an existing page",
+      "c": "Turn jQuery-style code into vfunc one area at a time",
+      "m": "Convert one area of the before-and-after example yourself",
+      "s": "Examples 14-before-after-conversion, 20-merge-published"
+    },
+    "l1-csslib": {
+      "t": "With a CSS framework",
+      "c": "Bootstrap and Tailwind classes are for looks; behavior goes on data-action",
+      "m": "Change a button's classes and check it still works",
+      "s": "Examples 12-with-bootstrap, 13-with-tailwind"
+    },
+    "l1-router": {
+      "t": "Router",
+      "c": "One screen component per hash address",
+      "m": "Add a screen with one route line",
+      "s": "Example 09-spa-hash-router"
+    },
+    "l1-store": {
+      "t": "Shared state",
+      "c": "Many components subscribe to one vf.store",
+      "m": "Make the header and the body show the same cart count",
+      "s": "Example 10-spa-app"
+    },
+    "l1-i18n": {
+      "t": "Languages and formats",
+      "c": "vf.t for texts, vf.fmt for numbers and dates in the current language",
+      "m": "Add a Korean and English switch",
+      "s": "Example 17-i18n"
+    },
+    "l1-starter": {
+      "t": "The starter",
+      "c": "Start from a skeleton with router, store, i18n and themes",
+      "m": "Add a screen to the starter",
+      "s": "Starter, 10 practice tasks"
+    },
+    "l1-tokens": {
+      "t": "Tokens and themes",
+      "c": "Colors and spacing are --vf-* tokens; change tokens for a dark theme",
+      "m": "Change --vf-color-primary",
+      "s": "Example 11-css-tokens-theme"
+    },
+    "l1-split": {
+      "t": "Logic apart from design",
+      "c": "Selectors only on data-action and id; state as aria-* and data-state",
+      "m": "Rename every CSS class and check it still works",
+      "s": "Design: separation rules"
+    },
+    "l1-designmd": {
+      "t": "DESIGN.md and the check",
+      "c": "DESIGN.md is the design source, tokens derive from it, design-check guards it",
+      "m": "Run design-check and fix one warning",
+      "s": "Example 19-design-apply, design docs"
+    },
+    "l1-deploy": {
+      "t": "Ship it",
+      "c": "Go live with min files, an exact version, SRI and CSP",
+      "m": "Put the to-do app on GitHub Pages",
+      "s": "Tutorial step 6, deploy docs"
+    },
+    "l1-cache": {
+      "t": "Cache and updates",
+      "c": "Deploy in version folders and never cache index.html",
+      "m": "Turn on the new-version notice plugin",
+      "s": "Example 21-cache-update, vf.ext.update"
+    },
+    "l1-plugin": {
+      "t": "Write a plugin",
+      "c": "Add features with vf.use; your extensions live under vf.ext",
+      "m": "Attach the shortcut plugin",
+      "s": "Example 18-extend-plugin"
+    },
+    "l1-legacy": {
+      "t": "IE11",
+      "c": "One legacy file, the same API; app code in ES5",
+      "m": "Draw with vf.tpl and no template literals",
+      "s": "Example 16-legacy-ie"
+    },
+    "l1-ai-rules": {
+      "t": "Give the AI two rule files",
+      "c": "Give AGENTS.md and llms.txt first and the AI writes the vfunc way",
+      "m": "Add the two files to your AI tool",
+      "s": "AI kit"
+    },
+    "l1-ai-ask": {
+      "t": "Ask for one screen",
+      "c": "Ask in one paragraph: the screen, the data, the limits",
+      "m": "Turn a practice task into a request for your AI",
+      "s": "prompt-add-feature"
+    },
+    "l1-ai-review": {
+      "t": "Judge AI code",
+      "c": "Check five things: vf.html, data-action, no on* attributes, no inline script, exact versions",
+      "m": "Judge what the AI made against the checklist",
+      "s": "anti-patterns.md, evaluation set"
+    },
+    "l1-ai-spot": {
+      "t": "Spot the bugs",
+      "c": "Find the wrong lines in plausible AI code",
+      "m": "Pick the four wrong lines out of eleven",
+      "s": "anti-patterns.md"
+    },
+    "l1-ai-convert": {
+      "t": "Ask for a port",
+      "c": "Ask the AI to move an HTML, React or Vue screen to vfunc",
+      "m": "Port one React component and judge it",
+      "s": "prompt-html-to-vfunc, prompt-migrate-from-react-vue"
+    },
+    "l1-ai-debug": {
+      "t": "Ask for a fix",
+      "c": "Paste the console warning and the symptom, and ask for the cause first",
+      "m": "Fix a deliberately broken example with the AI",
+      "s": "prompt-debug"
+    },
+    "l1-boss": {
+      "t": "Finish the to-do app",
+      "c": "Complete the six tutorial steps and put it online",
+      "m": "Mark it done once it has an address",
+      "s": "The whole tutorial"
+    },
+    "l2-load": {
+      "t": "Load it",
+      "c": "Add three lines: vfunc-ui.css, vfunc-ui.js and the Korean texts",
+      "m": "Add the three lines to the to-do app and check the console is clean",
+      "s": "Tutorial step 5"
+    },
+    "l2-vs": {
+      "t": "vs* are HTML pieces",
+      "c": "vs* return strings you put straight into render",
+      "m": "Turn the delete button into vsButton; action becomes data-action",
+      "s": "Tutorial step 5"
+    },
+    "l2-vf": {
+      "t": "vf* are live instances",
+      "c": "vf* return components; one toast area per page",
+      "m": "Announce additions with vfToast",
+      "s": "Tutorial step 5"
+    },
+    "l2-tier": {
+      "t": "Tiers S, P and F",
+      "c": "The name tells the return type; P has both, and its vf* reuses vs* as render",
+      "m": "Find one S, one P and one F in the component list",
+      "s": "Components docs"
+    },
+    "l2-await": {
+      "t": "Wait for a confirm",
+      "c": "vfConfirm's open() waits until the user chooses",
+      "m": "Ask before deleting",
+      "s": "Tutorial step 5"
+    },
+    "l2-fields": {
+      "t": "Input components",
+      "c": "field handles label, hint and error; input and select hold values",
+      "m": "Wrap name, role and notice inputs in fields",
+      "s": "layer2 settings-form"
+    },
+    "l2-pickers": {
+      "t": "Date, number and search inputs",
+      "c": "P-tier inputs handle value and events as instances",
+      "m": "Use date-range-picker for a period",
+      "s": "Component gallery"
+    },
+    "l2-settings": {
+      "t": "A complete settings form",
+      "c": "Read, save and revert on one screen",
+      "m": "Add a revert button to the settings form",
+      "s": "layer2 settings-form"
+    },
+    "l2-nav": {
+      "t": "Tabs, accordions, pages",
+      "c": "Navigation components that divide a screen",
+      "m": "Split the settings screen into three tabs",
+      "s": "Component gallery"
+    },
+    "l2-overlay": {
+      "t": "Modals, drawers, dropdowns",
+      "c": "Things that float are vf*: open, close, destroy",
+      "m": "Open a detail view in a drawer",
+      "s": "Component gallery"
+    },
+    "l2-slots": {
+      "t": "Instances in slots",
+      "c": "Attach another instance in a vf* slot",
+      "m": "Put your own vfunc component in a modal's body",
+      "s": "Core concepts: children and slots"
+    },
+    "l2-grid": {
+      "t": "Grid",
+      "c": "Sortable, paged tables are vfGrid from vfunc-ui-data",
+      "m": "Show 100 CSV rows in a grid",
+      "s": "layer2 dashboard"
+    },
+    "l2-chart": {
+      "t": "Charts and sparklines",
+      "c": "Small charts are built in; big ones go through adapters",
+      "m": "Draw monthly totals with vfChart",
+      "s": "layer2 dashboard"
+    },
+    "l2-tree": {
+      "t": "Tree and transfer",
+      "c": "vfTree for hierarchies, vfTransfer for picking between two lists",
+      "m": "Pick menu permissions with transfer",
+      "s": "Component gallery"
+    },
+    "l2-adapter": {
+      "t": "Third-party adapters",
+      "c": "Load AG Grid or ECharts yourself and wrap them with an adapter",
+      "m": "Draw the same chart with vfChartEcharts",
+      "s": "Third-party docs, layer2 third-party-custom"
+    },
+    "l2-i18n": {
+      "t": "Component texts",
+      "c": "Component texts are message keys; vf.i18n.set changes the language",
+      "m": "Show the confirm's cancel in English",
+      "s": "Tutorial step 5"
+    },
+    "l2-theme": {
+      "t": "Restyle with tokens",
+      "c": "Components read only --vf-* tokens; the code stays",
+      "m": "Change the radius token to round every button",
+      "s": "layer2 landing"
+    },
+    "l2-mark": {
+      "t": "The vfunc mark",
+      "c": "vsMark shows the layer you used next to the app title",
+      "m": "Put the vfunc ui mark on your app",
+      "s": "Design: the vfunc mark"
+    },
+    "l2-custom": {
+      "t": "Your own component",
+      "c": "Follow the vs* and vf* rules and put it under vf.ext",
+      "m": "Make a star rating display",
+      "s": "layer2 custom-component"
+    },
+    "l2-ai-list": {
+      "t": "Give the AI the component list",
+      "c": "With components.md the AI picks components that exist",
+      "m": "Ask the AI for a settings screen built from components",
+      "s": "layer2 AI kit components.md"
+    },
+    "l2-ai-spot": {
+      "t": "Spot the bugs: components",
+      "c": "Find code that uses vs* like an instance or vf* like a string",
+      "m": "Pick the three wrong lines",
+      "s": "New problem"
+    },
+    "l2-boss": {
+      "t": "Finish a dashboard",
+      "c": "One dashboard screen with a grid, a chart and stat cards",
+      "m": "Mark it done when it is built",
+      "s": "layer2 dashboard example"
+    },
+    "l3-why": {
+      "t": "Why classes",
+      "c": "When dozens of screens share a frame, inheritance and templates cut the repetition",
+      "m": "Find the shared frame of three SimpleFrontend01 screens",
+      "s": "vfunc-class overview"
+    },
+    "l3-first": {
+      "t": "Your first class",
+      "c": "Extend VClass and write template and makeControls",
+      "m": "Turn the Save button into a Reset button",
+      "s": "Classes: first class"
+    },
+    "l3-hooks": {
+      "t": "Hook order",
+      "c": "onInit, template, makeControls, makeLayout, refreshControls, ready",
+      "m": "Log from each hook to see the order",
+      "s": "Classes: lifecycle"
+    },
+    "l3-own": {
+      "t": "Own or borrow",
+      "c": "add owns, keep: true borrows; it matters when the parent goes away",
+      "m": "Mount a borrowed child somewhere else",
+      "s": "Classes: lifecycle and children"
+    },
+    "l3-names": {
+      "t": "Names you cannot use",
+      "c": "Names like add, remove and search fail with a TypeError when made",
+      "m": "Rename the method remove to removeRows",
+      "s": "Classes"
+    },
+    "l3-controls": {
+      "t": "V* controls",
+      "c": "Classes that wrap layer2 components; connect events with on",
+      "m": "Build a search bar from VButton and VInput",
+      "s": "Controls and containers"
+    },
+    "l3-boxes": {
+      "t": "Boxes and splits",
+      "c": "Lay out with VBox, VHBox and VSplitter",
+      "m": "Split into a list on the left and details on the right",
+      "s": "Controls and containers"
+    },
+    "l3-tabs": {
+      "t": "Tab frame",
+      "c": "VTabBar and VTab open several screens as tabs",
+      "m": "Switch between two screens with tabs",
+      "s": "Controls and containers: tabs"
+    },
+    "l3-layout": {
+      "t": "Layout templates",
+      "c": "Screens sit on empty frames (Single, Search, Multi body)",
+      "m": "Put two search fields in a VSearchBodyForm",
+      "s": "Form templates"
+    },
+    "l3-searchgrid": {
+      "t": "Search bar and grid",
+      "c": "One VSearchGridForm makes a lookup screen",
+      "m": "Build a user lookup screen",
+      "s": "SimpleFrontend01 users"
+    },
+    "l3-master": {
+      "t": "Master and detail",
+      "c": "VSearchGridGridForm: pick in the top grid and the bottom grid follows",
+      "m": "Show a role's users when the role is picked",
+      "s": "SimpleFrontend01 roles"
+    },
+    "l3-record": {
+      "t": "Create and edit forms",
+      "c": "VRecordForm and VToolbar make the save and delete flow",
+      "m": "Add a required check to the post form",
+      "s": "SimpleFrontend01 posts"
+    },
+    "l3-section": {
+      "t": "Details and dashboards",
+      "c": "VSectionForm for sectioned details, VDashboardForm for card boards",
+      "m": "Split a user's details into three sections",
+      "s": "Form templates"
+    },
+    "l3-app": {
+      "t": "App shell",
+      "c": "VApplication takes care of routes, menu and title",
+      "m": "Add a screen to the menu",
+      "s": "App shell and routes"
+    },
+    "l3-login": {
+      "t": "Login screen",
+      "c": "VLoginForm is a separate file; HttpOnly cookies, and the server decides",
+      "m": "Change the login failure message",
+      "s": "SimpleFrontend01 login"
+    },
+    "l3-error": {
+      "t": "Error screen",
+      "c": "A throw in a hook goes to onError; the screen is VErrorForm",
+      "m": "Open a missing address and see the error screen",
+      "s": "Form templates: error screen"
+    },
+    "l3-meta": {
+      "t": "Metadata for editors",
+      "c": "Every class has metadata that tools read",
+      "m": "Find VButton's properties in meta.json",
+      "s": "App shell: metadata"
+    },
+    "l3-api": {
+      "t": "One file calls the server",
+      "c": "Screens call only api/client.js; a mock server answers until the backend exists",
+      "m": "Change a mock response and watch the screen follow",
+      "s": "SimpleFrontend01 client.js"
+    },
+    "l3-vendor": {
+      "t": "Third-party wrappers",
+      "c": "VGridAg, VEditorSun and VExcelSheetjs keep vendor files outside",
+      "m": "Attach SunEditor to the post body",
+      "s": "SimpleFrontend01 vendor"
+    },
+    "l3-backend": {
+      "t": "A real backend",
+      "c": "Session cookies, CSRF, deny-by-default routes; the server decides permissions",
+      "m": "Run the same screens against SimpleBackend01",
+      "s": "SimpleBackend01"
+    },
+    "l3-ai-build": {
+      "t": "Ask the AI for a screen",
+      "c": "Ask with prompt-build-screen, naming the template",
+      "m": "Ask for a notice admin screen and judge it",
+      "s": "layer3 prompts"
+    },
+    "l3-ai-port": {
+      "t": "Port an old screen",
+      "c": "Move an existing screen to classes with prompt-port-screen",
+      "m": "Port one jQuery lookup screen",
+      "s": "layer3 prompts"
+    },
+    "l3-boss": {
+      "t": "Add an admin screen",
+      "c": "Add a lookup and an edit screen to SimpleFrontend01, menu included",
+      "m": "Mark it done when it opens from the menu",
+      "s": "SimpleFrontend01"
+    }
+  }
+}

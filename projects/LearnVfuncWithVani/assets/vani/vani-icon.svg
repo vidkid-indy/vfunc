@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 210" role="img" aria-labelledby="t">
+  <title id="t">Learn vfunc with Vani: vani peeks over an open book, a three-color skill tree grows from the page</title>
+  <!-- App icon (D-064, draft A). The book is the edition's signature prop; the node colors are the layers:
+       core caramel #7A4A1F, ui rose #B0463F, class blue #2D5F8F. -->
+  <g stroke="#3E3A35" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="90" cy="44" rx="15" ry="34" fill="#FDF6E2" transform="rotate(-12 90 44)"/>
+    <ellipse cx="130" cy="44" rx="15" ry="34" fill="#FDF6E2" transform="rotate(12 130 44)"/>
+    <ellipse cx="90" cy="48" rx="6.5" ry="21" fill="#FFB7B2" stroke="none" transform="rotate(-12 90 48)"/>
+    <ellipse cx="130" cy="48" rx="6.5" ry="21" fill="#FFB7B2" stroke="none" transform="rotate(12 130 48)"/>
+    <ellipse cx="110" cy="100" rx="56" ry="47" fill="#FDF6E2"/>
+    <path d="M164 168 C166 140 176 120 186 92 M178 118 L204 110 M170 146 L198 148" fill="none" stroke="#7A4A1F" stroke-width="5"/>
+    <circle cx="188" cy="86" r="9" fill="#7A4A1F"/>
+    <circle cx="206" cy="109" r="8" fill="#B0463F"/>
+    <circle cx="200" cy="148" r="8" fill="#2D5F8F"/>
+    <path d="M110 154 Q68 140 26 150 L26 198 Q68 188 110 202 Q152 188 194 198 L194 150 Q152 140 110 154 Z" fill="#7A4A1F"/>
+    <path d="M110 148 Q74 134 34 144 L34 188 Q74 178 110 192 Z" fill="#FFFDF7"/>
+    <path d="M110 148 Q146 134 186 144 L186 188 Q146 178 110 192 Z" fill="#FFFDF7"/>
+    <ellipse cx="80" cy="146" rx="13" ry="10" fill="#FDF6E2"/>
+    <ellipse cx="140" cy="146" rx="13" ry="10" fill="#FDF6E2"/>
+  </g>
+  <path d="M48 160 Q74 154 98 162 M48 172 Q74 166 98 174 M122 162 Q146 154 172 160 M122 174 Q146 166 160 170" fill="none" stroke="#D2C09D" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="90" cy="100" r="7" fill="#2C2C2C"/><circle cx="92.5" cy="97.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="130" cy="100" r="7" fill="#2C2C2C"/><circle cx="132.5" cy="97.5" r="2.4" fill="#FFFFFF"/>
+  <ellipse cx="74" cy="117" rx="11" ry="7" fill="#FFB7B2"/><ellipse cx="146" cy="117" rx="11" ry="7" fill="#FFB7B2"/>
+  <path d="M110 109 v4 M102 113 q4 6 8 0 q4 6 8 0" fill="none" stroke="#2C2C2C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

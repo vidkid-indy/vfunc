@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Every script is a file; no inline script or style. / 스크립트와 스타일은 모두 파일로 -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title data-i18n="app.docTitle">바니랑 vfunc 배우기 - 한 칸씩 배우는 vfunc 스킬 트리</title>
+  <meta name="description" content="바니랑 vfunc 배우기: 노드 하나에 개념 하나씩, 한 칸씩 배우는 vfunc 스킬 트리. 바니 패밀리의 한 식구입니다. Learn vfunc with Vani: a vfunc skill tree, one concept per node.">
+  <link rel="icon" type="image/svg+xml" href="assets/vani/vani-icon.svg">
+  <!-- The repository's vfunc CSS (tokens, then this app's tokens, then the components), as in the other samples -->
+  <link rel="stylesheet" href="../../layer1/css/vfunc.tokens.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="../../layer2/dist/vfunc-ui.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Published HTML first; vfunc attaches behavior to the parts that change (vf.attach). -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__brand" href="#/" data-link data-i18n-attr="aria-label:app.home">
+        <img class="topbar__icon" src="assets/vani/vani-icon.svg" alt="">
+        <span class="topbar__name" data-i18n="app.title">바니랑 vfunc 배우기</span>
+      </a>
+      <span id="mark"></span>
+      <nav class="topbar__nav" data-i18n-attr="aria-label:topbar.site">
+        <a class="topbar__link" href="../../ko/" data-ref="site" data-i18n="topbar.site">vfunc 사이트</a>
+        <span class="topbar__lang" role="group" data-i18n-attr="aria-label:topbar.lang">
+          <button type="button" class="topbar__langbtn" id="lang-ko" data-action="lang" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="topbar__langbtn" id="lang-en" data-action="lang" data-lang="en" aria-pressed="false">English</button>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="intro">
+      <div class="intro__inner">
+        <div class="intro__text">
+          <h1 class="intro__title" data-i18n="intro.title">한 칸씩 배우는 vfunc 스킬 트리</h1>
+          <p class="intro__lead" data-i18n="intro.lead">노드 하나에 개념 하나, 3~5분. 보고, 만지고, AI에게 시키고, 판정합니다.</p>
+          <div id="overall" aria-live="polite"></div>
+        </div>
+        <div class="intro__art">
+          <img class="intro__vani" src="assets/vani/vani-hello.svg" data-i18n-attr="alt:intro.vani" alt="">
+        </div>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="paths-label">
+      <div class="board__inner">
+        <div id="paths"></div>
+        <div class="board__body">
+          <div id="tree"></div>
+          <div id="card-slot"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- The site links (vfunc site, vani family) are relative: this page is served at /projects/LearnVfuncWithVani/ on the site. -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <img class="footer__icon" src="assets/vani/vani-icon.svg" alt="">
+      <p class="footer__text"><span data-ref="made">이 페이지는 vfunc와 vfunc-ui로 빌드 없이 만들었습니다.</span> <a class="footer__link" href="../../ko/family.html" data-ref="family" data-i18n="footer.family">바니 패밀리의 한 식구입니다.</a> <span data-i18n="footer.license">Apache-2.0</span></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

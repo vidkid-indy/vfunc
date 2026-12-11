@@ -1,0 +1,135 @@
+/* SPDX-License-Identifier: Apache-2.0
+ * Learn vfunc with Vani tokens: the vanilla cream palette of the vfunc site over the library tokens
+ * (layer1/css/vfunc.tokens.css, loaded first), plus --app-* tokens for this app.
+ * Raw values (hex, rgb, px) live only in this file; app.css reads var(--vf-*) and var(--app-*).
+ * 바니랑 vfunc 배우기의 토큰. 원시 값은 이 파일에만 둡니다.
+ */
+
+:root {
+  --vf-color-primary: #7a4a1f;
+  --vf-color-primary-hover: #633b17;
+  --vf-color-primary-active: #4e2e11;
+  --vf-color-primary-soft: #f6e7c8;
+  --vf-color-on-primary: #ffffff;
+  --vf-color-bg: #fffdf7;
+  --vf-color-surface: #ffffff;
+  --vf-color-surface-muted: #f8f1e0;
+  --vf-color-overlay: rgba(43, 29, 18, 0.5);
+  --vf-color-text: #2b1d12;
+  --vf-color-text-muted: #5e4d3c;
+  --vf-color-text-disabled: #9e8d77;
+  --vf-color-text-inverse: #ffffff;
+  --vf-color-border: #eadfc8;
+  --vf-color-border-strong: #d2c09d;
+  --vf-color-focus: #9c5e14;
+  --vf-focus-ring: 0 0 0 3px rgba(156, 94, 20, 0.35);
+  --vf-shadow-2: 0 4px 10px -2px rgba(62, 58, 53, 0.09), 0 2px 4px -2px rgba(62, 58, 53, 0.06);
+  --vf-shadow-3: 0 -10px 30px rgba(43, 29, 18, 0.18);
+  --vf-radius-lg: 14px;
+
+  /* Layer colors: core caramel, ui rose, class ink blue / 레이어 색 */
+  --app-l1: #7a4a1f;
+  --app-l2: #b0463f;
+  --app-l3: #2d5f8f;
+  --app-on-layer: #ffffff;
+  --app-layer-soft: #f6e7c8;
+  --app-pink: #ff9f98;
+  --app-gold: #e9c27a;
+
+  /* Surfaces / 면 */
+  --app-hero-1: #fdf6e2;
+  --app-hero-2: #f6e4bb;
+  --app-vani-frame: #fdf6e2;
+  --app-code-bg: #fdfaf2;
+  --app-diff-add: #e6f1dc;
+  --app-diff-del: #f9e1dd;
+
+  /* Sizes / 크기 */
+  --app-line: 1px;
+  --app-line-2: 2px;
+  --app-line-3: 3px;
+  --app-wrap: 1240px;
+  --app-card-w: 400px;
+  --app-node-h: 52px;
+  --app-boss-h: 64px;
+  --app-target: 44px;
+  --app-target-sm: 36px;
+  --app-card-top: 76px;
+  --app-guide: 34px;
+  --app-icon: 36px;
+  --app-hero-art: 180px;
+  --app-cheer-art: 120px;
+  --app-sheet-h: 70vh;
+  --app-sticky-top: 16px;
+  --app-row-gap: 26px;
+  --app-title: clamp(28px, 4vw, 42px);
+  --app-lead: 17px;
+  --app-node-font: 13.5px;
+}
+
+/* Dark: espresso and caramel. Follows the OS unless data-theme="light". / 다크 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --vf-color-primary: #e9c27a;
+    --vf-color-primary-hover: #f2d294;
+    --vf-color-primary-active: #f7e0b0;
+    --vf-color-primary-soft: #3a2d1c;
+    --vf-color-on-primary: #2b1d12;
+    --vf-color-bg: #17120d;
+    --vf-color-surface: #211a13;
+    --vf-color-surface-muted: #2b2219;
+    --vf-color-overlay: rgba(10, 7, 4, 0.7);
+    --vf-color-text: #f5ebdd;
+    --vf-color-text-muted: #c4b39c;
+    --vf-color-text-disabled: #7d6d5a;
+    --vf-color-text-inverse: #2b1d12;
+    --vf-color-border: #3a2f24;
+    --vf-color-border-strong: #57483a;
+    --vf-color-focus: #e9c27a;
+    --vf-focus-ring: 0 0 0 3px rgba(233, 194, 122, 0.45);
+    --vf-shadow-3: 0 -10px 30px rgba(0, 0, 0, 0.5);
+    --app-l1: #e9c27a;
+    --app-l2: #f0a39c;
+    --app-l3: #93bde8;
+    --app-on-layer: #1a130d;
+    --app-layer-soft: #3a2d1c;
+    --app-pink: #e09a95;
+    --app-hero-1: #2b2219;
+    --app-hero-2: #211912;
+    --app-code-bg: #1c1610;
+    --app-diff-add: #26321e;
+    --app-diff-del: #3a2421;
+  }
+}
+
+:root[data-theme="dark"] {
+  --vf-color-primary: #e9c27a;
+  --vf-color-primary-hover: #f2d294;
+  --vf-color-primary-active: #f7e0b0;
+  --vf-color-primary-soft: #3a2d1c;
+  --vf-color-on-primary: #2b1d12;
+  --vf-color-bg: #17120d;
+  --vf-color-surface: #211a13;
+  --vf-color-surface-muted: #2b2219;
+  --vf-color-overlay: rgba(10, 7, 4, 0.7);
+  --vf-color-text: #f5ebdd;
+  --vf-color-text-muted: #c4b39c;
+  --vf-color-text-disabled: #7d6d5a;
+  --vf-color-text-inverse: #2b1d12;
+  --vf-color-border: #3a2f24;
+  --vf-color-border-strong: #57483a;
+  --vf-color-focus: #e9c27a;
+  --vf-focus-ring: 0 0 0 3px rgba(233, 194, 122, 0.45);
+  --vf-shadow-3: 0 -10px 30px rgba(0, 0, 0, 0.5);
+  --app-l1: #e9c27a;
+  --app-l2: #f0a39c;
+  --app-l3: #93bde8;
+  --app-on-layer: #1a130d;
+  --app-layer-soft: #3a2d1c;
+  --app-pink: #e09a95;
+  --app-hero-1: #2b2219;
+  --app-hero-2: #211912;
+  --app-code-bg: #1c1610;
+  --app-diff-add: #26321e;
+  --app-diff-del: #3a2421;
+}

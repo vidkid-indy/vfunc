@@ -1,0 +1,713 @@
+{
+  "app": {
+    "title": "바니랑 vfunc 배우기",
+    "docTitle": "바니랑 vfunc 배우기 - 한 칸씩 배우는 vfunc 스킬 트리",
+    "home": "바니랑 vfunc 배우기 처음으로"
+  },
+  "topbar": {
+    "lang": "언어",
+    "site": "vfunc 사이트",
+    "family": "바니 패밀리"
+  },
+  "intro": {
+    "title": "한 칸씩 배우는 vfunc 스킬 트리",
+    "lead": "새 라이브러리 공부가 귀찮아도 괜찮습니다. 노드 하나에 개념 하나, 3~5분. 보고, 만지고, AI에게 시키고, 판정하며 vfunc core에서 vfunc class까지 올라갑니다. 진행은 이 브라우저에만 저장됩니다.",
+    "vani": "펼친 책에서 자라는 스킬 트리를 들고 인사하는 바니",
+    "done": "{done} / {total}개 노드 완료",
+    "marks": "받은 마크",
+    "noMarks": "아직 없습니다. 레이어 보스를 깨면 받습니다."
+  },
+  "paths": {
+    "label": "직업 선택",
+    "count": "{count}노드",
+    "summary": "{path} 경로: {total}노드 중 {done}개 완료, 남은 시간 약 {left}분",
+    "next": "다음 추천은 {title}",
+    "allDone": "이 경로를 모두 끝냈습니다",
+    "reset": "진행 초기화"
+  },
+  "path": {
+    "all": "전체",
+    "f": "처음 온 개발자",
+    "u": "퍼블리셔",
+    "s": "SPA",
+    "e": "업무 앱",
+    "a": "AI로 빨리"
+  },
+  "reset": {
+    "title": "진행을 모두 지울까요?",
+    "message": "완료 표시가 모두 사라집니다. 이 브라우저에만 저장된 기록입니다.",
+    "ok": "지우기",
+    "done": "진행을 지웠습니다"
+  },
+  "tree": {
+    "label": "vfunc 스킬 트리",
+    "rootCon": "HTML은 그대로, 제어가 필요한 곳만 vfunc로",
+    "layerDone": "{done} / {total} 완료",
+    "pre": "먼저: {list}",
+    "boss": "보스",
+    "reward": "보상 {mark}",
+    "next": "다음 추천",
+    "done": "완료",
+    "guide": "바니가 가리키는 다음 노드",
+    "legendConcept": "개념",
+    "legendPractice": "실습",
+    "legendAi": "AI 미션",
+    "legendBoss": "보스 (레이어 마크 보상)",
+    "legendState": "채워진 노드는 완료, 바니가 있는 노드는 다음 추천"
+  },
+  "layer": {
+    "core": {
+      "name": "vfunc core",
+      "con": "엔진 하나로 컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어"
+    },
+    "ui": {
+      "name": "vfunc ui",
+      "con": "필요한 페이지에서만 불러 쓰는 컴포넌트 54개"
+    },
+    "class": {
+      "name": "vfunc class",
+      "con": "업무 앱 수십 화면을 클래스와 폼 템플릿으로"
+    }
+  },
+  "branch": {
+    "core": {
+      "first": "첫 컴포넌트",
+      "data": "목록과 데이터",
+      "attach": "있는 HTML에 붙이기",
+      "spa": "SPA",
+      "design": "디자인과 운영",
+      "ai": "AI와 함께"
+    },
+    "ui": {
+      "basic": "기본",
+      "form": "입력과 폼",
+      "layout": "화면 구성",
+      "data": "데이터",
+      "look": "모양과 확장",
+      "ai": "AI와 함께"
+    },
+    "class": {
+      "basic": "클래스 기초",
+      "controls": "컨트롤과 컨테이너",
+      "forms": "폼 템플릿",
+      "shell": "앱 쉘",
+      "real": "실전 연결",
+      "ai": "AI와 함께"
+    }
+  },
+  "kind": {
+    "c": "개념",
+    "p": "실습",
+    "a": "AI 미션",
+    "x": "보스"
+  },
+  "card": {
+    "minutes": "{n}분",
+    "pre": "먼저 보면 좋은 것",
+    "see": "보기",
+    "source": "재료: {s}",
+    "pending": "이 노드의 본문(실행 화면, 코드, 질문)은 준비 중입니다. 지금은 개념, 미션, 재료를 볼 수 있습니다.",
+    "code": "코드: 바뀐 줄",
+    "touch": "만지기",
+    "ask": "시키기",
+    "askTpl": "{lib}으로 빌드 없이 다음을 해 주세요: {mission}.\n첨부한 {kit}를 따르세요. index.html과 app.js를 나누고, 인라인 script와 on* 속성은 쓰지 마세요. 바꾼 줄만 보여 주세요.",
+    "lib1": "vfunc {core}",
+    "lib3": "vfunc {core}과 vfunc-class {cls}",
+    "kit1": "AGENTS.md와 llms.txt",
+    "kit2": "AGENTS.md, llms.txt, components.md",
+    "kit3": "AGENTS.md, llms.txt, llms-class.txt",
+    "copyAsk": "요청문 복사",
+    "checks": "결과에서 확인할 것",
+    "check0": "값은 vf.html로 넣었나",
+    "check1": "이벤트는 data-action에 걸었나",
+    "check2": "미션의 결과가 화면에 보이나",
+    "judge": "판정",
+    "quizTodo": "질문은 준비 중입니다.",
+    "correct": "정답. {why}",
+    "wrong": "다시 생각해 보세요. {why}",
+    "markDone": "완료로 표시",
+    "unmark": "완료 취소",
+    "tutor": "AI 튜터에게 묻기",
+    "tutorTpl": "나는 vfunc 스킬 트리의 \"{title}\" 노드를 배우고 있다.\n개념: {concept}\n미션: {mission}\n이 개념만 짧게 설명하고, 내가 미션을 직접 해 보도록 질문으로 이끌어 줘. 답을 먼저 주지 마. 마지막에 확인 질문 하나를 내 줘.",
+    "close": "닫기",
+    "copied": "복사했습니다. AI 도구에 붙여 넣으세요.",
+    "copyFail": "복사하지 못했습니다. 글을 직접 선택해 복사해 주세요.",
+    "pick": "만지기: 틀린 줄 고르기",
+    "grade": "채점",
+    "graded": "{hit} / {total}개를 찾았습니다.",
+    "gradedWrong": "맞는 줄 {wrong}개를 틀렸다고 골랐습니다.",
+    "line": "{n}번 줄",
+    "reward": "보상",
+    "bossDone": "{mark} 마크를 받았습니다. 내 앱 제목 옆에 달 수 있습니다.",
+    "bossTodo": "보스를 깨면 이 마크를 받습니다. 내 앱 제목 옆에 다는 배지입니다.",
+    "demoNote": "위 두 개는 이 페이지의 vfunc가 지금 그린 것입니다. 한쪽만 눌러 보세요.",
+    "cheer": "레이어를 끝내고 만세하는 바니",
+    "since": "vfunc {version}부터 있는 기능입니다."
+  },
+  "version": {
+    "core": "{version} 이상 ({major}.x)",
+    "class": "{line}.x ({version} 이상)"
+  },
+  "toast": {
+    "done": "완료: {title}",
+    "mark": "{mark} 마크를 받았습니다"
+  },
+  "demo": {
+    "name": "이름",
+    "hello": "안녕하세요,",
+    "clicks": "번 눌렀습니다"
+  },
+  "footer": {
+    "made": "이 페이지는 vfunc {version}과 vfunc-ui로 빌드 없이 만들었습니다.",
+    "family": "바니 패밀리의 한 식구입니다.",
+    "license": "Apache-2.0"
+  },
+  "ex": {
+    "l1-html": {
+      "why": "vfunc는 HTML 위에 얹습니다. 출발점은 늘 평범한 HTML입니다.",
+      "q": "이 HTML에서 +1 버튼을 누르면?",
+      "o0": "숫자가 오른다",
+      "o1": "아무 일도 일어나지 않는다",
+      "o2": "콘솔에 오류가 난다",
+      "w0": "동작을 붙인 코드가 아직 없습니다.",
+      "w1": "다음 노드에서 이 영역을 vfunc에 맡깁니다.",
+      "w2": "HTML만으로는 오류도 나지 않습니다."
+    },
+    "l1-reuse": {
+      "why": "같은 화면 조각이 두 곳에 필요하면 복사하지 않고 함수로 만듭니다. 고칠 곳이 한 곳이 됩니다.",
+      "q": "greeter 두 개를 만들고 첫 번째의 +1을 누르면?",
+      "o0": "두 곳의 숫자가 함께 오른다",
+      "o1": "누른 쪽만 오른다",
+      "o2": "같은 id가 두 번 생겨 오류가 난다",
+      "w0": "상태는 인스턴스마다 따로라 함께 오르지 않습니다.",
+      "w1": "함수가 부를 때마다 새 인스턴스와 새 상태를 만듭니다.",
+      "w2": "그래서 id 대신 name을 썼습니다. 같은 id가 생기지 않습니다."
+    },
+    "l1-control": {
+      "why": "화면 배치를 바꿔도 안쪽 컴포넌트에 입력한 값이 남아야 합니다. 바깥이 안쪽 인스턴스를 들고 있으면 됩니다.",
+      "q": "바깥 컴포넌트가 가로·세로를 바꿔 다시 그리면 안쪽 greeter에 입력한 이름은?",
+      "o0": "지워지고 처음 값으로 돌아간다",
+      "o1": "그대로 남는다",
+      "o2": "greeter가 두 개 더 생긴다",
+      "w0": "childs의 인스턴스는 새로 만들지 않고 옮겨 붙입니다.",
+      "w1": "바깥을 다시 그려도 안쪽 인스턴스는 그대로입니다.",
+      "w2": "인스턴스는 바깥이 처음 만든 두 개뿐입니다."
+    },
+    "l1-ai-review": {
+      "why": "AI가 쓴 코드는 그럴듯해 보입니다. 다섯 가지만 확인하면 vfunc 규칙에서 벗어난 곳 대부분이 드러납니다.",
+      "k0": "render의 마크업은 vf.html로 만들었나",
+      "k1": "이벤트는 data-action, data-ref, id에만 걸었나 (CSS 클래스가 아니라)",
+      "k2": "onclick 같은 on* 속성이 없나",
+      "k3": "인라인 script 없이 app.js로 나눴나",
+      "k4": "CDN 주소가 정확한 버전이고 integrity가 있나"
+    },
+    "l1-ai-spot": {
+      "why": "AI 시대에 사람에게 남는 기술은 쓰기보다 판정입니다. 틀렸다고 생각하는 줄을 누르고 채점하세요.",
+      "intro": "AI에게 규칙 파일 없이 \"추가 버튼이 있는 목록을 만들어 줘\"라고만 했을 때 나올 법한 코드입니다. 화면은 동작하지만 규칙에 어긋난 줄이 네 개 있습니다.",
+      "b0": "범위 주소(vfunc@1)에 integrity가 없습니다. 정확한 버전, SRI, crossorigin을 붙입니다.",
+      "b5": "vf.html 없이 문자열을 만들어 값이 이스케이프되지 않습니다.",
+      "b6": "onclick 속성은 규칙과 CSP가 막습니다. data-action과 delegates를 씁니다.",
+      "b7": "CSS 클래스에 이벤트를 걸었습니다. 디자인을 바꾸면 기능이 깨집니다. [data-action=\"add\"]에 겁니다."
+    }
+  },
+  "node": {
+    "l1-html": {
+      "t": "기본 HTML",
+      "c": "vfunc 없이 만든 화면에서 출발한다",
+      "m": "첫 화면 데모와 같은 인사 화면을 HTML만으로 열어 본다",
+      "s": "첫 화면 데모 1탭"
+    },
+    "l1-mount": {
+      "t": "HTML 영역을 vfunc로",
+      "c": "state와 render로 한 영역을 맡기고 mount로 붙인다",
+      "m": "인사말의 이름을 state로 옮긴다",
+      "s": "예제 01-hello, 따라하기 1단계"
+    },
+    "l1-state": {
+      "t": "상태가 바뀌면 다시 그린다",
+      "c": "값을 대입하면 다시 그리기가 예약되고, 같은 tick의 변경은 한 번만 그린다",
+      "m": "콘솔에서 hello.name을 바꿔 화면이 따라오는지 본다",
+      "s": "예제 02-counter"
+    },
+    "l1-events": {
+      "t": "이벤트는 위임으로",
+      "c": "루트에 리스너 하나, data-action으로 대상을 고른다",
+      "m": "+1 옆에 -1 버튼을 더한다",
+      "s": "핵심 개념 · 이벤트"
+    },
+    "l1-safe": {
+      "t": "안전한 HTML",
+      "c": "vf.html은 값이 들어가는 위치에 맞게 이스케이프한다",
+      "m": "이름에 <b>굵게</b>를 넣어 글자로 나오는지 본다",
+      "s": "핵심 개념 · 안전한 HTML"
+    },
+    "l1-reuse": {
+      "t": "vfunc 재사용",
+      "c": "만드는 코드를 함수로 감싸면 몇 개든 만든다. 상태는 인스턴스마다 따로",
+      "m": "greeter를 세 개로 늘린다",
+      "s": "첫 화면 데모 2탭"
+    },
+    "l1-two": {
+      "t": "vfunc 두 개 함께",
+      "c": "다른 컴포넌트 두 개가 methods로 서로를 부른다",
+      "m": "입력 컴포넌트가 목록 컴포넌트의 add를 부르게 한다",
+      "s": "예제 04-methods-refs"
+    },
+    "l1-module": {
+      "t": "공통 모듈로 나누기",
+      "c": "컴포넌트 함수를 파일로 빼서 import한다. 고칠 곳은 한 곳",
+      "m": "greeter.js를 만들어 두 화면에서 가져다 쓴다",
+      "s": "첫 화면 데모 3탭"
+    },
+    "l1-control": {
+      "t": "vfunc가 vfunc 제어",
+      "c": "바깥 컴포넌트가 안쪽 인스턴스를 들고 childs로 붙인다. 다시 그려도 값이 남는다",
+      "m": "가로·세로를 바꾼 뒤 입력값이 남는지 확인한다",
+      "s": "첫 화면 데모 4탭, 예제 05-composition"
+    },
+    "l1-list": {
+      "t": "목록 그리기",
+      "c": "배열을 map으로 그리고 행마다 data-id, 위임은 하나",
+      "m": "할 일 목록에 완료 체크를 붙인다",
+      "s": "따라하기 2·3단계, 예제 03-todo"
+    },
+    "l1-refs": {
+      "t": "methods와 refs",
+      "c": "동작은 methods에 모으고, 요소는 data-ref로 찾는다",
+      "m": "추가한 뒤 입력창을 refs로 찾아 비운다",
+      "s": "예제 04-methods-refs"
+    },
+    "l1-life": {
+      "t": "생명주기",
+      "c": "onMount에서 불러오고, onUpdate에서 저장하고, onDestroy에서 정리한다",
+      "m": "목록을 localStorage에 저장한다",
+      "s": "따라하기 4단계"
+    },
+    "l1-fetch": {
+      "t": "서버 데이터",
+      "c": "불러오는 중, 오류, 빈 목록 세 상태를 그린다",
+      "m": "주소를 틀리게 바꿔 오류 화면을 본다",
+      "s": "예제 08-fetch-list"
+    },
+    "l1-keep": {
+      "t": "외부 위젯 지키기",
+      "c": "data-vf-keep 영역은 다시 그려도 새로 만들지 않고 옮긴다",
+      "m": "Chart.js 차트가 상태를 바꿔도 남는지 본다",
+      "s": "예제 15-with-chartjs"
+    },
+    "l1-biglist": {
+      "t": "큰 목록",
+      "c": "수백 행 이상은 vfList 플러그인으로 바뀐 행만 그린다",
+      "m": "1000행에서 한 행만 바꿔 본다",
+      "s": "확장 · vf.ext.list"
+    },
+    "l1-attach": {
+      "t": "있는 HTML 채택",
+      "c": "vf.attach는 퍼블리싱 마크업을 다시 쓰지 않고 동작만 붙인다",
+      "m": "검색창 HTML에 submit 동작만 붙인다",
+      "s": "예제 06-attach-published-html"
+    },
+    "l1-attach-render": {
+      "t": "결과 영역만 그리기",
+      "c": "render를 주면 요소는 그대로 두고 안쪽만 채운다",
+      "m": "검색 결과 영역을 state로 그린다",
+      "s": "핵심 개념 · vf.attach"
+    },
+    "l1-form": {
+      "t": "폼 값 읽기",
+      "c": "vf.form.values는 id가 있는 입력을 객체로 읽는다",
+      "m": "가입 폼 값을 읽고 비밀번호는 빼고 보여 준다",
+      "s": "예제 07-form"
+    },
+    "l1-convert": {
+      "t": "기존 페이지 옮기기",
+      "c": "jQuery식 코드를 영역 단위로 vfunc로 바꾼다",
+      "m": "전후 비교 예제의 한 영역을 직접 바꾼다",
+      "s": "예제 14-before-after-conversion, 20-merge-published"
+    },
+    "l1-csslib": {
+      "t": "CSS 프레임워크와 함께",
+      "c": "Bootstrap·Tailwind 클래스는 모양에만, 동작은 data-action에",
+      "m": "버튼 클래스를 바꿔도 동작이 남는지 본다",
+      "s": "예제 12-with-bootstrap, 13-with-tailwind"
+    },
+    "l1-router": {
+      "t": "라우터",
+      "c": "해시 주소마다 화면 컴포넌트 하나",
+      "m": "화면 하나를 라우트 한 줄로 더한다",
+      "s": "예제 09-spa-hash-router"
+    },
+    "l1-store": {
+      "t": "공용 상태",
+      "c": "vf.store 하나를 여러 컴포넌트가 구독한다",
+      "m": "헤더와 본문이 같은 장바구니 개수를 보이게 한다",
+      "s": "예제 10-spa-app"
+    },
+    "l1-i18n": {
+      "t": "다국어와 포맷",
+      "c": "vf.t로 문구를, vf.fmt로 숫자와 날짜를 언어에 맞춘다",
+      "m": "한국어·영어 전환 버튼을 단다",
+      "s": "예제 17-i18n"
+    },
+    "l1-starter": {
+      "t": "스타터 골격",
+      "c": "라우터, 스토어, 다국어, 테마가 든 뼈대에서 시작한다",
+      "m": "스타터에 화면 하나를 더한다",
+      "s": "스타터, 연습 과제 10개"
+    },
+    "l1-tokens": {
+      "t": "토큰과 테마",
+      "c": "색과 간격은 --vf-* 토큰. 토큰만 바꾸면 다크 테마가 된다",
+      "m": "--vf-color-primary를 바꿔 본다",
+      "s": "예제 11-css-tokens-theme"
+    },
+    "l1-split": {
+      "t": "로직과 디자인 분리",
+      "c": "셀렉터는 data-action과 id에만, 상태는 aria-*와 data-state로",
+      "m": "CSS 클래스 이름을 모두 바꿔도 동작하는지 본다",
+      "s": "디자인 · 분리 규칙"
+    },
+    "l1-designmd": {
+      "t": "DESIGN.md와 검사",
+      "c": "디자인 원본은 DESIGN.md, 토큰은 그 파생물, design-check가 지킨다",
+      "m": "design-check를 돌려 경고 하나를 고친다",
+      "s": "예제 19-design-apply, 디자인 문서"
+    },
+    "l1-deploy": {
+      "t": "운영 배포",
+      "c": "min 파일, 정확한 버전, SRI, CSP로 올린다",
+      "m": "할 일 앱을 GitHub Pages에 올린다",
+      "s": "따라하기 6단계, 배포 문서"
+    },
+    "l1-cache": {
+      "t": "캐시와 업데이트",
+      "c": "버전 폴더로 배포하고 index.html은 캐시하지 않는다",
+      "m": "새 버전 안내 플러그인을 켜 본다",
+      "s": "예제 21-cache-update, vf.ext.update"
+    },
+    "l1-plugin": {
+      "t": "플러그인 만들기",
+      "c": "vf.use로 기능을 더하고, 내 확장은 vf.ext 아래에 둔다",
+      "m": "단축키 플러그인을 붙인다",
+      "s": "예제 18-extend-plugin"
+    },
+    "l1-legacy": {
+      "t": "IE11 대응",
+      "c": "legacy 파일 하나로 같은 API, 앱 코드는 ES5로",
+      "m": "vf.tpl로 템플릿 리터럴 없이 그린다",
+      "s": "예제 16-legacy-ie"
+    },
+    "l1-ai-rules": {
+      "t": "AI에게 규칙 두 개",
+      "c": "AGENTS.md와 llms.txt를 먼저 주면 AI가 vfunc 방식으로 쓴다",
+      "m": "내 AI 도구에 두 파일을 넣는다",
+      "s": "AI 킷"
+    },
+    "l1-ai-ask": {
+      "t": "화면 하나 요청하기",
+      "c": "만들 화면, 데이터, 제약을 한 문단으로 요청한다",
+      "m": "연습 과제 하나를 요청문으로 바꿔 AI에게 준다",
+      "s": "prompt-add-feature"
+    },
+    "l1-ai-review": {
+      "t": "AI 코드 판정",
+      "c": "다섯 가지만 본다: vf.html, data-action, on* 속성 없음, 인라인 script 없음, 정확한 버전",
+      "m": "AI가 만든 결과를 체크리스트로 판정한다",
+      "s": "anti-patterns.md, 평가 세트"
+    },
+    "l1-ai-spot": {
+      "t": "버그 찾기",
+      "c": "그럴듯한 AI 코드에서 틀린 줄을 찾는다",
+      "m": "11줄에서 틀린 곳 네 개를 고른다",
+      "s": "anti-patterns.md"
+    },
+    "l1-ai-convert": {
+      "t": "옮기기 요청",
+      "c": "HTML, React, Vue 화면을 vfunc로 옮겨 달라고 한다",
+      "m": "React 컴포넌트 하나를 옮기고 판정한다",
+      "s": "prompt-html-to-vfunc, prompt-migrate-from-react-vue"
+    },
+    "l1-ai-debug": {
+      "t": "고쳐 달라고 하기",
+      "c": "콘솔 경고와 증상을 붙여 원인부터 묻는다",
+      "m": "일부러 고장 낸 예제를 AI와 고친다",
+      "s": "prompt-debug"
+    },
+    "l1-boss": {
+      "t": "할 일 앱 완주",
+      "c": "따라하기 여섯 단계를 끝내고 인터넷에 올린다",
+      "m": "올린 주소가 생기면 완료로 표시한다",
+      "s": "따라하기 전체"
+    },
+    "l2-load": {
+      "t": "불러오기",
+      "c": "vfunc-ui.css, vfunc-ui.js, 한국어 문구 세 줄을 더한다",
+      "m": "할 일 앱에 세 줄을 더하고 콘솔 경고가 없는지 본다",
+      "s": "따라하기 5단계"
+    },
+    "l2-vs": {
+      "t": "vs*는 HTML 조각",
+      "c": "vs*는 문자열을 돌려주어 render 안에 그대로 넣는다",
+      "m": "삭제 버튼을 vsButton으로 바꾼다. action이 data-action이 된다",
+      "s": "따라하기 5단계"
+    },
+    "l2-vf": {
+      "t": "vf*는 살아 있는 인스턴스",
+      "c": "vf*는 컴포넌트를 돌려준다. 알림 영역은 페이지에 하나",
+      "m": "추가할 때 vfToast로 알린다",
+      "s": "따라하기 5단계"
+    },
+    "l2-tier": {
+      "t": "S, P, F 세 가지",
+      "c": "이름만 보고 반환 타입을 안다. 둘 다 있는 P는 vs*를 render로 다시 쓴다",
+      "m": "컴포넌트 목록에서 S, P, F를 하나씩 찾는다",
+      "s": "컴포넌트 문서"
+    },
+    "l2-await": {
+      "t": "확인 창 기다리기",
+      "c": "vfConfirm의 open()은 사용자가 고를 때까지 기다린다",
+      "m": "삭제 전에 확인 창을 띄운다",
+      "s": "따라하기 5단계"
+    },
+    "l2-fields": {
+      "t": "입력 컴포넌트",
+      "c": "field가 라벨, 도움말, 오류를 맡고 input과 select가 값을 맡는다",
+      "m": "이름, 역할, 알림 입력을 field로 묶는다",
+      "s": "layer2 settings-form"
+    },
+    "l2-pickers": {
+      "t": "날짜·숫자·검색 입력",
+      "c": "P 단계 입력은 인스턴스로 값과 이벤트를 다룬다",
+      "m": "기간 선택에 date-range-picker를 쓴다",
+      "s": "컴포넌트 갤러리"
+    },
+    "l2-settings": {
+      "t": "설정 폼 완성",
+      "c": "값 읽기, 저장, 되돌리기 흐름을 한 화면에",
+      "m": "설정 폼에 되돌리기 버튼을 더한다",
+      "s": "layer2 settings-form"
+    },
+    "l2-nav": {
+      "t": "탭·아코디언·페이지",
+      "c": "화면을 나누는 내비게이션 컴포넌트",
+      "m": "설정 화면을 탭 세 개로 나눈다",
+      "s": "컴포넌트 갤러리"
+    },
+    "l2-overlay": {
+      "t": "모달·서랍·드롭다운",
+      "c": "위에 뜨는 것은 vf*. 열고, 닫고, destroy로 정리한다",
+      "m": "상세 보기를 drawer로 연다",
+      "s": "컴포넌트 갤러리"
+    },
+    "l2-slots": {
+      "t": "슬롯에 인스턴스 넣기",
+      "c": "vf* 안의 자리에 다른 인스턴스를 붙인다",
+      "m": "모달 본문에 내 vfunc 컴포넌트를 넣는다",
+      "s": "핵심 개념 · 자식과 슬롯"
+    },
+    "l2-grid": {
+      "t": "그리드",
+      "c": "정렬과 페이지가 있는 표는 vfunc-ui-data의 vfGrid",
+      "m": "CSV 100행을 그리드로 본다",
+      "s": "layer2 dashboard"
+    },
+    "l2-chart": {
+      "t": "차트와 스파크라인",
+      "c": "작은 차트는 기본 제공, 큰 차트는 어댑터로",
+      "m": "월별 합계를 vfChart로 그린다",
+      "s": "layer2 dashboard"
+    },
+    "l2-tree": {
+      "t": "트리와 전송 목록",
+      "c": "계층 데이터는 vfTree, 양쪽에서 고르기는 vfTransfer",
+      "m": "메뉴 권한을 transfer로 고른다",
+      "s": "컴포넌트 갤러리"
+    },
+    "l2-adapter": {
+      "t": "서드파티 어댑터",
+      "c": "AG Grid, ECharts는 벤더 파일을 직접 넣고 어댑터로 감싼다",
+      "m": "vfChartEcharts로 같은 차트를 그린다",
+      "s": "서드파티 문서, layer2 third-party-custom"
+    },
+    "l2-i18n": {
+      "t": "컴포넌트 문구",
+      "c": "컴포넌트 글자는 메시지 키. vf.i18n.set으로 언어를 바꾼다",
+      "m": "확인 창의 취소를 영어로 바꿔 본다",
+      "s": "따라하기 5단계"
+    },
+    "l2-theme": {
+      "t": "토큰으로 모양 바꾸기",
+      "c": "컴포넌트도 --vf-* 토큰만 본다. 코드는 그대로",
+      "m": "radius 토큰을 바꿔 모든 버튼을 둥글게 한다",
+      "s": "layer2 landing"
+    },
+    "l2-mark": {
+      "t": "vfunc 마크",
+      "c": "앱 제목 옆에 쓴 레이어를 vsMark로 표시한다",
+      "m": "내 앱에 vfunc ui 마크를 단다",
+      "s": "디자인 · vfunc 마크"
+    },
+    "l2-custom": {
+      "t": "내 컴포넌트 만들기",
+      "c": "vs*와 vf* 규칙을 따라 vf.ext 아래에 만든다",
+      "m": "별점 표시 컴포넌트를 만든다",
+      "s": "layer2 custom-component"
+    },
+    "l2-ai-list": {
+      "t": "AI에게 컴포넌트 목록 주기",
+      "c": "components.md를 주면 AI가 있는 컴포넌트를 고른다",
+      "m": "AI에게 설정 화면을 컴포넌트로 요청한다",
+      "s": "layer2 AI 킷 components.md"
+    },
+    "l2-ai-spot": {
+      "t": "버그 찾기: 컴포넌트",
+      "c": "vs*를 인스턴스처럼, vf*를 문자열처럼 쓴 코드를 찾는다",
+      "m": "틀린 줄 세 개를 고른다",
+      "s": "새 문제"
+    },
+    "l2-boss": {
+      "t": "대시보드 완성",
+      "c": "그리드, 차트, 통계 카드로 대시보드 한 화면을 만든다",
+      "m": "다 만들면 완료로 표시한다",
+      "s": "layer2 dashboard 예제"
+    },
+    "l3-why": {
+      "t": "왜 클래스인가",
+      "c": "같은 틀의 화면이 수십 개면 상속과 템플릿이 반복을 줄인다",
+      "m": "SimpleFrontend01 화면 세 개의 같은 틀을 찾는다",
+      "s": "vfunc-class 소개"
+    },
+    "l3-first": {
+      "t": "첫 클래스",
+      "c": "VClass를 상속해 template과 makeControls를 쓴다",
+      "m": "Save 버튼을 Reset 버튼으로 바꾼다",
+      "s": "클래스 시작 · 첫 클래스"
+    },
+    "l3-hooks": {
+      "t": "훅의 순서",
+      "c": "onInit, template, makeControls, makeLayout, refreshControls, ready 순서로 돈다",
+      "m": "훅마다 로그를 넣어 순서를 본다",
+      "s": "클래스 시작 · 생명주기"
+    },
+    "l3-own": {
+      "t": "소유와 빌림",
+      "c": "add는 소유, keep: true는 빌림. 부모를 없앨 때 차이가 난다",
+      "m": "빌린 자식을 다른 곳에 다시 mount한다",
+      "s": "클래스 시작 · 생명주기와 자식"
+    },
+    "l3-names": {
+      "t": "쓰면 안 되는 이름",
+      "c": "add, remove, search 같은 이름은 만들 때 TypeError로 실패한다",
+      "m": "메서드 remove를 removeRows로 고친다",
+      "s": "클래스 시작"
+    },
+    "l3-controls": {
+      "t": "V* 컨트롤",
+      "c": "layer2 컴포넌트를 감싼 클래스. on으로 이벤트를 잇는다",
+      "m": "VButton과 VInput으로 검색 줄을 만든다",
+      "s": "컨트롤과 컨테이너"
+    },
+    "l3-boxes": {
+      "t": "상자와 분할",
+      "c": "VBox, VHBox, VSplitter로 배치한다",
+      "m": "왼쪽 목록, 오른쪽 상세로 나눈다",
+      "s": "컨트롤과 컨테이너"
+    },
+    "l3-tabs": {
+      "t": "탭 프레임",
+      "c": "VTabBar와 VTab으로 화면 여러 개를 탭으로 연다",
+      "m": "화면 두 개를 탭으로 오간다",
+      "s": "컨트롤과 컨테이너 · 탭"
+    },
+    "l3-layout": {
+      "t": "레이아웃 템플릿",
+      "c": "화면은 빈 틀(Single, Search, Multi body) 위에 얹는다",
+      "m": "VSearchBodyForm에 검색 조건 두 개를 둔다",
+      "s": "폼 템플릿"
+    },
+    "l3-searchgrid": {
+      "t": "검색줄과 그리드",
+      "c": "VSearchGridForm 하나로 조회 화면을 만든다",
+      "m": "사용자 목록 조회 화면을 만든다",
+      "s": "SimpleFrontend01 사용자"
+    },
+    "l3-master": {
+      "t": "목록과 상세",
+      "c": "VSearchGridGridForm: 위 그리드를 고르면 아래 그리드가 바뀐다",
+      "m": "역할을 고르면 그 역할의 사용자가 보이게 한다",
+      "s": "SimpleFrontend01 역할"
+    },
+    "l3-record": {
+      "t": "등록·수정 폼",
+      "c": "VRecordForm과 VToolbar로 저장과 삭제 흐름을 만든다",
+      "m": "게시물 등록 화면에 필수 검사를 더한다",
+      "s": "SimpleFrontend01 게시물"
+    },
+    "l3-section": {
+      "t": "상세와 대시보드",
+      "c": "VSectionForm은 섹션이 이어지는 상세, VDashboardForm은 카드 판",
+      "m": "사용자 상세를 섹션 셋으로 나눈다",
+      "s": "폼 템플릿"
+    },
+    "l3-app": {
+      "t": "앱 쉘",
+      "c": "VApplication이 라우트, 메뉴, 제목을 맡는다",
+      "m": "메뉴에 화면 하나를 더한다",
+      "s": "앱 쉘과 라우트"
+    },
+    "l3-login": {
+      "t": "로그인 화면",
+      "c": "VLoginForm은 별도 파일. 인증은 HttpOnly 쿠키, 판단은 서버",
+      "m": "로그인 실패 문구를 바꾼다",
+      "s": "SimpleFrontend01 로그인"
+    },
+    "l3-error": {
+      "t": "오류 화면",
+      "c": "훅에서 던지면 onError로 가고, 화면은 VErrorForm",
+      "m": "없는 주소로 가서 오류 화면을 본다",
+      "s": "폼 템플릿 · 오류 화면"
+    },
+    "l3-meta": {
+      "t": "편집기를 위한 메타데이터",
+      "c": "클래스마다 메타데이터가 있어 도구가 읽는다",
+      "m": "meta.json에서 VButton 속성을 찾는다",
+      "s": "앱 쉘 · 메타데이터"
+    },
+    "l3-api": {
+      "t": "서버 호출은 파일 하나",
+      "c": "화면은 api/client.js만 부른다. 백엔드 전에는 모의 서버가 답한다",
+      "m": "모의 서버 응답을 바꿔 화면이 따라오는지 본다",
+      "s": "SimpleFrontend01 client.js"
+    },
+    "l3-vendor": {
+      "t": "서드파티 래퍼",
+      "c": "VGridAg, VEditorSun, VExcelSheetjs는 벤더 파일을 밖에 둔다",
+      "m": "게시물 본문에 SunEditor를 붙인다",
+      "s": "SimpleFrontend01 vendor"
+    },
+    "l3-backend": {
+      "t": "진짜 백엔드",
+      "c": "세션 쿠키, CSRF, 호출표 기본 거부. 권한은 서버가 판단한다",
+      "m": "SimpleBackend01에 붙여 같은 화면을 돌린다",
+      "s": "SimpleBackend01"
+    },
+    "l3-ai-build": {
+      "t": "AI에게 화면 요청",
+      "c": "prompt-build-screen으로 템플릿 이름까지 정해 요청한다",
+      "m": "공지 관리 화면을 요청하고 판정한다",
+      "s": "layer3 프롬프트"
+    },
+    "l3-ai-port": {
+      "t": "옛 화면 옮기기",
+      "c": "prompt-port-screen으로 기존 화면을 클래스로 옮긴다",
+      "m": "jQuery 조회 화면 하나를 옮긴다",
+      "s": "layer3 프롬프트"
+    },
+    "l3-boss": {
+      "t": "관리자 화면 하나 추가",
+      "c": "SimpleFrontend01에 조회와 등록 화면을 메뉴까지 붙인다",
+      "m": "메뉴에서 열리면 완료로 표시한다",
+      "s": "SimpleFrontend01"
+    }
+  }
+}

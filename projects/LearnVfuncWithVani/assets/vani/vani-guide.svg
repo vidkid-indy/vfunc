@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">vani guide: raises a flag at the next node</title>
+  <!-- vani skill tree edition, pose 2 (guide). Stands beside the next recommended node. -->
+  <!-- flag pole and flag -->
+  <path d="M172 176 L190 34" stroke="#3E3A35" stroke-width="7" stroke-linecap="round"/>
+  <path d="M172 176 L190 34" stroke="#7A4A1F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M190 38 L234 56 L186 76 Z" fill="#7A4A1F" stroke="#3E3A35" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#FFFDF7"><circle cx="208" cy="57" r="4"/><circle cx="200" cy="57" r="4"/><circle cx="204" cy="52" r="4"/><circle cx="204" cy="62" r="4"/></g>
+  <circle cx="204" cy="57" r="2.4" fill="#E9C27A"/>
+  <g stroke="#3E3A35" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="86" cy="52" rx="16" ry="38" fill="#FDF6E2" transform="rotate(-16 86 52)"/>
+    <ellipse cx="140" cy="48" rx="16" ry="38" fill="#FDF6E2" transform="rotate(8 140 48)"/>
+    <ellipse cx="86" cy="56" rx="7" ry="24" fill="#FFB7B2" stroke="none" transform="rotate(-16 86 56)"/>
+    <ellipse cx="140" cy="52" rx="7" ry="24" fill="#FFB7B2" stroke="none" transform="rotate(8 140 52)"/>
+    <ellipse cx="94" cy="214" rx="17" ry="11" fill="#FDF6E2"/>
+    <ellipse cx="138" cy="214" rx="17" ry="11" fill="#FDF6E2"/>
+    <ellipse cx="68" cy="184" rx="12" ry="18" fill="#FDF6E2" transform="rotate(24 68 184)"/>
+    <ellipse cx="116" cy="178" rx="46" ry="40" fill="#FDF6E2"/>
+    <ellipse cx="116" cy="188" rx="25" ry="22" fill="#FFFDF7" stroke="none"/>
+    <ellipse cx="114" cy="110" rx="64" ry="54" fill="#FDF6E2"/>
+    <path d="M72 152 Q114 172 156 152" fill="none" stroke="#7A4A1F" stroke-width="11"/>
+    <path d="M78 160 L68 186 L82 182 Z" fill="#7A4A1F" stroke="#7A4A1F" stroke-width="4"/>
+    <!-- the paw holding the pole -->
+    <ellipse cx="170" cy="164" rx="13" ry="15" fill="#FDF6E2" transform="rotate(-20 170 164)"/>
+  </g>
+  <!-- face: bright, eyes toward the flag -->
+  <circle cx="94" cy="110" r="7" fill="#2C2C2C"/><circle cx="97" cy="107.5" r="2.4" fill="#FFFFFF"/>
+  <circle cx="140" cy="110" r="7" fill="#2C2C2C"/><circle cx="143" cy="107.5" r="2.4" fill="#FFFFFF"/>
+  <ellipse cx="76" cy="127" rx="11" ry="7" fill="#FFB7B2"/><ellipse cx="156" cy="127" rx="11" ry="7" fill="#FFB7B2"/>
+  <path d="M110 121 q7 9 14 0 z" fill="#2C2C2C" stroke="#2C2C2C" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M113 125 q4 3 8 0" fill="#FFB7B2"/>
+</svg>

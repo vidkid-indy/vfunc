@@ -94,4 +94,7 @@ test('the starter and the layer 2 and 3 examples pass', () => {
   // The sample projects (SimpleFrontend01 …) follow the same design rules (D-051).
   const projects = designCheck(join(ROOT, 'projects/SimpleFrontend01'), { tokens: '../../layer1/css/vfunc.tokens.css' });
   assert.deepEqual(rules(projects), []);
+  // Learn vfunc with Vani, the vani family's learning app (D-064)
+  const learn = designCheck(join(ROOT, 'projects/LearnVfuncWithVani'), { tokens: '../../layer1/css/vfunc.tokens.css' });
+  assert.deepEqual(rules(learn), []);
 });
