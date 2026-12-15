@@ -45,14 +45,17 @@
       "name": "VaniMemo",
       "image": "../assets/img/family/vanimemo.png",
       "layer": "ui",
-      "badges": ["Needs a Node server", "Not public yet"],
+      "badges": ["Needs a Node server", "v0.5.1"],
       "summary": "Turns web articles and YouTube videos into deep Markdown notes that keep the context and the evidence, kept in folders with memos and favorites.",
       "prop": "A yellow pencil, a spiral notebook, a play badge",
-      "actions": [],
+      "actions": [
+        { "label": "Homepage", "href": "https://vidkid-indy.github.io/vfunc-memo/", "kind": "primary" },
+        { "label": "Source", "href": "https://github.com/vidkid-indy/vfunc-memo", "kind": "" }
+      ],
       "howto": [
         "Install Node.js. The server fetches pages and transcripts and saves files, so it does not run on static hosting.",
-        "The source is being prepared for release. This card gets the address when it is public.",
-        "In the downloaded folder run `npm install`, then `npm start`, and open `http://localhost:3500`.",
+        "Run `git clone https://github.com/vidkid-indy/vfunc-memo.git`, then `npm install` and `npm start` in that folder.",
+        "Open `http://localhost:3500` in a browser and set the login password on first visit.",
         "Pick an LLM in the settings (a Gemini API key, or a local Ollama)."
       ]
     }
