@@ -12,7 +12,7 @@ Its core idea: **keep your HTML as it is, and turn only the parts you need to co
 - **No build step** — load one `<script>` and start. No bundler, no JSX, no transpiler. 9.5 KB min+gzip.
 - **Works with published HTML** — `vf.attach` adds behavior to markup your designers or publishers already made.
 - **Safe by default** — `vf.html` escapes every value by its position and refuses `on*` attributes, unquoted values and `javascript:` URLs.
-- **Easy to hand to an AI** — one structure: `state` for data, `render` for the screen, `delegates` for events. An `llms.txt` reference, an `AGENTS.md` template and prompts ship with the package. How far the rules files get an AI is recorded in the [evaluation history](https://vidkid-indy.github.io/vfunc/en/eval-history.html); some tasks did not pass, so run what an AI writes before you use it.
+- **Easy to hand to an AI** — one structure: `state` for data, `render` for the screen, `delegates` for events. An `llms.txt` reference, an `AGENTS.md` template and prompts ship with the package. How far the rules files get an AI is recorded in the [evaluation history](https://vidkid-indy.github.io/vfunc/en/eval-history.html); some tasks did not pass (missing message keys, code the CSP blocks, a missing loading state). Do not expect one go: open the page with the development file and give the `[vfunc]` warnings and errors of the console back to the AI to fix.
 - **SPA ready** — router, store, i18n and number/date formatting are included.
 - **Design-independent** — logic and design are separated, so a design can be applied later by changing CSS tokens only.
 

@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Examples page: the table lists layer 3 too, and every layer 1 example has its description (README lead paragraphs; the builder reads them better).
 - The grid contract (`layer2/adapters/_contract`) now checks `getValue` and `setValue(keys)`.
 - Documented: `select(id)` of `vfTabs` changes the tab without calling `onChange`, like `setValue`.
-- LLM evaluation set (repository only): a run with the unreleased kit and Claude Sonnet 5 on 2026-12-16 passed 13 of 14 tasks in English (10 before) and 10 of 14 in Korean (8 before), one run each, no manual scores. The kit gained a line on message keys built at run time (partly tuned to a task of the set). The check of task 14 read only the first tooltip; it now looks at all of them.
+- LLM evaluation set (repository only), Claude Sonnet 5 on 2026-12-16, one run each, no manual scores: the unreleased kit passed 13 of 14 tasks in English and 10 of 14 in Korean, the 1.4.1 kit 11 of 14 and 12 of 14 (2026-12-10: 10 and 8). The kit gained a line on message keys built at run time (partly tuned to a task of the set). The check of task 14 read only the first tooltip; it now looks at all of them.
 
 ### Fixed
 - `vfGridAg` and `vfGridTabulator` have `setValue(keys)`, which the shared `VfGridMethods` type already listed (`VGridAg` and `VGridTabulator` of vfunc-class get it too). As in `vfGrid` it does not call `onSelect`; it also works before `mount()`.

@@ -1,0 +1,10 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelVersion": "claude-sonnet-5",
+  "service": "Claude Code CLI 2.1.319, print mode (reads the bundle, writes the answer; no tools)",
+  "date": "2026-12-16",
+  "lang": "ko",
+  "kit": "1.4.1",
+  "settings": "Fourteen tasks with the 1.4.1 kit (commit 689a4dd). Its llms line on message keys built at run time was added after a task 05 failure, so the kit is partly tuned to a task of this set. One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers; the model of every answer was checked in the CLI output. No manual scores.",
+  "tasks": {}
+}

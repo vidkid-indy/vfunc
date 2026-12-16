@@ -22,10 +22,11 @@ The set grew from ten tasks to fourteen, so this compares only tasks 01 to 10, w
 | 2026-12-07 | 1.3.0 | 8 | 6 | The Korean reference additions of 1.0.1, the new features of 1.1.0 to 1.3.0. The harness changed too (below) |
 | 2026-12-10 | 1.4.0 | 7 | 7 | `blur` and `focus` in `delegates`, a warning for `mount()` on a `vf.attach` instance, `router.current()` explained |
 | 2026-12-16 | after 1.4.0 (unreleased) | 9 | 7 | Notes found by an independent implementation of the examples, and one on message keys built at run time, added to `llms` |
+| 2026-12-16 | 1.4.1 | 7 | 8 | Grid keyboard selection, tree focus, adapter `setValue`, the modal and sort notes of the kit corrected |
 
-- In English, from 3 in the first trial up to 8 or 9, then 7 on 2026-12-10 and 9 on 2026-12-16.
-- In Korean they went 8, 6, 7, 6, 7, 7. We cannot say it got better.
-- In the latest run, on all fourteen tasks, English went from 10 to 13 and Korean from 8 to 10.
+- In English, from 3 in the first trial up to 8 or 9, then 7 on 2026-12-10 and 9, then 7 (1.4.1), on 2026-12-16.
+- In Korean they went 8, 6, 7, 6, 7, 7, 8. We cannot say it got better.
+- On all fourteen tasks English went 10, 13, 11 and Korean 8, 10, 12 (2026-12-10, then two runs on 2026-12-16). Two runs of the same day differ too.
 - The same kit (rc.6) once passed 6 and once 8. A difference of one or two tasks between single runs can be chance.
 
 After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: the Korean reference had no router or i18n code examples and no token list. In the Korean run of 2026-12-07, task 07, which had written raw values instead of tokens, passed, and tasks 04, 05, 11 and 12 failed for the first time.
@@ -33,6 +34,12 @@ After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: th
 1.4.0 fixed three places where the run of 2026-12-07 failed. On 2026-12-10 the browser checks of both languages went from 194 to 202 of 218, but the tasks passed went from 19 to 18 of 28. Most new failures came from other places, and these results do not show that the fixes made a difference.
 
 The kit of 2026-12-16 is the unreleased state after 1.4.0. The line about message keys was added after a failure seen on an evaluation task, so the kit is partly tuned to this set. Each task ran once and there are no manual scores.
+
+## What failed and how to fix it
+
+The failures of the 1.4.1 run were a screen that did not follow the input (English 01), the sign-up submit (04 in both languages), a timer put straight on the instance as `inst._timer` (English 10), and a missing `aria-busy` loading state with a duplicate id (Korean 05). Earlier runs also had missing message keys, a directive that does nothing in a `<meta>` CSP, and inline styles that the CSP blocks.
+
+An LLM can fail, and its result differs from run to run. Do not expect to finish in one go: plan a step that fixes. Open the page with the development file (`vfunc.js`), paste the `[vfunc]` warnings and errors of the console back to the AI as they are, and click through the screen for failures the console does not show. We have not measured how much this step helps.
 
 ## How to read this
 
