@@ -4,8 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16
+
 ### Changed
-- **Behaviour change, with the next `vfunc` release:** methods of a control that do what the user can do now fire its event (`event: null`) when something changes, such as `select` of `VTabs` and the tab bars (`change`), `open` / `close` / `toggle` of `VAccordion`, `expand` / `collapse` of `VTree`, `next` / `prev` / `goTo` of `VCarousel` and `VStepper`, `moveAll` of `VTransfer` and `clearSelection` of the grids. `setValue` still fires nothing.
+- Needs `vfunc` 1.5.0 or newer (it was 1.3.0), and `dist/vfunc-full.*` holds `vfunc` 1.5.0.
+- **Behaviour change, from `vfunc` 1.5.0:** methods of a control that do what the user can do now fire its event (`event: null`) when something changes, such as `select` of `VTabs` and the tab bars (`change`), `open` / `close` / `toggle` of `VAccordion`, `expand` / `collapse` of `VTree`, `next` / `prev` / `goTo` of `VCarousel` and `VStepper`, `moveAll` of `VTransfer` and `clearSelection` of the grids. `setValue` still fires nothing.
 - Moving: a `change`, `toggle` or `select` handler that must react to the user only can return early when `event` is `null`; code that restores a view calls `setValue`.
 
 ## [0.8.2] - 2026-12-16

@@ -7,7 +7,7 @@
       "eyebrow": "layer 3 · vfunc-class v{classVersion}",
       "title": "Business screens as classes",
       "lead": "Keep a function where a function is enough, and group the growing screens into classes. {classes} classes (`VClass`, the `V*` controls, screen templates, the app shell) are {app}KB gzipped.",
-      "note": "The npm package `vfunc-class`. Install it from the CDN or npm (see [Install](#install) below). vfunc (layers 1 and 2) 1.3.0 or newer comes first.",
+      "note": "The npm package `vfunc-class`. Install it from the CDN or npm (see [Install](#install) below). vfunc (layers 1 and 2) 1.5.0 or newer comes first.",
       "actions": [
         { "label": "Docs", "href": "@docs", "kind": "primary" },
         { "label": "Open the gallery", "href": "../layer3/examples/gallery/index.html" },
@@ -168,7 +168,7 @@
       "title": "Install",
       "items": [
         { "title": "CDN", "text": "Tags with exact versions and SRI. The order is vfunc, vfunc-ui, then vfunc-class; the two packages have their own versions.", "snippet": "class-cdn", "lang": "html", "wide": true },
-        { "title": "npm", "text": "For a project with a bundler. `vfunc-class` needs `vfunc` 1.3.0 or newer.", "snippet": "class-npm", "lang": "bash", "wide": true }
+        { "title": "npm", "text": "For a project with a bundler. `vfunc-class` needs `vfunc` 1.5.0 or newer.", "snippet": "class-npm", "lang": "bash", "wide": true }
       ]
     },
     {

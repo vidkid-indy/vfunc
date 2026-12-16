@@ -1,6 +1,6 @@
 # vfunc-class
 
-> Layer 3 of vfunc.js: PascalCase classes on top of the engine (`vfunc`) and its components. An npm package of its own with its own version; it needs vfunc 1.3.0 or newer (`vf.VClass.version` is the version of vfunc-class, `vf.version` of vfunc). The engine and component rules are in llms.txt of the package vfunc: follow them here too. The full reference is llms-class-full.txt. Korean: llms-class.ko.txt.
+> Layer 3 of vfunc.js: PascalCase classes on top of the engine (`vfunc`) and its components. An npm package of its own with its own version; it needs vfunc 1.5.0 or newer (`vf.VClass.version` is the version of vfunc-class, `vf.version` of vfunc). The engine and component rules are in llms.txt of the package vfunc: follow them here too. The full reference is llms-class-full.txt. Korean: llms-class.ko.txt.
 
 ## Install
 

@@ -1,10 +1,10 @@
-/*! vfunc-class (vfunc.js layer 3) v0.8.2, with vfunc v1.4.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.9.0, with vfunc v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.4.1";
+  var VERSION = false ? "0.0.0-dev" : "1.5.0";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {
@@ -8208,13 +8208,13 @@
   // layer3/src/index.js
   ui_default.i18n.add("en", en_default2, { defaults: true });
   Object.defineProperty(VClass, "version", {
-    value: true ? "0.8.2" : "0.0.0-dev",
+    value: true ? "0.9.0" : "0.0.0-dev",
     enumerable: false,
     writable: true,
     configurable: true
     // writable: a subclass may have its own
   });
-  oldEngine(ui_default.version, true ? "1.3.0" : "");
+  oldEngine(ui_default.version, true ? "1.5.0" : "");
   VControl.define = defineControl;
   var members2 = {
     VClass,
