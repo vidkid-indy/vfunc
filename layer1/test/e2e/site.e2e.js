@@ -738,8 +738,13 @@ test('the vani family page: three members with their pictures and marks, and the
       assert.equal(await cards.count(), 3);
       assert.deepEqual(await page.$$eval('[data-ref="family-card"] .vf-mark', (els) => els.map((e) => e.getAttribute('data-layer'))), ['core', 'ui', 'ui']);
       await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
-      // VaniMemo has no button yet, only the steps to run it
-      assert.equal(await page.locator('#member-vanimemo a.button').count(), 0);
+      // VaniMemo is public: homepage and source buttons, plus the steps to run it
+      const memoButtons = page.locator('#member-vanimemo a.button');
+      assert.equal(await memoButtons.count(), 2);
+      assert.deepEqual(await memoButtons.evaluateAll((els) => els.map((e) => e.getAttribute('href'))), [
+        'https://vidkid-indy.github.io/vfunc-memo/',
+        'https://github.com/vidkid-indy/vfunc-memo'
+      ]);
       await page.click('#member-vanimemo summary');
       assert.equal(await page.locator('#member-vanimemo li').first().isVisible(), true);
       await page.click('#member-learn >> text=' + openLabel);

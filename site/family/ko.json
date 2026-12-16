@@ -45,14 +45,17 @@
       "name": "바니메모",
       "image": "../assets/img/family/vanimemo.png",
       "layer": "ui",
-      "badges": ["Node 서버 필요", "공개 준비 중"],
+      "badges": ["Node 서버 필요", "v0.5.1"],
       "summary": "웹 글과 유튜브 영상을 맥락과 근거를 살린 심층 정리 마크다운으로 바꾸고, 폴더·메모·즐겨찾기로 관리합니다.",
       "prop": "노란 연필, 스프링 메모장, 재생 배지",
-      "actions": [],
+      "actions": [
+        { "label": "홈페이지", "href": "https://vidkid-indy.github.io/vfunc-memo/", "kind": "primary" },
+        { "label": "소스", "href": "https://github.com/vidkid-indy/vfunc-memo", "kind": "" }
+      ],
       "howto": [
         "Node.js를 설치합니다. 서버가 글과 자막을 가져오고 파일을 저장하므로 정적 호스팅에서는 동작하지 않습니다.",
-        "소스는 공개를 준비하고 있습니다. 공개하면 이 카드에 주소를 답니다.",
-        "받은 폴더에서 `npm install`, `npm start`를 차례로 실행하고 `http://localhost:3500`을 엽니다.",
+        "`git clone https://github.com/vidkid-indy/vfunc-memo.git` 후 폴더에서 `npm install`, `npm start`를 차례로 실행합니다.",
+        "브라우저에서 `http://localhost:3500`을 열고 첫 방문 때 로그인 비밀번호를 설정합니다.",
         "설정에서 LLM(Gemini API 키 또는 로컬 Ollama)을 고릅니다."
       ]
     }
