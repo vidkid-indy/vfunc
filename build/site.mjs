@@ -560,7 +560,7 @@ export function landingPage(lang, version, t, link) {
     // Plain links: the kit files are served as they are, and md() would turn .md into .html.
     '<p class="landing__links"><a href="../ai/' + lang + '/AGENTS.template.md">' + esc(a.rules) + icon('arrow') + '</a> <a href="../llms' + (lang === 'ko' ? '.ko' : '') + '.txt">' + esc(a.reference) + icon('arrow') + '</a> <a href="' + href(a.history.href) + '">' + esc(a.history.label) + icon('arrow') + '</a></p>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
-    esc(a.kit.label) + icon('arrow') + '</a></p></div>' +
+    esc(a.kit.label) + icon('arrow') + '</a>' + (a.builder ? ' <a href="' + href(a.builder.href) + '">' + esc(a.builder.label) + icon('arrow') + '</a>' : '') + '</p></div>' +
     '<figure class="ai-callout__visual"><img class="ai-callout__art" width="680" height="508" loading="lazy" src="../assets/img/vani/vani-ai.webp" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
 
   // Who it is for and who it is not for (D-065): two lists and a closing line.
@@ -1196,7 +1196,8 @@ function gnbHtml(pages, page, t, lang) {
   // The product pages are listed in the order of their layers.
   return pages.filter((p) => p.product).map((p, i) => item('./' + p.slug + '.html', p.slug, page.slug === p.slug, i + 1)).join('\n      <span class="topbar__sep" aria-hidden="true">|</span>\n') + '\n' +
     item('./' + docs.slug + '.html', t.docs, !!page.group) +
-    pages.filter((p) => p.family).map((p) => '\n' + item('./' + p.slug + '.html', p.nav[lang], page.slug === p.slug)).join('');
+    pages.filter((p) => p.family).map((p) => '\n' + item('./' + p.slug + '.html', p.nav[lang], page.slug === p.slug)).join('') + '\n' +
+    item('../projects/PromptBuilder/index.html?lang=' + lang, t.quickStart, false);
 }
 
 /** The gallery link in the top-right tools bar, right after the search icon. */
@@ -1400,6 +1401,7 @@ export function buildSite(outDir) {
   copyDir(join(ROOT, 'layer3/examples'), join(out, 'layer3/examples'));
   // The vani family's learning app runs on the site, at the same place beside layer1/ and layer2/ (D-064).
   copyDir(join(ROOT, 'projects/LearnVfuncWithVani'), join(out, 'projects/LearnVfuncWithVani'), (name) => name === 'test');
+  copyDir(join(ROOT, 'projects/PromptBuilder'), join(out, 'projects/PromptBuilder'), (name) => name === 'test' || name === 'scripts' || name === 'exports');
   // The evaluation set is repository tooling: the site shows its results table only (D-024).
   copyDir(join(ROOT, 'layer1/ai'), join(out, 'ai'), (name, path) => name === 'eval' && dirname(path) === join(ROOT, 'layer1/ai'));
   // The layer 2 kit joins the same language folders, as in the npm package (D-034 9).

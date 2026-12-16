@@ -58,6 +58,21 @@
         "Open `http://localhost:3500` in a browser and set the login password on first visit.",
         "Pick an LLM in the settings (a Gemini API key, or a local Ollama)."
       ]
+    },
+    {
+      "id": "prompt-builder",
+      "name": "Vani Prompt Builder",
+      "image": "../assets/img/family/prompt-builder.svg",
+      "layer": "ui",
+      "badges": ["Runs in the browser", "KO / EN"],
+      "summary": "Check the app name, platform, architecture and layout (SPA, SDI, MDI, tabs) to assemble an AI prompt with vfunc rules built in. Includes 27 presets, automatic conflict fixes and a general-purpose tab.",
+      "prop": "A caramel checkboard, three layer blocks, a yellow check pen",
+      "actions": [
+        { "label": "Open it", "href": "../projects/PromptBuilder/index.html?lang=en", "kind": "primary" },
+        { "label": "Source", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/PromptBuilder", "kind": "" },
+        { "label": "Character spec", "href": "https://github.com/vidkid-indy/vfunc/blob/main/projects/PromptBuilder/design/vani-prompt-spec.md", "kind": "" }
+      ],
+      "howto": []
     }
   ],
   "rules": {

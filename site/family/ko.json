@@ -58,6 +58,21 @@
         "브라우저에서 `http://localhost:3500`을 열고 첫 방문 때 로그인 비밀번호를 설정합니다.",
         "설정에서 LLM(Gemini API 키 또는 로컬 Ollama)을 고릅니다."
       ]
+    },
+    {
+      "id": "prompt-builder",
+      "name": "바니 프롬프트 빌더",
+      "image": "../assets/img/family/prompt-builder.svg",
+      "layer": "ui",
+      "badges": ["브라우저에서 바로", "한·영 지원"],
+      "summary": "만들 앱 이름과 플랫폼·아키텍처·화면 구조(SPA·SDI·MDI·탭)를 체크하면 vfunc 규칙이 반영된 AI 프롬프트를 바로 조립해 줍니다. 27종 프리셋과 충돌 자동 보정, 공용 작업 탭을 함께 제공합니다.",
+      "prop": "캐러멜 체크 보드, 레이어 블록 3개, 노란 체크펜",
+      "actions": [
+        { "label": "열어 보기", "href": "../projects/PromptBuilder/index.html?lang=ko", "kind": "primary" },
+        { "label": "소스", "href": "https://github.com/vidkid-indy/vfunc/tree/main/projects/PromptBuilder", "kind": "" },
+        { "label": "캐릭터 스펙", "href": "https://github.com/vidkid-indy/vfunc/blob/main/projects/PromptBuilder/design/vani-prompt-spec.md", "kind": "" }
+      ],
+      "howto": []
     }
   ],
   "rules": {

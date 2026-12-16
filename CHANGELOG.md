@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Website: the Vani Prompt Builder (`projects/PromptBuilder`), a page that assembles a prompt for an AI coding tool from the chosen app, platform, architecture and layout, in Korean and English. It is in the top navigation, on the vani family page, on the AI page and in the AI section of the home page.
+
 ## [1.5.0] - 2026-12-16
 
 ### Changed

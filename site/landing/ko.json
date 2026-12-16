@@ -84,6 +84,7 @@
     "link": { "label": "스타터와 AI로 앱 만들기", "href": "starter.md" },
     "more": { "label": "레이어별 프롬프트와 측정 결과", "href": "vfunc.md#ai" },
     "kit": { "label": "프롬프트 킷", "href": "ai.md" },
+    "builder": { "label": "프롬프트 빌더로 만들기", "href": "../projects/PromptBuilder/index.html?lang=ko" },
     "prompt": "vfunc.js {version}으로 빌드 없이 <만들 화면>을 만들어 주세요.\n첨부한 AGENTS 규칙과 llms.txt를 따르세요.\nindex.html과 app.js를 나누고 인라인 script는 쓰지 마세요.\n화면은 state, render, delegates로 만들고, 데이터는 vf.html로만 넣으세요.",
     "rules": "규칙 파일 열기",
     "reference": "레퍼런스 열기",

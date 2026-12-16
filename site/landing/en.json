@@ -89,6 +89,7 @@
     "link": { "label": "Build apps with the starter and AI", "href": "starter.md" },
     "more": { "label": "Prompts by layer and measured results", "href": "vfunc.md#ai" },
     "kit": { "label": "Prompt kit", "href": "ai.md" },
+    "builder": { "label": "Build with Prompt Builder", "href": "../projects/PromptBuilder/index.html?lang=en" },
     "prompt": "Build <the screen> with vfunc.js {version}, with no build step.\nFollow the attached AGENTS rules and llms.txt.\nKeep index.html and app.js separate, with no inline script.\nUse state, render and delegates, and put data into markup only through vf.html.",
     "rules": "Open the rules file",
     "reference": "Open the reference",
