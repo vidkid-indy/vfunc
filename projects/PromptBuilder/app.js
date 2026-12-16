@@ -15,6 +15,7 @@
   }
 
   var LANG_STORAGE_KEY = 'vfunc_pb_lang';
+  var THEME_STORAGE_KEY = 'vf-site-theme';
 
   function cloneDefaults() {
     var d = Axes.DEFAULTS;
@@ -80,13 +81,16 @@
     category: 'all',
     advancedOpen: false,  // Progressive Disclosure: collapsed by default
     outputTab: 'quick',   // 'quick' | 'structured' | 'rules'
-    themeMode: 'auto',    // 'auto' | 'light' | 'dark'
+    themeMode: savedTheme(), // 'system' | 'light' | 'dark'
     openAccordion: []     // Collapsed by default for clean output view
   };
 
   var state = cloneDefaults();
   var simpleState = cloneSimpleDefaults(ui.lang);
   var commonState = cloneCommonDefaults(ui.lang);
+
+  // Before the first render, so the page does not flash in the other theme
+  if (ui.themeMode !== 'system') document.documentElement.setAttribute('data-theme', ui.themeMode);
 
   var lastComposed = null;
   var lastSimple = null;
@@ -416,21 +420,47 @@
     downloadTextFile(lastCommon.text, 'general-prompt-' + commonState.taskType + '-' + ui.lang + '.md');
   }
 
+  // The same key and the same order as the vfunc site, so the theme stays when moving between them.
+  function savedTheme() {
+    try {
+      var saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_e) {
+      // Ignore storage restrictions
+    }
+    return 'system';
+  }
+
   function applyTheme(mode) {
     ui.themeMode = mode;
     var rootEl = document.documentElement;
-    if (mode === 'auto') rootEl.removeAttribute('data-theme');
+    if (mode === 'system') rootEl.removeAttribute('data-theme');
     else rootEl.setAttribute('data-theme', mode);
-    var btn = document.querySelector('[data-ref="themeBtn"]');
-    if (btn) {
-      btn.textContent = mode === 'auto' ? T('themeAuto') : mode === 'light' ? T('themeLight') : T('themeDark');
-      btn.setAttribute('aria-pressed', String(mode !== 'auto'));
-    }
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var label = mode === 'system' ? T('themeAuto') : mode === 'light' ? T('themeLight') : T('themeDark');
+    btn.setAttribute('data-state', mode);
+    btn.setAttribute('aria-label', label);
+    btn.querySelector('[data-ref="themeLabel"]').textContent = label;
   }
 
   function cycleTheme() {
-    var next = ui.themeMode === 'auto' ? 'dark' : ui.themeMode === 'dark' ? 'light' : 'auto';
+    var next = ui.themeMode === 'system' ? 'light' : ui.themeMode === 'light' ? 'dark' : 'system';
     applyTheme(next);
+    try { window.localStorage.setItem(THEME_STORAGE_KEY, next); } catch (_e) {}
+  }
+
+  // A page of the vfunc site in the current language: beside this app on the built site, else the public site.
+  function siteHref(page) {
+    var base = window.location.protocol !== 'file:' && window.location.pathname.indexOf('/projects/') !== -1
+      ? '../..'
+      : Axes.VFUNC_META.siteBase;
+    return base + '/' + ui.lang + '/' + page + '.html';
+  }
+
+  function setMenuOpen(open) {
+    document.getElementById('nav-toggle').setAttribute('aria-expanded', String(open));
+    document.getElementById('site-menu').setAttribute('data-state', open ? 'open' : 'closed');
   }
 
   function setTextById(id, text) {
@@ -441,24 +471,11 @@
   function syncStaticChrome() {
     document.documentElement.lang = ui.lang;
     document.title = T('pageTitle');
-    var inSiteProjects = window.location.pathname && window.location.pathname.indexOf('/projects/') !== -1;
-    var homeEl = document.getElementById('home-link');
-    if (homeEl) {
-      homeEl.textContent = T('homeLink');
-      var homeHref = inSiteProjects
-        ? new URL('../../' + ui.lang + '/index.html', window.location.href).pathname
-        : Axes.VFUNC_META.siteBase + '/' + ui.lang + '/index.html';
-      homeEl.setAttribute('href', homeHref);
-    }
-    var familyEl = document.getElementById('family-link');
-    if (familyEl) {
-      familyEl.textContent = T('familyLink');
-      var familyHref = inSiteProjects
-        ? new URL('../../' + ui.lang + '/family.html', window.location.href).pathname
-        : Axes.VFUNC_META.siteBase + '/' + ui.lang + '/family.html';
-      familyEl.setAttribute('href', familyHref);
-    }
-    setTextById('topbar-name', T('brandName'));
+    var pageLinks = document.querySelectorAll('[data-page]');
+    for (var p = 0; p < pageLinks.length; p++) pageLinks[p].setAttribute('href', siteHref(pageLinks[p].getAttribute('data-page')));
+    var texts = document.querySelectorAll('[data-text]');
+    for (var x = 0; x < texts.length; x++) texts[x].textContent = T(texts[x].getAttribute('data-text'));
+    setTextById('family-link', T('familyLink'));
     setTextById('eyebrow-text', T('eyebrow', { version: vf.version }));
     setTextById('page-h1', T('h1'));
     setTextById('page-lead', T('lead'));
@@ -485,10 +502,11 @@
     var helpBtns = document.querySelectorAll('[data-action="open-guide"]');
     for (var h = 0; h < helpBtns.length; h++) helpBtns[h].textContent = T('helpBtn');
 
-    var langBtns = document.querySelectorAll('[data-action="set-lang"]');
-    for (var i = 0; i < langBtns.length; i++) {
-      langBtns[i].setAttribute('aria-pressed', String(langBtns[i].getAttribute('data-value') === ui.lang));
-    }
+    var langBtn = document.getElementById('lang-toggle');
+    var otherLang = ui.lang === 'ko' ? 'en' : 'ko';
+    langBtn.textContent = otherLang === 'ko' ? '한국어' : 'English';
+    langBtn.setAttribute('lang', otherLang);
+    langBtn.setAttribute('data-value', otherLang);
     applyTheme(ui.themeMode);
   }
 
@@ -788,24 +806,33 @@
     // 0. Mark badge in header
     markComp = vf.vfunc({
       render: function () {
-        return vf.vsMark('ui', { href: Axes.VFUNC_META.siteBase + '/' + ui.lang + '/' });
+        return vf.vsMark('ui', { href: siteHref('index') });
       }
     });
     markComp.mount('#mark-slot');
 
-    // 1. Topbar actions & inline guide buttons
-    vf.attach('#topbar-actions', {
+    // 1. The top bar (menu, language, theme) and the actions beside the tabs
+    vf.attach('#topbar', {
       delegates: [{
         selector: '[data-action]',
         eventType: 'click',
         onEvent: function (e) {
-          var btn = e.target.closest ? e.target.closest('[data-action]') : e.target;
-          if (!btn) return;
+          var btn = e.target.closest('[data-action]');
           var action = btn.getAttribute('data-action');
-          if (action === 'set-lang') setLang(btn.getAttribute('data-value'));
+          if (action === 'nav') setMenuOpen(btn.getAttribute('aria-expanded') !== 'true');
+          else if (action === 'set-lang') setLang(btn.getAttribute('data-value'));
           else if (action === 'toggle-theme') cycleTheme();
-          else if (action === 'copy-link') copyText(buildShareUrl(), T('toastCopiedLink'));
-          else if (action === 'reset-all') askResetAll(btn);
+        }
+      }]
+    });
+    vf.attach('#page-actions', {
+      delegates: [{
+        selector: '[data-action]',
+        eventType: 'click',
+        onEvent: function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (btn.getAttribute('data-action') === 'copy-link') copyText(buildShareUrl(), T('toastCopiedLink'));
+          else askResetAll(btn);
         }
       }]
     });
@@ -1732,7 +1759,7 @@
     guideComp = vf.vfunc({
       render: function () {
         var dict = I18n.UI[ui.lang] || I18n.UI.ko;
-        var aiDocHref = Axes.VFUNC_META.siteBase + '/' + ui.lang + '/ai.html';
+        var aiDocHref = siteHref('ai');
         return vf.html`
           <div class="guide-stack">
             <section class="section-card">

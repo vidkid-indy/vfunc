@@ -13,22 +13,26 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <!-- The top bar of the vfunc site (build/site.mjs, gnbHtml): the same items in the same order, checked by the tests -->
   <header class="topbar" id="topbar">
-    <div class="topbar__inner">
-      <div class="topbar__brand">
-        <img class="topbar__icon" src="./assets/vani-prompt.svg" alt="" width="34" height="34">
-        <span id="topbar-name" class="topbar__name">바니 프롬프트 빌더</span>
-        <span id="mark-slot"></span>
-      </div>
-      <div id="topbar-actions" class="topbar__nav" role="toolbar" aria-label="Builder tools">
-        <a id="home-link" class="topbar__link" href="https://vidkid-indy.github.io/vfunc/ko/index.html">vfunc 사이트</a>
-        <div class="topbar__lang" role="group" aria-label="Language">
-          <button type="button" class="topbar__langbtn" data-action="set-lang" data-value="ko" aria-pressed="true">한국어</button>
-          <button type="button" class="topbar__langbtn" data-action="set-lang" data-value="en" aria-pressed="false">English</button>
-        </div>
-        <button type="button" class="vf-button" data-variant="ghost" data-size="sm" data-action="toggle-theme" data-ref="themeBtn" aria-pressed="false">테마: 자동</button>
-        <button type="button" class="vf-button" data-variant="ghost" data-size="sm" data-action="copy-link" data-ref="shareBtn">링크 공유</button>
-        <button type="button" class="vf-button" data-variant="ghost" data-size="sm" data-action="reset-all" data-ref="resetBtn">초기화</button>
+    <a class="topbar__brand" id="home-link" data-page="index" href="../../ko/index.html"><img class="topbar__mascot" src="./assets/vani-icon.png" alt="" width="28" height="28"><span>vfunc<span class="topbar__dot">.js</span></span></a>
+    <button class="topbar__button topbar__menu" type="button" id="nav-toggle" data-action="nav" aria-expanded="false" aria-controls="site-menu"><svg class="icon" data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span data-text="gnbMenu">메뉴</span></button>
+    <div class="topbar__panel" id="site-menu" data-state="closed">
+      <nav class="topbar__nav" id="site-nav" aria-label="vfunc">
+          <a class="topbar__link" data-page="vfunc" href="../../ko/vfunc.html">vfunc <span class="vf-mark topbar__layer" data-layer="1" data-tip="layer 1 · vfunc core" role="img" aria-label="layer 1 · vfunc core">L1</span></a>
+          <span class="topbar__sep" aria-hidden="true">|</span>
+          <a class="topbar__link" data-page="vfunc-ui" href="../../ko/vfunc-ui.html">vfunc-ui <span class="vf-mark topbar__layer" data-layer="2" data-tip="layer 2 · vfunc ui" role="img" aria-label="layer 2 · vfunc ui">L2</span></a>
+          <span class="topbar__sep" aria-hidden="true">|</span>
+          <a class="topbar__link" data-page="vfunc-class" href="../../ko/vfunc-class.html">vfunc-class <span class="vf-mark topbar__layer" data-layer="3" data-tip="layer 3 · vfunc class" role="img" aria-label="layer 3 · vfunc class">L3</span></a>
+          <a class="topbar__link" data-page="getting-started" data-text="gnbDocs" href="../../ko/getting-started.html">문서</a>
+          <a class="topbar__link" data-page="family" data-text="gnbFamily" href="../../ko/family.html">바니 패밀리</a>
+          <a class="topbar__link" data-text="gnbBuilder" href="#page-h1" aria-current="page">프롬프트 빌더</a>
+      </nav>
+      <div class="topbar__tools">
+        <a class="topbar__link" data-page="vani" data-text="gnbGallery" href="../../ko/vani.html">바니 갤러리</a>
+        <button class="topbar__button" type="button" id="lang-toggle" data-action="set-lang" data-value="en" lang="en">English</button>
+        <a class="topbar__link" href="https://github.com/vidkid-indy/vfunc" rel="noopener">GitHub</a>
+        <button class="topbar__button topbar__theme" type="button" id="theme-toggle" data-action="toggle-theme" data-state="system" aria-label="테마: 자동"><svg class="icon" data-icon="system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg><svg class="icon" data-icon="light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon" data-icon="dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="topbar__label" data-ref="themeLabel">테마: 자동</span></button>
       </div>
     </div>
   </header>
@@ -38,6 +42,7 @@
       <div class="intro__text">
         <div class="intro__meta">
           <span id="eyebrow-text" class="intro__eyebrow">vfunc · layer2 (vfunc-ui)</span>
+          <span id="mark-slot"></span>
         </div>
         <h1 id="page-h1" class="intro__title">바니 프롬프트 빌더</h1>
         <p id="page-lead" class="intro__lead">만들 앱과 아키텍처를 체크하면 vfunc 규칙이 반영된 AI 프롬프트를 바로 조립해 줍니다.</p>
@@ -51,6 +56,10 @@
   <div class="shell">
     <nav class="mode-bar" aria-label="Builder mode">
       <div id="mode-tabs-slot" class="mode-tabs-slot" role="tablist"></div>
+      <div id="page-actions" class="page-actions">
+        <button type="button" class="vf-button" data-variant="ghost" data-size="sm" data-action="copy-link" data-ref="shareBtn">링크 공유</button>
+        <button type="button" class="vf-button" data-variant="ghost" data-size="sm" data-action="reset-all" data-ref="resetBtn">초기화</button>
+      </div>
     </nav>
 
     <!-- =================================================================== -->
@@ -228,7 +237,7 @@
   <footer class="footer" id="footer">
     <div class="footer__inner">
       <img class="footer__icon" src="./assets/vani-prompt.svg" alt="" width="28" height="28">
-      <p class="footer__text"><span id="footer-text">이 페이지는 vfunc와 vfunc-ui로 빌드 없이 만들었습니다.</span> <a id="family-link" class="footer__link" href="https://vidkid-indy.github.io/vfunc/ko/family.html">바니 패밀리의 한 식구입니다.</a> <span>Apache-2.0</span></p>
+      <p class="footer__text"><span id="footer-text">이 페이지는 vfunc와 vfunc-ui로 빌드 없이 만들었습니다.</span> <a id="family-link" class="footer__link" data-page="family" href="../../ko/family.html">바니 패밀리의 한 식구입니다.</a> <span>Apache-2.0</span></p>
     </div>
   </footer>
 

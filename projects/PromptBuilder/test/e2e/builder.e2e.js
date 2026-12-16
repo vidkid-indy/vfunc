@@ -69,18 +69,51 @@ test('language: ?lang= wins over the browser and the last choice; the links go t
       const other = code === 'ko' ? 'en' : 'ko';
       assert.equal(await lang(page), code);
       assert.equal(await page.textContent('h1'), title);
-      assert.equal(await page.getAttribute('#home-link', 'href'), '/' + code + '/index.html');
-      assert.equal(await page.getAttribute('#family-link', 'href'), '/' + code + '/family.html');
+      assert.equal(await page.getAttribute('#home-link', 'href'), '../../' + code + '/index.html');
+      assert.equal(await page.getAttribute('#family-link', 'href'), '../../' + code + '/family.html');
       assert.ok((await page.textContent('#eyebrow-text')).includes('vfunc ' + CORE));
       assert.ok((await page.textContent('#footer-text')).includes('vfunc ' + CORE));
       await page.click('[data-action="set-lang"][data-value="' + other + '"]');
       assert.equal(await lang(page), other);
-      assert.equal(await page.getAttribute('#home-link', 'href'), '/' + other + '/index.html');
+      assert.equal(await page.getAttribute('#home-link', 'href'), '../../' + other + '/index.html');
       await page.goto(server.origin + PATH + '?vfdebug=1&lang=' + code);
       await page.waitForFunction(() => window.promptBuilder && window.promptBuilder.ready);
       assert.equal(await lang(page), code, 'the address wins over the saved choice');
     });
   }
+});
+
+test('top bar: the items of the vfunc site in its order, in both languages; the menu on a phone; the theme of the site', async () => {
+  const site = JSON.parse(readFileSync(join(ROOT, 'site/i18n.json'), 'utf8'));
+  const { pages } = JSON.parse(readFileSync(join(ROOT, 'site/pages.json'), 'utf8'));
+  const products = pages.filter((p) => p.product);
+  const family = pages.find((p) => p.family);
+  for (const code of ['ko', 'en']) {
+    await withPage('lang=' + code, {}, async (page) => {
+      const items = await page.$$eval('#site-nav a', (as) => as.map((a) => [a.textContent.trim(), a.getAttribute('href'), a.getAttribute('aria-current')]));
+      const url = (slug) => '../../' + code + '/' + slug + '.html';
+      assert.deepEqual(items, [
+        ...products.map((p, i) => [p.slug + ' L' + (i + 1), url(p.slug), null]),
+        [site[code].docs, url('getting-started'), null],
+        [family.nav[code], url(family.slug), null],
+        [site[code].quickStart, '#page-h1', 'page']
+      ]);
+      const left = await page.evaluate(() => document.querySelector('#site-nav').getBoundingClientRect().left - document.querySelector('#home-link').getBoundingClientRect().right);
+      assert.ok(left < 40, 'the menu follows the brand: ' + left);
+      await page.click('#theme-toggle');
+      assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-theme')), 'light');
+      assert.equal(await page.evaluate(() => window.localStorage.getItem('vf-site-theme')), 'light');
+    });
+  }
+  await withPage('lang=ko', { viewport: { width: 390, height: 800 } }, async (page) => {
+    assert.equal(await page.isVisible('#site-nav'), false);
+    await page.click('#nav-toggle');
+    assert.equal(await page.isVisible('#site-nav'), true);
+    assert.equal(await page.getAttribute('#nav-toggle', 'aria-expanded'), 'true');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true);
+    await page.click('#nav-toggle');
+    assert.equal(await page.isVisible('#site-nav'), false);
+  });
 });
 
 test('simple: the prompt follows the name and the checks, what is typed stays text, and the address restores it', async () => {

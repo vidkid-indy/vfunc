@@ -2,7 +2,7 @@
 
 AI 코딩 도구에 줄 규칙 파일, 레퍼런스, 프롬프트입니다. 레이어(vfunc, vfunc-ui, vfunc-class)마다 줄 파일과 프롬프트가 다릅니다. 스타터로 앱을 만드는 순서는 [스타터와 AI](starter.md)에 있습니다.
 
-> **무작정 시작하기**: 플랫폼·아키텍처·화면 구조(SPA·SDI·MDI·탭)를 체크만 해서 바로 복사할 수 있는 [바니 프롬프트 빌더](../projects/PromptBuilder/index.html?lang=ko)를 열면, vfunc 규칙과 점검표가 포함된 프롬프트를 브라우저에서 바로 조립할 수 있습니다.
+> **바로 시작하기**: 플랫폼·아키텍처·화면 구조(SPA·SDI·MDI·탭)를 체크만 해서 바로 복사할 수 있는 [바니 프롬프트 빌더](../projects/PromptBuilder/index.html?lang=ko)를 열면, vfunc 규칙과 점검표가 포함된 프롬프트를 브라우저에서 바로 조립할 수 있습니다.
 
 ## 먼저 줄 것
 

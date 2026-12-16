@@ -27,6 +27,10 @@ python -m http.server 8080
 
 The choices stay in the address, so "Share link" gives the same screen to someone else. The text you type is sent nowhere; note that the app name is part of the shared address. / 고른 내용은 주소에 남아 "링크 공유"로 같은 화면을 전할 수 있습니다. 입력한 글은 어디에도 전송하지 않습니다. 다만 앱 이름은 공유 주소에 들어갑니다.
 
+## The top bar / 상단바
+
+The top bar is the one of the vfunc site: the same items, order and look, and the same saved theme. When the menu of the site changes (`gnbHtml` in `build/site.mjs`), change `index.html` and the `gnb*` texts too; a browser test compares them. / 상단바는 vfunc 사이트의 것과 항목, 순서, 모양, 저장된 테마가 같습니다. 사이트 메뉴(`build/site.mjs`의 `gnbHtml`)를 바꾸면 `index.html`과 `gnb*` 문구도 함께 고칩니다. 브라우저 테스트가 둘을 비교합니다.
+
 ## Versions in the text / 문구 속 버전
 
 No current version is written by hand: the page and the prompts use `vf.version`, and layer 3 prompts read the vfunc-class version from `layer3/dist/vfunc-class.meta.json`. "1.5.0+" in a rule says since when the rule applies. / 현재 버전은 손으로 쓰지 않습니다. 화면과 프롬프트는 `vf.version`을, layer 3 프롬프트는 `layer3/dist/vfunc-class.meta.json`의 vfunc-class 버전을 씁니다. 규칙에 적힌 "1.5.0+"는 그 규칙이 적용되기 시작한 버전입니다.
@@ -44,6 +48,7 @@ core/guards.js              conflicts and their fixes, CSP, guard rules
 core/composer.js            the prompts of the Detailed tab
 core/simple.js, common.js   the prompts of the Simple and General tabs
 core/i18n-en.js             screen texts (Korean and English) and the English data
+assets/vani-icon.png        the mascot of the top bar (a copy of site/assets/img/vani/vani-icon.png)
 assets/vani-prompt.svg      the picture (a copy of site/assets/img/family/prompt-builder.svg)
 design/vani-prompt-spec.md  the mascot spec
 test/e2e/builder.e2e.js     browser tests (npm run test:examples)

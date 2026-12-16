@@ -137,7 +137,7 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 test('GNB: the order, the current item on the landing, a product page and a doc page, the layer label', async () => {
   // Each layer's item also carries the vfunc mark with its layer number.
   const layers = ['vfunc L1', 'vfunc-ui L2', 'vfunc-class L3'];
-  const expected = { ko: layers.concat('문서', '바니 패밀리', '무작정 시작'), en: layers.concat('Docs', 'Vani family', 'Prompt Builder') };
+  const expected = { ko: layers.concat('문서', '바니 패밀리', '프롬프트 빌더'), en: layers.concat('Docs', 'Vani family', 'Prompt Builder') };
   const hrefs = (lang) => ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', '../projects/PromptBuilder/index.html?lang=' + lang];
   const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['family', 4], ['vani', null]];
   for (const lang of ['ko', 'en']) {
