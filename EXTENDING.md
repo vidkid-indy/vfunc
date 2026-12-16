@@ -65,7 +65,7 @@ export function vsPriceTag({ amount, was, currency = 'USD' }) {
 }
 ```
 
-- **Shape / 모양** — `vs*` returns SafeHtml (build it with `vf.html`); `vf*` returns an instance (`vf.vfunc`) with `getValue()` / `setValue(v)`, and `setValue` does not call `onChange`. Callbacks receive `{ sender, event, data }`. Never one function that returns either. / `vs*`는 SafeHtml, `vf*`는 인스턴스. 콜백은 `{ sender, event, data }`.
+- **Shape / 모양** — `vs*` returns SafeHtml (build it with `vf.html`); `vf*` returns an instance (`vf.vfunc`) with `getValue()` / `setValue(v)`, and `setValue` does not call `onChange`, while a method that does what the user can do (`select`, `open`, `toggle` …) calls the user's callback with `event: null` when something changes. Callbacks receive `{ sender, event, data }`. Never one function that returns either. / `vs*`는 SafeHtml, `vf*`는 인스턴스. `setValue`는 `onChange`를 부르지 않고, 사용자도 할 수 있는 동작 메서드(`select`, `open`, `toggle` …)는 바뀌면 같은 콜백을 `event: null`로 부릅니다. 콜백은 `{ sender, event, data }`.
 - **Where / 위치** — In your module or app namespace. Shared across apps: a plugin under `vf.ext.<name>`. Never on the `vf` root. / 내 모듈이나 앱 네임스페이스, 여러 앱이 쓰면 `vf.ext.<name>` 플러그인.
 - **Official children / 공식 자식** — Put `vf*` instances you use inside yours in `childs` (`{ targetId, component }`): they survive your re-renders and are destroyed with you. / 안에서 쓰는 `vf*`는 `childs`에 넣습니다.
 - **Markup / 마크업** — Hooks on `id`, `data-ref`, `data-action`; your own class names as `<block>__<element>` (not `vf-*`, which is ours); state in `aria-*` or `data-state`. / 훅은 `id`·`data-ref`·`data-action`, 클래스는 내 블록 이름(`vf-*`는 공식).

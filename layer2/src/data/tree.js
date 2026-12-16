@@ -212,7 +212,7 @@ export function vfTree(props) {
     }
     sender.refresh();
     if (held !== null) focusOn(sender, held);
-    if (event) emit(p.onToggle, sender, event, { id: id, open: open, expanded: next.slice() });
+    emit(p.onToggle, sender, event, { id: id, open: open, expanded: next.slice() });
   }
   function choose(sender, event, id) {
     const item = find(sender.state.items, id);

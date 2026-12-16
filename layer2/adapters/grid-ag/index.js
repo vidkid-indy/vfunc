@@ -91,7 +91,12 @@ export function vfGridAg(props) {
         if (api) api.setGridOption('columnDefs', columnDefs(this.state.columns));
       },
       getSelection: function () { return api ? api.getSelectedRows() : []; },
-      clearSelection: function () { if (api) api.deselectAll(); },
+      clearSelection: function () {
+        wanted = null;
+        if (!api || !api.getSelectedRows().length) return;
+        selectKeys([]); // not deselectAll(): its event has another source and would report twice
+        emit(p.onSelect, this, null, { keys: [], rows: [] });
+      },
       setPage: function (page) { if (api) api.paginationGoToPage(Math.max(1, Math.floor(Number(page) || 1)) - 1); },
       setValue: function (keys) {
         const list = (keys || []).map(String);

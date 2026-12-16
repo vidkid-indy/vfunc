@@ -1033,7 +1033,7 @@ interface VfCarouselProps {
   ref?: string;
   className?: string;
 }
-// A `<section aria-roledescription="carousel">` (WAI-ARIA carousel pattern).
+// next, prev and goTo call onChange when the slide changes; setValue and the autoplay do not.
 function vfCarousel(props: VfCarouselProps): VfValueInstance<number, { next(): void; prev(): void; goTo(index: number): void; play(): void; pause(): void; }>;
 ```
 
@@ -1115,7 +1115,7 @@ interface VfTabsProps extends Omit<VsTabsProps, 'tabs'> {
   tabs: Array<{ id: string; label: VsContent; content?: VfSlot; disabled?: boolean }>;
   onChange?: (e: VfUiEvent<{ id: string; index: number }>) => void;
 }
-// Click, arrow keys (following dir="rtl"), Home and End. onChange reports what the user chose; select(id) and setValue(id) change the tab without calling it.
+// Click, arrow keys (following dir="rtl"), Home and End. select(id) calls onChange as a click does (event null) when the tab changes; setValue(id) never does.
 function vfTabs(props: VfTabsProps): VfValueInstance<string | null, { select(id: string): void }>;
 ```
 
@@ -1143,6 +1143,7 @@ interface VfAccordionProps extends Omit<VsAccordionProps, 'items'> {
   multiple?: boolean;
   onToggle?: (e: VfUiEvent<{ id: string; open: boolean; openIds: string[] }>) => void;
 }
+// open, close and toggle call onToggle when something changes; setValue does not.
 function vfAccordion(props: VfAccordionProps): VfValueInstance<string[], { open(id: string): void; close(id: string): void; toggle(id: string): void; }>;
 ```
 

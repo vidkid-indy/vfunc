@@ -278,7 +278,7 @@ test('vfTransfer: check, move to the chosen list and back, report the change', a
   t.destroy();
 });
 
-test('vfTransfer moveAll: two more buttons (only on request) move every item that can move, the method does it from code', async () => {
+test('vfTransfer moveAll: two more buttons (only on request) move every item that can move, the method does it from code and reports it', async () => {
   const items = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B', disabled: true }, { key: 'c', label: 'C' }];
   assert.equal(parse(vsTransfer({ items })).querySelector('[data-action="all-to-target"]'), null, 'off by default');
   const onChange = recorder();
@@ -293,8 +293,8 @@ test('vfTransfer moveAll: two more buttons (only on request) move every item tha
   await flush();
   assert.deepEqual(t.getValue(), []);
   t.moveAll();
-  assert.deepEqual(t.getValue(), ['a', 'c'], 'from code, without a change event');
-  assert.equal(onChange.calls.length, 2);
+  assert.deepEqual(t.getValue(), ['a', 'c']);
+  assert.equal(onChange.calls.length, 3, 'moveAll() is reported like the button');
   t.moveAll('source');
   assert.deepEqual(t.getValue(), []);
   t.destroy();

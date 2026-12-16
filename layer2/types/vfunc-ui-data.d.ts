@@ -64,6 +64,7 @@ export interface VfGridMethods<T = any> {
   setColumns(columns: Array<VfGridColumn<T>>): void;
   /** The selected rows. */
   getSelection(): T[];
+  /** Like unchecking everything: onSelect is called once, when something was selected. */
   clearSelection(): void;
   setPage(page: number): void;
   setQuery(query: string): void;
@@ -187,6 +188,7 @@ export interface VfTreeMethods {
   /** The selected id, or null; a checkable tree: the checked ids (an array). */
   getValue(): string | string[] | null;
   setValue(id: string | null): void;
+  /** expand, collapse and toggle call onToggle when something changes; expandAll and collapseAll do not. */
   expand(id: string): void;
   collapse(id: string): void;
   toggle(id: string): void;
@@ -248,7 +250,7 @@ export interface VfTransferMethods {
   setValue(keys: string[]): void;
   /** The checked keys. */
   getChecked(): string[];
-  /** Moves every item that can move to the chosen list (`to` 'target', the default) or back ('source'); no change event. */
+  /** Moves every item that can move to the chosen list (`to` 'target', the default) or back ('source'); calls onChange when something moved. */
   moveAll(to?: 'target' | 'source'): void;
   setItems(items: VsTransferItem[]): void;
 }

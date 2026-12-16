@@ -1,4 +1,4 @@
-/*! vfunc-ui (vfunc.js layer 2) v1.4.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-ui (vfunc.js layer 2) v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -249,8 +249,11 @@
           return table && built ? table.getSelectedData() : [];
         }, "getSelection"),
         clearSelection: /* @__PURE__ */ __name(function() {
+          const self = this;
           whenBuilt(function(t) {
-            t.deselectRow();
+            if (!t.getSelectedData().length) return;
+            selectKeys(t, []);
+            emit(p.onSelect, self, null, { keys: [], rows: [] });
           });
         }, "clearSelection"),
         setPage: /* @__PURE__ */ __name(function(page) {

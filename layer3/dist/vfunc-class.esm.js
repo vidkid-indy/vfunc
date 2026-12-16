@@ -1,4 +1,4 @@
-/*! vfunc-class (vfunc.js layer 3) v0.8.2 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.9.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 var __defProp = Object.defineProperty;
 var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
@@ -2804,13 +2804,13 @@ registry.register(VApplication);
 // layer3/src/index.js
 default2.i18n.add("en", en_default, { defaults: true });
 Object.defineProperty(VClass, "version", {
-  value: true ? "0.8.2" : "0.0.0-dev",
+  value: true ? "0.9.0" : "0.0.0-dev",
   enumerable: false,
   writable: true,
   configurable: true
   // writable: a subclass may have its own
 });
-oldEngine(default2.version, true ? "1.3.0" : "");
+oldEngine(default2.version, true ? "1.5.0" : "");
 VControl.define = defineControl;
 var members = {
   VClass,

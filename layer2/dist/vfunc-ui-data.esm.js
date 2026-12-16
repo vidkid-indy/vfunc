@@ -1,4 +1,4 @@
-/*! vfunc-ui (vfunc.js layer 2) v1.4.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-ui (vfunc.js layer 2) v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
@@ -391,7 +391,7 @@ function vfGrid(props) {
         return rowsByKey(this.state, this.state.selected);
       }, "getSelection"),
       clearSelection: /* @__PURE__ */ __name(function() {
-        this.setState({ selected: [] });
+        if (this.state.selected.length) select(this, null, []);
       }, "clearSelection"),
       setPage: /* @__PURE__ */ __name(function(page) {
         this.setState({ page: Math.max(1, Math.floor(Number(page) || 1)) });
@@ -934,7 +934,7 @@ function vfTree(props) {
     }
     sender.refresh();
     if (held !== null) focusOn(sender, held);
-    if (event) emit(p.onToggle, sender, event, { id, open, expanded: next.slice() });
+    emit(p.onToggle, sender, event, { id, open, expanded: next.slice() });
   }
   __name(setOpen, "setOpen");
   function choose(sender, event, id) {
@@ -1161,7 +1161,7 @@ function vfTransfer(props) {
     const checked = [];
     for (let i = 0; i < s.checked.length; i++) if (!hasValue(moved, s.checked[i])) checked.push(s.checked[i]);
     sender.setState({ value: ordered(s.items, next), checked });
-    if (event) emit(p.onChange, sender, event, { value: sender.state.value.slice(), moved, to });
+    emit(p.onChange, sender, event, { value: sender.state.value.slice(), moved, to });
   }
   __name(move, "move");
   const state = stateOf(p, "transfer");

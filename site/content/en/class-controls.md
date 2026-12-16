@@ -10,7 +10,7 @@ Each layer 2 component has a `V*` control, except the vfunc mark `vsMark`, which
 const date = new vf.VDatePicker({ label: 'Due', value: '2026-11-12' });
 date.on('change', (e) => console.log(e.data.value));   // the handler gets { sender, event, data }
 date.setProps({ min: '2026-01-01' });                  // draws again
-date.setValue('2026-12-01');                           // fires no event (select(id) of VTabs too)
+date.setValue('2026-12-01');                           // fires no event; select(id) of VTabs fires change
 ```
 
 - `VFrame` and the boxes (`VBox`, `VVBox`, `VHBox`), which are not controls, also take `getProp` / `setProp` / `setProps`. Your own class (`VClass`) uses `setState`.

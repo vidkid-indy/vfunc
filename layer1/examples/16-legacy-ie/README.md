@@ -12,8 +12,8 @@ The same engine as everywhere else, from `dist/vfunc.legacy.min.js` (ES5 + a Pro
 
 ```html
 <script type="module" src="./app.js"></script>                 <!-- modern browsers -->
-<script nomodule src="https://cdn.jsdelivr.net/npm/vfunc@1.4.1/dist/vfunc.legacy.min.js"
-        integrity="sha384-G5bYZ/hMsk+7Z5oxOwIkjnXo2L+zk9dEzPRzuA2fGemKwPntRm2jV/jFv6TYYnxJ"
+<script nomodule src="https://cdn.jsdelivr.net/npm/vfunc@1.5.0/dist/vfunc.legacy.min.js"
+        integrity="sha384-n1rk7ZdTL6FRx/WywWvGqvUHLdLm/PuPHxnqygSSGz8mx7z9BbQP2a5wr0cxDEFX"
         crossorigin="anonymous"></script>                     <!-- IE11 -->
 <script nomodule src="./app.es5.js"></script>
 ```
