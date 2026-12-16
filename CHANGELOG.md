@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Examples page: the table lists layer 3 too, and every layer 1 example has its description (README lead paragraphs; the builder reads them better).
 - `vfGrid` types: the comment of `setValue(keys)` says which grids implement it (the built-in grid does; `vfGridAg` and `vfGridTabulator` do not). The signature is unchanged.
 
+- LLM evaluation set (repository only): a run with the unreleased kit and Claude Sonnet 5 on 2026-12-16 passed 13 of 14 tasks in English (10 before) and 10 of 14 in Korean (8 before), one run each, no manual scores. The kit gained a line on message keys built at run time (partly tuned to a task of the set). The check of task 14 read only the first tooltip; it now looks at all of them.
+
 ### Known issues
 Reported by the independent implementation above and not fixed yet; the first one is confirmed in the source, the others were observed in its browser tests.
 - `vfGridAg` and `vfGridTabulator` have no `setValue(keys)`, although the shared `VfGridMethods` type lists it.

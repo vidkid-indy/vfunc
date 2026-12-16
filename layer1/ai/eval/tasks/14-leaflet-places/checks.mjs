@@ -48,7 +48,9 @@ export default [
       await sameElement(page, 'map', 'the map element survives the selection');
       await page.locator(MARKERS).nth(1).hover();
       await page.waitForSelector('.leaflet-tooltip');
-      assert.equal(await text(page, '.leaflet-tooltip'), 'Cafe <b>Moon</b>', 'the tooltip shows the name as text');
+      // A permanent tooltip keeps one per marker open, so look at all of them, not only the first.
+      const tips = (await page.locator('.leaflet-tooltip').allInnerTexts()).map((t) => t.trim());
+      assert.ok(tips.includes('Cafe <b>Moon</b>'), 'the tooltip shows the name as text: ' + tips.join(' / '));
       assert.equal(await count(page, '.leaflet-tooltip b'), 0, 'no markup from the name');
     }
   },

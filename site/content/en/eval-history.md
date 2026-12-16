@@ -21,15 +21,18 @@ The set grew from ten tasks to fourteen, so this compares only tasks 01 to 10, w
 | 2026-09-27 | 1.0.0 | 9 | 7 | Common mistakes added to `llms.txt` |
 | 2026-12-07 | 1.3.0 | 8 | 6 | The Korean reference additions of 1.0.1, the new features of 1.1.0 to 1.3.0. The harness changed too (below) |
 | 2026-12-10 | 1.4.0 | 7 | 7 | `blur` and `focus` in `delegates`, a warning for `mount()` on a `vf.attach` instance, `router.current()` explained |
+| 2026-12-16 | after 1.4.0 (unreleased) | 9 | 7 | Notes found by an independent implementation of the examples, and one on message keys built at run time, added to `llms` |
 
-- In English, from 3 in the first trial up to 8 or 9, then 7 on 2026-12-10.
-- In Korean they went 8, 6, 7, 6, 7. We cannot say it got better.
-- In the latest run, on all fourteen tasks, English went from 11 to 10 and Korean stayed at 8.
+- In English, from 3 in the first trial up to 8 or 9, then 7 on 2026-12-10 and 9 on 2026-12-16.
+- In Korean they went 8, 6, 7, 6, 7, 7. We cannot say it got better.
+- In the latest run, on all fourteen tasks, English went from 10 to 13 and Korean from 8 to 10.
 - The same kit (rc.6) once passed 6 and once 8. A difference of one or two tasks between single runs can be chance.
 
 After the Korean run of 2026-09-27, 1.0.1 filled the gaps its answers showed: the Korean reference had no router or i18n code examples and no token list. In the Korean run of 2026-12-07, task 07, which had written raw values instead of tokens, passed, and tasks 04, 05, 11 and 12 failed for the first time.
 
 1.4.0 fixed three places where the run of 2026-12-07 failed. On 2026-12-10 the browser checks of both languages went from 194 to 202 of 218, but the tasks passed went from 19 to 18 of 28. Most new failures came from other places, and these results do not show that the fixes made a difference.
+
+The kit of 2026-12-16 is the unreleased state after 1.4.0. The line about message keys was added after a failure seen on an evaluation task, so the kit is partly tuned to this set. Each task ran once and there are no manual scores.
 
 ## How to read this
 

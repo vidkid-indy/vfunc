@@ -1,0 +1,10 @@
+{
+  "model": "Claude Sonnet 5",
+  "modelVersion": "claude-sonnet-5",
+  "service": "Claude Code CLI 2.1.319, print mode (reads the bundle, writes the answer; no tools)",
+  "date": "2026-12-16",
+  "lang": "en",
+  "kit": "1.4.0+unreleased",
+  "settings": "Fourteen tasks with the unreleased kit after 1.4.0: the notes of commit 4c482a8 plus one line in llms saying that a message key built at run time needs a message for every value in every locale. That line was added after a task 05 failure seen in a trial run (with another model, not published), so it tunes the kit to a task of this set. One new session per task (--safe-mode, --tools \"\", no memory or project files), default system prompt and effort, no follow-up messages, unedited answers. Same command line as the runs of 2026-12-07 and 2026-12-10. No manual scores.",
+  "tasks": {}
+}

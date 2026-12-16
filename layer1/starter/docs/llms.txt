@@ -156,6 +156,7 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - `vfGrid`: rows are `<tr data-action="row">` without tabindex, so mouse clicks work but keyboard users cannot focus a row — put a focusable control in a cell when that matters. In a sort header the inner icon `<span>` is `e.target`; use `e.target.closest('[data-action="sort"]')` or delegate on the button. The built-in `vfGrid` has `setValue(keys)` (select rows by key); the adapters `vfGridAg` and `vfGridTabulator` implement `getSelection`/`getValue`/`clearSelection` but not `setValue(keys)` in 1.4.0.
 - `vfTree`: in 1.4.0 ArrowLeft/ArrowRight expand or collapse and refresh without returning focus to the active item; re-focus it in your own handler. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
 - `vfChipsInput` snapshots `label`/`hint`/`placeholder` in its state at creation: on a locale change call `setState` with the new texts (or recreate it).
+- A message key built at run time (`vf.t('status.' + value)`) needs a message for **every** value in **every** locale, the filter options included: list the values once and check each key, or build the options and the labels from one map. A missing key shows the key and warns.
 
 ## Examples, starter and prompt kit
 
