@@ -68,7 +68,7 @@ vf.attach('#search', {
 
 ## Helpers
 
-`vf.$(sel, root?)` → the first match or null, `vf.$$(sel, root?)` → an array of matches, `vf.el(tag, props?)` (same safety rules as opts), `vf.node(html)`, `vf.frag(html)`, `vf.idMap(root)`, `vf.form.values(target, { skipPassword? })` (checkbox/radio → boolean, multiple select → array), `vf.form.reset(target)`. Never log form values.
+`vf.$(sel, root?)` → the first match or null, `vf.$$(sel, root?)` → an array of matches, `vf.el(tag, props?)` (same safety rules as opts), `vf.node(html)`, `vf.frag(html)`, `vf.idMap(root)`, `vf.form.values(target, { skipPassword? })` (checkbox/radio → boolean, multiple select → array), `vf.form.reset(target)` (clears text inputs and checkboxes; resets each `<select>` to its `user-default` attribute — the option **index**, e.g. `<select user-default="1">`; without the attribute `selectedIndex` becomes -1). Never log form values.
 
 ## SPA
 
@@ -96,7 +96,7 @@ vf.t('hello', { name: 'Min' });                  // plain text; plural: { zero?,
 vf.i18n.subscribe(() => app.refresh());         // re-render here: subscribers run after the locale is ready
 vf.i18n.set('ko');                               // Promise<locale>; loads messages first. Do not re-render right after it
 vf.i18n.apply();                                 // data-i18n, data-i18n-attr
-// persist: true stores the choice in localStorage ('vf.locale') and setup() reads it next time — do not write it yourself
+// persist: true stores the choice in localStorage ('vf.locale') and setup() reads it next time — do not write it yourself (the resolved initial locale is stored too)
 // vf.i18n.add(locale, messages, { defaults: true }): built-in component defaults, below the app's messages
 vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3, 'day');
 ```
@@ -149,11 +149,21 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - Table rows must be parsed inside a table: a `vf.vfunc` that renders `<tbody>`/`<tr>` uses `tag: 'table'` (or `'tbody'`); `vf.attach` on a `<tbody>` needs nothing. `vf.node` / `vf.frag` parse in a `<div>`, so not for rows.
 - Resolve data and locale URLs from the module (`new URL('./data/x.json', import.meta.url)`), so they still work inside a version folder.
 - A `vf.attach` instance is already in the page: never call `mount()` on it (it only warns). `mount()` is for `vf.vfunc` instances only.
+- `onUpdate` runs after every refresh, not after the first render: anything that must be right immediately after mount (a render counter, a root attribute) is also set in `onMount`.
+- `mount()` returns a Promise; elements rendered by `childs` are not in the page until it resolves. When `router.start()` or other setup looks up those elements (for example to set `aria-current`), run it after `mount()` resolves.
+- Do not call instance methods through `this` inside `render` on the first render: on vfunc 1.4.0 methods are bound after the first render (`this.save` is undefined there and a function on later refreshes). Call pure helpers from `render` instead.
+- `vf.router` with `focus` moves focus on later navigations (hashchange/popstate/go); the first route resolved by `start()` does not move focus.
+- `vf.ext.update.check()` resolves with `status()` even after `onError` ran. Do not overwrite your error message with an "up to date" status from the resolved value; keep a failure flag or rely on `onError` alone.
 - The target of `vf.attach` and `vf.$` is found like any hook: `'#id'` or `'[data-ref="x"]'`, never a class (`vf.$('.topbar__user')` breaks when the design changes).
 - A list of `vf.html` items goes into the template as is (`${items}`); `.join('')` turns it into a plain string, and putting that in `innerHTML` is string-built markup. Re-render with `render` instead.
 - No color literal in JS, not even as a fallback when a token is missing (`value || '#1d4ed8'`): the token file is always loaded.
 - A `vf.vfConfirm` created on every click and never destroyed stays in memory: `destroy()` it after `open()` resolves, or create one and reuse it.
 - A long list (hundreds of rows or more) whose rows are updated, swapped or removed often, drawn by `render`: every change redraws all rows (several to tens of times slower). Use the list plugin (vfList) for it; short lists are fine with `render`.
+- Inputs: while a control is valid its `aria-invalid` attribute is omitted (not `"false"`); test for the attribute. `vf.fmt` uses the i18n locale, which is `'en'` until `vf.i18n.setup()` resolves (even when `<html lang="ko">`): call setup first and create components after it.
+- `vfModal` (another `replaceRoot` overlay): do not call `setState()`/`refresh()` while it is open — refresh replaces `$node` and detaches the visible dialog. Create it per open, or refresh only after it closes. `vfConfirm` bakes its title/message at creation (create per open, destroy after `open()` resolves) and needs `variant: 'danger'` so initial focus is Cancel. `vfToast` calls `refresh()` after a locale change to update its region/dismiss labels.
+- `vfGrid`: rows are `<tr data-action="row">` without tabindex, so mouse clicks work but keyboard users cannot focus a row — put a focusable control in a cell when that matters. In a sort header the inner icon `<span>` is `e.target`; use `e.target.closest('[data-action="sort"]')` or delegate on the button. The built-in `vfGrid` has `setValue(keys)` (select rows by key); the adapters `vfGridAg` and `vfGridTabulator` implement `getSelection`/`getValue`/`clearSelection` but not `setValue(keys)` in 1.4.0.
+- `vfTree`: in 1.4.0 ArrowLeft/ArrowRight expand or collapse and refresh without returning focus to the active item; re-focus it in your own handler. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
+- `vfChipsInput` snapshots `label`/`hint`/`placeholder` in its state at creation: on a locale change call `setState` with the new texts (or recreate it).
 
 ## Examples, starter and prompt kit
 
@@ -762,7 +772,7 @@ One engine, several files. `vfunc.legacy.min.js` is transpiled to ES5 with a sin
 
 ## Third-party integration
 
-How to use existing libraries — maps, editors, charts, grids — in a vfunc app. There are four official adapters; for any other library, follow the steps below. From 1.0.0 the adapters ship in the `vfunc` package (`vfunc/adapters/*`).
+How to use existing libraries — maps, editors, charts, grids — in a vfunc app. There are five official adapters; for any other library, follow the steps below. From 1.0.0 the adapters ship in the `vfunc` package (`vfunc/adapters/*`).
 
 ### Integration levels
 
@@ -795,7 +805,7 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 <script src="vfunc-chart-echarts.min.js"></script>
 ```
 
-- For IE11, use the built-in `vfGrid` and `vfChart`: the current versions of the four vendors do not support it.
+- For IE11, use the built-in `vfGrid` and `vfChart`: the current versions of the five vendors do not support it.
 - AG Grid Enterprise features need a separate commercial license from AG Grid; the adapter uses Community only.
 - AG Grid 33 and later inject their own `<style>` elements and use `data:` images for the theme icons. Pick the page's CSP for your case. In every case `script-src` has no `'unsafe-inline'`.
   - **The server can make a nonce for every response (stays strict):** load `ag-grid-community.min.noStyle.js`, which injects no styles when it loads, and pass the same nonce as `options: { styleNonce: nonce }`. The CSP is `style-src 'self' 'nonce-…'; img-src 'self' data:`. Make a new nonce for every request; never a fixed value.
@@ -1242,7 +1252,7 @@ export interface VfuncOptions<S extends object = Record<string, any>, M extends 
   opts?: Record<string, unknown>;
   /** Initial markup when there is no render function. Trusted as-is: never put outside data here. */
   innerHTML?: string | SafeHtml;
-  /** Returns the markup for the current state. Build it with vf.html. */
+  /** Returns the markup for the current state. Build it with vf.html. On the first render `this` already has state/ids/refs, but methods are bound after it; do not call instance methods from render. */
   render?: (this: VfuncInstance<S, M>, state: S) => SafeHtml | string;
   /** Use the first element of the markup as the root, instead of a `tag` wrapper (vf.vfunc) or the target element (vf.attach). */
   replaceRoot?: boolean;

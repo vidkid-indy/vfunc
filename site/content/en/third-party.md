@@ -1,6 +1,6 @@
 # Third-party integration
 
-How to use existing libraries — maps, editors, charts, grids — in a vfunc app. There are four official adapters; for any other library, follow the steps below. From 1.0.0 the adapters ship in the `vfunc` package (`vfunc/adapters/*`).
+How to use existing libraries — maps, editors, charts, grids — in a vfunc app. There are five official adapters; for any other library, follow the steps below. From 1.0.0 the adapters ship in the `vfunc` package (`vfunc/adapters/*`).
 
 ## Integration levels
 
@@ -33,7 +33,7 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 <script src="vfunc-chart-echarts.min.js"></script>
 ```
 
-- For IE11, use the built-in `vfGrid` and `vfChart`: the current versions of the four vendors do not support it.
+- For IE11, use the built-in `vfGrid` and `vfChart`: the current versions of the five vendors do not support it.
 - AG Grid Enterprise features need a separate commercial license from AG Grid; the adapter uses Community only.
 - AG Grid 33 and later inject their own `<style>` elements and use `data:` images for the theme icons. Pick the page's CSP for your case. In every case `script-src` has no `'unsafe-inline'`.
   - **The server can make a nonce for every response (stays strict):** load `ag-grid-community.min.noStyle.js`, which injects no styles when it loads, and pass the same nonce as `options: { styleNonce: nonce }`. The CSP is `style-src 'self' 'nonce-…'; img-src 'self' data:`. Make a new nonce for every request; never a fixed value.

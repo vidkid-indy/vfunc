@@ -67,3 +67,7 @@ You are wrapping a third-party browser library (a map, an editor, a date picker,
 - [ ] HTML given to the vendor escaped or built with `vf.html`
 - [ ] `.instance` exposed; browser support stated
 - [ ] No console errors or warnings; 100 create/destroy cycles clean
+
+## Notes from the 1.4.0 contract tests
+- Factories may be called as `vfKindVendor(vf, props)` (the contract test injects `vf`) or as `vfKindVendor(props)` using the global `vf`; accept both.
+- The contract test may pass an empty object as `lib` just to check the prop is accepted; do not construct the vendor from a `lib` that is not the real library (use props.lib when it is the library, else the global).

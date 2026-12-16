@@ -12,7 +12,7 @@ Its core idea: **keep your HTML as it is, and turn only the parts you need to co
 - **No build step** — load one `<script>` and start. No bundler, no JSX, no transpiler. 9.5 KB min+gzip.
 - **Works with published HTML** — `vf.attach` adds behavior to markup your designers or publishers already made.
 - **Safe by default** — `vf.html` escapes every value by its position and refuses `on*` attributes, unquoted values and `javascript:` URLs.
-- **Easy for AI to write** — a small, explicit API (`state`, `render`, `delegates`, `methods`). An `llms.txt` reference, an `AGENTS.md` template and prompts ship with the package.
+- **Easy to hand to an AI** — one structure: `state` for data, `render` for the screen, `delegates` for events. An `llms.txt` reference, an `AGENTS.md` template and prompts ship with the package. How far the rules files get an AI is recorded in the [evaluation history](https://vidkid-indy.github.io/vfunc/en/eval-history.html); some tasks did not pass, so run what an AI writes before you use it.
 - **SPA ready** — router, store, i18n and number/date formatting are included.
 - **Design-independent** — logic and design are separated, so a design can be applied later by changing CSS tokens only.
 
@@ -99,6 +99,15 @@ Layer 3 is a package of its own with its own version (`npm install vfunc vfunc-c
 | layer1 | The engine `vf.vfunc` and helpers (`attach`, `html`, `router`, `store`, `i18n`, `fmt`) | `vfunc` | 1.0 |
 | layer2 | Class-free components (`vs*` returns markup, `vf*` returns an instance), grid, chart, tree, third-party adapters (`vfunc/ui`, `vfunc/ui/data`, `vfunc/adapters/*`) | `vfunc` | 1.0 |
 | layer3 | Class-based layer: `VClass`, the `V*` controls, layout templates, an app shell, forms with a grid, chart or tree, wrappers for third-party libraries (`vfunc-class`, `vfunc-class/data`, `vfunc-class/thirdparty`). The editor tools come later | `vfunc-class` | 0.8 |
+
+Add only as much as you need: layer1 when you want to write freely, layer2 when screens should look and work alike (the choices narrow to ready-made components), layer3 for business apps with many screens.
+
+## Who it is for
+
+- **A good fit:** small tools you build alone, in-house business screens, small apps you build quickly with AI, demos and teaching examples that run without a build.
+- **Other tools may fit better:** apps by a large team that relies on a large ecosystem, screens that update thousands of rows often, projects that already run well on React or Vue.
+
+It does not try to replace the big frameworks. It tries to make the small screens that have been too heavy light again.
 
 ## Contributing and security
 

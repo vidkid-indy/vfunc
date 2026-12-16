@@ -1,6 +1,6 @@
 # 서드파티 통합
 
-지도, 에디터, 차트, 그리드처럼 이미 있는 라이브러리를 vfunc 앱에서 쓰는 방법입니다. 공식 어댑터 4종이 있고, 목록에 없는 라이브러리는 아래 절차대로 직접 가져옵니다. 어댑터는 1.0.0부터 `vfunc` 패키지에 함께 들어 있습니다(`vfunc/adapters/*`).
+지도, 에디터, 차트, 그리드처럼 이미 있는 라이브러리를 vfunc 앱에서 쓰는 방법입니다. 공식 어댑터 5종이 있고, 목록에 없는 라이브러리는 아래 절차대로 직접 가져옵니다. 어댑터는 1.0.0부터 `vfunc` 패키지에 함께 들어 있습니다(`vfunc/adapters/*`).
 
 ## 통합 수준
 
@@ -33,7 +33,7 @@
 <script src="vfunc-chart-echarts.min.js"></script>
 ```
 
-- IE11이 필요하면 기본 `vfGrid`·`vfChart`를 쓰세요. 네 벤더의 현재 버전은 IE11을 지원하지 않습니다.
+- IE11이 필요하면 기본 `vfGrid`·`vfChart`를 쓰세요. 다섯 벤더의 현재 버전은 IE11을 지원하지 않습니다.
 - AG Grid Enterprise 기능은 AG Grid의 상용 라이선스가 따로 필요합니다. 어댑터는 Community만 씁니다.
 - AG Grid 33 이상은 `<style>`을 스스로 주입하고 테마 아이콘을 `data:` 이미지로 씁니다. 페이지의 CSP는 경우에 따라 고릅니다. 어느 경우든 `script-src`에는 `'unsafe-inline'`을 넣지 않습니다.
   - **서버가 응답마다 nonce를 만들 수 있을 때(엄격 유지):** 스크립트 로드 때 스타일을 넣지 않는 `ag-grid-community.min.noStyle.js`를 쓰고, 같은 nonce를 `options: { styleNonce: nonce }`로 넘깁니다. CSP는 `style-src 'self' 'nonce-…'; img-src 'self' data:`입니다. nonce는 요청마다 새로 만들고 고정값을 쓰지 않습니다.

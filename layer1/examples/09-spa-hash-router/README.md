@@ -1,5 +1,7 @@
 # 09 spa-hash-router
 
+vf.router in hash mode: params and query, data-link interception, destroy before mount, focus and aria-current. / vf.router 해시 모드: 파라미터와 쿼리, data-link 가로채기, 마운트 전 destroy, 포커스와 aria-current.
+
 `vf.router` basics, as an ES module. / ES 모듈로 쓰는 `vf.router` 기본.
 
 - Routes: `'/'`, `'/users/:id'` (`ctx.params.id`, `ctx.query.tab`), `'/about'`, and `notFound`. / 라우트, 파라미터, 쿼리, notFound.

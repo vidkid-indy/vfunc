@@ -1,10 +1,10 @@
 {
-  "title": "vfunc.js — Keep your HTML. Control or reuse only what you need.",
-  "description": "A JavaScript UI library you use with one script tag and no build step. Add behaviour to the HTML you have, or build a small SPA.",
+  "title": "vfunc.js — Keep your HTML. Keep the rules simple. Build with AI.",
+  "description": "A JavaScript UI library you use with one script tag and no build step. Add behaviour to the HTML you have; the small set of rules makes it easy to hand to an AI.",
   "hero": {
-    "eyebrow": "A plain JavaScript UI library",
-    "title": "Keep your HTML.\nControl or reuse\nonly what you need.",
-    "lead": "One `<script>` tag, no build tools. Add behaviour to pages you already have, and turn repeated parts of the screen into components you use again. Small SPAs work from scratch too.",
+    "eyebrow": "A plain JavaScript UI library for the AI coding era",
+    "title": "Keep your HTML.\nKeep the rules simple.\nBuild with AI.",
+    "lead": "One `<script>` tag, no build tools, {engine} KB gzipped. A piece of the screen is one object of `state`, `render` and `delegates`, and rules files for your AI come with it. You can also add behaviour to a page you already have.",
     "primary": { "label": "Tutorial", "href": "tutorial.md" },
     "secondary": { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc" },
     "install": "The development files and the ES module are in [Getting started](getting-started.md).",
@@ -38,10 +38,10 @@
     "column": "Stacked"
   },
   "layers": {
-    "title": "Three files",
-    "engine": { "name": "layer1 · vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "more": { "label": "Learn more", "href": "vfunc.md" }, "size": "{engine} KB gzipped" },
-    "ui": { "name": "layer2 · vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "more": { "label": "Learn more", "href": "vfunc-ui.md" }, "size": "{ui} KB gzipped" },
-    "app": { "name": "layer3 · vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "more": { "label": "Learn more", "href": "vfunc-class.md" }, "size": "{app} KB gzipped" }
+    "title": "Add only as much as you need",
+    "engine": { "name": "layer1 · vfunc.js", "text": "Components, safe HTML, a router, shared state and i18n. No dependencies.", "when": "**Use it when** you want to write freely: small tools and pages you already have.", "more": { "label": "Learn more", "href": "vfunc.md" }, "size": "{engine} KB gzipped" },
+    "ui": { "name": "layer2 · vfunc-ui (optional)", "text": "{components} components: buttons, forms, tables, dialogs, toasts and more. Load it only on the pages that need it.", "when": "**Use it when** screens should look and work alike: the choices narrow to ready-made components.", "more": { "label": "Learn more", "href": "vfunc-ui.md" }, "size": "{ui} KB gzipped" },
+    "app": { "name": "layer3 · vfunc-class (optional)", "text": "{classes} classes for business apps: `VClass`, the `V*` controls, layout templates for search-and-grid screens, and an app shell with routes and a menu. Needs the two files above.", "when": "**Use it when** you build a business app with many screens: menus, routes and layout templates.", "more": { "label": "Learn more", "href": "vfunc-class.md" }, "size": "{app} KB gzipped" }
   },
   "features": {
     "title": "What is different",
@@ -49,8 +49,14 @@
       { "icon": "bolt", "title": "No build step", "text": "No bundler and no JSX. The code in the browser's developer tools is the code you wrote." },
       { "icon": "html", "title": "Works with the HTML you have", "text": "Pages from a designer stay as they are. Add behaviour only where it is needed, such as a search box or a table, with `vf.attach`." },
       { "icon": "shield", "title": "Values are escaped for where they go", "text": "`vf.html` escapes each value for where it goes. `onclick` attributes and `javascript:` addresses are blocked." },
-      { "icon": "chat", "title": "Rules you can give your AI", "text": "A component is a plain object of `state`, `render` and `delegates`. Rules and a reference for AI tools come with it." }
+      { "icon": "chat", "title": "One structure", "text": "A component is a plain object of `state`, `render` and `delegates`. The rules are small, so they are easy to explain to an AI and easy to read in its answer." }
     ]
+  },
+  "fit": {
+    "title": "Who it is for",
+    "good": { "title": "A good fit", "items": ["Small tools you build alone", "In-house business screens", "Small apps you build quickly with AI", "Demos and teaching examples that run without a build"] },
+    "other": { "title": "Other tools may fit better", "items": ["Apps by a large team that relies on a large ecosystem", "Screens that update thousands of rows often", "Projects that already run well on React or Vue"] },
+    "close": "It does not try to replace the big frameworks. It tries to make the small screens that have been too heavy light again."
   },
   "compare": {
     "title": "Compared with other ways",
@@ -67,8 +73,8 @@
     "gallery": { "label": "Open the gallery", "href": "../layer2/examples/gallery/index.html" }
   },
   "app": {
-    "title": "For business apps: a complete app on layer 3",
-    "lead": "SimpleFrontend01 is an admin site with sign-in, users, roles, menus, posts with an HTML editor, settings, logs and Excel files: more than twenty screens. It runs from the repository without a build or a network.",
+    "title": "For many screens: a complete app on layer 3",
+    "lead": "Small screens stay light on layer 1; a business app with many screens is built on layer 3. SimpleFrontend01 is an admin site with sign-in, users, roles, menus, posts with an HTML editor, settings, logs and Excel files: more than twenty screens. It runs from the repository without a build or a network. `vfunc-class` is before 1.0, so a new minor version may still change its API.",
     "items": ["A screen is a class on a template: a search bar over a grid is `VSearchGridForm`, a list with its detail is `VSearchGridGridForm`.", "The front end calls the server through one file (`js/api/client.js`). A mock server with SQLite in the page answers until a real back end does.", "Libraries outside vfunc (SunEditor, SheetJS, sql.js) stay outside: the sample keeps them in its `vendor/` folder with their licenses."],
     "link": { "label": "How layer 3 works", "href": "class.md" },
     "more": { "label": "About vfunc-class", "href": "vfunc-class.md" },
@@ -78,7 +84,8 @@
   "ai": {
     "title": "Before you hand it to an AI, give it two files",
     "imageAlt": "vani holding AI coding rules",
-    "items": ["Give your AI the rules file `AGENTS.md` and the reference `llms.txt`, then paste the text below.", "Latest results of {evalTasks} evaluation tasks solved in one shot: {evalRuns} (measured {evalDate} with the kit of vfunc {evalKit}). This is not a comparison with other libraries."],
+    "lead": "Even a small screen brings build settings, and a large API leaves a lot to explain to an AI. vfunc removes the build and keeps one structure: `state` for data, `render` for the screen, `delegates` for events.",
+    "items": ["Give your AI the rules file `AGENTS.md` and the reference `llms.txt`, then paste the text below.", "Latest results of {evalTasks} evaluation tasks solved in one shot: {evalRuns} (measured {evalDate} with the kit of vfunc {evalKit}). This is not a comparison with other libraries, and some tasks did not pass. Run what an AI writes before you use it.", "We also tried a model that is not Claude. DeepSeek V4.1 Flash (OpenCode, reasoning effort high) built 31 examples from the public documentation and kit alone and passed the checks its own implementer wrote (2026-12-16); the gaps it found in the documentation are fixed. It is one model, one run, graded by checks the same model wrote, so it is not a performance comparison. There is no measurement on a small or local model yet."],
     "link": { "label": "Build apps with the starter and AI", "href": "starter.md" },
     "more": { "label": "Prompts by layer and measured results", "href": "vfunc.md#ai" },
     "kit": { "label": "Prompt kit", "href": "ai.md" },
@@ -101,6 +108,7 @@
   "faq": {
     "title": "Questions",
     "items": [
+      { "q": "Can I use code an AI wrote as it is?", "a": "No. Some tasks did not pass even in the latest evaluation. Run it and check it before you use it. The rules files are meant to leave less room for mistakes, but there is no measurement against other approaches yet." },
       { "q": "Can it replace React or Vue?", "a": "For business screens, published pages, in-house systems and small SPAs, yes. For screens that update thousands of rows often, or large apps built by big teams, React or Vue may fit better." },
       { "q": "Are long lists slow?", "a": "`render` redraws the whole inside. For long lists where a few rows change often, the official `vfList` plugin draws only the changed rows. The FAQ has the measurements." },
       { "q": "Can search engines read the pages?", "a": "The server or static files make the HTML and vfunc only adds behaviour, so search engines read that HTML as it is. This site is built that way." },

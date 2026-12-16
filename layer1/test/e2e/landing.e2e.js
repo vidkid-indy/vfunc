@@ -63,7 +63,7 @@ for (const lang of ['ko', 'en']) {
       await page.waitForFunction(() => document.querySelector('#home-demo1 [data-ref="greeting"]').textContent.indexOf('Kim') >= 0);
       assert.ok((await page.locator('#home-demo2 [data-ref="greeting"]').textContent()).indexOf('Kim') < 0);
       assert.equal(await page.locator('#demo-panel-1 .code code').count(), 1);
-      assert.equal(await page.locator('#content h2').count(), 11);
+      assert.equal(await page.locator('#content h2').count(), 12);
       // The vfunc mark section (D-062): one mark per layer and a link to the code on the design page.
       assert.equal(await page.locator('.landing__marks .vf-mark').count(), 3);
       assert.equal(await page.locator('.landing__section--mark a[href*="design.html#"]').count(), 1);
@@ -109,7 +109,9 @@ for (const lang of ['ko', 'en']) {
       await page.click('#demo-tab-3');
       await page.fill('#home-child1-name', 'Kim');
       await page.click('#home-child2 [data-action="add"]');
-      await page.click('#home-layout-row');
+      // Select the radio with the keyboard: WebKit does not focus a radio on a mouse click, and the check is about the focus after the redraw.
+      await page.focus('#home-layout-row');
+      await page.keyboard.press('Space');
       await page.waitForFunction(() => document.querySelector('.demo-panel__list').getAttribute('data-layout') === 'row');
       assert.equal(await page.inputValue('#home-child1-name'), 'Kim');
       assert.equal(await page.locator('#home-child2 [data-ref="count"]').textContent(), '1');
@@ -130,7 +132,8 @@ for (const lang of ['ko', 'en']) {
       const tops = () => outer.$$eval('[data-action="add"]', (b) => b.map((x) => Math.round(x.getBoundingClientRect().top)));
       let at = await tops();
       assert.ok(at.length === 2 && at[1] > at[0], 'stacked at first');
-      await outer.click('#layout-row');
+      await outer.focus('#layout-row');
+      await outer.keyboard.press('Space');
       await outer.waitForFunction(() => document.querySelector('.greeters').getAttribute('data-layout') === 'row');
       at = await tops();
       assert.ok(Math.abs(at[0] - at[1]) < 5, 'side by side: ' + at.join(' / '));

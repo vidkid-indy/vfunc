@@ -1,5 +1,7 @@
 # 10 spa-app — the standard SPA structure / SPA 표준 구조
 
+The standard SPA layout: app.js (layout, router, page switch), store.js, api.js, components/, pages/ and tokens-only CSS. / 표준 SPA 구조: app.js(레이아웃·라우터·페이지 전환), store.js, api.js, components/, pages/, 토큰만 쓰는 CSS.
+
 ```
 index.html          <div id="app"> + <script type="module" src="app.js">
 app.js              layout + router + page switching / 레이아웃·라우터·페이지 전환

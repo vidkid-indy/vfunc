@@ -1,5 +1,7 @@
 # 11 css-tokens-theme
 
+vfunc.tokens.css as an optional skin: light and dark themes, data-theme override, and theme-early.js before first paint. / 선택형 스킨 vfunc.tokens.css: 라이트·다크 테마, data-theme 강제, 첫 페인트 전 theme-early.js.
+
 - `css/vfunc.tokens.css` is an optional, neutral skin with light and dark themes. The engine never needs it. / 선택형 중립 스킨입니다.
 - Token names (`--vf-color-primary`, `--vf-space-3`, `--vf-shadow-2`, `--vf-chart-1..8`, …) are public API. / 토큰 이름은 공개 API입니다.
 - Dark mode follows the OS; `<html data-theme="light|dark">` forces a theme. The picker changes only that attribute. / 다크 모드는 OS를 따르고, 속성으로 강제할 수 있습니다.

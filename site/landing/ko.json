@@ -1,10 +1,10 @@
 {
-  "title": "vfunc.js — HTML은 그대로, 제어가 필요하거나 재사용하고 싶은 곳만",
-  "description": "빌드 도구 없이 script 한 줄로 쓰는 JavaScript UI 라이브러리. 있는 HTML에 동작을 붙이거나 작은 SPA를 만듭니다.",
+  "title": "vfunc.js — HTML은 그대로, 규칙은 단순하게, AI와 함께",
+  "description": "빌드 도구 없이 script 한 줄로 쓰는 JavaScript UI 라이브러리. 있는 HTML에 동작을 붙이고, 규칙이 단순해 AI에게 맡기기 쉽습니다.",
   "hero": {
-    "eyebrow": "순수 JavaScript UI 라이브러리",
-    "title": "HTML은 그대로,\n제어가 필요하거나\n재사용하고 싶은 곳만",
-    "lead": "빌드 도구 없이 `<script>` 한 줄로 씁니다. 이미 있는 페이지에 동작을 붙이고, 반복되는 화면 조각은 컴포넌트로 만들어 여러 곳에서 다시 씁니다. 작은 SPA도 처음부터 만들 수 있습니다.",
+    "eyebrow": "AI 코딩 시대의 순수 JavaScript UI 라이브러리",
+    "title": "HTML은 그대로,\n규칙은 단순하게,\nAI와 함께",
+    "lead": "빌드 도구 없이 `<script>` 한 줄, gzip {engine}KB입니다. 화면 조각은 `state`, `render`, `delegates`로 된 객체 하나로 만들고, AI에게 줄 규칙 파일도 함께 있습니다. 이미 있는 페이지에 동작만 붙여도 됩니다.",
     "primary": { "label": "따라하기", "href": "tutorial.md" },
     "secondary": { "label": "GitHub", "href": "https://github.com/vidkid-indy/vfunc" },
     "install": "개발용 파일과 ES 모듈은 [시작하기](getting-started.md)에 있습니다.",
@@ -38,14 +38,20 @@
     "column": "세로"
   },
   "layers": {
-    "title": "파일은 세 개",
-    "engine": { "name": "layer1 · vfunc.js", "text": "컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어. 의존성이 없습니다.", "more": { "label": "자세히", "href": "vfunc.md" }, "size": "gzip {engine}KB" },
-    "ui": { "name": "layer2 · vfunc-ui (선택)", "text": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개. 필요한 페이지에서만 불러옵니다.", "more": { "label": "자세히", "href": "vfunc-ui.md" }, "size": "gzip {ui}KB" },
-    "app": { "name": "layer3 · vfunc-class (선택)", "text": "업무 앱용 클래스 {classes}개: `VClass`, `V*` 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘. 위의 두 파일이 먼저 필요합니다.", "more": { "label": "자세히", "href": "vfunc-class.md" }, "size": "gzip {app}KB" }
+    "title": "필요한 만큼만 얹습니다",
+    "engine": { "name": "layer1 · vfunc.js", "text": "컴포넌트, 안전한 HTML, 라우터, 공용 상태, 다국어. 의존성이 없습니다.", "when": "**이럴 때:** 자유롭게 짜고 싶을 때. 작은 도구와 이미 있는 페이지.", "more": { "label": "자세히", "href": "vfunc.md" }, "size": "gzip {engine}KB" },
+    "ui": { "name": "layer2 · vfunc-ui (선택)", "text": "버튼, 폼, 표, 대화상자, 알림 등 컴포넌트 {components}개. 필요한 페이지에서만 불러옵니다.", "when": "**이럴 때:** 화면을 일관되게 만들고 싶을 때. 정해진 컴포넌트로 고를 것이 좁아집니다.", "more": { "label": "자세히", "href": "vfunc-ui.md" }, "size": "gzip {ui}KB" },
+    "app": { "name": "layer3 · vfunc-class (선택)", "text": "업무 앱용 클래스 {classes}개: `VClass`, `V*` 컨트롤, 검색줄 + 그리드 같은 화면 템플릿, 라우트와 메뉴가 있는 앱 쉘. 위의 두 파일이 먼저 필요합니다.", "when": "**이럴 때:** 화면이 많은 업무 앱일 때. 메뉴, 라우트, 화면 템플릿까지.", "more": { "label": "자세히", "href": "vfunc-class.md" }, "size": "gzip {app}KB" }
   },
   "features": {
     "title": "무엇이 다른가",
-    "items": [{ "icon": "bolt", "title": "빌드가 없습니다", "text": "번들러도 JSX도 없습니다. 개발자 도구에 보이는 코드가 직접 쓴 코드입니다." }, { "icon": "html", "title": "있는 HTML에 붙입니다", "text": "퍼블리셔가 만든 페이지를 다시 쓰지 않습니다. 검색창이나 표처럼 필요한 곳에만 `vf.attach`로 동작을 붙입니다." }, { "icon": "shield", "title": "값을 위치에 맞게 이스케이프합니다", "text": "`vf.html`이 값이 들어가는 위치에 맞게 이스케이프합니다. `onclick` 속성과 `javascript:` 주소는 막힙니다." }, { "icon": "chat", "title": "AI에게 줄 규칙이 있습니다", "text": "컴포넌트는 `state`, `render`, `delegates`로 된 평범한 객체입니다. AI용 규칙 파일과 레퍼런스를 함께 제공합니다." }]
+    "items": [{ "icon": "bolt", "title": "빌드가 없습니다", "text": "번들러도 JSX도 없습니다. 개발자 도구에 보이는 코드가 직접 쓴 코드입니다." }, { "icon": "html", "title": "있는 HTML에 붙입니다", "text": "퍼블리셔가 만든 페이지를 다시 쓰지 않습니다. 검색창이나 표처럼 필요한 곳에만 `vf.attach`로 동작을 붙입니다." }, { "icon": "shield", "title": "값을 위치에 맞게 이스케이프합니다", "text": "`vf.html`이 값이 들어가는 위치에 맞게 이스케이프합니다. `onclick` 속성과 `javascript:` 주소는 막힙니다." }, { "icon": "chat", "title": "구조가 하나입니다", "text": "컴포넌트는 `state`, `render`, `delegates`로 된 평범한 객체입니다. 규칙이 작아서 AI에게 설명하기도, 결과를 읽기도 쉽습니다." }]
+  },
+  "fit": {
+    "title": "누구를 위한 라이브러리인가",
+    "good": { "title": "잘 맞는 곳", "items": ["혼자 만드는 작은 도구", "사내 업무 화면", "AI로 빠르게 만드는 작은 앱", "빌드 없이 돌리는 데모와 교육용 예제"] },
+    "other": { "title": "다른 도구가 나을 수 있는 곳", "items": ["큰 팀이 큰 생태계를 전제로 만드는 앱", "수천 행을 자주 바꾸는 화면", "이미 React·Vue로 잘 돌아가는 프로젝트"] },
+    "close": "큰 프레임워크를 대신하려는 것이 아닙니다. 지금까지 과하게 무거웠던 작은 화면을 가볍게 만들려는 것입니다."
   },
   "compare": {
     "title": "다른 방식과 비교",
@@ -62,8 +68,8 @@
     "gallery": { "label": "갤러리 열기", "href": "../layer2/examples/gallery/index.html" }
   },
   "app": {
-    "title": "기업 환경에서: layer3로 만든 앱 한 벌",
-    "lead": "SimpleFrontend01은 로그인, 사용자, 역할, 메뉴, HTML 에디터가 있는 게시물, 설정, 로그, 엑셀까지 갖춘 관리자 사이트로 화면이 스무 개가 넘습니다. 빌드도 네트워크도 없이 저장소에서 바로 실행됩니다.",
+    "title": "화면이 많다면: layer3로 만든 앱 한 벌",
+    "lead": "작은 화면은 layer1로 가볍게, 화면이 많은 업무 앱은 layer3로 만듭니다. SimpleFrontend01은 로그인, 사용자, 역할, 메뉴, HTML 에디터가 있는 게시물, 설정, 로그, 엑셀까지 갖춘 관리자 사이트로 화면이 스무 개가 넘습니다. 빌드도 네트워크도 없이 저장소에서 바로 실행됩니다. `vfunc-class`는 아직 1.0 전이라 새 MINOR 버전에서 API가 바뀔 수 있습니다.",
     "items": ["화면은 템플릿 위의 클래스입니다. 검색줄 아래 그리드는 `VSearchGridForm`, 목록과 그 상세는 `VSearchGridGridForm`입니다.", "프런트엔드는 서버를 파일 하나(`js/api/client.js`)로만 부릅니다. 진짜 백엔드가 생기기 전에는 페이지 안의 SQLite 모의 서버가 답합니다.", "vfunc 밖의 라이브러리(SunEditor, SheetJS, sql.js)는 밖에 둡니다. 샘플은 이를 라이선스와 함께 `vendor/` 폴더에 가지고 있습니다."],
     "link": { "label": "layer3 사용법", "href": "class.md" },
     "more": { "label": "vfunc-class 소개", "href": "vfunc-class.md" },
@@ -73,7 +79,8 @@
   "ai": {
     "title": "AI에게 맡기기 전에, 규칙 두 개만 주세요",
     "imageAlt": "AI 규칙서를 들고 있는 바니",
-    "items": ["규칙 파일 `AGENTS.md`와 레퍼런스 `llms.txt`를 AI에게 주고 아래 문장을 붙여 넣습니다.", "평가 과제 {evalTasks}개를 AI가 한 번에 풀게 한 최근 결과: {evalRuns} ({evalDate} 측정, vfunc {evalKit}의 킷). 다른 라이브러리와 비교한 값은 아닙니다."],
+    "lead": "작은 화면 하나에도 빌드 설정이 따라오고, API가 크면 AI에게 알려 줄 것도 많습니다. vfunc는 빌드를 없애고 구조를 하나로 줄였습니다. 상태는 `state`, 화면은 `render`, 이벤트는 `delegates`입니다.",
+    "items": ["규칙 파일 `AGENTS.md`와 레퍼런스 `llms.txt`를 AI에게 주고 아래 문장을 붙여 넣습니다.", "평가 과제 {evalTasks}개를 AI가 한 번에 풀게 한 최근 결과: {evalRuns} ({evalDate} 측정, vfunc {evalKit}의 킷). 다른 라이브러리와 비교한 값은 아니고, 통과하지 못한 과제도 있습니다. AI가 만든 코드는 실행해 보고 쓰세요.", "Claude가 아닌 모델로도 한 번 시험했습니다. DeepSeek V4.1 Flash(OpenCode, 추론 강도 high)가 공개 문서와 킷만 보고 예제 31종을 구현해 구현자가 만든 검사를 모두 통과했고(2026-12-16), 그 과정에서 찾은 문서의 빈틈은 고쳤습니다. 한 모델로 한 번 한 시험이고 채점도 같은 모델이 만든 검사로 했으니 성능 비교가 아닙니다. 작은 모델이나 로컬 LLM에서의 측정은 아직 없습니다."],
     "link": { "label": "스타터와 AI로 앱 만들기", "href": "starter.md" },
     "more": { "label": "레이어별 프롬프트와 측정 결과", "href": "vfunc.md#ai" },
     "kit": { "label": "프롬프트 킷", "href": "ai.md" },
@@ -95,7 +102,7 @@
   },
   "faq": {
     "title": "자주 묻는 질문",
-    "items": [{ "q": "React나 Vue 대신 쓸 수 있나요?", "a": "업무 화면, 퍼블리싱 페이지, 사내 시스템, 작은 SPA에는 충분합니다. 수천 행을 자주 바꾸는 화면이나 큰 팀의 대형 앱에는 React·Vue가 맞을 수 있습니다." }, { "q": "큰 목록은 느리지 않나요?", "a": "`render`는 안쪽을 통째로 다시 그립니다. 몇 행만 자주 바뀌는 긴 목록은 공식 플러그인 `vfList`로 바뀐 행만 그립니다. 측정값은 FAQ에 있습니다." }, { "q": "검색 엔진에 잡히나요?", "a": "HTML은 서버나 정적 파일이 만들고 vfunc는 동작만 붙이므로, 검색 엔진은 그 HTML을 그대로 읽습니다. 이 사이트도 그렇게 만들었습니다." }, { "q": "IE11도 되나요?", "a": "`vfunc.legacy.min.js`를 쓰면 됩니다. API는 같고, 앱 코드는 ES5로 씁니다." }],
+    "items": [{ "q": "AI가 만든 코드를 그대로 써도 되나요?", "a": "아니요. 최근 평가에서도 통과하지 못한 과제가 있습니다. 실행해 보고 확인한 뒤 쓰세요. 규칙 파일을 주면 틀릴 여지가 줄기를 기대하지만, 다른 방식과 비교해 잰 값은 아직 없습니다." }, { "q": "React나 Vue 대신 쓸 수 있나요?", "a": "업무 화면, 퍼블리싱 페이지, 사내 시스템, 작은 SPA에는 충분합니다. 수천 행을 자주 바꾸는 화면이나 큰 팀의 대형 앱에는 React·Vue가 맞을 수 있습니다." }, { "q": "큰 목록은 느리지 않나요?", "a": "`render`는 안쪽을 통째로 다시 그립니다. 몇 행만 자주 바뀌는 긴 목록은 공식 플러그인 `vfList`로 바뀐 행만 그립니다. 측정값은 FAQ에 있습니다." }, { "q": "검색 엔진에 잡히나요?", "a": "HTML은 서버나 정적 파일이 만들고 vfunc는 동작만 붙이므로, 검색 엔진은 그 HTML을 그대로 읽습니다. 이 사이트도 그렇게 만들었습니다." }, { "q": "IE11도 되나요?", "a": "`vfunc.legacy.min.js`를 쓰면 됩니다. API는 같고, 앱 코드는 ES5로 씁니다." }],
     "link": { "label": "질문 더 보기", "href": "faq.md" }
   }
 }

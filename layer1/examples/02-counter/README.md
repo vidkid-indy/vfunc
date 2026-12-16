@@ -1,5 +1,7 @@
 # 02 counter
 
+state, render and setState: changes in one tick render once, and data-state lets CSS style the value. / 상태·렌더·setState. 한 tick 안의 여러 변경은 한 번만 렌더하고 data-state로 CSS가 값을 꾸밉니다.
+
 `state`, `render` and `setState`. / 상태, 렌더, setState.
 
 - `e.sender.count += 1` and `setState({ count })` both schedule a render. / 둘 다 렌더를 예약합니다.

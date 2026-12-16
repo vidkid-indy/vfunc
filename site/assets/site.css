@@ -286,6 +286,7 @@ a { color: var(--vf-color-primary); }
 .landing__card:hover { transform: translateY(-2px); box-shadow: var(--site-card-hover-shadow); border-color: var(--vf-color-border-strong); }
 .page .landing__card h3 { margin: var(--vf-space-3) 0 var(--vf-space-2); }
 .page .landing__card p { margin: 0; }
+.page .landing__card .landing__when { margin-top: var(--vf-space-2); color: var(--vf-color-text-muted); }
 .page .landing__card .landing__size { margin-top: auto; padding-top: var(--vf-space-3); color: var(--vf-color-primary); font-family: var(--vf-font-mono); font-weight: var(--vf-font-weight-strong); }
 .page .landing__card .landing__more { margin-block-start: var(--vf-space-2); }
 .page .landing__card > p + .landing__more { margin-top: auto; padding-top: var(--vf-space-3); }

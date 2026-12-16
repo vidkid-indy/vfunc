@@ -1,6 +1,6 @@
 # Examples
 
-The 21 engine examples (layer 1) and the 7 component examples (layer 2). All run without a build, and each folder's README explains it. Browser tests check every example for console errors or warnings and for its main behaviour.
+The 21 engine examples (layer 1), the 7 component examples (layer 2) and the 3 class examples (layer 3). All run without a build, and each folder's README explains it. Browser tests check every example for console errors or warnings and for its main behaviour.
 
 {{examples}}
 
@@ -9,4 +9,4 @@ The 21 engine examples (layer 1) and the 7 component examples (layer 2). All run
 - Layer 1's 14 is a published dashboard converted with the AI prompt; `before/` is the page exactly as delivered.
 - Layer 2's custom-component shows your own components built from the official ones (extension level C3).
 
-To run them yourself, clone the repository, run `python -m http.server 8080` at its root and open `http://localhost:8080/layer1/examples/` and `http://localhost:8080/layer2/examples/`.
+To run them yourself, clone the repository, run `python -m http.server 8080` at its root and open `http://localhost:8080/layer1/examples/`, `http://localhost:8080/layer2/examples/` and `http://localhost:8080/layer3/examples/`.

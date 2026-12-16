@@ -1,5 +1,7 @@
 # 08 fetch-list
 
+One status value (idle, loading, error, ready) decides the screen, with async methods, escaped server data, broken JSON and onError. / 상태 값 하나로 화면을 정하고 async 메서드, 서버 데이터 이스케이프, 깨진 JSON, onError를 보여 줍니다.
+
 - One `status` value (`idle` / `loading` / `error` / `ready`) decides the screen, so every state is visible and testable. / 상태 값 하나로 화면이 정해집니다.
 - `async` methods work as usual: `this.setState(...)` after `await`. / `await` 뒤에 `setState`를 부릅니다.
 - Data from the server is escaped like any other value (the 4th user is a `<script>` string). / 서버 데이터도 이스케이프됩니다.

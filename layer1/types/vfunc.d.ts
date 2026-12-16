@@ -99,7 +99,7 @@ export interface VfuncOptions<S extends object = Record<string, any>, M extends 
   opts?: Record<string, unknown>;
   /** Initial markup when there is no render function. Trusted as-is: never put outside data here. */
   innerHTML?: string | SafeHtml;
-  /** Returns the markup for the current state. Build it with vf.html. */
+  /** Returns the markup for the current state. Build it with vf.html. On the first render `this` already has state/ids/refs, but methods are bound after it; do not call instance methods from render. */
   render?: (this: VfuncInstance<S, M>, state: S) => SafeHtml | string;
   /** Use the first element of the markup as the root, instead of a `tag` wrapper (vf.vfunc) or the target element (vf.attach). */
   replaceRoot?: boolean;

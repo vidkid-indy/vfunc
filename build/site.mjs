@@ -190,9 +190,22 @@ function examplesBlock(lang) {
     const dir = join(ROOT, base);
     const rows = names.map((name) => {
       const readme = existsSync(join(dir, name, 'README.md')) ? readFileSync(join(dir, name, 'README.md'), 'utf8').replace(/\r\n/g, '\n') : '';
-      const lead = (readme.split('\n').find((line, i) => i > 0 && line.trim() && !/^[#|`-]/.test(line)) || '').trim();
+      // The lead is the first real paragraph after the title: skip headings, lists, tables, code fences
+      // and installation snippets (Production / With npm / import / <script / npm i), which are not descriptions.
+      let inFence = false;
+      let lead = '';
+      for (const line of readme.split('\n').slice(1)) {
+        const trimmed = line.trim();
+        if (/^```/.test(trimmed)) { inFence = !inFence; continue; }
+        if (inFence || !trimmed || /^[#|`>-]/.test(trimmed)) continue;
+        if (/^(Production|With npm|import |<script|npm i\b)/.test(trimmed)) continue;
+        lead = trimmed;
+        break;
+      }
+      if (!lead) throw new Error('site: ' + base + '/' + name + '/README.md has no description paragraph for the examples table');
       const parts = lead.split(' / ');
       const text = lang === 'ko' && parts.length > 1 ? parts.slice(1).join(' / ') : parts[0];
+      if (!text) throw new Error('site: empty description for ' + base + '/' + name);
       return '<tr><td><a href="../' + base + '/' + esc(name) + '/">' + esc(name) + '</a></td><td>' +
         esc(text.replace(/[`*]/g, '')) + '</td><td><a href="https://github.com/vidkid-indy/vfunc/tree/main/' + base + '/' +
         esc(name) + '" rel="noopener">source</a></td></tr>';
@@ -521,9 +534,9 @@ export function landingPage(lang, version, t, link) {
   // Each layer card ends with a link to the page of that layer (D-061).
   const layerMore = (m) => '<p class="landing__more"><a href="' + href(m.href) + '">' + esc(m.label) + icon('arrow') + '</a></p>';
   const layers = section('layers', L.layers.title, '<div class="landing__grid landing__grid--3">' +
-    card('engine', L.layers.engine.name, L.layers.engine.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.engine.size)) + '</p>' + layerMore(L.layers.engine.more)) +
-    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>' + layerMore(L.layers.ui.more)) +
-    card('app', L.layers.app.name, L.layers.app.text, '<p class="landing__size">' + esc(fillNumbers(L.layers.app.size)) + '</p>' + layerMore(L.layers.app.more)) + '</div>');
+    card('engine', L.layers.engine.name, L.layers.engine.text, '<p class="landing__when">' + md(L.layers.engine.when) + '</p><p class="landing__size">' + esc(fillNumbers(L.layers.engine.size)) + '</p>' + layerMore(L.layers.engine.more)) +
+    card('components', L.layers.ui.name, L.layers.ui.text, '<p class="landing__when">' + md(L.layers.ui.when) + '</p><p class="landing__size">' + esc(fillNumbers(L.layers.ui.size)) + '</p>' + layerMore(L.layers.ui.more)) +
+    card('app', L.layers.app.name, L.layers.app.text, '<p class="landing__when">' + md(L.layers.app.when) + '</p><p class="landing__size">' + esc(fillNumbers(L.layers.app.size)) + '</p>' + layerMore(L.layers.app.more)) + '</div>');
   const features = section('features', L.features.title, '<div class="landing__grid landing__grid--4">' +
     L.features.items.map((f) => card(f.icon, f.title, f.text)).join('') + '</div>');
 
@@ -542,13 +555,18 @@ export function landingPage(lang, version, t, link) {
     '<p class="landing__links"><a href="' + href(o.link.href) + '">' + esc(o.link.label) + icon('arrow') + '</a> <a href="' + href(o.more.href) + '">' + esc(o.more.label) + icon('arrow') + '</a> <a href="' + href(o.sample.href) + '">' + esc(o.sample.label) + icon('arrow') + '</a> <a href="' + esc(o.source.href) + '" rel="noopener">' + esc(o.source.label) + icon('arrow') + '</a></p></div>');
 
   const a = L.ai;
-  const ai = section('ai', a.title, '<div class="ai-callout"><div class="ai-callout__body"><ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
+  const ai = section('ai', a.title, '<p>' + md(a.lead) + '</p><div class="ai-callout"><div class="ai-callout__body"><ul class="landing__list">' + a.items.map((x) => '<li>' + md(x) + '</li>').join('') + '</ul>' +
     code(fillNumbers(a.prompt), 'text') +
     // Plain links: the kit files are served as they are, and md() would turn .md into .html.
     '<p class="landing__links"><a href="../ai/' + lang + '/AGENTS.template.md">' + esc(a.rules) + icon('arrow') + '</a> <a href="../llms' + (lang === 'ko' ? '.ko' : '') + '.txt">' + esc(a.reference) + icon('arrow') + '</a> <a href="' + href(a.history.href) + '">' + esc(a.history.label) + icon('arrow') + '</a></p>' +
     '<p class="landing__links"><a href="' + href(a.link.href) + '">' + esc(a.link.label) + icon('arrow') + '</a> <a href="' + href(a.more.href) + '">' + esc(a.more.label) + icon('arrow') + '</a> <a href="' + href(a.kit.href) + '">' +
     esc(a.kit.label) + icon('arrow') + '</a></p></div>' +
     '<figure class="ai-callout__visual"><img class="ai-callout__art" width="680" height="508" loading="lazy" src="../assets/img/vani/vani-ai.webp" alt="' + esc(a.imageAlt) + '" decoding="async"></figure></div>');
+
+  // Who it is for and who it is not for (D-065): two lists and a closing line.
+  const f = L.fit;
+  const fitCard = (x) => '<div class="landing__card"><h3>' + esc(x.title) + '</h3><ul class="landing__list">' + x.items.map((i) => '<li>' + md(i) + '</li>').join('') + '</ul></div>';
+  const fit = section('fit', f.title, '<div class="landing__grid landing__grid--2">' + fitCard(f.good) + fitCard(f.other) + '</div><p>' + md(f.close) + '</p>');
 
   const start = section('start', L.start.title, '<ol class="landing__steps">' + L.start.steps.map((s) => '<li><a class="landing__step" href="' +
     href(s.href) + '"><strong>' + esc(s.title) + '</strong><span>' + md(s.text) + '</span></a></li>').join('') + '</ol>');
@@ -563,7 +581,7 @@ export function landingPage(lang, version, t, link) {
   const faq = section('faq', q.title, q.items.map((x) => '<details class="landing__faq"><summary>' + esc(x.q) + '</summary><p>' + md(x.a) + '</p></details>').join('') + more(q.link));
 
   return {
-    html: hero + ai + quick + demo + layers + features + compare + components + app + start + mark + faq,
+    html: hero + ai + quick + demo + layers + features + fit + compare + components + app + start + mark + faq,
     title: L.title,
     description: L.description,
     headings: headings

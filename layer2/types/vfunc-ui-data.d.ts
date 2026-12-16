@@ -68,6 +68,7 @@ export interface VfGridMethods<T = any> {
   setTotal(total: number): void;
   /** The selected keys. */
   getValue(): string[];
+  /** Select rows by key. The built-in grid implements it; vfGridAg and vfGridTabulator do not in 1.4.0. */
   setValue(keys: string[]): void;
   /** The vendor object; null for the built-in grid. */
   readonly instance: unknown;
