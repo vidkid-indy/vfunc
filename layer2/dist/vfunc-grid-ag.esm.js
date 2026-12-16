@@ -236,7 +236,10 @@ function vfGridAg(props) {
         return api ? api.getSelectedRows() : [];
       }, "getSelection"),
       clearSelection: /* @__PURE__ */ __name(function() {
-        if (api) api.deselectAll();
+        wanted = null;
+        if (!api || !api.getSelectedRows().length) return;
+        selectKeys([]);
+        emit(p.onSelect, this, null, { keys: [], rows: [] });
       }, "clearSelection"),
       setPage: /* @__PURE__ */ __name(function(page) {
         if (api) api.paginationGoToPage(Math.max(1, Math.floor(Number(page) || 1)) - 1);

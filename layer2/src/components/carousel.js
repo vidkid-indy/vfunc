@@ -111,11 +111,12 @@ export function vfCarousel(props) {
     if (!sender.state.playing || held || sender.state.autoplay <= 0) return;
     timer = setTimeout(function () {
       timer = null;
-      go(sender, null, sender.state.index + 1, true);
+      go(sender, null, sender.state.index + 1, true, true);
       schedule(sender);
     }, sender.state.autoplay);
   }
-  function go(sender, event, index, wrap) {
+  // `quiet`: the autoplay timer and setValue are not reported.
+  function go(sender, event, index, wrap, quiet) {
     const s = sender.state;
     const total = (s.items || []).length;
     if (!total) return;
@@ -124,7 +125,7 @@ export function vfCarousel(props) {
     else next = Math.max(0, Math.min(total - 1, next));
     if (next === s.index) return;
     sender.setState({ index: next });
-    if (event) emit(p.onChange, sender, event, { index: next });
+    if (!quiet) emit(p.onChange, sender, event, { index: next });
   }
   function setPlaying(sender, playing) {
     sender.setState({ playing: playing });
@@ -168,7 +169,7 @@ export function vfCarousel(props) {
     ],
     methods: {
       getValue: function () { return this.state.index; },
-      setValue: function (index) { go(this, null, index); },
+      setValue: function (index) { go(this, null, index, false, true); },
       goTo: function (index) { go(this, null, index); },
       next: function () { go(this, null, this.state.index + 1); },
       prev: function () { go(this, null, this.state.index - 1); },

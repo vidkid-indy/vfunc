@@ -76,12 +76,14 @@ export function vsTabs(props) {
 /**
  * vsTabs with behavior: click or arrow keys (Left/Right follow dir="rtl"), Home, End.
  * @param {Object} props - vsTabs props (a tab's content may also be a vfunc instance, kept alive
- *   in its panel), plus onChange ({ sender, event, data: { id, index } })
- * @returns {Object} instance with getValue() → active id, setValue(id) (alias select(id))
+ *   in its panel), plus onChange ({ sender, event, data: { id, index } }) — also for select() (event
+ *   null), not for setValue()
+ * @returns {Object} instance with getValue() → active id, setValue(id), select(id)
  */
 export function vfTabs(props) {
   const p = props || {};
-  function select(sender, event, index, focus) {
+  // `quiet` is setValue: every other way of choosing a tab is reported.
+  function select(sender, event, index, focus, quiet) {
     const tabs = sender.state.tabs || [];
     const tab = tabs[index];
     if (!tab || tab.disabled) return;
@@ -92,7 +94,7 @@ export function vfTabs(props) {
       const button = sender.ids[sender.state.id + '-tab-' + index];
       if (button) button.focus();
     }
-    if (changed && event) emit(p.onChange, sender, event, { id: tab.id, index: index });
+    if (changed && !quiet) emit(p.onChange, sender, event, { id: tab.id, index: index });
   }
   function move(sender, from, step) {
     const tabs = sender.state.tabs || [];
@@ -101,6 +103,12 @@ export function vfTabs(props) {
       if (!tabs[i].disabled) return i;
     }
     return from;
+  }
+  function choose(sender, id, quiet) {
+    const tabs = sender.state.tabs || [];
+    for (let i = 0; i < tabs.length; i++) {
+      if (String(tabs[i].id) === String(id)) return select(sender, null, i, false, quiet);
+    }
   }
   const state = stateOf(p, 'tabs');
   // Instances in a tab's content stay alive in its panel (D-038).
@@ -145,13 +153,8 @@ export function vfTabs(props) {
     ],
     methods: {
       getValue: function () { return this.state.active; },
-      setValue: function (id) { this.select(id); },
-      select: function (id) {
-        const tabs = this.state.tabs || [];
-        for (let i = 0; i < tabs.length; i++) {
-          if (String(tabs[i].id) === String(id)) return select(this, null, i, false);
-        }
-      }
+      setValue: function (id) { choose(this, id, true); },
+      select: function (id) { choose(this, id, false); }
     }
   });
 }

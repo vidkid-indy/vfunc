@@ -43,16 +43,18 @@ export function vsStepper(props) {
 
 /**
  * vsStepper with behavior: next / prev / goTo from code; with `clickable`, clicking a step goes
- * there and calls onChange.
+ * there. Each calls onChange when the step changes (setValue does not).
  * @param {Object} props - vsStepper props, plus onChange ({ sender, event, data: { index } })
  * @returns {Object} instance with getValue() → index, setValue(index), next(), prev(), goTo(index)
  */
 export function vfStepper(props) {
   const p = props || {};
-  function go(sender, index) {
+  // `quiet` is setValue: every other way of moving is reported.
+  function go(sender, event, index, quiet) {
     const next = clampIndex(index, (sender.state.steps || []).length);
-    if (next !== sender.state.active) sender.setState({ active: next });
-    return next;
+    if (next === sender.state.active) return;
+    sender.setState({ active: next });
+    if (!quiet) emit(p.onChange, sender, event, { index: next });
   }
   return instance({
     state: stateOf(p, 'stepper', { active: clampIndex(p.active, (p.steps || []).length) }),
@@ -61,17 +63,15 @@ export function vfStepper(props) {
       selector: '[data-action="step"]',
       eventType: 'click',
       onEvent: function (e) {
-        const before = e.sender.state.active;
-        const index = go(e.sender, e.target.getAttribute('data-index'));
-        if (index !== before) emit(p.onChange, e.sender, e.event, { index: index });
+        go(e.sender, e.event, e.target.getAttribute('data-index'));
       }
     }],
     methods: {
       getValue: function () { return this.state.active; },
-      setValue: function (index) { go(this, index); },
-      goTo: function (index) { go(this, index); },
-      next: function () { go(this, this.state.active + 1); },
-      prev: function () { go(this, this.state.active - 1); }
+      setValue: function (index) { go(this, null, index, true); },
+      goTo: function (index) { go(this, null, index); },
+      next: function () { go(this, null, this.state.active + 1); },
+      prev: function () { go(this, null, this.state.active - 1); }
     }
   });
 }

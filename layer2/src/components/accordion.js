@@ -83,7 +83,7 @@ export function vfAccordion(props) {
       for (let i = 0; i < s.openIds.length; i++) if (s.openIds[i] !== key) next.push(s.openIds[i]);
     }
     sender.setState({ openIds: next });
-    if (event) emit(p.onToggle, sender, event, { id: key, open: open, openIds: next.slice() });
+    emit(p.onToggle, sender, event, { id: key, open: open, openIds: next.slice() });
   }
   const items = [];
   const given = p.items || [];

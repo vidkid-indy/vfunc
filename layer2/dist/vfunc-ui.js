@@ -2223,12 +2223,12 @@
       if (!sender.state.playing || held || sender.state.autoplay <= 0) return;
       timer = setTimeout(function() {
         timer = null;
-        go(sender, null, sender.state.index + 1, true);
+        go(sender, null, sender.state.index + 1, true, true);
         schedule(sender);
       }, sender.state.autoplay);
     }
     __name(schedule, "schedule");
-    function go(sender, event, index, wrap) {
+    function go(sender, event, index, wrap, quiet) {
       const s = sender.state;
       const total = (s.items || []).length;
       if (!total) return;
@@ -2237,7 +2237,7 @@
       else next = Math.max(0, Math.min(total - 1, next));
       if (next === s.index) return;
       sender.setState({ index: next });
-      if (event) emit(p.onChange, sender, event, { index: next });
+      if (!quiet) emit(p.onChange, sender, event, { index: next });
     }
     __name(go, "go");
     function setPlaying(sender, playing) {
@@ -2303,7 +2303,7 @@
           return this.state.index;
         }, "getValue"),
         setValue: /* @__PURE__ */ __name(function(index) {
-          go(this, null, index);
+          go(this, null, index, false, true);
         }, "setValue"),
         goTo: /* @__PURE__ */ __name(function(index) {
           go(this, null, index);
@@ -2480,7 +2480,7 @@
   __name(vsTabs, "vsTabs");
   function vfTabs(props) {
     const p = props || {};
-    function select(sender, event, index, focus) {
+    function select(sender, event, index, focus, quiet) {
       const tabs = sender.state.tabs || [];
       const tab = tabs[index];
       if (!tab || tab.disabled) return;
@@ -2491,7 +2491,7 @@
         const button = sender.ids[sender.state.id + "-tab-" + index];
         if (button) button.focus();
       }
-      if (changed && event) emit(p.onChange, sender, event, { id: tab.id, index });
+      if (changed && !quiet) emit(p.onChange, sender, event, { id: tab.id, index });
     }
     __name(select, "select");
     function move(sender, from, step) {
@@ -2503,6 +2503,13 @@
       return from;
     }
     __name(move, "move");
+    function choose(sender, id, quiet) {
+      const tabs = sender.state.tabs || [];
+      for (let i = 0; i < tabs.length; i++) {
+        if (String(tabs[i].id) === String(id)) return select(sender, null, i, false, quiet);
+      }
+    }
+    __name(choose, "choose");
     const state = stateOf(p, "tabs");
     const slots = slotChilds(state.tabs, "content", function(i) {
       return state.id + "-panel-" + i;
@@ -2552,13 +2559,10 @@
           return this.state.active;
         }, "getValue"),
         setValue: /* @__PURE__ */ __name(function(id) {
-          this.select(id);
+          choose(this, id, true);
         }, "setValue"),
         select: /* @__PURE__ */ __name(function(id) {
-          const tabs = this.state.tabs || [];
-          for (let i = 0; i < tabs.length; i++) {
-            if (String(tabs[i].id) === String(id)) return select(this, null, i, false);
-          }
+          choose(this, id, false);
         }, "select")
       }
     });
@@ -2619,7 +2623,7 @@
         for (let i = 0; i < s.openIds.length; i++) if (s.openIds[i] !== key) next.push(s.openIds[i]);
       }
       sender.setState({ openIds: next });
-      if (event) emit(p.onToggle, sender, event, { id: key, open, openIds: next.slice() });
+      emit(p.onToggle, sender, event, { id: key, open, openIds: next.slice() });
     }
     __name(set, "set");
     const items = [];
@@ -2692,10 +2696,11 @@
   __name(vsStepper, "vsStepper");
   function vfStepper(props) {
     const p = props || {};
-    function go(sender, index) {
+    function go(sender, event, index, quiet) {
       const next = clampIndex(index, (sender.state.steps || []).length);
-      if (next !== sender.state.active) sender.setState({ active: next });
-      return next;
+      if (next === sender.state.active) return;
+      sender.setState({ active: next });
+      if (!quiet) emit(p.onChange, sender, event, { index: next });
     }
     __name(go, "go");
     return instance({
@@ -2707,9 +2712,7 @@
         selector: '[data-action="step"]',
         eventType: "click",
         onEvent: /* @__PURE__ */ __name(function(e) {
-          const before = e.sender.state.active;
-          const index = go(e.sender, e.target.getAttribute("data-index"));
-          if (index !== before) emit(p.onChange, e.sender, e.event, { index });
+          go(e.sender, e.event, e.target.getAttribute("data-index"));
         }, "onEvent")
       }],
       methods: {
@@ -2717,16 +2720,16 @@
           return this.state.active;
         }, "getValue"),
         setValue: /* @__PURE__ */ __name(function(index) {
-          go(this, index);
+          go(this, null, index, true);
         }, "setValue"),
         goTo: /* @__PURE__ */ __name(function(index) {
-          go(this, index);
+          go(this, null, index);
         }, "goTo"),
         next: /* @__PURE__ */ __name(function() {
-          go(this, this.state.active + 1);
+          go(this, null, this.state.active + 1);
         }, "next"),
         prev: /* @__PURE__ */ __name(function() {
-          go(this, this.state.active - 1);
+          go(this, null, this.state.active - 1);
         }, "prev")
       }
     });

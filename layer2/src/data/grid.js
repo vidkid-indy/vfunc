@@ -302,7 +302,7 @@ export function vfGrid(props) {
       getData: function () { return this.state.data.slice(); },
       setColumns: function (columns) { this.setState({ columns: (columns || []).slice() }); },
       getSelection: function () { return rowsByKey(this.state, this.state.selected); },
-      clearSelection: function () { this.setState({ selected: [] }); },
+      clearSelection: function () { if (this.state.selected.length) select(this, null, []); },
       setPage: function (page) { this.setState({ page: Math.max(1, Math.floor(Number(page) || 1)) }); },
       setQuery: function (query) { this.setState({ query: query, page: 1 }); },
       setLoading: function (loading) { this.setState({ loading: !!loading }); },

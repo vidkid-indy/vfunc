@@ -154,7 +154,9 @@ test('vfTabs: click, arrow keys skip disabled tabs and wrap, Home/End, focus fol
   assert.deepEqual(onChange.calls.map((e) => e.data.id), ['c', 'a', 'c', 'a', 'c']);
   t.select('a');
   assert.equal(t.getValue(), 'a');
-  assert.equal(onChange.calls.length, 5, 'select from code does not call onChange');
+  assert.equal(onChange.calls.length, 6, 'select() is reported like a click');
+  t.setValue('c');
+  assert.equal(onChange.calls.length, 6, 'setValue() is not');
   t.destroy();
 });
 
@@ -204,7 +206,7 @@ test('vsStepper and vfStepper: states, aria-current="step", clickable steps', as
   s.prev();
   await flush();
   assert.equal(s.getValue(), 0, 'clamped at the first step');
-  assert.deepEqual(onChange.calls.map((e) => e.data.index), [2]);
+  assert.deepEqual(onChange.calls.map((e) => e.data.index), [2, 1, 0], 'prev() is reported like a click; no call at the end');
   s.destroy();
 });
 

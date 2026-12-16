@@ -246,8 +246,11 @@ function vfGridTabulator(props) {
         return table && built ? table.getSelectedData() : [];
       }, "getSelection"),
       clearSelection: /* @__PURE__ */ __name(function() {
+        const self = this;
         whenBuilt(function(t) {
-          t.deselectRow();
+          if (!t.getSelectedData().length) return;
+          selectKeys(t, []);
+          emit(p.onSelect, self, null, { keys: [], rows: [] });
         });
       }, "clearSelection"),
       setPage: /* @__PURE__ */ __name(function(page) {

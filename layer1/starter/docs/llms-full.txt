@@ -162,7 +162,7 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - Inputs: while a control is valid its `aria-invalid` attribute is omitted (not `"false"`); test for the attribute. `vf.fmt` uses the i18n locale, which is `'en'` until `vf.i18n.setup()` resolves (even when `<html lang="ko">`): call setup first and create components after it.
 - `vfModal` / `vfDrawer`: `setState()`/`refresh()` while open redraws the overlay in place, but `$node` and every element in it are new: do not keep element references, and keep typed values in the state or in an instance given as `content`. `vfConfirm` bakes its title/message at creation (create per open, destroy after `open()` resolves) and needs `variant: 'danger'` so initial focus is Cancel. `vfToast` calls `refresh()` after a locale change to update its region/dismiss labels.
 - `vfGrid` with `onRowClick`: each row is a tab stop and Enter or Space on it calls `onRowClick` (without it rows are not focusable). In your own DOM listener `event.target` may be the icon inside a sort header: use `event.target.closest('[data-action="sort"]')` (a delegate already gives the button as `e.target`). `vfGrid`, `vfGridAg` and `vfGridTabulator` all have `setValue(keys)` (select rows by key, no `onSelect`).
-- `vfTree` keeps the focus on its item when it opens or closes (a focused item that gets hidden gives the focus to its parent). Like `setValue`, `select(id)` of `vfTabs` reports nothing: `onChange` is for the user's click or keys. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
+- `vfTree` keeps the focus on its item when it opens or closes (a focused item that gets hidden gives the focus to its parent). `set…` methods are quiet; a method that does what the user can do (`select`, `open`, `close`, `toggle`, `expand`, `collapse`, `next`, `prev`, `goTo`, `add`, `remove`, `clear`, `clearSelection`, `moveAll`) calls the same callback as the user's action, with `event: null`, when something changes (`expandAll`, `collapseAll`, `checkAll`, `uncheckAll` and `vfToast` methods call nothing). Do not call such a method from its own callback with a different value. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
 - `vfChipsInput` snapshots `label`/`hint`/`placeholder` in its state at creation: on a locale change call `setState` with the new texts (or recreate it).
 - A message key built at run time (`vf.t('status.' + value)`) needs a message for **every** value in **every** locale, the filter options included: list the values once and check each key, or build the options and the labels from one map. A missing key shows the key and warns.
 
@@ -1052,6 +1052,7 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 - Every string prop is escaped. Pass markup with `vf.html`.
 - The slots of `vs*` (vsCard `body` and the like) take markup only. For a working component inside one, leave an empty element with an `id` and add `{ targetId, component }` to your component's `childs`. The content of vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal and vfDrawer takes an instance as is and keeps it alive across re-renders.
 - Keyboard: a `vfGrid` with `onRowClick` has rows you can Tab to, and Enter or Space does what a click does. `vfTree` keeps the focus when it opens or closes.
+- Callbacks: `setValue` and the other `set…` methods change quietly. A method that does what the user can do (`select`, `open`, `toggle`, `expand`, `next`, `clearSelection`, `moveAll` …) calls the same callback as the user's action, with `event: null`, when something changes.
 - Delegate events on `data-action`; the `vf-*` classes are for design only.
 - Built-in texts are message keys. Change them with props or `vf.i18n.add`.
 - `vf.vsMark('core' | 'ui' | 'class')` is the vfunc mark: it names the highest layer (1, 2, 3) an app uses. It is optional, for beside the title. The label is a product name and is not translated; only the tooltip is the message `mark.builtWith`. The second argument `{ href, title, className }` changes it.
@@ -2770,7 +2771,7 @@ interface VfCarouselProps {
   ref?: string;
   className?: string;
 }
-// A `<section aria-roledescription="carousel">` (WAI-ARIA carousel pattern).
+// next, prev and goTo call onChange when the slide changes; setValue and the autoplay do not.
 function vfCarousel(props: VfCarouselProps): VfValueInstance<number, { next(): void; prev(): void; goTo(index: number): void; play(): void; pause(): void; }>;
 ```
 
@@ -2852,7 +2853,7 @@ interface VfTabsProps extends Omit<VsTabsProps, 'tabs'> {
   tabs: Array<{ id: string; label: VsContent; content?: VfSlot; disabled?: boolean }>;
   onChange?: (e: VfUiEvent<{ id: string; index: number }>) => void;
 }
-// Click, arrow keys (following dir="rtl"), Home and End. onChange reports what the user chose; select(id) and setValue(id) change the tab without calling it.
+// Click, arrow keys (following dir="rtl"), Home and End. select(id) calls onChange as a click does (event null) when the tab changes; setValue(id) never does.
 function vfTabs(props: VfTabsProps): VfValueInstance<string | null, { select(id: string): void }>;
 ```
 
@@ -2880,6 +2881,7 @@ interface VfAccordionProps extends Omit<VsAccordionProps, 'items'> {
   multiple?: boolean;
   onToggle?: (e: VfUiEvent<{ id: string; open: boolean; openIds: string[] }>) => void;
 }
+// open, close and toggle call onToggle when something changes; setValue does not.
 function vfAccordion(props: VfAccordionProps): VfValueInstance<string[], { open(id: string): void; close(id: string): void; toggle(id: string): void; }>;
 ```
 

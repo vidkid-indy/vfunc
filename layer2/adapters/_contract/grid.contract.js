@@ -91,6 +91,13 @@ export function gridContract(o) {
     await flush(inst.setValue([]));
     assert.deepEqual(picked(), []);
     assert.equal(select.length, 0, 'code changes are not reported');
+    // clearSelection() is an action, like unchecking everything: reported once, only if it changed.
+    await flush(inst.clearSelection());
+    assert.equal(select.length, 0, 'nothing was selected');
+    await flush(inst.setValue(['a']));
+    await flush(inst.clearSelection());
+    assert.deepEqual(picked(), []);
+    assert.deepEqual(select.map((e) => e.data.keys), [[]], 'clearSelection reports the empty selection once');
     inst.destroy();
   });
 

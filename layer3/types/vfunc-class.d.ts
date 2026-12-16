@@ -991,7 +991,7 @@ export declare class VTabs extends VControl<VTabsProps> {
   getValue(): string | null;
   /** Never fires an event. */
   setValue(value: string | null): void;
-  /** Like setValue: never fires "change" (that is for the user's click or keys). */
+  /** Like a click on the tab: fires "change" when the tab changes (setValue never does). */
   select(id: string): void;
 }
 
@@ -1292,7 +1292,7 @@ export declare class VTabBar extends VControl<VTabBarProps> {
   on(event: 'change', fn: (e: VEvent<{ id: string; index: number }, this>) => void): this;
   getValue(): string | null;
   setValue(value: string | null): void;
-  /** Like setValue: never fires "change" (that is for the user's click or keys). */
+  /** Like a click on the tab: fires "change" when the tab changes (setValue never does). */
   select(id: string): void;
 }
 

@@ -38,7 +38,7 @@ export function vfGridTabulator(props) {
   let unsubscribe = null;
   let lastSort = '';
   let loading = null; // the promise of the last setData while the vendor is still loading it
-  let silent = false; // a selection made by setValue is not reported
+  let silent = false; // a selection made from code is reported by the method, or not at all
   const state = stateOf(p, 'grid-tabulator', {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -95,7 +95,14 @@ export function vfGridTabulator(props) {
         return whenBuilt(function (t) { return t.setColumns(defs); });
       },
       getSelection: function () { return table && built ? table.getSelectedData() : []; },
-      clearSelection: function () { whenBuilt(function (t) { t.deselectRow(); }); },
+      clearSelection: function () {
+        const self = this;
+        whenBuilt(function (t) {
+          if (!t.getSelectedData().length) return;
+          selectKeys(t, []);
+          emit(p.onSelect, self, null, { keys: [], rows: [] });
+        });
+      },
       setPage: function (page) {
         const n = Math.max(1, Math.floor(Number(page) || 1));
         return whenBuilt(function (t) { return t.setPage(n); });

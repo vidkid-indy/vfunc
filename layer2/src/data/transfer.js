@@ -108,7 +108,7 @@ export function vfTransfer(props) {
     const checked = [];
     for (let i = 0; i < s.checked.length; i++) if (!hasValue(moved, s.checked[i])) checked.push(s.checked[i]);
     sender.setState({ value: ordered(s.items, next), checked: checked });
-    if (event) emit(p.onChange, sender, event, { value: sender.state.value.slice(), moved: moved, to: to });
+    emit(p.onChange, sender, event, { value: sender.state.value.slice(), moved: moved, to: to });
   }
   const state = stateOf(p, 'transfer');
   state.value = ordered(p.items, p.value || []);

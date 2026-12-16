@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- **Behaviour change — action methods call the callbacks.** A method that does what the user can do now calls the same callback as the user's action, with `event: null`, when something changed: `vfTabs.select` (`onChange`), `vfAccordion` `open` / `close` / `toggle` (`onToggle`), `vfTree` `expand` / `collapse` / `toggle` (`onToggle`), `vfCarousel` `next` / `prev` / `goTo` and `vfStepper` `next` / `prev` / `goTo` (`onChange`), `vfTransfer.moveAll` (`onChange`), and `clearSelection` of `vfGrid`, `vfGridAg` and `vfGridTabulator` (`onSelect`, once, and only if something was selected). `setValue` and the other `set…` methods stay quiet, as do the methods with no matching action on screen (`expandAll`, `collapseAll`, `checkAll`, `uncheckAll`) and the autoplay of `vfCarousel`. `vfModal`, `vfPopover`, `vfChipsInput`, `vfSearchInput` and `vfPasswordInput` already did this. To keep a call quiet, use `setValue` (`vfTabs`, `vfAccordion`, `vfCarousel`, `vfStepper`, `vfTransfer`, grids).
+- Moving from 1.4: a handler that calls one of these methods for the same change now runs again, and code that used such a method to restore or sync a view now triggers the handler. Use `setValue` for those calls, or return early when `event` is `null`.
+
 ## [1.4.1] - 2026-12-16
 
 ### Changed
