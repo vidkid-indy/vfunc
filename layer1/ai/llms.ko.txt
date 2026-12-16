@@ -152,9 +152,9 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 - 누를 때마다 만들고 정리하지 않은 `vf.vfConfirm`은 메모리에 남습니다: `open()`의 답을 받은 뒤 `destroy()`하거나, 하나를 만들어 재사용합니다.
 - 행이 수백 개 이상이고 행의 갱신·교환·삭제가 잦은 목록을 `render`로 그리기: 바뀔 때마다 모든 행을 다시 그립니다(몇 배에서 수십 배 느림). 이런 목록은 list 플러그인(vfList)을 씁니다. 짧은 목록은 `render`로 충분합니다.
 - 입력 컴포넌트: 유효한 동안 `aria-invalid` 속성이 생략됩니다(`"false"`가 아님). `vf.fmt`는 i18n 로케일을 따르는데 `vf.i18n.setup()` 전에는 `<html lang="ko">`여도 `'en'`입니다. setup 이후에 컴포넌트를 만드세요.
-- `vfModal`(다른 `replaceRoot` 오버레이도): 열린 동안 `setState()`/`refresh()`를 부르지 마세요. refresh가 `$node`를 교체해 보이는 다이얼로그가 문서에서 떨어집니다. 열 때마다 만들거나 닫은 뒤에만 refresh하세요. `vfConfirm`은 title/message가 생성 시 고정되므로 열 때마다 만들고 `open()`이 끝나면 destroy하며, 초기 포커스를 취소에 두려면 `variant: 'danger'`가 필요합니다. `vfToast`는 로케일 전환 뒤 `refresh()`를 불러 영역·닫기 라벨을 갱신하세요.
-- `vfGrid`: 행은 tabindex 없는 `<tr data-action="row">`라 마우스 클릭은 되지만 키보드로는 행에 포커스할 수 없습니다. 필요한 칸에 포커스 가능한 컨트롤을 두세요. 정렬 헤더는 안쪽 아이콘 `<span>`이 `e.target`이 되므로 `e.target.closest('[data-action="sort"]')`를 쓰거나 버튼에 위임하세요. 기본 `vfGrid`에는 `setValue(keys)`(키로 행 선택)가 있지만, 어댑터 `vfGridAg`와 `vfGridTabulator`는 `getSelection`/`getValue`/`clearSelection`만 구현하고 1.4.0에서는 `setValue(keys)`가 없습니다.
-- `vfTree`: 1.4.0에서 ArrowLeft/ArrowRight로 펼치거나 접으면 refresh 뒤 활성 항목으로 포커스가 돌아오지 않습니다. 직접 다시 포커스하세요. `vfCarousel`은 자동 넘김 중 `aria-live="off"`, 멈추면 `polite`입니다.
+- `vfModal` / `vfDrawer`: 열린 동안 `setState()`/`refresh()`를 불러도 오버레이는 그 자리에서 다시 그려집니다. 다만 `$node`와 안의 요소가 모두 새것이므로 요소 참조를 보관하지 말고, 입력한 값은 state나 `content`로 넘긴 인스턴스에 둡니다. `vfConfirm`은 title/message가 생성 시 고정되므로 열 때마다 만들고 `open()`이 끝나면 destroy하며, 초기 포커스를 취소에 두려면 `variant: 'danger'`가 필요합니다. `vfToast`는 로케일 전환 뒤 `refresh()`를 불러 영역·닫기 라벨을 갱신하세요.
+- `vfGrid`에 `onRowClick`을 주면 각 행이 탭 정지가 되고, 행에서 Enter나 Space를 누르면 `onRowClick`이 불립니다(주지 않으면 행은 포커스를 받지 않습니다). 직접 건 DOM 리스너의 `event.target`은 정렬 헤더 안쪽 아이콘일 수 있으니 `event.target.closest('[data-action="sort"]')`를 씁니다(delegate의 `e.target`은 이미 버튼입니다). `vfGrid`, `vfGridAg`, `vfGridTabulator` 모두 `setValue(keys)`(키로 행 선택, `onSelect` 없음)가 있습니다.
+- `vfTree`는 펼치거나 접어도 포커스가 항목에 남습니다(포커스한 항목이 가려지면 부모가 받습니다). `vfTabs`의 `select(id)`는 `setValue`처럼 아무것도 알리지 않습니다. `onChange`는 사용자가 누르거나 키로 고를 때만 불립니다. `vfCarousel`은 자동 넘김 중 `aria-live="off"`, 멈추면 `polite`입니다.
 - `vfChipsInput`은 생성 시 state에 `label`/`hint`/`placeholder`를 캡처합니다. 로케일이 바뀌면 새 문구로 `setState`하거나 다시 만드세요.
 
 ## 예제, 스타터, 프롬프트 킷

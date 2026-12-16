@@ -183,6 +183,8 @@
     let pending = [];
     let unsubscribe = null;
     let lastSort = "";
+    let loading = null;
+    let silent = false;
     const state = stateOf(p, "grid-tabulator", {
       columns: (p.columns || []).slice(),
       data: (p.data || []).slice(),
@@ -197,6 +199,21 @@
       return void 0;
     }
     __name(whenBuilt, "whenBuilt");
+    function selectKeys(t, keys) {
+      if (state.selectable === "none") return;
+      const list = state.selectable === "single" ? keys.slice(0, 1) : keys;
+      silent = true;
+      try {
+        t.deselectRow();
+        const rows = t.getRows();
+        for (let i = 0; i < rows.length; i++) {
+          if (list.indexOf(rowKeyOf(rows[i].getData(), state.rowKey)) >= 0) rows[i].select();
+        }
+      } finally {
+        silent = false;
+      }
+    }
+    __name(selectKeys, "selectKeys");
     return instance({
       state,
       render: /* @__PURE__ */ __name(function(s) {
@@ -207,7 +224,15 @@
           this.state.data = (data || []).slice();
           const rows = this.state.data;
           return whenBuilt(function(t) {
-            return t.setData(rows);
+            const done = t.setData(rows);
+            if (done && done.then) {
+              loading = done;
+              const settled = /* @__PURE__ */ __name(function() {
+                if (loading === done) loading = null;
+              }, "settled");
+              done.then(settled, settled);
+            }
+            return done;
           });
         }, "setData"),
         getData: /* @__PURE__ */ __name(function() {
@@ -234,6 +259,15 @@
             return t.setPage(n);
           });
         }, "setPage"),
+        setValue: /* @__PURE__ */ __name(function(keys) {
+          const list = (keys || []).map(String);
+          return whenBuilt(function(t) {
+            if (!loading) return selectKeys(t, list);
+            return loading.then(function() {
+              if (table === t) selectKeys(t, list);
+            });
+          });
+        }, "setValue"),
         getValue: /* @__PURE__ */ __name(function() {
           const rows = this.getSelection();
           const keys = [];
@@ -267,7 +301,7 @@
           emit(p.onRowClick, self, e, { row: row.getData(), key: String(row.getIndex()), index: row.getPosition() });
         });
         table.on("rowSelectionChanged", function(data) {
-          if (!built) return;
+          if (!built || silent) return;
           const keys = [];
           for (let i = 0; i < data.length; i++) keys.push(rowKeyOf(data[i], s.rowKey));
           emit(p.onSelect, self, null, { keys, rows: data });
@@ -291,6 +325,7 @@
         table = null;
         built = false;
         pending = [];
+        loading = null;
         unsubscribe = null;
         self.state.instance = null;
       }, "onDestroy")

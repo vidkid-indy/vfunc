@@ -255,3 +255,22 @@ test('vfPopover: non-modal dialog, focus in, close button and Escape return focu
   assert.deepEqual(onClose.calls.map((e) => e.data.reason), ['escape', 'close']);
   pop.destroy();
 });
+
+test('vfModal and vfDrawer: setState() and refresh() while open draw the new overlay in the same place', () => {
+  for (const factory of [vfModal, vfDrawer]) {
+    const onClose = recorder();
+    const inside = vf.vfunc({ render: () => '<p data-ref="kid">kid</p>' });
+    const modal = factory({ title: 'A', content: inside, onClose });
+    modal.open();
+    modal.setState({ title: 'B' });
+    modal.refresh();
+    assert.equal(document.body.contains(modal.$node), true);
+    assert.equal(document.querySelectorAll('[role="dialog"]').length, 1);
+    assert.equal(modal.$node.querySelector('h2').textContent, 'B');
+    assert.equal(modal.$node.contains(inside.$node), true, 'the content instance moves into the new markup');
+    click(modal.$node.querySelector('[data-action="close"]'));
+    assert.equal(document.querySelectorAll('[role="dialog"]').length, 0);
+    assert.equal(onClose.calls.length, 1, 'the listeners are on the new root');
+    modal.destroy();
+  }
+});

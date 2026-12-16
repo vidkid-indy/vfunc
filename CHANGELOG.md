@@ -7,17 +7,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 - Website home (both languages): the hero and the AI section say why the structure is kept to one (`state`, `render`, `delegates`) and that some evaluation tasks did not pass; a new section "Who it is for"; each layer card says when to use it; the first question of the FAQ asks whether code an AI wrote can be used as it is. READMEs say the same.
-- AI kit (`llms.txt`, `llms.ko.txt`) and `vfunc.d.ts`: notes found by an independent implementation of the 31 examples from the documentation alone (DeepSeek V4.1 Flash, 2026-12-16): `vf.form.reset` sets a `<select>` to its `user-default` option index, `onUpdate` does not run after the first render, `mount()` returns a Promise, methods are not on `this` during the first `render`, the router does not move focus on the first route, `i18n` `persist` also stores the resolved first locale, `vf.ext.update.check()` resolves after `onError`; and the known behaviour of `vfModal`, `vfGrid`, `vfTree` and `vfChipsInput` in 1.4.0.
+- AI kit (`llms.txt`, `llms.ko.txt`) and `vfunc.d.ts`: notes found by an independent implementation of the 31 examples from the documentation alone (DeepSeek V4.1 Flash, 2026-12-16): `vf.form.reset` sets a `<select>` to its `user-default` option index, `onUpdate` does not run after the first render, `mount()` returns a Promise, methods are not on `this` during the first `render`, the router does not move focus on the first route, `i18n` `persist` also stores the resolved first locale, `vf.ext.update.check()` resolves after `onError`; and notes on `vfModal`, `vfGrid`, `vfTree` and `vfChipsInput`.
 - Third-party integration prompt (both languages) and page: the factory may be called as `vfKindVendor(vf, props)` or `vfKindVendor(props)`, and `lib` may be an empty object in the contract test; there are five official adapters, not four.
 - Examples page: the table lists layer 3 too, and every layer 1 example has its description (README lead paragraphs; the builder reads them better).
-- `vfGrid` types: the comment of `setValue(keys)` says which grids implement it (the built-in grid does; `vfGridAg` and `vfGridTabulator` do not). The signature is unchanged.
+- The grid contract (`layer2/adapters/_contract`) now checks `getValue` and `setValue(keys)`.
+- Documented: `select(id)` of `vfTabs` changes the tab without calling `onChange`, like `setValue`.
 
-### Known issues
-Reported by the independent implementation above and not fixed yet; the first one is confirmed in the source, the others were observed in its browser tests.
-- `vfGridAg` and `vfGridTabulator` have no `setValue(keys)`, although the shared `VfGridMethods` type lists it.
-- `vfModal`: `setState()`/`refresh()` while it is open detaches the visible dialog.
-- `vfGrid`: rows cannot take keyboard focus; a click on the icon of a sort header gives an `e.target` that is not the button.
-- `vfTree`: ArrowLeft/ArrowRight expand or collapse without returning focus to the item.
+### Fixed
+- `vfGridAg` and `vfGridTabulator` have `setValue(keys)`, which the shared `VfGridMethods` type already listed (`VGridAg` and `VGridTabulator` of vfunc-class get it too). As in `vfGrid` it does not call `onSelect`; it also works before `mount()`.
+- `vfGrid` with `onRowClick`: keyboard users could not reach the rows. Each row is now a tab stop with a focus outline, and Enter or Space on it calls `onRowClick`.
+- `vfTree`: opening or closing with ArrowLeft/ArrowRight, the toggle, `expand`, `collapse` or `toggle` lost the focus. It stays on the item, or goes to the parent when the focused item gets hidden.
+
+Two other reports of the same trial did not reproduce and nothing changed in the code: `setState()`/`refresh()` on an open `vfModal` keeps the dialog on screen, and a click on the icon of a sort header sorts (the delegate receives the button; only the native `event.target` is the icon). The AI kit notes that said otherwise are corrected.
 
 ## [1.4.0] - 2026-12-10
 

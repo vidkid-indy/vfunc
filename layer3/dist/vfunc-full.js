@@ -5251,6 +5251,8 @@
         "data-value": key,
         "data-index": base + r,
         "data-action": p.rowAction,
+        // Internal (vfGrid): rows that answer a click are tab stops too.
+        tabindex: p.__vfRowFocus ? 0 : null,
         "data-state": hasValue(p.selected, key) ? "selected" : null
       })}>${cells}</tr>`);
     }

@@ -39,7 +39,11 @@ export interface VfGridProps<T = any> {
   /** The table's accessible name. */
   caption?: VsContent;
   emptyText?: VsContent;
-  /** Not for clicks on controls inside the row (links, buttons, inputs). */
+  /**
+   * Not for clicks on controls inside the row (links, buttons, inputs). With it each row of the
+   * built-in grid is a tab stop, and Enter or Space on the row calls it too (e.event is then a
+   * KeyboardEvent).
+   */
   onRowClick?: (e: VfUiEvent<{ row: T | null; key: string; index: number }>) => void;
   onSelect?: (e: VfUiEvent<{ keys: string[]; rows: T[] }>) => void;
   onSort?: (e: VfUiEvent<{ key: string; dir: 'asc' | 'desc' }>) => void;
@@ -68,7 +72,7 @@ export interface VfGridMethods<T = any> {
   setTotal(total: number): void;
   /** The selected keys. */
   getValue(): string[];
-  /** Select rows by key. The built-in grid implements it; vfGridAg and vfGridTabulator do not in 1.4.0. */
+  /** Selects these rows and no others, by key; onSelect is not called. With selectable "single" give one key. */
   setValue(keys: string[]): void;
   /** The vendor object; null for the built-in grid. */
   readonly instance: unknown;

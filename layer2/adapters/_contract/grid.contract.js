@@ -2,13 +2,13 @@
 //
 // The grid contract (G-1): props columns, data, pageSize, selectable, height, onRowClick, onSelect,
 // onSort, options, lib; methods setData, getData, setColumns, getSelection, clearSelection,
-// setPage, refresh, destroy; `.instance`. setData updates without creating a new vendor object.
+// getValue, setValue (the selected keys), setPage, refresh, destroy; `.instance`. setData updates without creating a new vendor object.
 // The caller gives `actions` that press the UI (sort by a column, select a row, click a row), so the
 // same suite runs for vfGrid and for adapters (vfGridAg, vfGridTabulator).
 
 import { baseContract, assertEvent } from './base.contract.js';
 
-export const GRID_METHODS = ['setData', 'getData', 'setColumns', 'getSelection', 'clearSelection', 'setPage', 'refresh', 'destroy'];
+export const GRID_METHODS = ['setData', 'getData', 'setColumns', 'getSelection', 'clearSelection', 'getValue', 'setValue', 'setPage', 'refresh', 'destroy'];
 
 export const SAMPLE_ROWS = [
   { id: 'a', name: 'Ada', age: 36 },
@@ -74,6 +74,47 @@ export function gridContract(o) {
     const last = calls.row[calls.row.length - 1];
     assertEvent(assert, last, inst, ['row']);
     assert.equal(last.data.row.id, 'a');
+    inst.destroy();
+  });
+
+  test(name + ' · grid: setValue(keys) selects rows by key and does not report onSelect', async () => {
+    const select = [];
+    const inst = factory(Object.assign({}, props, { onSelect: (e) => select.push(e) }));
+    await inst.mount(window.document.body);
+    await flush();
+    const picked = () => inst.getSelection().map((r) => r.id).sort();
+    await flush(inst.setValue(['a', 'c']));
+    assert.deepEqual(picked(), ['a', 'c']);
+    assert.deepEqual(inst.getValue().slice().sort(), ['a', 'c']);
+    await flush(inst.setValue(['b']));
+    assert.deepEqual(picked(), ['b'], 'setValue replaces the selection');
+    await flush(inst.setValue([]));
+    assert.deepEqual(picked(), []);
+    assert.equal(select.length, 0, 'code changes are not reported');
+    inst.destroy();
+  });
+
+  test(name + ' · grid: setValue before mount and right after setData', async () => {
+    const inst = factory(props);
+    inst.setValue(['b']);
+    await inst.mount(window.document.body);
+    await flush();
+    assert.deepEqual(inst.getValue(), ['b']);
+    assert.deepEqual(inst.getSelection().map((r) => r.id), ['b']);
+    inst.setData(SAMPLE_ROWS.slice(0, 2));
+    await flush(inst.setValue(['a']));
+    assert.deepEqual(inst.getSelection().map((r) => r.id), ['a']);
+    inst.destroy();
+  });
+
+  test(name + ' · grid: setValue in single selection keeps one row', async () => {
+    const inst = factory(Object.assign({}, props, { selectable: 'single' }));
+    await inst.mount(window.document.body);
+    await flush();
+    await flush(inst.setValue(['c']));
+    assert.deepEqual(inst.getSelection().map((r) => r.id), ['c']);
+    await flush(inst.setValue(['a']));
+    assert.deepEqual(inst.getSelection().map((r) => r.id), ['a']);
     inst.destroy();
   });
 

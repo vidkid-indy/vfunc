@@ -461,7 +461,10 @@ export interface VfTabsProps extends Omit<VsTabsProps, 'tabs'> {
   onChange?: (e: VfUiEvent<{ id: string; index: number }>) => void;
 }
 
-/** Click, arrow keys (following dir="rtl"), Home and End. */
+/**
+ * Click, arrow keys (following dir="rtl"), Home and End. onChange reports what the user chose;
+ * select(id) and setValue(id) change the tab without calling it.
+ */
 export declare function vfTabs(props: VfTabsProps): VfValueInstance<string | null, { select(id: string): void }>;
 
 export interface VsAccordionProps {

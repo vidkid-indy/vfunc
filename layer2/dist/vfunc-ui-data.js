@@ -245,6 +245,7 @@
       rowKey: "__vfKey",
       selected: s.selected,
       rowAction: "row",
+      __vfRowFocus: s.rowFocus,
       caption: s.caption,
       emptyText: s.emptyText,
       loading: s.loading,
@@ -270,6 +271,13 @@
       emit(p.onSelect, sender, event, { keys: keys.slice(), rows: rowsByKey(sender.state, keys) });
     }
     __name(select, "select");
+    function rowClick(e) {
+      const key = e.target.getAttribute("data-value");
+      const index = Number(e.target.getAttribute("data-index"));
+      const rows = rowsByKey(e.sender.state, [key]);
+      emit(p.onRowClick, e.sender, e.event, { row: rows[0] || null, key, index });
+    }
+    __name(rowClick, "rowClick");
     function applyHeight(self) {
       const box = self.ids[self.state.id + "-scroll"];
       const h = self.state.height;
@@ -283,6 +291,7 @@
       mode: p.mode === "server" ? "server" : "client",
       selectable,
       selected: [],
+      rowFocus: typeof p.onRowClick === "function",
       page: Math.max(1, Math.floor(Number(p.page) || 1)),
       sort: p.sort || null,
       instance: null
@@ -351,10 +360,18 @@
             for (let node2 = e.event.target; node2 && node2 !== e.target; node2 = node2.parentNode) {
               if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL)$/.test(node2.tagName)) return;
             }
-            const key = e.target.getAttribute("data-value");
-            const index = Number(e.target.getAttribute("data-index"));
-            const rows = rowsByKey(e.sender.state, [key]);
-            emit(p.onRowClick, e.sender, e.event, { row: rows[0] || null, key, index });
+            rowClick(e);
+          }, "onEvent")
+        },
+        {
+          selector: '[data-action="row"]',
+          eventType: "keydown",
+          onEvent: /* @__PURE__ */ __name(function(e) {
+            const key = e.event.key;
+            if (!e.sender.state.rowFocus || e.event.target !== e.target || e.event.repeat) return;
+            if (key !== "Enter" && key !== " " && key !== "Spacebar") return;
+            e.event.preventDefault();
+            rowClick(e);
           }, "onEvent")
         }
       ],
@@ -906,11 +923,21 @@
       const s = sender.state;
       const item = find(s.items, id);
       if (!kidsOf(item) || hasValue(s.expanded, id) === open) return;
+      const active = document.activeElement;
+      let held = active && sender.$node.contains(active) ? active.getAttribute("data-value") : null;
       const next = [];
       for (let i = 0; i < s.expanded.length; i++) if (s.expanded[i] !== id) next.push(s.expanded[i]);
       if (open) next.push(id);
       s.expanded = next;
+      if (held !== null) {
+        const rows = visible(s.items, next, null, 1, []);
+        let shown = false;
+        for (let i = 0; i < rows.length; i++) if (rows[i].id === held) shown = true;
+        if (!shown) held = id;
+        s.active = held;
+      }
       sender.refresh();
+      if (held !== null) focusOn(sender, held);
       if (event) emit(p.onToggle, sender, event, { id, open, expanded: next.slice() });
     }
     __name(setOpen, "setOpen");

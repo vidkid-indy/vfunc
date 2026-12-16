@@ -10,7 +10,7 @@ layer2 컴포넌트마다 `V*` 컨트롤이 하나씩 있습니다. 단 vfunc �
 const date = new vf.VDatePicker({ label: 'Due', value: '2026-11-12' });
 date.on('change', (e) => console.log(e.data.value));   // 핸들러는 { sender, event, data }
 date.setProps({ min: '2026-01-01' });                  // 다시 그림
-date.setValue('2026-12-01');                           // 이벤트를 내지 않음
+date.setValue('2026-12-01');                           // 이벤트를 내지 않음 (VTabs의 select(id)도 같음)
 ```
 
 - 컨트롤이 아닌 `VFrame`과 상자(`VBox`, `VVBox`, `VHBox`)도 `getProp` / `setProp` / `setProps`로 prop을 바꿀 수 있습니다. 내 클래스(`VClass`)는 `setState`를 씁니다.

@@ -160,9 +160,9 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - A `vf.vfConfirm` created on every click and never destroyed stays in memory: `destroy()` it after `open()` resolves, or create one and reuse it.
 - A long list (hundreds of rows or more) whose rows are updated, swapped or removed often, drawn by `render`: every change redraws all rows (several to tens of times slower). Use the list plugin (vfList) for it; short lists are fine with `render`.
 - Inputs: while a control is valid its `aria-invalid` attribute is omitted (not `"false"`); test for the attribute. `vf.fmt` uses the i18n locale, which is `'en'` until `vf.i18n.setup()` resolves (even when `<html lang="ko">`): call setup first and create components after it.
-- `vfModal` (another `replaceRoot` overlay): do not call `setState()`/`refresh()` while it is open — refresh replaces `$node` and detaches the visible dialog. Create it per open, or refresh only after it closes. `vfConfirm` bakes its title/message at creation (create per open, destroy after `open()` resolves) and needs `variant: 'danger'` so initial focus is Cancel. `vfToast` calls `refresh()` after a locale change to update its region/dismiss labels.
-- `vfGrid`: rows are `<tr data-action="row">` without tabindex, so mouse clicks work but keyboard users cannot focus a row — put a focusable control in a cell when that matters. In a sort header the inner icon `<span>` is `e.target`; use `e.target.closest('[data-action="sort"]')` or delegate on the button. The built-in `vfGrid` has `setValue(keys)` (select rows by key); the adapters `vfGridAg` and `vfGridTabulator` implement `getSelection`/`getValue`/`clearSelection` but not `setValue(keys)` in 1.4.0.
-- `vfTree`: in 1.4.0 ArrowLeft/ArrowRight expand or collapse and refresh without returning focus to the active item; re-focus it in your own handler. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
+- `vfModal` / `vfDrawer`: `setState()`/`refresh()` while open redraws the overlay in place, but `$node` and every element in it are new: do not keep element references, and keep typed values in the state or in an instance given as `content`. `vfConfirm` bakes its title/message at creation (create per open, destroy after `open()` resolves) and needs `variant: 'danger'` so initial focus is Cancel. `vfToast` calls `refresh()` after a locale change to update its region/dismiss labels.
+- `vfGrid` with `onRowClick`: each row is a tab stop and Enter or Space on it calls `onRowClick` (without it rows are not focusable). In your own DOM listener `event.target` may be the icon inside a sort header: use `event.target.closest('[data-action="sort"]')` (a delegate already gives the button as `e.target`). `vfGrid`, `vfGridAg` and `vfGridTabulator` all have `setValue(keys)` (select rows by key, no `onSelect`).
+- `vfTree` keeps the focus on its item when it opens or closes (a focused item that gets hidden gives the focus to its parent). Like `setValue`, `select(id)` of `vfTabs` reports nothing: `onChange` is for the user's click or keys. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
 - `vfChipsInput` snapshots `label`/`hint`/`placeholder` in its state at creation: on a locale change call `setState` with the new texts (or recreate it).
 
 ## Examples, starter and prompt kit
@@ -786,7 +786,7 @@ A Leaflet sample with the three levels side by side is in `layer2/examples/third
 
 ### Official adapters
 
-They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
+They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. All three grids have `setValue(keys)` (select rows by key, without `onSelect`). The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
 
 | Adapter | File | Vendor (checked version) | License | IE11 |
 |---|---|---|---|---|
@@ -1050,6 +1050,7 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 - Every `vs*` takes `id`, `ref` (`data-ref`), `action` (`data-action`), `className` and `describedBy`. Give a form control `label`, `hint` or `error` and it is wrapped in a linked field.
 - Every string prop is escaped. Pass markup with `vf.html`.
 - The slots of `vs*` (vsCard `body` and the like) take markup only. For a working component inside one, leave an empty element with an `id` and add `{ targetId, component }` to your component's `childs`. The content of vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal and vfDrawer takes an instance as is and keeps it alive across re-renders.
+- Keyboard: a `vfGrid` with `onRowClick` has rows you can Tab to, and Enter or Space does what a click does. `vfTree` keeps the focus when it opens or closes.
 - Delegate events on `data-action`; the `vf-*` classes are for design only.
 - Built-in texts are message keys. Change them with props or `vf.i18n.add`.
 - `vf.vsMark('core' | 'ui' | 'class')` is the vfunc mark: it names the highest layer (1, 2, 3) an app uses. It is optional, for beside the title. The label is a product name and is not translated; only the tooltip is the message `mark.builtWith`. The second argument `{ href, title, className }` changes it.
@@ -2850,7 +2851,7 @@ interface VfTabsProps extends Omit<VsTabsProps, 'tabs'> {
   tabs: Array<{ id: string; label: VsContent; content?: VfSlot; disabled?: boolean }>;
   onChange?: (e: VfUiEvent<{ id: string; index: number }>) => void;
 }
-// Click, arrow keys (following dir="rtl"), Home and End.
+// Click, arrow keys (following dir="rtl"), Home and End. onChange reports what the user chose; select(id) and setValue(id) change the tab without calling it.
 function vfTabs(props: VfTabsProps): VfValueInstance<string | null, { select(id: string): void }>;
 ```
 
