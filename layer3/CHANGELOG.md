@@ -4,9 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-16
+
 ### Changed
+- `dist/vfunc-full.*` holds `vfunc` 1.4.1 (it held 1.4.0).
 - Documented (types, AI kit, site): `select(id)` of `VTabs`, `VTabBar`, `VHTabBar` and `VVTabBar` fires no `change` event, like `setValue`. The behaviour is the same as before.
-- With the next `vfunc` release, without a change here: `setValue(keys)` of `VGridAg` and `VGridTabulator` works (it threw), rows of `VGrid` take keyboard focus (Enter or Space fires `rowClick`), and `VTree` keeps the focus when it opens or closes.
+- With `vfunc` 1.4.1, without a change here: `setValue(keys)` of `VGridAg` and `VGridTabulator` works (it threw), rows of `VGrid` take keyboard focus (Enter or Space fires `rowClick`), and `VTree` keeps the focus when it opens or closes.
 
 ## [0.8.1] - 2026-12-10
 
