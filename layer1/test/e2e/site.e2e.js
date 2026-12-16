@@ -137,8 +137,8 @@ test('islands: theme, copy, search, navigation and the home demo', async () => {
 test('GNB: the order, the current item on the landing, a product page and a doc page, the layer label', async () => {
   // Each layer's item also carries the vfunc mark with its layer number.
   const layers = ['vfunc L1', 'vfunc-ui L2', 'vfunc-class L3'];
-  const expected = { ko: layers.concat('문서', '바니 패밀리'), en: layers.concat('Docs', 'Vani family') };
-  const hrefs = ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html'];
+  const expected = { ko: layers.concat('문서', '바니 패밀리', '무작정 시작'), en: layers.concat('Docs', 'Vani family', 'Prompt Builder') };
+  const hrefs = (lang) => ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', '../projects/PromptBuilder/index.html?lang=' + lang];
   const cases = [['index', null], ['vfunc', 0], ['vfunc-ui', 1], ['vfunc-class', 2], ['guide', 3], ['class-forms', 3], ['privacy', 3], ['family', 4], ['vani', null]];
   for (const lang of ['ko', 'en']) {
     for (const [slug, current] of cases) {
@@ -146,14 +146,14 @@ test('GNB: the order, the current item on the landing, a product page and a doc 
       try {
         const items = await page.$$eval('.topbar__nav a', (as) => as.map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('aria-current')]));
         assert.deepEqual(items.map((i) => i[0]), expected[lang], lang + '/' + slug);
-        assert.deepEqual(items.map((i) => i[1]), hrefs);
+        assert.deepEqual(items.map((i) => i[1]), hrefs(lang));
         assert.deepEqual(items.map((i) => i[2]), items.map((i, n) => (n === current ? 'page' : null)), lang + '/' + slug + ' current');
         assert.equal(await page.getAttribute('.topbar__brand', 'href'), './index.html');
         assert.equal(await page.getAttribute('.topbar__brand', 'aria-current'), slug === 'index' ? 'page' : null);
         assert.equal(await page.getAttribute('[data-ref="vani-gallery"]', 'aria-current'), slug === 'vani' ? 'page' : null);
-        // brand | layers | Docs | vani family | search | gallery | language | GitHub | theme, in this order
+        // brand | layers | Docs | vani family | Prompt Builder | search | gallery | language | GitHub | theme, in this order
         const order = await page.$$eval('.topbar__brand, .topbar__nav a, .topbar__tools > *', (els) => els.map((e) => e.id || e.getAttribute('data-ref') || e.getAttribute('href') || e.className));
-        assert.deepEqual(order.slice(6), ['search-open', 'vani-gallery', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+        assert.deepEqual(order.slice(7), ['search-open', 'vani-gallery', 'other-lang', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
         const label = await page.locator('.page__layer').count();
         assert.equal(label, ['guide', 'class-forms', 'privacy'].indexOf(slug) >= 0 ? 1 : 0, slug + ' layer label');
         if (slug === 'class-forms') assert.equal(await page.textContent('.page__layer'), 'vfunc-class');
@@ -182,8 +182,8 @@ test('phone: only the brand and the menu button; the panel has the same items, t
       assert.equal(await page.isVisible('#site-nav'), false);
       await page.click('#nav-toggle');
       assert.equal(await page.getAttribute('#nav-toggle', 'aria-expanded'), 'true');
-      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 10).map((e) => e.getAttribute('href') || e.id));
-      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', 'search-open', './vani.html', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
+      const names = await page.$$eval('#site-menu a, #site-menu button', (els) => els.filter((e) => e.offsetParent !== null).slice(0, 11).map((e) => e.getAttribute('href') || e.id));
+      assert.deepEqual(names, ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', '../projects/PromptBuilder/index.html?lang=en', 'search-open', './vani.html', '../ko/' + slug + '.html', 'https://github.com/vidkid-indy/vfunc', 'theme-toggle']);
       assert.equal(await page.locator('.menu__docs .sidenav__link').first().isVisible(), docs, 'docs navigation follows on doc pages');
       if (docs) assert.equal(await page.locator('.menu__docs [aria-current="page"]').count(), 1);
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
@@ -730,13 +730,13 @@ test('the vani gallery page: images load, category filter works, lightbox opens,
     await context.close();
   }
 });
-test('the vani family page: three members with their pictures and marks, and the learning app opens from its card (D-064)', async () => {
+test('the vani family page: four members with their pictures and marks, and the learning app opens from its card (D-064)', async () => {
   for (const [lang, openLabel] of [['ko', '열어 보기'], ['en', 'Open it']]) {
     const { page, context, problems } = await open('/' + lang + '/family.html', { locale: lang === 'ko' ? 'ko-KR' : 'en-US' });
     try {
       const cards = page.locator('[data-ref="family-card"]');
-      assert.equal(await cards.count(), 3);
-      assert.deepEqual(await page.$$eval('[data-ref="family-card"] .vf-mark', (els) => els.map((e) => e.getAttribute('data-layer'))), ['core', 'ui', 'ui']);
+      assert.equal(await cards.count(), 4);
+      assert.deepEqual(await page.$$eval('[data-ref="family-card"] .vf-mark', (els) => els.map((e) => e.getAttribute('data-layer'))), ['core', 'ui', 'ui', 'ui']);
       await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
       // VaniMemo is public: homepage and source buttons, plus the steps to run it
       const memoButtons = page.locator('#member-vanimemo a.button');

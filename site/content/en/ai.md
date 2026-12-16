@@ -2,6 +2,8 @@
 
 The rules file, the reference and the prompts to give AI coding tools. What to give and which prompts to use differ by layer (vfunc, vfunc-ui, vfunc-class). The steps for building an app with the starter are in [Starter and AI](starter.md).
 
+> **Start right away**: Open the [Vani Prompt Builder](../projects/PromptBuilder/index.html?lang=en) in your browser to check your platform, architecture and layout (SPA, SDI, MDI, tabs) and copy a ready-to-paste prompt with the vfunc rules and checklists included.
+
 ## Give these first
 
 | File | Use |

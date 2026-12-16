@@ -250,8 +250,10 @@ test('built pages: the global navigation and its current item, the docs groups, 
       for (const p of config.pages) {
         const html = page(p.slug);
         const links = [...nav(html).matchAll(/<a class="topbar__link" href="([^"]+)"( aria-current="page")?>([^<]+)(?:<span class="vf-mark topbar__layer"[^>]*>.*?<\/span>)?<\/a>/g)];
-        assert.deepEqual(links.map((m) => m[1]), ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html'], lang + '/' + p.slug + ' GNB order');
+        const builderHref = '../projects/PromptBuilder/index.html?lang=' + lang;
+        assert.deepEqual(links.map((m) => m[1]), ['./vfunc.html', './vfunc-ui.html', './vfunc-class.html', './getting-started.html', './family.html', builderHref], lang + '/' + p.slug + ' GNB order');
         assert.equal(links[3][3], texts[lang].docs);
+        assert.equal(links[5][3], texts[lang].quickStart);
         assert.deepEqual([...nav(html).matchAll(/class="vf-mark topbar__layer" data-layer="\d" data-tip="([^"]+)" role="img" aria-label="[^"]+">([^<]+)</g)].map((m) => m[2] + ' = ' + m[1]), ['L1 = layer 1 · vfunc core', 'L2 = layer 2 · vfunc ui', 'L3 = layer 3 · vfunc class'], lang + '/' + p.slug + ' layer marks');
         const current = links.filter((m) => m[2]).map((m) => m[1]);
         assert.deepEqual(current, p.product ? ['./' + p.slug + '.html'] : p.group ? ['./getting-started.html'] : p.family ? ['./family.html'] : [], lang + '/' + p.slug + ' current item');

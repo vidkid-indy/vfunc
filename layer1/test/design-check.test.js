@@ -97,4 +97,7 @@ test('the starter and the layer 2 and 3 examples pass', () => {
   // Learn vfunc with Vani, the vani family's learning app (D-064)
   const learn = designCheck(join(ROOT, 'projects/LearnVfuncWithVani'), { tokens: '../../layer1/css/vfunc.tokens.css' });
   assert.deepEqual(rules(learn), []);
+  // Vani Prompt Builder, the vani family's prompt app
+  const builder = designCheck(join(ROOT, 'projects/PromptBuilder'), { tokens: '../../layer1/css/vfunc.tokens.css' });
+  assert.deepEqual(rules(builder), []);
 });
