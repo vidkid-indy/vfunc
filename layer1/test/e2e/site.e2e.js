@@ -624,7 +624,7 @@ test('no sideways scroll from 320 to 1440px on the landing, a product page and a
     // window was 320px); it was not reproduced outside the test run, so the test does not start with that resize.
     const { page, context, problems } = await open(path, { viewport: { width: 320, height: 800 } });
     try {
-      for (const width of [320, 375, 760, 761, 900, 1100, 1440]) {
+      for (const width of [320, 375, 760, 860, 861, 1081, 1181, 1440]) {
         await page.setViewportSize({ width, height: 800 });
         // folded prompts and answers opened at this width: the longest content must not widen the page either
         await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
@@ -761,7 +761,7 @@ test('the vani family page: four members with their pictures and marks, and the 
 });
 
 test('the top bar fits beside the new item: no sideways scroll from a tablet to a wide screen', async () => {
-  for (const width of [390, 761, 900, 1024, 1280]) {
+  for (const width of [390, 860, 861, 1024, 1081, 1181, 1280]) {
     const { page, context } = await open('/ko/family.html', { viewport: { width: width, height: 800 } });
     try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'width ' + width);

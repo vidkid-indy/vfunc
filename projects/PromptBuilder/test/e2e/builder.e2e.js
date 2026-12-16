@@ -198,7 +198,7 @@ test('the texts of both languages have the same keys', async () => {
 });
 
 test('no sideways scroll on any tab from a phone to a wide screen, light and dark', async () => {
-  for (const width of [390, 768, 1024, 1360]) {
+  for (const width of [390, 768, 861, 1024, 1081, 1181, 1360]) {
     await withPage('lang=en', { viewport: { width, height: 800 }, colorScheme: width === 768 ? 'dark' : 'light' }, async (page) => {
       for (const mode of ['simple', 'detailed', 'common', 'guide']) {
         await page.click('[data-action="switch-mode"][data-value="' + mode + '"]');

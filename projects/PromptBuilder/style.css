@@ -125,18 +125,16 @@ a {
 .topbar__theme[data-state="light"] [data-icon="light"],
 .topbar__theme[data-state="dark"] [data-icon="dark"] { display: block; }
 
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
   .topbar { padding-inline: var(--vf-space-4); gap: var(--vf-space-2); }
   .topbar__panel { gap: var(--vf-space-1); }
   .topbar__brand { font-size: var(--vf-font-size-lg); }
-}
-@media (max-width: 960px) {
   .topbar__link, .topbar__button { padding-inline: var(--vf-space-1); font-size: var(--vf-font-size-sm); }
 }
-@media (min-width: 761px) and (max-width: 1080px) {
+@media (min-width: 861px) and (max-width: 1180px) {
   .topbar__sep, .vf-mark.topbar__layer { display: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .topbar { flex-wrap: wrap; padding: var(--vf-space-2) var(--vf-space-4); }
   .topbar__menu { display: inline-flex; align-items: center; }
   .topbar__panel { display: none; flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: var(--vf-space-3); max-block-size: calc(100vh - 4rem); overflow-y: auto; padding-block: var(--vf-space-2) var(--vf-space-3); }

@@ -169,7 +169,7 @@ for (const lang of ['ko', 'en']) {
 test('landing: full width from a phone to a desktop, no sideways scroll', async () => {
   const { page, context, problems } = await open('/ko/index.html');
   try {
-    for (const width of [320, 375, 760, 761, 900, 1070, 1100, 1101, 1440]) {
+    for (const width of [320, 375, 760, 761, 860, 861, 1080, 1081, 1100, 1101, 1181, 1440]) {
       await page.setViewportSize({ width, height: 800 });
       const r = await page.evaluate(() => ({
         view: document.documentElement.clientWidth,
