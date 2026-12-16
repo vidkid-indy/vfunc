@@ -194,6 +194,7 @@ function vfGridAg(props) {
   const p = props || {};
   let api = null;
   let unsubscribe = null;
+  let wanted = null;
   const state = stateOf(p, "grid-ag", {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -206,6 +207,14 @@ function vfGridAg(props) {
     return "<span>" + default2.esc(default2.t("emptyState.title")) + "</span>";
   }
   __name(noRows, "noRows");
+  function selectKeys(keys) {
+    if (state.selectable === "none") return;
+    const list = state.selectable === "single" ? keys.slice(0, 1) : keys;
+    api.forEachNode(function(node) {
+      node.setSelected(list.indexOf(String(node.id)) >= 0, false, "api");
+    });
+  }
+  __name(selectKeys, "selectKeys");
   return instance({
     state,
     render: /* @__PURE__ */ __name(function(s) {
@@ -232,7 +241,13 @@ function vfGridAg(props) {
       setPage: /* @__PURE__ */ __name(function(page) {
         if (api) api.paginationGoToPage(Math.max(1, Math.floor(Number(page) || 1)) - 1);
       }, "setPage"),
+      setValue: /* @__PURE__ */ __name(function(keys) {
+        const list = (keys || []).map(String);
+        if (api) selectKeys(list);
+        else wanted = list;
+      }, "setValue"),
       getValue: /* @__PURE__ */ __name(function() {
+        if (!api && wanted) return wanted.slice();
         const rows = api ? api.getSelectedRows() : [];
         const keys = [];
         for (let i = 0; i < rows.length; i++) keys.push(rowKeyOf(rows[i], this.state.rowKey));
@@ -276,6 +291,8 @@ function vfGridAg(props) {
       }, p.options);
       api = lib.createGrid(host, options);
       self.state.instance = api;
+      if (wanted) selectKeys(wanted);
+      wanted = null;
       unsubscribe = default2.i18n.subscribe(function() {
         if (api) api.setGridOption("overlayNoRowsTemplate", noRows());
       });

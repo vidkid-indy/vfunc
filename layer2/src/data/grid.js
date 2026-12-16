@@ -135,6 +135,7 @@ function render(s) {
     rowKey: '__vfKey',
     selected: s.selected,
     rowAction: 'row',
+    __vfRowFocus: s.rowFocus,
     caption: s.caption,
     emptyText: s.emptyText,
     loading: s.loading,
@@ -161,7 +162,8 @@ function render(s) {
  * @param {boolean} [props.loading]
  * @param {*} [props.caption] - the table's accessible name
  * @param {*} [props.emptyText]
- * @param {function} [props.onRowClick] - ({ sender, event, data: { row, key, index } }) — not for clicks on controls in the row
+ * @param {function} [props.onRowClick] - ({ sender, event, data: { row, key, index } }) — not for clicks on controls in the row.
+ *   With it each row is a tab stop, and Enter or Space on the row calls it too
  * @param {function} [props.onSelect] - ({ sender, event, data: { keys, rows } })
  * @param {function} [props.onSort] - ({ sender, event, data: { key, dir } })
  * @param {function} [props.onPage] - ({ sender, event, data: { page } })
@@ -183,6 +185,12 @@ export function vfGrid(props) {
     sender.setState({ selected: keys });
     emit(p.onSelect, sender, event, { keys: keys.slice(), rows: rowsByKey(sender.state, keys) });
   }
+  function rowClick(e) {
+    const key = e.target.getAttribute('data-value');
+    const index = Number(e.target.getAttribute('data-index'));
+    const rows = rowsByKey(e.sender.state, [key]);
+    emit(p.onRowClick, e.sender, e.event, { row: rows[0] || null, key: key, index: index });
+  }
   function applyHeight(self) {
     const box = self.ids[self.state.id + '-scroll'];
     const h = self.state.height;
@@ -195,6 +203,7 @@ export function vfGrid(props) {
     mode: p.mode === 'server' ? 'server' : 'client',
     selectable: selectable,
     selected: [],
+    rowFocus: typeof p.onRowClick === 'function',
     page: Math.max(1, Math.floor(Number(p.page) || 1)),
     sort: p.sort || null,
     instance: null
@@ -264,10 +273,19 @@ export function vfGrid(props) {
           for (let node = e.event.target; node && node !== e.target; node = node.parentNode) {
             if (/^(A|BUTTON|INPUT|SELECT|TEXTAREA|LABEL)$/.test(node.tagName)) return;
           }
-          const key = e.target.getAttribute('data-value');
-          const index = Number(e.target.getAttribute('data-index'));
-          const rows = rowsByKey(e.sender.state, [key]);
-          emit(p.onRowClick, e.sender, e.event, { row: rows[0] || null, key: key, index: index });
+          rowClick(e);
+        }
+      },
+      {
+        selector: '[data-action="row"]',
+        eventType: 'keydown',
+        onEvent: function (e) {
+          const key = e.event.key;
+          // Only keys on the row itself: a control inside the row keeps its own keys.
+          if (!e.sender.state.rowFocus || e.event.target !== e.target || e.event.repeat) return;
+          if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return;
+          e.event.preventDefault(); // Space would scroll the page
+          rowClick(e);
         }
       }
     ],

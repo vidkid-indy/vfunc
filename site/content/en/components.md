@@ -26,6 +26,7 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 - Every `vs*` takes `id`, `ref` (`data-ref`), `action` (`data-action`), `className` and `describedBy`. Give a form control `label`, `hint` or `error` and it is wrapped in a linked field.
 - Every string prop is escaped. Pass markup with `vf.html`.
 - The slots of `vs*` (vsCard `body` and the like) take markup only. For a working component inside one, leave an empty element with an `id` and add `{ targetId, component }` to your component's `childs`. The content of vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal and vfDrawer takes an instance as is and keeps it alive across re-renders.
+- Keyboard: a `vfGrid` with `onRowClick` has rows you can Tab to, and Enter or Space does what a click does. `vfTree` keeps the focus when it opens or closes.
 - Delegate events on `data-action`; the `vf-*` classes are for design only.
 - Built-in texts are message keys. Change them with props or `vf.i18n.add`.
 - `vf.vsMark('core' | 'ui' | 'class')` is the vfunc mark: it names the highest layer (1, 2, 3) an app uses. It is optional, for beside the title. The label is a product name and is not translated; only the tooltip is the message `mark.builtWith`. The second argument `{ href, title, className }` changes it.

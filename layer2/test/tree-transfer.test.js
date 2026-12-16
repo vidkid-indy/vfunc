@@ -314,3 +314,35 @@ test('vfTransfer: setValue, setItems; a disabled item is not moved', async () =>
   assert.deepEqual(t.getValue(), ['a']);
   t.destroy();
 });
+
+test('vfTree: focus stays on the item when the arrow keys or the toggle open and close it', () => {
+  const tree = mounted(vfTree({ items: ITEMS }));
+  const focused = () => document.activeElement.getAttribute('data-value');
+  item(tree, 'a').focus();
+  key(item(tree, 'a'), 'ArrowRight');
+  assert.equal(item(tree, 'a').getAttribute('aria-expanded'), 'true');
+  assert.equal(focused(), 'a', 'focus after opening');
+  assert.equal(document.activeElement, item(tree, 'a'), 'the element of the new markup');
+  key(item(tree, 'a'), 'ArrowLeft');
+  assert.equal(item(tree, 'a').getAttribute('aria-expanded'), 'false');
+  assert.equal(focused(), 'a', 'focus after closing');
+  item(tree, 'c').focus();
+  click(item(tree, 'c').querySelector('[data-action="toggle"]'));
+  assert.equal(focused(), 'c', 'focus after the toggle');
+  assert.equal(item(tree, 'c').getAttribute('tabindex'), '0', 'the focused item holds the tab stop');
+  tree.destroy();
+});
+
+test('vfTree: collapse() moves focus from a hidden item to its parent; it never takes focus from outside', () => {
+  const tree = mounted(vfTree({ items: ITEMS, expanded: ['a'] }));
+  item(tree, 'a1').focus();
+  tree.collapse('a');
+  assert.equal(document.activeElement, item(tree, 'a'));
+  const outside = document.createElement('button');
+  document.body.appendChild(outside);
+  outside.focus();
+  tree.expand('a');
+  assert.equal(document.activeElement, outside);
+  outside.remove();
+  tree.destroy();
+});

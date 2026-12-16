@@ -279,3 +279,42 @@ test('vfChart: focusable marks with a tooltip, onClick, legend toggles, setData 
   assert.equal(chart.instance, null);
   chart.destroy();
 });
+
+const keydown = (element, name, init) => {
+  const event = new window.KeyboardEvent('keydown', Object.assign({ key: name, bubbles: true, cancelable: true }, init || {}));
+  element.dispatchEvent(event);
+  return event;
+};
+
+test('vfGrid: with onRowClick each row takes keyboard focus, and Enter or Space clicks it; keys in a control belong to the control', async () => {
+  const onRowClick = recorder();
+  const grid = await vfGrid({
+    columns: [{ key: 'name', label: 'Name' }, { key: 'x', label: '', render: () => vf.html`<button>edit</button>` }],
+    data: USERS.slice(0, 2), onRowClick, selectable: true
+  }).mount(document.body);
+  const row = (key) => grid.$node.querySelector('tr[data-value="' + key + '"]');
+  assert.deepEqual(Array.from(grid.$node.querySelectorAll('tbody tr')).map((tr) => tr.getAttribute('tabindex')), ['0', '0']);
+  row('u2').focus();
+  assert.equal(document.activeElement, row('u2'));
+  assert.equal(keydown(row('u2'), 'Enter').defaultPrevented, true);
+  assert.equal(keydown(row('u2'), ' ').defaultPrevented, true, 'Space does not scroll the page');
+  assert.deepEqual(onRowClick.calls.map((e) => [e.data.key, e.data.row.name, e.data.index]), [['u2', 'Grace', 1], ['u2', 'Grace', 1]]);
+  assert.equal(keydown(row('u1').querySelector('button'), 'Enter').defaultPrevented, false);
+  keydown(row('u1').querySelector('[data-action="select-row"]'), ' ');
+  keydown(row('u1'), 'a');
+  keydown(row('u1'), 'Enter', { repeat: true });
+  assert.equal(onRowClick.calls.length, 2);
+  row('u2').focus();
+  grid.refresh();
+  assert.equal(document.activeElement, row('u2'), 'focus stays on the row after a refresh');
+  grid.destroy();
+});
+
+test('vfGrid: without onRowClick the rows are not tab stops; a click on the sort icon sorts like a click on the button', async () => {
+  const onSort = recorder();
+  const grid = await vfGrid({ columns: [{ key: 'name', label: 'Name', sortable: true }], data: USERS.slice(0, 2), onSort }).mount(document.body);
+  assert.equal(grid.$node.querySelector('tbody tr[tabindex]'), null);
+  click(grid.$node.querySelector('[data-action="sort"] [aria-hidden="true"]'));
+  assert.deepEqual(onSort.calls.map((e) => [e.data.key, e.data.dir]), [['name', 'asc']]);
+  grid.destroy();
+});

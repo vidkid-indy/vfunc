@@ -298,6 +298,32 @@ test('vfTree: the arrow opens, the keys move and select; vfTransfer: check, then
   assert.equal(await page.locator('#roles [data-side="target"] input').count(), 2);
 });
 
+test('keyboard: a vfGrid row takes focus and Enter or Space clicks it; vfTree keeps focus when it opens and closes', async () => {
+  const active = () => page.evaluate(() => document.activeElement.getAttribute('data-value'));
+  const tag = () => page.evaluate(() => document.activeElement.tagName);
+  // Tab from the header's "select all" goes through the headers to the first row.
+  await page.focus('#people [data-action="select-all"]');
+  for (let i = 0; i < 4 && (await tag()) !== 'TR'; i++) await page.keyboard.press('Tab');
+  assert.equal(await tag(), 'TR');
+  const first = await active();
+  await page.keyboard.press('Enter');
+  await waitLog('grid row ' + first);
+  await page.evaluate(() => { document.getElementById('log').textContent = ''; });
+  await page.keyboard.press('Space');
+  await waitLog('grid row ' + first);
+
+  await page.focus('#places [role="treeitem"][data-value="eu"]');
+  await page.keyboard.press('ArrowLeft');
+  await waitLog('tree close eu');
+  assert.equal(await active(), 'eu');
+  await page.keyboard.press('ArrowRight');
+  await waitLog('tree open eu');
+  assert.equal(await active(), 'eu');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await active(), 'se');
+  assert.deepEqual(problems, []);
+});
+
 test('switching the language re-renders the messages', async () => {
   await page.click('#lang [data-value="ko"]');
   await page.waitForFunction(() => document.querySelector('#pages').getAttribute('aria-label') === '페이지 이동');

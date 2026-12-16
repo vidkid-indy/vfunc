@@ -14,7 +14,7 @@ A Leaflet sample with the three levels side by side is in `layer2/examples/third
 
 ## Official adapters
 
-They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
+They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. All three grids have `setValue(keys)` (select rows by key, without `onSelect`). The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
 
 | Adapter | File | Vendor (checked version) | License | IE11 |
 |---|---|---|---|---|

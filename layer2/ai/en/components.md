@@ -1115,7 +1115,7 @@ interface VfTabsProps extends Omit<VsTabsProps, 'tabs'> {
   tabs: Array<{ id: string; label: VsContent; content?: VfSlot; disabled?: boolean }>;
   onChange?: (e: VfUiEvent<{ id: string; index: number }>) => void;
 }
-// Click, arrow keys (following dir="rtl"), Home and End.
+// Click, arrow keys (following dir="rtl"), Home and End. onChange reports what the user chose; select(id) and setValue(id) change the tab without calling it.
 function vfTabs(props: VfTabsProps): VfValueInstance<string | null, { select(id: string): void }>;
 ```
 

@@ -37,7 +37,7 @@ You are wrapping a third-party browser library (a map, an editor, a date picker,
 
 ## Contracts (L2)
 - **Base (every kind):** `.instance`, `refresh()`, `destroy()` (twice is safe), `lib` injection, callbacks with `{ sender, event, data }`, nothing left after destroy, survives a parent refresh.
-- **Grid:** props `columns [{ key, label, align, sortable, render(row) }]`, `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `options`, `lib`; methods `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `setPage`, `refresh`, `destroy`.
+- **Grid:** props `columns [{ key, label, align, sortable, render(row) }]`, `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `options`, `lib`; methods `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `getValue`, `setValue(keys)`, `setPage`, `refresh`, `destroy`.
 - **Chart:** props `type ('bar' | 'line' | 'area' | 'pie' | 'donut')`, `data { labels, series: [{ name, data }] }`, `height`, `onClick`, `options`, `lib`; methods `setData`, `setType`, `resize`, `destroy`. Colors from `--vf-chart-1 … 8`.
 - **Editor:** `getValue`, `setValue`, `setReadOnly`, `focus`, `onChange`.
 

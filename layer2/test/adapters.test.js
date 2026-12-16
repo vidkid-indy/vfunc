@@ -50,6 +50,18 @@ const mockAgGrid = {
       getSelectedRows() { return this.selected.slice(); },
       deselectAll() { this.selected = []; o.onSelectionChanged({ source: 'api', api: this }); },
       paginationGoToPage(n) { this.page = n; this.draw(); },
+      forEachNode(fn) {
+        const self = this;
+        this.rows.forEach((row) => fn({
+          id: o.getRowId({ data: row }),
+          setSelected(on, clear, source) {
+            const at = self.selected.indexOf(row);
+            if (on && at < 0) self.selected = o.rowSelection.mode === 'singleRow' ? [row] : self.selected.concat([row]);
+            if (!on && at >= 0) self.selected = self.selected.filter((r) => r !== row);
+            o.onSelectionChanged({ source: source || 'api', api: self });
+          }
+        }));
+      },
       getColumnState() { return o.columnDefs.map((c) => ({ colId: c.colId, sort: this.sort && this.sort.key === c.colId ? this.sort.dir : null })); },
       destroy() { while (host.firstChild) host.removeChild(host.firstChild); }
     };
@@ -93,6 +105,15 @@ class MockTabulator {
   setData(rows) { this.rows = rows.slice(); this.draw(); return Promise.resolve(); }
   setColumns(columns) { this.o.columns = columns; this.draw(); }
   getSelectedData() { return this.selected.slice(); }
+  getRows() {
+    return this.rows.map((row) => ({
+      getData: () => row,
+      select: () => {
+        if (this.selected.indexOf(row) < 0) this.selected = this.o.selectableRows === 1 ? [row] : this.selected.concat([row]);
+        this.fire('rowSelectionChanged', this.selected.slice());
+      }
+    }));
+  }
   deselectRow() { this.selected = []; this.fire('rowSelectionChanged', []); }
   setPage(n) { this.page = n; this.draw(); return Promise.resolve(); }
   destroy() { if (this.timer) clearTimeout(this.timer); while (this.host.firstChild) this.host.removeChild(this.host.firstChild); }

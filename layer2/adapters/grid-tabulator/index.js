@@ -37,6 +37,8 @@ export function vfGridTabulator(props) {
   let pending = [];
   let unsubscribe = null;
   let lastSort = '';
+  let loading = null; // the promise of the last setData while the vendor is still loading it
+  let silent = false; // a selection made by setValue is not reported
   const state = stateOf(p, 'grid-tabulator', {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -53,6 +55,22 @@ export function vfGridTabulator(props) {
     return undefined;
   }
 
+  /** Selects these rows and no others. */
+  function selectKeys(t, keys) {
+    if (state.selectable === 'none') return;
+    const list = state.selectable === 'single' ? keys.slice(0, 1) : keys;
+    silent = true;
+    try {
+      t.deselectRow();
+      const rows = t.getRows();
+      for (let i = 0; i < rows.length; i++) {
+        if (list.indexOf(rowKeyOf(rows[i].getData(), state.rowKey)) >= 0) rows[i].select();
+      }
+    } finally {
+      silent = false;
+    }
+  }
+
   return instance({
     state: state,
     render: function (s) { return hostMarkup(s, 'vf-grid-tabulator'); },
@@ -60,7 +78,15 @@ export function vfGridTabulator(props) {
       setData: function (data) {
         this.state.data = (data || []).slice();
         const rows = this.state.data;
-        return whenBuilt(function (t) { return t.setData(rows); });
+        return whenBuilt(function (t) {
+          const done = t.setData(rows);
+          if (done && done.then) {
+            loading = done;
+            const settled = function () { if (loading === done) loading = null; };
+            done.then(settled, settled);
+          }
+          return done;
+        });
       },
       getData: function () { return this.state.data.slice(); },
       setColumns: function (columns) {
@@ -73,6 +99,13 @@ export function vfGridTabulator(props) {
       setPage: function (page) {
         const n = Math.max(1, Math.floor(Number(page) || 1));
         return whenBuilt(function (t) { return t.setPage(n); });
+      },
+      setValue: function (keys) {
+        const list = (keys || []).map(String);
+        return whenBuilt(function (t) {
+          if (!loading) return selectKeys(t, list);
+          return loading.then(function () { if (table === t) selectKeys(t, list); });
+        });
       },
       getValue: function () {
         const rows = this.getSelection();
@@ -107,7 +140,7 @@ export function vfGridTabulator(props) {
         emit(p.onRowClick, self, e, { row: row.getData(), key: String(row.getIndex()), index: row.getPosition() });
       });
       table.on('rowSelectionChanged', function (data) {
-        if (!built) return;
+        if (!built || silent) return;
         const keys = [];
         for (let i = 0; i < data.length; i++) keys.push(rowKeyOf(data[i], s.rowKey));
         emit(p.onSelect, self, null, { keys: keys, rows: data });
@@ -129,6 +162,7 @@ export function vfGridTabulator(props) {
       table = null;
       built = false;
       pending = [];
+      loading = null;
       unsubscribe = null;
       self.state.instance = null;
     }

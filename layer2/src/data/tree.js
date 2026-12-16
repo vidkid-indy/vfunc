@@ -195,11 +195,23 @@ export function vfTree(props) {
     const s = sender.state;
     const item = find(s.items, id);
     if (!kidsOf(item) || hasValue(s.expanded, id) === open) return;
+    // The redraw replaces the items: remember which one has the focus, to give it back.
+    const active = document.activeElement;
+    let held = active && sender.$node.contains(active) ? active.getAttribute('data-value') : null;
     const next = [];
     for (let i = 0; i < s.expanded.length; i++) if (s.expanded[i] !== id) next.push(s.expanded[i]);
     if (open) next.push(id);
     s.expanded = next;
+    if (held !== null) {
+      // A focused item below a closed parent leaves the screen: the parent takes the focus.
+      const rows = visible(s.items, next, null, 1, []);
+      let shown = false;
+      for (let i = 0; i < rows.length; i++) if (rows[i].id === held) shown = true;
+      if (!shown) held = id;
+      s.active = held;
+    }
     sender.refresh();
+    if (held !== null) focusOn(sender, held);
     if (event) emit(p.onToggle, sender, event, { id: id, open: open, expanded: next.slice() });
   }
   function choose(sender, event, id) {

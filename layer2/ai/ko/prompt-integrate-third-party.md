@@ -37,7 +37,7 @@ vfunc.js 앱에서 쓸 수 있도록 서드파티 브라우저 라이브러리(�
 
 ## 계약 (L2)
 - **기본(모든 종류):** `.instance`, `refresh()`, `destroy()`(두 번 불러도 안전), `lib` 주입, `{ sender, event, data }` 콜백, destroy 뒤 남는 것 없음, 부모 refresh 뒤에도 유지.
-- **Grid:** props `columns [{ key, label, align, sortable, render(row) }]`, `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `options`, `lib`, 메서드 `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `setPage`, `refresh`, `destroy`.
+- **Grid:** props `columns [{ key, label, align, sortable, render(row) }]`, `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `options`, `lib`, 메서드 `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `getValue`, `setValue(keys)`, `setPage`, `refresh`, `destroy`.
 - **Chart:** props `type ('bar' | 'line' | 'area' | 'pie' | 'donut')`, `data { labels, series: [{ name, data }] }`, `height`, `onClick`, `options`, `lib`, 메서드 `setData`, `setType`, `resize`, `destroy`. 색은 `--vf-chart-1 … 8`.
 - **Editor:** `getValue`, `setValue`, `setReadOnly`, `focus`, `onChange`.
 
