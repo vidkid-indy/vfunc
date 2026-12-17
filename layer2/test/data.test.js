@@ -132,12 +132,13 @@ test('vfChart: a size change is measured on the next frame, once, and not after 
     callback();
     callback();
     assert.equal(chart.state.width, 0, 'nothing is measured inside the observer callback');
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    // wait for a frame asked after the chart's own, not a fixed time (a busy machine may skip ahead)
+    await new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
     assert.equal(chart.state.width, 300, 'measured on the frame after');
     Object.defineProperty(chart.$node, 'clientWidth', { value: 500, configurable: true });
     callback();
     chart.destroy();
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await new Promise((resolve) => window.requestAnimationFrame(() => resolve()));
     assert.equal(chart.state.width, 300, 'a pending measure is cancelled by destroy');
     // Without requestAnimationFrame a timer does the same.
     const raf = window.requestAnimationFrame;
@@ -147,7 +148,8 @@ test('vfChart: a size change is measured on the next frame, once, and not after 
     Object.defineProperty(plain.$node, 'clientWidth', { value: 400, configurable: true });
     observers[observers.length - 1].fn();
     assert.equal(plain.state.width, 0);
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    // the same delay as the chart's timer, set later, so it runs after it
+    await new Promise((resolve) => setTimeout(resolve, 16));
     assert.equal(plain.state.width, 400);
     window.requestAnimationFrame = raf;
     plain.destroy();

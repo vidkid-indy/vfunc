@@ -5,21 +5,33 @@
 - 대상 버전: vfunc @VERSION@, vfunc-class @CLASS_VERSION@
 - 예제 페이지: @SITE@/ko/examples.html
 
-## 1. 실행 정보 (사용자가 채움)
+## 1. 실행 정보 (AI가 먼저 채우고 사용자가 확인)
 
-시작하기 전에 이 표를 확인합니다. **빈 필수 항목이 있으면 작업을 시작하지 말고 사용자에게 한 번에 물어봅니다.** 당신의 모델 이름, 버전, 추론 강도를 스스로 짐작해서 채우지 않습니다. 사용자도 모른다고 하면 `미확인`이라고 적습니다.
+작업을 시작하기 전에 아래 표를 채워 사용자에게 보여 줍니다.
 
-| 항목 | 값 |
-|---|---|
-| LLM 이름 (필수) | |
-| LLM 버전 (필수, 모델 ID나 빌드 번호) | |
-| 추론 강도 (필수, 예: low / medium / high / 없음) | |
-| 에이전트 이름 (필수, 예: Claude Code, OpenCode, Codex CLI) | |
-| 에이전트 버전 (필수) | |
-| 제공자·요금제 (선택) | |
-| 작업 폴더 (필수) | |
+1. **스스로 확인할 수 있는 값을 먼저 채웁니다.** 근거가 있는 값만 씁니다.
+   - 에이전트가 알려 준 정보: 시스템 프롬프트나 환경 정보에 적힌 모델 ID, 에이전트 이름, 작업 폴더
+   - 명령으로 확인한 값: 에이전트의 `--version`, 에이전트 설정 파일에 적힌 모델과 추론 강도, 운영체제 이름·버전·아키텍처
+   - 로컬에서 도는 모델이 보이면(예: `ollama ps`, LM Studio의 로컬 서버) 그 런타임 이름과 버전, 양자화
+2. **값마다 확인한 곳을 적습니다**(예: `opencode --version`, 시스템 프롬프트, 설정 파일 경로). 기억이나 짐작으로 채우지 않습니다. 특히 자기 모델의 이름과 버전은 스스로 알고 있다고 생각하는 값이 틀릴 수 있으니, 근거가 없으면 비워 둡니다.
+3. **채운 표를 보여 주고 한 번만 묻습니다.** "맞는지 확인하고, 빈 칸과 틀린 값만 알려 주세요"라고 묻고, 답을 받으면 시작합니다. 필수 항목이 모두 채워졌어도 이 확인은 받습니다.
+4. 사용자도 모르는 값은 `미확인`이라고 적습니다. 선택 항목은 비어 있어도 따로 묻지 않습니다. 사용자가 알려 주면 적습니다.
 
-나머지는 당신이 직접 확인해 기록합니다: 시작·종료 시각(시간대 포함), 운영체제, Node·Playwright·브라우저 세 개의 버전, 서브에이전트를 썼는지와 그 모델, 사용자가 도중에 개입한 횟수와 내용.
+| 항목 | 값 | 확인한 곳 |
+|---|---|---|
+| LLM 이름 (필수) | | |
+| LLM 버전 (필수, 모델 ID나 빌드 번호) | | |
+| 추론 강도 (필수, 예: low / medium / high / 없음) | | |
+| 에이전트 이름 (필수, 예: Claude Code, OpenCode, Codex CLI) | | |
+| 에이전트 버전 (필수) | | |
+| 작업 폴더 (필수) | | |
+| 제공자·요금제 (선택) | | |
+| 모델 실행 위치 (선택, 클라우드 / 로컬) | | |
+| 로컬 런타임과 양자화 (선택, 로컬일 때. 예: Ollama 0.13, Q4_K_M) | | |
+| 운영체제 (선택, 이름·버전·아키텍처. 예: Windows 11 Pro 24H2 x64) | | |
+| 하드웨어 (선택, 로컬 모델이면 CPU·메모리·GPU) | | |
+
+나머지는 당신이 직접 확인해 기록합니다: 시작·종료 시각(시간대 포함), Node·Playwright·브라우저 세 개의 버전, 서브에이전트를 썼는지와 그 모델, 사용자가 도중에 개입한 횟수와 내용.
 
 ### 보고서 ID
 
@@ -53,6 +65,11 @@
 - 아래 3절의 예제별 README
 
 **읽지 않는 자료:** 저장소의 예제 소스(`layer*/examples/` 안의 README가 아닌 파일), 예제 페이지의 소스 보기, 이전 테스트 결과. 실수로 읽었으면 어느 파일인지 보고서에 적습니다.
+
+**인코딩:** 위 자료와 vfunc의 모든 텍스트 파일(README, `.md`, `.txt`, `.js`, `.d.ts`, `.css`, `.html`, `.json`)은 **BOM 없는 UTF-8, 줄바꿈 LF**입니다. 서버도 `charset=utf-8`로 보냅니다. 처음부터 UTF-8로 읽고, 글자가 깨져 보이면 다시 받기 전에 읽는 방법을 고칩니다.
+- Windows PowerShell 5.1은 지정하지 않으면 시스템 코드페이지로 읽고 씁니다. 읽을 때 `Get-Content -Encoding UTF8 <파일>`, 내려받을 때 `curl.exe -sL <URL> -o <파일>`(받은 바이트를 그대로 저장)을 씁니다. `Invoke-WebRequest`의 `.Content`는 인코딩을 잘못 짐작할 수 있습니다.
+- Node는 `readFileSync(<파일>, 'utf8')`, `await (await fetch(<URL>)).text()`로 읽습니다.
+- 만드는 파일도 BOM 없는 UTF-8로 씁니다. PowerShell 5.1의 `Set-Content`와 `Out-File`은 기본이 UTF-8이 아니므로 Node나 에이전트의 파일 쓰기 도구를 씁니다. HTML에는 `<meta charset="utf-8">`을 둡니다.
 
 ## 3. 만들 예제
 
@@ -108,10 +125,10 @@ README에 적힌 동작을 만듭니다. 글과 데이터는 새로 써도 됩�
 {
   "format": "vfunc-examples-report/1",
   "id": "",
-  "llm": { "name": "", "version": "", "reasoningEffort": "" },
+  "llm": { "name": "", "version": "", "reasoningEffort": "", "hosting": "", "runtime": "" },
   "agent": { "name": "", "version": "", "provider": "" },
   "target": { "vfunc": "@VERSION@", "vfuncClass": "@CLASS_VERSION@" },
-  "environment": { "os": "", "node": "", "playwright": "", "chromium": "", "firefox": "", "webkit": "", "notes": "" },
+  "environment": { "os": "", "hardware": "", "node": "", "playwright": "", "chromium": "", "firefox": "", "webkit": "", "notes": "" },
   "run": { "startedAt": "", "finishedAt": "", "promptLanguage": "ko", "scope": "all", "fullRuns": 1, "subagents": "", "interventions": [] },
   "results": [
     { "example": "layer1/01-hello", "rules": "pass", "chromium": "pass", "firefox": "pass", "webkit": "pass", "note": "" }
@@ -134,7 +151,9 @@ README에 적힌 동작을 만듭니다. 글과 데이터는 새로 써도 됩�
 
 - `id`는 확장자를 뺀 파일 이름과 같습니다.
 - `results`에는 3절의 예제가 **모두** 한 줄씩 있습니다. 이름은 `layer1/01-hello`처럼 폴더 경로로 적습니다.
-- `environment`의 각 칸에는 이름과 버전만 적습니다. 덧붙일 말은 `notes`에 적습니다.
+- `environment`의 각 칸에는 이름과 버전만 적습니다. 덧붙일 말은 `notes`에 적습니다. `os`는 이름·버전·아키텍처(`Windows 11 Pro 24H2 x64`), `hardware`는 로컬 모델일 때 CPU·메모리·GPU입니다.
+- `llm.hosting`은 `cloud`, `local`, `unconfirmed` 중 하나입니다. `llm.runtime`은 로컬일 때 런타임 이름과 버전, 양자화(`ollama 0.13, Q4_K_M`)이고 클라우드면 `""`입니다. 1절 표의 선택 항목은 알 수 없으면 `"unconfirmed"`로 둡니다.
+- 1절 표의 "확인한 곳"은 `<ID>.md`의 1절 아래에 목록으로 남깁니다.
 - `scope`는 31종을 모두 하면 `"all"`, 사용자가 일부만 시켰으면 `"partial"`입니다. 범위 밖의 예제도 `results`에 `skipped`로 남깁니다.
 - 결과 값은 네 가지뿐입니다: `pass`, `fail`, `skipped`(일부러 뺌), `not-run`(실행하지 못함). 네 칸 중 하나라도 `pass`가 아니면 `note`에 이유를 적습니다. 검사하지 않은 브라우저를 `pass`로 쓰지 않습니다.
 - `severity`는 `major`(틀린 설명이나 동작 안 함), `minor`(설명 부족), `info`. `area`는 `layer1`, `layer2`, `layer3`, `docs`, `types`, `kit`.
@@ -151,7 +170,8 @@ README에 적힌 동작을 만듭니다. 글과 데이터는 새로 써도 됩�
 # vfunc 예제 전체 테스트 결과: <ID>
 
 ## 1. 실행 정보
-| LLM | LLM 버전 | 추론 강도 | 에이전트 | 에이전트 버전 | vfunc / vfunc-class | 날짜 | 환경 |
+| LLM | LLM 버전 | 추론 강도 | 실행 위치 | 에이전트 | 에이전트 버전 | vfunc / vfunc-class | 날짜 | 환경 |
+(표 아래에 값마다 확인한 곳과 사용자가 고친 값)
 
 ## 2. 결과
 | 레이어 | 규칙 | Chromium | Firefox | WebKit |

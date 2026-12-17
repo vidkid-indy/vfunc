@@ -642,7 +642,14 @@ test('the prompt that tests every example has the versions, every example, the C
     // the report format: valid JSON with the required run information, and a fixed outline for the Markdown file
     const report = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(text)[1]);
     assert.equal(report.format, 'vfunc-examples-report/1');
-    assert.deepEqual(Object.keys(report.llm).concat(Object.keys(report.agent)), ['name', 'version', 'reasoningEffort', 'name', 'version', 'provider']);
+    assert.deepEqual(Object.keys(report.llm).concat(Object.keys(report.agent)), ['name', 'version', 'reasoningEffort', 'hosting', 'runtime', 'name', 'version', 'provider']);
+    assert.deepEqual(Object.keys(report.environment).slice(0, 2), ['os', 'hardware']);
+    // the AI fills in what it can find out, says where, and asks once
+    const runInfo = text.slice(text.indexOf('\n## 1. '), text.indexOf('\n## 2. '));
+    assert.equal((runInfo.match(/^\| [^|]+ \| \| \|$/gm) || []).length, 11, 'eleven items, each with a value and a source column');
+    assert.match(runInfo, /--version/);
+    assert.match(text, /UTF-8/, 'the encoding of the files is stated');
+    assert.match(text, /Get-Content -Encoding UTF8/);
     assert.deepEqual(report.target, { vfunc: VERSION, vfuncClass: CLASS_VERSION });
     assert.deepEqual(Object.keys(report.results[0]), ['example', 'rules', 'chromium', 'firefox', 'webkit', 'note']);
     for (const key of ['severity', 'area', 'state', 'browsers', 'code', 'alsoIn']) assert.ok(key in report.issues[0], key);
