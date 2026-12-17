@@ -5,21 +5,33 @@ You build the 31 examples of vfunc.js again from the public documentation and th
 - Versions under test: vfunc @VERSION@, vfunc-class @CLASS_VERSION@
 - Examples page: @SITE@/en/examples.html
 
-## 1. Run information (filled in by the user)
+## 1. Run information (filled in by you, confirmed by the user)
 
-Check this table before you start. **When a required item is empty, do not start: ask the user for all of them at once.** Do not guess your own model name, version or reasoning effort. If the user does not know either, write `unconfirmed`.
+Before you start the work, fill in the table below and show it to the user.
 
-| Item | Value |
-|---|---|
-| LLM name (required) | |
-| LLM version (required: the model ID or build number) | |
-| Reasoning effort (required, e.g. low / medium / high / none) | |
-| Agent name (required, e.g. Claude Code, OpenCode, Codex CLI) | |
-| Agent version (required) | |
-| Provider or plan (optional) | |
-| Working folder (required) | |
+1. **First fill in what you can find out yourself.** Write only values you have a source for.
+   - What the agent tells you: the model ID, the agent name and the working folder named in your system prompt or environment information
+   - What a command shows: the agent's `--version`, the model and reasoning effort in the agent's settings file, the name, version and architecture of the operating system
+   - When a model runs locally (for example `ollama ps`, the local server of LM Studio): the name and version of that runtime, and the quantization
+2. **Write next to each value where you found it** (such as `opencode --version`, the system prompt, the path of a settings file). Do not fill in from memory or by guessing. Above all, what you believe your own model name and version are may be wrong: without a source, leave them empty.
+3. **Show the filled table and ask once:** "Please check these values and tell me only the empty and wrong ones." Start when the user answers. Ask for this check even when every required item is filled.
+4. Write `unconfirmed` for a value the user does not know either. Do not ask separately for an empty optional item; write it down when the user gives it.
 
-Find and record the rest yourself: start and end time (with the time zone), operating system, versions of Node, Playwright and the three browsers, whether you used subagents and their model, and how often and how the user stepped in.
+| Item | Value | Where you found it |
+|---|---|---|
+| LLM name (required) | | |
+| LLM version (required: the model ID or build number) | | |
+| Reasoning effort (required, e.g. low / medium / high / none) | | |
+| Agent name (required, e.g. Claude Code, OpenCode, Codex CLI) | | |
+| Agent version (required) | | |
+| Working folder (required) | | |
+| Provider or plan (optional) | | |
+| Where the model runs (optional: cloud / local) | | |
+| Local runtime and quantization (optional, when local, e.g. Ollama 0.13, Q4_K_M) | | |
+| Operating system (optional: name, version, architecture, e.g. Windows 11 Pro 24H2 x64) | | |
+| Hardware (optional: CPU, memory and GPU for a local model) | | |
+
+Find and record the rest yourself: start and end time (with the time zone), versions of Node, Playwright and the three browsers, whether you used subagents and their model, and how often and how the user stepped in.
 
 ### Report ID
 
@@ -53,6 +65,11 @@ Save the run information in `reports/<ID>.json` (the format of section 7), and m
 - The README of each example in section 3
 
 **Do not read:** the example sources of the repository (files other than the README in `layer*/examples/`), the page source of the examples, results of earlier tests. If you did by mistake, name the file in the report.
+
+**Encoding:** the material above and every text file of vfunc (README, `.md`, `.txt`, `.js`, `.d.ts`, `.css`, `.html`, `.json`) is **UTF-8 without a BOM, with LF line endings**. The servers send `charset=utf-8` too. Read as UTF-8 from the start; when the text looks garbled, fix how you read it before fetching it again.
+- Windows PowerShell 5.1 reads and writes in the system code page unless told otherwise. Read with `Get-Content -Encoding UTF8 <file>`, download with `curl.exe -sL <URL> -o <file>` (it saves the bytes as they are). The `.Content` of `Invoke-WebRequest` may guess the encoding wrongly.
+- In Node, read with `readFileSync(<file>, 'utf8')` and `await (await fetch(<URL>)).text()`.
+- Write the files you make as UTF-8 without a BOM as well. `Set-Content` and `Out-File` of PowerShell 5.1 do not default to UTF-8: use Node or the file tool of your agent. Put `<meta charset="utf-8">` in HTML.
 
 ## 3. The examples to build
 
@@ -108,10 +125,10 @@ Results of several tests are collected and compared, so **do not change the rule
 {
   "format": "vfunc-examples-report/1",
   "id": "",
-  "llm": { "name": "", "version": "", "reasoningEffort": "" },
+  "llm": { "name": "", "version": "", "reasoningEffort": "", "hosting": "", "runtime": "" },
   "agent": { "name": "", "version": "", "provider": "" },
   "target": { "vfunc": "@VERSION@", "vfuncClass": "@CLASS_VERSION@" },
-  "environment": { "os": "", "node": "", "playwright": "", "chromium": "", "firefox": "", "webkit": "", "notes": "" },
+  "environment": { "os": "", "hardware": "", "node": "", "playwright": "", "chromium": "", "firefox": "", "webkit": "", "notes": "" },
   "run": { "startedAt": "", "finishedAt": "", "promptLanguage": "en", "scope": "all", "fullRuns": 1, "subagents": "", "interventions": [] },
   "results": [
     { "example": "layer1/01-hello", "rules": "pass", "chromium": "pass", "firefox": "pass", "webkit": "pass", "note": "" }
@@ -134,7 +151,9 @@ Results of several tests are collected and compared, so **do not change the rule
 
 - `id` is the file name without its extension.
 - `results` has one entry for **every** example of section 3. Name it by its folder, such as `layer1/01-hello`.
-- The items of `environment` hold only a name and a version. Anything to add goes into `notes`.
+- The items of `environment` hold only a name and a version. Anything to add goes into `notes`. `os` is the name, version and architecture (`Windows 11 Pro 24H2 x64`), `hardware` the CPU, memory and GPU for a local model.
+- `llm.hosting` is `cloud`, `local` or `unconfirmed`. `llm.runtime` is the name and version of the runtime and the quantization for a local model (`ollama 0.13, Q4_K_M`), `""` for a cloud one. An optional item of the table in section 1 that you cannot find out stays `"unconfirmed"`.
+- Keep "where you found it" from the table in section 1 as a list under section 1 of `<ID>.md`.
 - `scope` is `"all"` for all 31 examples and `"partial"` when the user asked for some of them. Examples outside the scope stay in `results` as `skipped`.
 - A result has one of four values: `pass`, `fail`, `skipped` (left out on purpose), `not-run` (could not be run). When any of the four columns is not `pass`, give the reason in `note`. Never write `pass` for a browser you did not check.
 - `severity` is `major` (a wrong description or something that does not work), `minor` (a description is missing) or `info`. `area` is `layer1`, `layer2`, `layer3`, `docs`, `types` or `kit`.
@@ -151,7 +170,8 @@ The same content as `<ID>.json`, with exactly these headings and tables. Write "
 # vfunc examples test result: <ID>
 
 ## 1. Run information
-| LLM | LLM version | Reasoning effort | Agent | Agent version | vfunc / vfunc-class | Date | Environment |
+| LLM | LLM version | Reasoning effort | Where it runs | Agent | Agent version | vfunc / vfunc-class | Date | Environment |
+(under the table: where each value was found, and the values the user corrected)
 
 ## 2. Result
 | Layer | Rules | Chromium | Firefox | WebKit |

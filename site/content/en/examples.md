@@ -16,7 +16,7 @@ Building 31 examples and their checks is a long job that uses many tokens. To tr
 
 ## What to write down for a test
 
-The same model gives other results with another version, reasoning effort or agent. Without this information a result cannot be set beside another one. An AI may state its own version wrongly, so **a person should look it up** and write it down.
+The same model gives other results with another version, reasoning effort or agent. Without this information a result cannot be set beside another one. The prompt has the AI fill in first what it can find out (the agent version, the model in the settings file, the operating system and so on), show where each value came from, and ask **once**. An AI may state its own version wrongly, so **a person checks** the values it shows.
 
 | Item | Example | Where to find it |
 |---|---|---|
@@ -25,8 +25,10 @@ The same model gives other results with another version, reasoning effort or age
 | Reasoning effort (required) | high | the settings of the agent; "none" for a model without it |
 | Agent name (required) | OpenCode Go | the program you used |
 | Agent version (required) | 2.5.1 | its About screen; for a command-line tool usually `--version` |
+| Where the model runs (optional) | local (Ollama 0.13, Q4_K_M) | in the cloud or on your computer; when local, the runtime and quantization, CPU, memory and GPU |
+| Operating system (optional, the AI fills it in first) | Windows 11 Pro 24H2 x64 | name, version, architecture |
 | vfunc version (automatic) | @VERSION@ / @CLASS_VERSION@ | already in the prompt |
-| Date and environment (the AI records it) | 2026-12-17, Windows 11 | operating system, Node, Playwright and browser versions |
+| Date and environment (the AI records it) | 2026-12-17 | Node, Playwright and browser versions |
 | How it ran (the AI records it) | subagents used, 2 interventions | whether the work was split, and what you helped with |
 
 - Do not guess a value you do not know: write "unconfirmed".

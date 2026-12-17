@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Website: the prompt that tests all examples has the AI fill in the run information it can find out (agent version, model in the settings, operating system), with where it found each value, and ask the user once to check it. New optional items: where the model runs (cloud or local, runtime and quantization), operating system and hardware; the report has `llm.hosting`, `llm.runtime` and `environment.hardware`. The prompt also says that every text file is UTF-8 without a BOM with LF line endings, and how to read and write it so (Windows PowerShell 5.1 does not by default).
+
 ## [1.5.1] - 2026-12-17
 
 ### Fixed
