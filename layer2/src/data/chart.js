@@ -216,10 +216,36 @@ export function vfChart(props) {
   const p = props || {};
   let observer = null;
   let onResize = null;
+  let frame = 0; // the pending measure after a size change (0: none)
+  let frameKind = '';
+  let gone = false;
 
   function measure(self) {
     const width = self.$node.clientWidth;
     if (width > 0 && Math.abs(width - (self.state.width || 0)) > 1) self.setState({ width: width });
+  }
+  /** A size change is measured on the next frame, not inside the observer callback: the redraw there would resize the box again (WebKit: "ResizeObserver loop completed with undelivered notifications"). Several changes make one measure. */
+  function measureLater(self) {
+    if (frame) return;
+    const run = function () {
+      frame = 0;
+      frameKind = '';
+      if (!gone) measure(self);
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      frameKind = 'raf';
+      frame = window.requestAnimationFrame(run);
+    } else {
+      frameKind = 'timer';
+      frame = window.setTimeout(run, 16);
+    }
+  }
+  function cancelMeasure() {
+    if (!frame) return;
+    if (frameKind === 'raf' && typeof window.cancelAnimationFrame === 'function') window.cancelAnimationFrame(frame);
+    else if (frameKind === 'timer') window.clearTimeout(frame);
+    frame = 0;
+    frameKind = '';
   }
   function tip(self, mark, show) {
     const tooltip = self.ids[self.state.id + '-tooltip'];
@@ -291,10 +317,11 @@ export function vfChart(props) {
       setValue: function (data) { this.setData(data); }
     },
     onMount: function (self) {
+      gone = false;
       measure(self);
       if (typeof window === 'undefined') return;
       if (typeof window.ResizeObserver === 'function') {
-        observer = new window.ResizeObserver(function () { measure(self); });
+        observer = new window.ResizeObserver(function () { measureLater(self); });
         observer.observe(self.$node);
       } else {
         onResize = function () { measure(self); };
@@ -310,6 +337,8 @@ export function vfChart(props) {
       }
     },
     onDestroy: function () {
+      gone = true;
+      cancelMeasure();
       if (observer) observer.disconnect();
       if (onResize) window.removeEventListener('resize', onResize);
       observer = null;

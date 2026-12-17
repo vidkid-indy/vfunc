@@ -38,6 +38,35 @@ class Customers extends vf.VSearchBodyForm {
   | 둘 | 차트 → 프레임 | `VSearchChartFrameForm` |
   | 트리 + 상세 | 트리 → 상세 | `VTreeMasterForm` |
 
+마스터에서 고른 것을 디테일에 보여 주는 일은 **자동이 아닙니다**. 클릭 훅은 비어 있으니 아래처럼 잇습니다.
+
+```js
+class Orders extends vf.VSearchGridGridForm {
+  getSearchFields() {                                  // 하나만 돌려줌: 여럿은 VHBox로 묶음
+    this.name = new vf.VInput({ label: 'Name' });
+    this.status = new vf.VSelect({ label: 'State', value: '', options: STATES });
+    const box = new vf.VHBox({ gap: 'sm' });
+    box.add(this.name);
+    box.add(this.status);
+    return box;
+  }
+  getMasterGridColumns() { return ORDER_COLUMNS; }
+  getMasterGridData() { return api.orders(this.name.getValue(), this.status.getValue()); }
+  getDetailGridColumns() { return LINE_COLUMNS; }
+  getDetailGridData() { return this.master ? api.lines(this.master.id) : []; }
+  onMasterRowClick(row) { this.masterSelected(row); }   // this.master에 남음
+  onMasterSelect() { return this.refreshDetailGrid(); }
+  onReset() {                                          // 기본은 빈 함수: 초기화 버튼이 할 일
+    this.name.setValue('');
+    this.status.setValue('');
+    return this.search();
+  }
+}
+```
+
+- 자리 훅(`getSearchFields()`, `getBodyLayout()` …)은 자식을 **하나**만 돌려줍니다. 배열을 돌려주면 `TypeError`가 납니다.
+- 훅은 `on()`의 이벤트와 다릅니다. `{ sender, event, data }`가 아니라 값을 차례로 받습니다: `onMasterRowClick(row, index, event)`, `onMasterSelect(item)`, `onTabSelect(id, index)`. 시그니처는 `ai/ko/classes.md`에 있습니다.
+
 ### 섹션이 이어지는 상세 화면
 
 회원 상세처럼 "제목 + 본문(표, 그리드, 차트)"을 아래로 계속 이어 붙이는 화면은 `VSectionForm`입니다. `getSections()`가 섹션 목록을 돌려줍니다.

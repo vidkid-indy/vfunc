@@ -1,4 +1,4 @@
-/*! vfunc-ui (vfunc.js layer 2) v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-ui (vfunc.js layer 2) v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -130,6 +130,26 @@
   }
   __name(instance, "instance");
 
+  // layer2/src/_internal/format.js
+  var DATETIME = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" };
+  var DATE_ONLY = { year: "numeric", month: "2-digit", day: "2-digit" };
+  function formatted(col) {
+    if (!col.format || col.render) return col;
+    const kind = col.format;
+    return extend({}, col, {
+      align: col.align || (kind === "number" ? "end" : void 0),
+      render: /* @__PURE__ */ __name(function(row) {
+        const value = row[col.key];
+        if (value == null || value === "") return "";
+        if (kind === "number") return typeof value === "number" ? vf_default.fmt.number(value) : String(value);
+        const when = new Date(typeof value === "string" ? value.replace(" ", "T") : value);
+        if (isNaN(when.getTime())) return String(value);
+        return vf_default.fmt.date(when, kind === "datetime" ? DATETIME : DATE_ONLY);
+      }, "render")
+    });
+  }
+  __name(formatted, "formatted");
+
   // layer2/src/data/grid.js
   var html = ui_default.html;
   function keyOf(row, index, rowKey) {
@@ -185,24 +205,6 @@
     return { rows, total, page, size };
   }
   __name(view, "view");
-  var DATETIME = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" };
-  var DATE_ONLY = { year: "numeric", month: "2-digit", day: "2-digit" };
-  function formatted(col) {
-    if (!col.format || col.render) return col;
-    const kind = col.format;
-    return extend({}, col, {
-      align: col.align || (kind === "number" ? "end" : void 0),
-      render: /* @__PURE__ */ __name(function(row) {
-        const value = row[col.key];
-        if (value == null || value === "") return "";
-        if (kind === "number") return typeof value === "number" ? ui_default.fmt.number(value) : String(value);
-        const when = new Date(typeof value === "string" ? value.replace(" ", "T") : value);
-        if (isNaN(when.getTime())) return String(value);
-        return ui_default.fmt.date(when, kind === "datetime" ? DATETIME : DATE_ONLY);
-      }, "render")
-    });
-  }
-  __name(formatted, "formatted");
   function render(s) {
     const v = view(s);
     const multiple = s.selectable === "multiple";
@@ -644,11 +646,38 @@
     const p = props || {};
     let observer = null;
     let onResize = null;
+    let frame = 0;
+    let frameKind = "";
+    let gone = false;
     function measure(self) {
       const width = self.$node.clientWidth;
       if (width > 0 && Math.abs(width - (self.state.width || 0)) > 1) self.setState({ width });
     }
     __name(measure, "measure");
+    function measureLater(self) {
+      if (frame) return;
+      const run = /* @__PURE__ */ __name(function() {
+        frame = 0;
+        frameKind = "";
+        if (!gone) measure(self);
+      }, "run");
+      if (typeof window.requestAnimationFrame === "function") {
+        frameKind = "raf";
+        frame = window.requestAnimationFrame(run);
+      } else {
+        frameKind = "timer";
+        frame = window.setTimeout(run, 16);
+      }
+    }
+    __name(measureLater, "measureLater");
+    function cancelMeasure() {
+      if (!frame) return;
+      if (frameKind === "raf" && typeof window.cancelAnimationFrame === "function") window.cancelAnimationFrame(frame);
+      else if (frameKind === "timer") window.clearTimeout(frame);
+      frame = 0;
+      frameKind = "";
+    }
+    __name(cancelMeasure, "cancelMeasure");
     function tip(self, mark, show) {
       const tooltip = self.ids[self.state.id + "-tooltip"];
       if (!tooltip) return;
@@ -738,11 +767,12 @@
         }, "setValue")
       },
       onMount: /* @__PURE__ */ __name(function(self) {
+        gone = false;
         measure(self);
         if (typeof window === "undefined") return;
         if (typeof window.ResizeObserver === "function") {
           observer = new window.ResizeObserver(function() {
-            measure(self);
+            measureLater(self);
           });
           observer.observe(self.$node);
         } else {
@@ -760,6 +790,8 @@
         }
       }, "onUpdate"),
       onDestroy: /* @__PURE__ */ __name(function() {
+        gone = true;
+        cancelMeasure();
         if (observer) observer.disconnect();
         if (onResize) window.removeEventListener("resize", onResize);
         observer = null;

@@ -29,7 +29,10 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 - Keyboard: a `vfGrid` with `onRowClick` has rows you can Tab to, and Enter or Space does what a click does. `vfTree` keeps the focus when it opens or closes.
 - Callbacks: `setValue` and the other `set…` methods change quietly. A method that does what the user can do (`select`, `open`, `toggle`, `expand`, `next`, `clearSelection`, `moveAll` …) calls the same callback as the user's action, with `event: null`, when something changes.
 - Delegate events on `data-action`; the `vf-*` classes are for design only.
+- Drawing again: when the parent draws again, the instances in its `childs` are only moved and keep their state and elements. When a component draws **itself** again (its value or props changed), its root element is a new one, so read `inst.$node` when you need it instead of keeping it.
+- The `aria` prop of `vsButton` takes `aria-*` names only. Add hooks with `action`, `ref` or `id`.
 - Built-in texts are message keys. Change them with props or `vf.i18n.add`.
+- Korean texts: the `locale.ko` file only adds them and does not switch the language. Call `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` before you make the components. With `<html lang="ko">` alone they stay English.
 - `vf.vsMark('core' | 'ui' | 'class')` is the vfunc mark: it names the highest layer (1, 2, 3) an app uses. It is optional, for beside the title. The label is a product name and is not translated; only the tooltip is the message `mark.builtWith`. The second argument `{ href, title, className }` changes it.
 
 ```js

@@ -38,6 +38,35 @@ class Customers extends vf.VSearchBodyForm {
   | two | chart → frame | `VSearchChartFrameForm` |
   | tree + detail | tree → detail | `VTreeMasterForm` |
 
+Showing in the detail what was chosen in the master is **not automatic**: the click hooks are empty, so connect them like this.
+
+```js
+class Orders extends vf.VSearchGridGridForm {
+  getSearchFields() {                                  // one child: wrap several in a VHBox
+    this.name = new vf.VInput({ label: 'Name' });
+    this.status = new vf.VSelect({ label: 'State', value: '', options: STATES });
+    const box = new vf.VHBox({ gap: 'sm' });
+    box.add(this.name);
+    box.add(this.status);
+    return box;
+  }
+  getMasterGridColumns() { return ORDER_COLUMNS; }
+  getMasterGridData() { return api.orders(this.name.getValue(), this.status.getValue()); }
+  getDetailGridColumns() { return LINE_COLUMNS; }
+  getDetailGridData() { return this.master ? api.lines(this.master.id) : []; }
+  onMasterRowClick(row) { this.masterSelected(row); }   // keeps it as this.master
+  onMasterSelect() { return this.refreshDetailGrid(); }
+  onReset() {                                          // empty by default: what the Reset button does
+    this.name.setValue('');
+    this.status.setValue('');
+    return this.search();
+  }
+}
+```
+
+- The hook of a place (`getSearchFields()`, `getBodyLayout()` …) returns **one** child. An array gives a `TypeError`.
+- Hooks are not the events of `on()`. They get their values one by one, not `{ sender, event, data }`: `onMasterRowClick(row, index, event)`, `onMasterSelect(item)`, `onTabSelect(id, index)`. The signatures are in `ai/en/classes.md`.
+
 ### A detail screen of many sections
 
 A screen that goes on with "heading + body (table, grid, chart)", like the detail of a member, is a `VSectionForm`. `getSections()` returns the sections.

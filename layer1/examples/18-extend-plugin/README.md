@@ -5,7 +5,7 @@ Extend vfunc without editing it (plan section I, `EXTENDING.md`). / vfunc를 고
 | Level / 수준 | Here / 이 예제 |
 |---|---|
 | C1 settings / 설정 | `vf.config({ strict: true })`: unsafe interpolation throws during development / 개발 중 위험한 보간에서 예외 |
-| C2 styles / 스타일 | `brand.css` overrides `--vf-*` tokens after `vfunc.tokens.css`; the plugin's toast is styled with tokens / 토큰 덮어쓰기 |
+| C2 styles / 스타일 | `brand.css` overrides `--vf-*` tokens after `vfunc.tokens.css`; the plugin's toast is styled with tokens. A color needs its dark value twice: for the OS theme and for `data-theme="dark"` / 토큰 덮어쓰기. 색은 OS 다크와 `data-theme="dark"` 두 곳에 다크 값도 필요 |
 | C5 plugin / 플러그인 | `vf.use(companyPlugin, { duration })` → `vf.ext.company.toast()`, `.saved()`, `.failed()` |
 
 - A plugin is `{ name, version, requires, install(vf, options) }`; what `install` returns becomes `vf.ext[name]`. / 반환값이 `vf.ext[name]`이 됩니다.

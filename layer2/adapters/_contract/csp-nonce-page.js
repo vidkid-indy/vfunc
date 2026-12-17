@@ -7,10 +7,13 @@
 
 import vf from '../../../layer1/dist/vfunc.esm.js';
 import '../../dist/vfunc-ui.esm.js';
+import '../../dist/vfunc-ui.locale.ko.esm.js';
 import { vfGridAg } from '../../dist/vfunc-grid-ag.esm.js';
 import { agGridSuite } from './ag-grid.suite.js';
 import { SAMPLE_ROWS } from './grid.contract.js';
 import { test, assert, run } from './runner.js';
+
+await vf.i18n.setup({ locale: 'en', locales: ['en', 'ko'] }); // the grid contract changes the locale
 
 // Fixed for the test page only; a server makes a new one for every response.
 const NONCE = 'vfContractNonce';

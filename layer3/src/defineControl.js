@@ -131,9 +131,14 @@ export function defineControl(spec) {
     const alias = spec.alias || {};
     (meta.methods || []).forEach(function (method) {
       const target = hasOwn.call(alias, method.name) ? alias[method.name] : method.name;
+      // setData(rows) is also the prop `data`: a setter named after a prop keeps the state (and so toJSON()) in step.
+      const setter = /^set([A-Z]\w*)$/.exec(method.name);
+      const key = setter ? setter[1].charAt(0).toLowerCase() + setter[1].slice(1) : null;
+      const mirrors = !!key && hasOwn.call(meta.props, key);
       proto[method.name] = function () {
         const args = arguments;
         const self = this;
+        if (mirrors && args.length) this.state[key] = args[0]; // no setState: the instance draws itself, nothing is drawn twice
         // Before `ready` the instance does not exist yet: the call waits for it and returns a promise.
         if (!this._inner) return this.ready.then(function () { return self._inner[target].apply(self._inner, args); });
         return this._inner[target].apply(this._inner, args);

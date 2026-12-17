@@ -56,6 +56,23 @@ export function unknownEvent(owner, name) {
   warn(nameOf(owner) + ': "' + name + '" is not in meta.events.');
 }
 
+/**
+ * A control got `onRowClick` in its props, as in layer 2, but its events are listened to with on(). Only
+ * names that match an event of the class are reported, and only for a class with metadata of its own:
+ * a subclass of the app may take such a prop itself.
+ */
+export function eventProps(owner, props) {
+  const own = Object.prototype.hasOwnProperty;
+  const meta = own.call(owner.constructor, 'meta') && owner.constructor.meta;
+  const events = (meta && meta.events) || [];
+  for (let i = 0; i < events.length; i++) {
+    const name = events[i].name;
+    const key = 'on' + name.charAt(0).toUpperCase() + name.slice(1);
+    if (!props || !own.call(props, key) || typeof props[key] !== 'function' || (meta.props && own.call(meta.props, key))) continue;
+    warn(nameOf(owner) + ': "' + key + '" is not a prop and is ignored; use on(\'' + name + '\', fn).');
+  }
+}
+
 export function badValue(owner, name, value, allowed) {
   warn(nameOf(owner) + ': ' + name + ' "' + value + '" is not one of ' + allowed.join(', ') + '.');
 }

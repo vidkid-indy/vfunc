@@ -20,8 +20,11 @@ export const SAMPLE_COLUMNS = [{ key: 'name', label: 'Name', sortable: true }, {
 /**
  * @param {Object} o - baseContract options (props default to the sample), plus:
  * @param {{sort: function(Object, string): (void|Promise), selectRow: function(Object, string): (void|Promise),
- *   clickRow: function(Object, string): (void|Promise)}} o.actions - press the UI of an instance
+ *   clickRow: function(Object, string): (void|Promise), page: function(Object, number): (void|Promise)}} o.actions
+ *   - press the UI of an instance (page: the user goes to that 1-based page)
  * @param {function(Object): string[]} o.visibleKeys - the row keys shown now, in order
+ * @param {boolean} [o.refreshOnLocale] - the instance needs refresh() to show a new locale (the built-in grid; vendors follow it by themselves)
+ * @param {function(Object, string, string, number): string} [o.cellText] - the text of a cell: (instance, row key, column key, column index)
  */
 export function gridContract(o) {
   const props = o.props || { columns: SAMPLE_COLUMNS, data: SAMPLE_ROWS, pageSize: 10, selectable: 'multiple' };
@@ -136,5 +139,88 @@ export function gridContract(o) {
     await flush(inst.setColumns([{ key: 'name', label: 'Name' }]));
     assert.deepEqual(o.visibleKeys(inst), ['r20', 'r21', 'r22', 'r23', 'r24'], 'columns change, the page stays');
     inst.destroy();
+  });
+
+  test(name + ' · grid: onPage reports the page the user chose, and only that', async () => {
+    const rows = [];
+    for (let i = 0; i < 25; i++) rows.push({ id: 'r' + i, name: 'Row ' + i, age: i });
+    const pages = [];
+    const inst = factory(Object.assign({}, props, { data: rows, pageSize: 10, onPage: (e) => pages.push(e) }));
+    await inst.mount(window.document.body);
+    await flush();
+    assert.equal(pages.length, 0, 'the first draw is not a page change');
+    await flush(inst.setPage(3));
+    await flush();
+    assert.equal(pages.length, 0, 'setPage from code is not reported');
+    await o.actions.sort(inst, 'name');
+    await flush();
+    assert.equal(pages.length, 0, 'a sort is not a page change');
+    await flush(inst.setPage(2));
+    await flush(inst.setData(rows.slice(0, 22)));
+    await flush();
+    assert.equal(pages.length, 0, 'setData is not reported');
+    await flush(inst.setColumns([{ key: 'name', label: 'Name' }]));
+    await flush();
+    assert.equal(pages.length, 0, 'setColumns is not reported');
+    await o.actions.page(inst, 3);
+    await flush();
+    assert.equal(pages.length, 1, 'one report for the user');
+    assertEvent(assert, pages[0], inst, ['page']);
+    assert.equal(pages[0].data.page, 3);
+    await o.actions.page(inst, 2);
+    await flush();
+    assert.deepEqual(pages.map((e) => e.data.page), [3, 2]);
+    await flush(inst.setPage(1));
+    await flush();
+    assert.equal(pages.length, 2, 'setPage after a user change is still quiet');
+    await o.actions.page(inst, 2);
+    await flush();
+    assert.deepEqual(pages.map((e) => e.data.page), [3, 2, 2]);
+    inst.destroy();
+  });
+
+  test(name + ' · grid: column format shows numbers and dates for the locale; render wins; locale changes follow', async () => {
+    if (!o.cellText) return;
+    const vf = o.vf;
+    const columns = [
+      { key: 'name', label: 'Name' },
+      { key: 'n', label: 'N', format: 'number' },
+      { key: 'd', label: 'D', format: 'date' },
+      { key: 't', label: 'T', format: 'datetime' },
+      { key: 'r', label: 'R', format: 'number', render: (row) => 'mine ' + row.r }
+    ];
+    const data = [
+      { id: 'a', name: 'Ada', n: 1234567.5, d: '2026-11-12', t: '2026-11-12 09:05:00', r: 5 },
+      { id: 'b', name: 'Grace', n: null, d: 'soon', t: '', r: 6 }
+    ];
+    const norm = (v) => String(v).replace(/\s+/g, ' ').trim();
+    const inst = factory({ columns, data, pageSize: 10 });
+    const text = (key, col, i) => norm(o.cellText(inst, key, col, i));
+    await inst.mount(window.document.body);
+    await flush();
+    const date = (v, withTime) => norm(vf.fmt.date(new Date(v.replace(' ', 'T')), withTime
+      ? { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }
+      : { year: 'numeric', month: '2-digit', day: '2-digit' }));
+    try {
+      assert.equal(text('a', 'n', 1), norm(vf.fmt.number(1234567.5)));
+      assert.equal(text('a', 'd', 2), date('2026-11-12', false));
+      assert.equal(text('a', 't', 3), date('2026-11-12 09:05:00', true));
+      assert.equal(text('a', 'r', 4), 'mine 5', 'render wins over format');
+      assert.equal(text('b', 'n', 1), '', 'an empty value stays empty');
+      assert.equal(text('b', 'd', 2), 'soon', 'text that is no date stays as it is');
+      assert.equal(text('b', 't', 3), '');
+      const before = text('a', 'd', 2);
+      await flush(vf.i18n.set('ko'));
+      if (o.refreshOnLocale) inst.refresh(); // the built-in grid is drawn by the app's refresh, like its other texts
+      await flush();
+      await flush();
+      assert.notEqual(text('a', 'd', 2), before, 'the locale really changed the date');
+      assert.equal(text('a', 'd', 2), date('2026-11-12', false), 'the date follows the locale');
+      assert.equal(text('a', 'n', 1), norm(vf.fmt.number(1234567.5)));
+      assert.equal(text('a', 't', 3), date('2026-11-12 09:05:00', true));
+    } finally {
+      await vf.i18n.set('en');
+      inst.destroy();
+    }
   });
 }

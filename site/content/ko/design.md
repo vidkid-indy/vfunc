@@ -28,8 +28,17 @@
 | 글꼴 | `--vf-font-body`, `--vf-font-size-md`, `--vf-font-weight-strong` |
 
 - 다크 테마는 OS 설정을 따르고, `<html data-theme="dark">`로 강제합니다. 저장된 테마는 `<head>`의 외부 스크립트에서 첫 화면 전에 적용합니다.
+- 브랜드 색은 다크 값도 함께 덮어씁니다. 토큰 파일의 다크 선택자가 더 구체적이라, `:root`에만 쓰면 다크 테마에서 기본 색으로 돌아갑니다(아래 예).
 - 기본 스킨의 주요 글자·배경 쌍은 라이트·다크 모두 WCAG AA를 넘습니다.
 - 차트처럼 라이브러리에 색을 넘겨야 할 때는 `getComputedStyle(document.documentElement).getPropertyValue('--vf-chart-1')`로 토큰을 읽습니다.
+
+```css
+:root { --vf-color-primary: #7c3aed; }
+@media (prefers-color-scheme: dark) {                        /* OS가 다크일 때 */
+  :root:not([data-theme="light"]) { --vf-color-primary: #a78bfa; }
+}
+:root[data-theme="dark"] { --vf-color-primary: #a78bfa; }    /* 강제 다크 */
+```
 
 ## DESIGN.md 흐름
 

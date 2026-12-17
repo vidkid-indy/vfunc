@@ -29,6 +29,8 @@
 - **`classes.md`(그리고 layer2는 `components.md`)에 있는 클래스, props, 훅, 메서드, 이벤트만 씁니다.** 화면에 필요한 것이 없으면 지어내지 말고 없다고 말합니다.
 - **`makeLayout()`을 덮지 않습니다.** 템플릿이 배치를 봉인하므로 컨트롤은 `makeControls()`에서 만들고 자리의 훅이 돌려줍니다.
 - **자리의 훅은 바로 값을 돌려줍니다.** Promise를 돌려주지 않습니다. 비동기 준비는 `makeControls()`나 `refreshControls()`에서 합니다. 데이터 훅(`getGridData()`, `getTreeData()`, 섹션의 `load`)은 Promise를 돌려줘도 됩니다.
+- **자리의 훅은 자식을 하나만 돌려줍니다.** 검색 필드가 여럿이면 `VHBox`로 묶습니다. 배열은 오류입니다.
+- **마스터와 디테일은 직접 잇습니다.** `onMasterRowClick(row)`에서 `masterSelected(row)`를, `onMasterSelect()`에서 `refreshDetailGrid()`(또는 그 폼의 refresh)를 부릅니다. `onReset()`도 비어 있으니 필드를 비우고 `search()`를 부릅니다.
 - **내 메서드 이름을 엔진 이름과 같게 하지 않습니다.** `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`를 정의하면 클래스를 만들 때 `TypeError`로 실패합니다. `addPost`, `removeRows`처럼 쓰세요.
 - **마크업은 `vf.html`로만** 만듭니다. 훅은 `data-action` / `data-ref` / `id`에 걸고 CSS 클래스에는 걸지 않습니다. `innerHTML`, 인라인 `style`, 인라인 스크립트가 없고, 색과 간격은 CSS의 `--vf-*` 토큰으로만 씁니다.
 - **로그인, 토큰, 역할을 `localStorage`에 두지 않습니다.** `canEnter`나 숨긴 버튼은 화면 편의일 뿐이고 서버가 결정합니다. `save`가 실패하면 폼에 남아 오류를 보여 주고, 서버가 값을 다시 검사합니다.

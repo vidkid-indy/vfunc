@@ -211,5 +211,10 @@ proto.getValue = function () {
   return this.state.current;
 };
 
+/** Makes this item current (its groups open); no event. */
+proto.setValue = function (id) {
+  return this.setProps({ current: id });
+};
+
 VNavTree.meta = metaOf('VNavTree');
 registry.register(VNavTree);

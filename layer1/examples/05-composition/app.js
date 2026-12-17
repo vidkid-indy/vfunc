@@ -50,9 +50,8 @@ const layout = vf.vfunc({
   delegates: [
     { selector: '[data-action="rename"]', eventType: 'click', onEvent: (e) => { e.sender.title = e.sender.title === 'Dashboard' ? 'Overview' : 'Dashboard'; } },
     { selector: '[data-action="collapse"]', eventType: 'click', onEvent: (e) => { e.sender.collapsed = !e.sender.collapsed; } }
-  ],
-  // The engine does not destroy children for you. / 엔진은 자식을 자동으로 정리하지 않습니다.
-  onDestroy: () => { menu.destroy(); first.destroy(); second.destroy(); }
+  ]
+  // layout.destroy() destroys the instances in childs too. / layout.destroy()가 childs의 인스턴스도 정리합니다.
 });
 
 layout.mount('#app');

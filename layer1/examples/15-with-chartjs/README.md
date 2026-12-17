@@ -11,5 +11,5 @@ Any library can live inside a vfunc component with four pieces. / 네 가지로 
 
 - Colors are read from `--vf-chart-*` tokens at run time; JS holds no color values. / 색은 토큰에서 읽습니다.
 - A kept element keeps **its old attributes** as well: values that change (here the canvas `aria-label`) are updated in `onUpdate`. / keep 요소는 속성도 그대로이므로 바뀌는 값은 onUpdate에서 갱신합니다.
-- Chart.js 4.5.1 (MIT) is loaded from jsDelivr with an exact version and SRI; vfunc does not bundle or redistribute it. / 번들하지 않고 CDN에서 불러옵니다.
+- Chart.js 4.5.1 (MIT) is loaded from jsDelivr with an exact version and SRI; vfunc does not bundle or redistribute it. The exact URL and SRI are in this example's `index.html`. / 번들하지 않고 CDN에서 불러옵니다. 정확한 주소와 SRI는 이 예제의 `index.html`에 있습니다.
 - This is the shape of the layer 2 adapters (`vf.vfChartChartjs`, `vf.vfChartEcharts`), which add a common contract on top. / 2단계 어댑터의 원형입니다.

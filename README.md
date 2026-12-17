@@ -4,7 +4,7 @@
 
 [한국어](README.ko.md) · [Website](https://vidkid-indy.github.io/vfunc/en/) · [Discussions](https://github.com/vidkid-indy/vfunc/discussions)
 
-> **Status: vfunc 1.5.0, vfunc-class 0.9.0.** Two npm packages with their own versions under semantic versioning (`vfunc-class` is before 1.0, so a new minor version may still change its API): `vfunc` (the engine, layer 1, and the components, layer 2) and `vfunc-class` (the class layer, layer 3).
+> **Status: vfunc 1.5.1, vfunc-class 0.9.1.** Two npm packages with their own versions under semantic versioning (`vfunc-class` is before 1.0, so a new minor version may still change its API): `vfunc` (the engine, layer 1, and the components, layer 2) and `vfunc-class` (the class layer, layer 3).
 
 vfunc.js is a small vanilla JavaScript library for building interactive pages and single-page apps.
 Its core idea: **keep your HTML as it is, and turn only the parts you need to control into vfunc components.**
@@ -22,8 +22,8 @@ Script tag (pin the exact version and keep the SRI hash):
 
 ```html
 <div id="counter"></div>
-<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.0/dist/vfunc.min.js"
-        integrity="sha384-fVMeb67vacR8VYB9t9stGHvruyf6+DHNJ/7Jq9mn0kiOc568GLAh3+2Hfx3utG2m"
+<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.1/dist/vfunc.min.js"
+        integrity="sha384-sg/aKBHMaPNugVf85oeDajN/vTk4xWvD/IXuh3aeX0FBEmPJO/Unq2vJ1A7mT6N5"
         crossorigin="anonymous"></script>
 <script src="app.js"></script>
 ```

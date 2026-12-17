@@ -1380,6 +1380,7 @@ export declare class VSearchBodyForm extends VSingleBodyForm {
   search(): Promise<void>;
   /** What a search does. May return a promise. */
   onSearch(): void | Promise<unknown>;
+  /** The Reset button was pressed. Empty by default: clear the fields and call search(). */
   onReset(): void;
 }
 
@@ -1600,6 +1601,8 @@ export declare class VNavTree extends VControl<VNavTreeProps> {
   on(event: 'select', fn: (e: VEvent<{ id: string; href: string | null }, this>) => void): this;
   /** The id of the current item. */
   getValue(): string | undefined;
+  /** Makes this item current (its groups open); no "select" event. */
+  setValue(id: string): void;
   expand(id: string): void;
   collapse(id: string): void;
   toggle(id: string, open?: boolean): void;

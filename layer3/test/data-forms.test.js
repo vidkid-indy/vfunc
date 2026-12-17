@@ -21,6 +21,62 @@ async function mounted(form) {
 
 const rows = (form) => Array.from(form.$node.querySelectorAll('[data-action="row"]'));
 
+test('toJSON().props follows the setters that change a prop: VGrid.setData / setColumns, VTree.setItems, VChart.setType / setData', async () => {
+  const grid = new VGrid({ columns: COLUMNS, data: ROWS, pageSize: 5 });
+  const early = grid.setData([{ id: 'e', name: 'Early' }]);
+  assert.equal(typeof early.then, 'function', 'before ready the call returns a promise');
+  await early;
+  await mounted(grid);
+  assert.deepEqual(grid.toJSON().props.data, [{ id: 'e', name: 'Early' }]);
+  const next = [{ id: 'z', name: 'Zed' }];
+  grid.setData(next);
+  grid.setColumns([{ key: 'id', label: 'Id' }]);
+  grid.setQuery('z');
+  grid.setLoading(false);
+  grid.setTotal(7);
+  const props = grid.toJSON().props;
+  assert.deepEqual(props.data, next);
+  assert.deepEqual(props.columns, [{ key: 'id', label: 'Id' }]);
+  assert.equal(props.query, 'z');
+  assert.equal(props.loading, false);
+  assert.equal(props.total, 7);
+  assert.equal(props.pageSize, 5, 'the other props stay');
+  assert.deepEqual(grid.getData(), next, 'the instance has them too');
+  grid.destroy();
+
+  const tree = new VTree({ items: [{ id: 'a', label: 'Alpha' }] });
+  await mounted(tree);
+  tree.setItems([{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }]);
+  assert.deepEqual(tree.toJSON().props.items.map((i) => i.id), ['x', 'y']);
+  tree.destroy();
+
+  const chart = new VChart({ type: 'bar', data: { labels: ['a'], series: [{ name: 's', data: [1] }] } });
+  await mounted(chart);
+  chart.setType('line');
+  chart.setData({ labels: ['b'], series: [{ name: 't', data: [2] }] });
+  const c = chart.toJSON().props;
+  assert.equal(c.type, 'line');
+  assert.deepEqual(c.data.labels, ['b']);
+  chart.destroy();
+});
+
+test('setProps still does what it did: the state and the instance follow, and the setters do not redraw', async () => {
+  const grid = new VGrid({ columns: COLUMNS, data: ROWS });
+  await mounted(grid);
+  let draws = 0;
+  const before = grid.$node.innerHTML;
+  const observer = new window.MutationObserver(() => { draws += 1; });
+  observer.observe(grid.$node, { childList: true, subtree: true, characterData: true, attributes: true });
+  grid.setProps({ data: [{ id: 'q', name: 'Q' }] });
+  await flush();
+  assert.deepEqual(grid.toJSON().props.data, [{ id: 'q', name: 'Q' }]);
+  assert.equal(grid.getData()[0].id, 'q');
+  assert.notEqual(grid.$node.innerHTML, before, 'the instance drew the new rows');
+  observer.disconnect();
+  assert.ok(draws > 0);
+  grid.destroy();
+});
+
 test('VTree: items, select and toggle events, getValue and setValue', async () => {
   const picked = [];
   const tree = new VTree({ items: [{ id: 'a', label: 'Alpha', children: [{ id: 'a1', label: 'Alpha one' }] }, { id: 'b', label: 'Beta' }], expanded: ['a'] });

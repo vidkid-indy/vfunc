@@ -29,7 +29,10 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 - 키보드: `vfGrid`에 `onRowClick`을 주면 행이 Tab으로 이동할 수 있고 Enter·Space가 클릭과 같습니다. `vfTree`는 펼치거나 접어도 포커스가 남습니다.
 - 콜백: `setValue`와 `set…` 메서드는 조용히 바꿉니다. 사용자도 할 수 있는 동작을 하는 메서드(`select`, `open`, `toggle`, `expand`, `next`, `clearSelection`, `moveAll` …)는 무언가 바뀌면 사용자 조작과 같은 콜백을 `event: null`로 부릅니다.
 - 이벤트는 `data-action`에 위임하고, `vf-*` 클래스는 디자인에만 씁니다.
+- 다시 그리기: 부모가 다시 그리면 `childs`의 인스턴스는 옮겨지기만 하고 상태와 요소가 남습니다. 컴포넌트 **자신이** 다시 그리면(값이나 props가 바뀜) 루트 요소가 새것이 됩니다. `inst.$node`를 변수에 보관하지 말고 필요할 때 읽으세요.
+- `vsButton`의 `aria`는 `aria-*` 이름만 받습니다. 훅은 `action`, `ref`, `id`로 답니다.
 - 기본 문구는 메시지 키입니다. props나 `vf.i18n.add`로 바꿉니다.
+- 한국어 문구: `locale.ko` 파일은 문구를 더할 뿐이고 언어를 바꾸지 않습니다. 컴포넌트를 만들기 전에 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`를 부르세요. `<html lang="ko">`만으로는 영어로 나옵니다.
 - `vf.vsMark('core' | 'ui' | 'class')`는 앱이 쓰는 가장 높은 layer(1, 2, 3)를 알리는 vfunc 마크입니다. 제목 옆에 두는 선택 사항이며, 글자는 제품 이름이라 번역하지 않고 툴팁만 메시지 `mark.builtWith`입니다. 두 번째 인자 `{ href, title, className }`로 바꿀 수 있습니다.
 
 ```js

@@ -16,7 +16,9 @@ date.setValue('2026-12-01');                           // 이벤트를 내지 �
 - 컨트롤이 아닌 `VFrame`과 상자(`VBox`, `VVBox`, `VHBox`)도 `getProp` / `setProp` / `setProps`로 prop을 바꿀 수 있습니다. 내 클래스(`VClass`)는 `setState`를 씁니다.
 - **파일 선택:** `VFileInput`(layer2에 짝이 없는 유일한 컨트롤)은 버튼으로 파일 창을 열고, 주변 영역에 끌어다 놓은 파일도 받습니다. `accept`(`".xlsx,image/*"`), `maxSize`(바이트), `maxFiles`, `multiple`로 거르고, 걸러진 파일은 `reject` 이벤트와 오류 문구로 알립니다. `getValue()`는 `File` 배열이며, 읽거나 서버로 보내는 일은 앱이 합니다: `file.on('change', (e) => upload(e.data.files))`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, 컴포넌트의 메서드(`open()`, `next()` …).
+- `setProps`와 `setValue`는 화면을 다음 틱에 그립니다. 바로 뒤에서 값을 읽을 때는 DOM이 아니라 `getValue()`를 씁니다.
 - 값이 없는 곳에 모르는 prop이나 이벤트를 쓰면 개발 빌드가 경고합니다.
+- 이벤트는 prop으로 주지 않습니다. layer2처럼 `new vf.VGrid({ onRowClick })`이라고 쓰면 무시되고 개발용 파일이 경고합니다. `grid.on('rowClick', fn)`을 쓰세요.
 - 오버레이(`VModal`, `VDrawer`, `VConfirm`, `VToast`)는 열 때 `document.body`에 붙습니다. `ready` 전에 부르면 Promise를 돌려줍니다.
 - 대화상자에 내 클래스를 넣으려면 `VModal.open(내클래스, props, { title, size })`입니다. 클래스는 props로 받은 `finish(값)`을 불러 닫고, Promise는 그 값(그냥 닫으면 `undefined`)으로 끝납니다. 짧은 알림은 `VToast.notify('저장했습니다', 'success')`로 앱 전체에 알림 영역 하나를 씁니다(일반 텍스트).
 - 내 layer2형 함수를 같은 틀로 감싸려면 `vf.VControl.define({ meta, tier })`입니다.

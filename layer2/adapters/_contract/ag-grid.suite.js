@@ -35,7 +35,16 @@ export function agGridSuite(common, extra) {
     actions: {
       sort: async (inst, key) => { click(inst.$node.querySelector('.ag-header-cell[col-id="' + key + '"] .ag-header-cell-label')); await pause(60); },
       selectRow: async (inst, key) => { click(inst.$node.querySelector('.ag-row[row-id="' + key + '"] .ag-selection-checkbox input')); await pause(60); },
-      clickRow: async (inst, key) => { click(inst.$node.querySelector('.ag-row[row-id="' + key + '"] .ag-cell[col-id="name"]')); await pause(60); }
-    }
+      clickRow: async (inst, key) => { click(inst.$node.querySelector('.ag-row[row-id="' + key + '"] .ag-cell[col-id="name"]')); await pause(60); },
+      // The pager's own buttons, one page at a time.
+      page: async (inst, n) => {
+        for (let guard = 0; guard < 10 && inst.instance.paginationGetCurrentPage() + 1 !== n; guard++) {
+          const ref = inst.instance.paginationGetCurrentPage() + 1 < n ? 'btNext' : 'btPrevious';
+          click(inst.$node.querySelector('.ag-paging-button[data-ref="' + ref + '"]'));
+          await pause(60);
+        }
+      }
+    },
+    cellText: (inst, key, field) => inst.$node.querySelector('.ag-row[row-id="' + key + '"] .ag-cell[col-id="' + field + '"]').textContent
   }));
 }

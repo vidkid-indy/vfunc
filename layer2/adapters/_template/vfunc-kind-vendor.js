@@ -15,7 +15,8 @@
 //         your app's NOTICE.
 // TODO(2) Pin the version and choose how it loads: a CDN <script> with an exact version, integrity
 //         (SRI) and crossorigin, or an ES module import. Take the library from `props.lib` first,
-//         then from its global. Wait for it if it loads asynchronously.
+//         then from its global. Wait for it if it loads asynchronously. The contract test may pass
+//         an empty object as `lib`: check for the function you call before you use it.
 
 /* global vf */
 
@@ -26,7 +27,8 @@ export function vfKindVendor(props) {
   let stopLocale = null;  // TODO(10)
 
   function lib() {
-    const found = p.lib || (typeof window !== 'undefined' ? window.VendorGlobal : null); // TODO(2) the vendor's global
+    const given = p.lib && typeof p.lib.create === 'function' ? p.lib : null; // TODO(2) the vendor's constructor
+    const found = given || (typeof window !== 'undefined' ? window.VendorGlobal : null); // TODO(2) the vendor's global
     if (!found) throw new Error('[my-app] vfKindVendor: load the vendor library first or pass it as `lib`.');
     return found;
   }
@@ -76,7 +78,8 @@ export function vfKindVendor(props) {
         window.addEventListener('resize', onResize);
         stopSize = () => window.removeEventListener('resize', onResize);
       }
-      // TODO(10) Locale: follow vf.i18n and give the vendor its own locale or texts.
+      // TODO(10) Locale: follow vf.i18n and give the vendor its own locale or texts. A vendor
+      //          without a locale API (Leaflet) only needs its visible texts set again.
       stopLocale = vf.i18n.subscribe(() => widget && widget.setLocale(vf.i18n.locale()));
     },
     onDestroy(self) {

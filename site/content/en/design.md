@@ -28,8 +28,17 @@ An optional, neutral skin with light and dark themes. Token names are public API
 | Type | `--vf-font-body`, `--vf-font-size-md`, `--vf-font-weight-strong` |
 
 - The dark theme follows the OS; `<html data-theme="dark">` forces it. Apply a saved theme before the first paint from an external script in `<head>`.
+- Override the dark value of a brand color too. The dark selectors of the token file are more specific, so a color set only in `:root` goes back to the default in the dark theme (example below).
 - The main text and background pairs of the default skin pass WCAG AA in light and dark.
 - When a library needs a color (charts), read the token: `getComputedStyle(document.documentElement).getPropertyValue('--vf-chart-1')`.
+
+```css
+:root { --vf-color-primary: #7c3aed; }
+@media (prefers-color-scheme: dark) {                        /* the OS is dark */
+  :root:not([data-theme="light"]) { --vf-color-primary: #a78bfa; }
+}
+:root[data-theme="dark"] { --vf-color-primary: #a78bfa; }    /* forced dark */
+```
 
 ## The DESIGN.md workflow
 

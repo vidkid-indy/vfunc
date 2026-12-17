@@ -41,9 +41,37 @@ The failures of the 1.4.1 run were a screen that did not follow the input (Engli
 
 An LLM can fail, and its result differs from run to run. Do not expect to finish in one go: plan a step that fixes. Open the page with the development file (`vfunc.js`), paste the `[vfunc]` warnings and errors of the console back to the AI as they are, and click through the screen for failures the console does not show. We have not measured how much this step helps.
 
+## Independent build of the 31 examples
+
+This is a different trial from the 14 tasks above. The model built each of the 31 [examples](examples.md) in a new folder from the public documentation and the AI kit alone, and ran checks written by the same model with a local server and Playwright. The numbers of the two trials cannot be compared. To run the same trial, use the [prompt that tests every example](examples.md#test-every-example-with-your-ai).
+
+| Date | Model | Agent | vfunc / vfunc-class | Rule check | Chromium | Firefox | WebKit |
+|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DeepSeek V4.1 Flash (1214, high) | OpenCode Go 2.5.1 | 1.4.0 / 0.8.1 | 31/31 | 31/31 | 25/25 | 25/25 |
+| 2026-12-17 | DeepSeek V4.1 Flash (1214, high) | OpenCode Go 2.5.1 | 1.5.0 / 0.9.0 | 31/31 | 31/31 | 26/26 | 26/26 |
+
+- The five that use a CDN (layer 1's 12, 13 and 15, layer 2's dashboard and third-party-custom) were checked in Chromium only. 25 became 26 because example 14 was now checked in all three engines, not because anything got better.
+- No console errors or warnings, except the one render error example 08 makes on purpose.
+- The model was told beforehand how callbacks changed in 1.5.0; in the examples it built they behaved as documented.
+- IE11 and Edge IE mode were not checked in this trial.
+- We compared the 30 notes the model left with the source and in three engines. We fixed code for 5 and documentation for 20, put 1 off, and 4 needed nothing. Among those handled in the documentation, the report that the screen does not change after `setValue()` did not reproduce (it draws on the next tick). The changes are in the [CHANGELOG](https://github.com/vidkid-indy/vfunc/blob/main/CHANGELOG.md).
+
+Measured in the trial of 2026-12-17: medians in headless Chromium on Windows with a local server. These are the apps the model wrote, not a benchmark of the library.
+
+| Example | Action | Time | Also checked |
+|---|---|---|---|
+| layer 1 02 | +10 | 1.1 ms | one render per tick |
+| layer 1 10 | route change | 4.8 ms | still 73 nodes and 2 subscriptions after 12 changes |
+| layer 2 dashboard | sort | 5.6 ms | nothing left over after switching to the adapters and back |
+| layer 2 third-party-custom | mounting the map again 45 times | — | still 160 nodes |
+| layer 3 admin-app | route change | 6.3 ms | still 98 nodes |
+| layer 3 playground | opening 96 classes in turn | 23.5 ms each, 19.2 ms on the second round | 446 nodes after both rounds |
+
+Headless WebKit limits its timers, so no time limit was applied there.
+
 ## How to read this
 
-- Each task ran once. These are not averages of several runs.
+- Each of the 14 tasks ran once. These are not averages of several runs.
 - Nothing here compares vfunc with another library, or with a run without the kit.
 - Runs up to 2026-09-27 used Claude Code subagents; the runs since 2026-12-07 used the Claude Code CLI with no tools. We do not know how much that difference affected the results.
 - The manual scores are given by the maintainer's AI assistant and reviewed by the maintainer. Those of the run of 2026-12-07 were reviewed on 2026-12-09, those of 2026-12-10 on 2026-12-10.

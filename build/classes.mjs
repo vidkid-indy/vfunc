@@ -36,6 +36,7 @@ const TEXT = {
       '- **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).',
       '- **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot(\'name\')` in `template()` makes a place.',
       '- **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { \'click save\': \'onSave\' }; }` matches `[data-action="save"]`.',
+      '- **Hooks** (listed per class) are methods you override. One marked `(event)` is not a name for `on()`: it gets the plain arguments of its signature. A hook of a place `(render)` returns one child. Static helpers: `VModal.open(Class, props, { title })`, `VToast.notify(text, variant)`.',
       '- **Registry:** `vf.VClass.register(Class)` (a name is never replaced), `get(name)`, `list({ category })`, `create(name, props)`; `instance.toJSON()` gives `{ name, props, regions }`. `layer3/dist/vfunc-class.meta.json` has all of this page as JSON.',
       '- **Rules:** build markup with `vf.html`; hooks on `data-action` / `data-ref` / `id`; CSS with `--vf-*` tokens; a shell stores no login (`canEnter` is a convenience, authorize on the server).'
     ],
@@ -53,6 +54,7 @@ const TEXT = {
       '- **상속:** `class Orders extends vf.VSearchBodyForm { … }`, class 키워드 없이는 `vf.VSearchBodyForm.extend({ … }, { meta })`. 훅 순서: `onInit` → 첫 그리기(`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. 훅은 Promise를 돌려줄 수 있습니다(템플릿의 자리 훅은 제외).',
       '- **자식:** `this.add(child, 자리)`는 소유(부모와 함께 destroy), `this.add(child, 자리, { keep: true })`는 빌림(화면에서만 뺌). `template()` 안의 `this.slot(\'이름\')`이 자리를 만듭니다.',
       '- **이벤트와 props:** 컨트롤에는 `on(event, fn)`(핸들러는 `{ sender, event, data }`를 받음), `setProps`, `getProp`, `getValue` / `setValue`(`setValue`는 이벤트를 내지 않음)가 있습니다. 위임: `delegates() { return { \'click save\': \'onSave\' }; }`는 `[data-action="save"]`에 걸립니다.',
+      '- **훅**(클래스마다 적혀 있음)은 덮어쓰는 메서드입니다. `(event)` 표시는 `on()`의 이벤트 이름이 아니며 시그니처대로 값을 차례로 받습니다. 자리 훅 `(render)`는 자식 하나를 돌려줍니다. 정적 함수: `VModal.open(클래스, props, { title })`, `VToast.notify(글, variant)`.',
       '- **등록부:** `vf.VClass.register(Class)`(이름은 덮어쓰지 않음), `get(name)`, `list({ category })`, `create(name, props)`; `instance.toJSON()`은 `{ name, props, regions }`. `layer3/dist/vfunc-class.meta.json`에 이 페이지 전체가 JSON으로 있습니다.',
       '- **규칙:** 마크업은 `vf.html`로, 훅은 `data-action` / `data-ref` / `id`에, CSS는 `--vf-*` 토큰으로. 쉘은 로그인을 저장하지 않습니다(`canEnter`는 화면 편의일 뿐, 권한은 서버에서).'
     ],
@@ -77,6 +79,29 @@ export function classList() {
     return out;
   });
 }
+
+/** 'Class.member' → its signature in the d.ts, and each class's parent there. */
+function hookSignatures() {
+  const signatures = {};
+  const parents = {};
+  for (const file of ['vfunc-class', 'vfunc-class-data', 'vfunc-class-auth', 'vfunc-class-thirdparty']) {
+    const path = join(ROOT, 'layer3/types/' + file + '.d.ts');
+    if (!existsSync(path)) continue;
+    let name = null;
+    for (const line of readFileSync(path, 'utf8').split(/\r?\n/)) {
+      const open = /^export declare class (\w+)[^{]*?(?: extends (\w+))?[^{]*\{/.exec(line);
+      if (open) { name = open[1]; parents[name] = open[2] || null; }
+      const member = name && /^ {2}(\w+)(\(.*\): .+);$/.exec(line);
+      if (member) signatures[name + '.' + member[1]] = member[1] + member[2];
+      if (/\}$/.test(line) && !/^ /.test(line)) name = null;
+    }
+  }
+  return (className, hook) => {
+    for (let c = className; c; c = parents[c]) if (signatures[c + '.' + hook]) return signatures[c + '.' + hook];
+    return hook;
+  };
+}
+const signatureOf = hookSignatures();
 
 function typeOf(spec) {
   if (spec.type === 'enum') return spec.options.map((o) => (typeof o === 'number' ? String(o) : "'" + o + "'")).join(' | ');
@@ -103,7 +128,7 @@ function section(c, lang) {
   if (m.value) lines.push('- ' + t.value + ': ' + t.valueText);
   if ((m.methods || []).length) lines.push('- ' + t.methods + ': ' + m.methods.map((x) => '`' + x.signature + '`').join(', '));
   if ((m.events || []).length) lines.push('- ' + t.events + ': ' + m.events.map((e) => '`' + e.name + '`' + (e.data ? ' → `' + e.data + '`' : '')).join(', '));
-  if ((m.hooks || []).length) lines.push('- ' + t.hooks + ': ' + m.hooks.map((h) => '`' + h.name + '` (' + h.kind + ')').join(', '));
+  if ((m.hooks || []).length) lines.push('- ' + t.hooks + ': ' + m.hooks.map((h) => '`' + (h.kind === 'render' ? h.name : signatureOf(c.name, h.name)) + '` (' + h.kind + ')').join(', '));
   if ((m.regions || []).length || m.regionsFrom) {
     lines.push('- ' + t.places + ': ' + (m.regions || []).map((r) => '`' + r.name + '`').join(', ') + (m.regionsFrom ? ((m.regions || []).length ? ', ' : '') + t.placesFrom(m.regionsFrom) : ''));
   }

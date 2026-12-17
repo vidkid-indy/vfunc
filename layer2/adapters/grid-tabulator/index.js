@@ -8,6 +8,7 @@
 import vf from '../../src/_internal/vf.js';
 import { extend, emit } from '../../src/_internal/common.js';
 import { stateOf, instance } from '../../src/_internal/instance.js';
+import { formatted } from '../../src/_internal/format.js';
 import { vendorLib, hostMarkup, hostOf, textOf, cellNode, rowKeyOf, register } from '../../src/_internal/adapter.js';
 
 const ALIGN = { start: 'left', center: 'center', end: 'right' };
@@ -15,7 +16,7 @@ const ALIGN = { start: 'left', center: 'center', end: 'right' };
 function columnDefs(columns) {
   const out = [];
   for (let i = 0; i < (columns || []).length; i++) {
-    const c = columns[i];
+    const c = formatted(columns[i]);
     out.push({
       title: vf.esc(textOf(c.label)), // Tabulator puts the title in as HTML: escaped here
       field: c.key,
@@ -39,6 +40,8 @@ export function vfGridTabulator(props) {
   let lastSort = '';
   let loading = null; // the promise of the last setData while the vendor is still loading it
   let silent = false; // a selection made from code is reported by the method, or not at all
+  let quiet = 0; // calls from code that may move the page: their pageLoaded is not the user's
+  let shown = 1; // the page the vendor shows now
   const state = stateOf(p, 'grid-tabulator', {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -53,6 +56,22 @@ export function vfGridTabulator(props) {
     if (table && built) return fn(table);
     pending.push(fn);
     return undefined;
+  }
+
+  /** Runs a vendor call that may load a page; the vendor reports a loaded page for it, which is not a user's choice. */
+  function quietly(fn) {
+    quiet += 1;
+    let done;
+    try {
+      done = fn();
+    } catch (err) {
+      quiet -= 1;
+      throw err;
+    }
+    const end = function () { quiet = Math.max(0, quiet - 1); if (table && built) shown = table.getPage(); };
+    if (done && done.then) done.then(end, end);
+    else end();
+    return done;
   }
 
   /** Selects these rows and no others. */
@@ -79,7 +98,7 @@ export function vfGridTabulator(props) {
         this.state.data = (data || []).slice();
         const rows = this.state.data;
         return whenBuilt(function (t) {
-          const done = t.setData(rows);
+          const done = quietly(function () { return t.setData(rows); });
           if (done && done.then) {
             loading = done;
             const settled = function () { if (loading === done) loading = null; };
@@ -92,7 +111,7 @@ export function vfGridTabulator(props) {
       setColumns: function (columns) {
         this.state.columns = (columns || []).slice();
         const defs = columnDefs(this.state.columns);
-        return whenBuilt(function (t) { return t.setColumns(defs); });
+        return whenBuilt(function (t) { return quietly(function () { return t.setColumns(defs); }); });
       },
       getSelection: function () { return table && built ? table.getSelectedData() : []; },
       clearSelection: function () {
@@ -105,7 +124,7 @@ export function vfGridTabulator(props) {
       },
       setPage: function (page) {
         const n = Math.max(1, Math.floor(Number(page) || 1));
-        return whenBuilt(function (t) { return t.setPage(n); });
+        return whenBuilt(function (t) { return quietly(function () { return t.setPage(n); }); });
       },
       setValue: function (keys) {
         const list = (keys || []).map(String);
@@ -152,6 +171,13 @@ export function vfGridTabulator(props) {
         for (let i = 0; i < data.length; i++) keys.push(rowKeyOf(data[i], s.rowKey));
         emit(p.onSelect, self, null, { keys: keys, rows: data });
       });
+      table.on('pageLoaded', function (page) {
+        // Only a page the user chose: not the first draw, nor a page loaded for a call from code.
+        const changed = page !== shown;
+        shown = page;
+        if (!built || quiet || !changed) return;
+        emit(p.onPage, self, null, { page: page });
+      });
       table.on('dataSorted', function (sorters) {
         const first = sorters && sorters[0];
         const now = first ? first.field + ' ' + first.dir : '';
@@ -160,7 +186,10 @@ export function vfGridTabulator(props) {
         emit(p.onSort, self, null, { key: first.field, dir: first.dir });
       });
       unsubscribe = vf.i18n.subscribe(function () {
-        whenBuilt(function (t) { if (t.options) t.options.placeholder = vf.t('emptyState.title'); });
+        whenBuilt(function (t) {
+          if (t.options) t.options.placeholder = vf.t('emptyState.title');
+          t.redraw(true); // cells with a format are shown again for the new locale
+        });
       });
     },
     onDestroy: function (self) {
@@ -170,6 +199,8 @@ export function vfGridTabulator(props) {
       built = false;
       pending = [];
       loading = null;
+      quiet = 0;
+      shown = 1;
       unsubscribe = null;
       self.state.instance = null;
     }

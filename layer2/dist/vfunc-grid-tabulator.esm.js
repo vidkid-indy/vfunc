@@ -1,4 +1,4 @@
-/*! vfunc-ui (vfunc.js layer 2) v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-ui (vfunc.js layer 2) v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
@@ -74,6 +74,26 @@ function instance(spec) {
   });
 }
 __name(instance, "instance");
+
+// layer2/src/_internal/format.js
+var DATETIME = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" };
+var DATE_ONLY = { year: "numeric", month: "2-digit", day: "2-digit" };
+function formatted(col) {
+  if (!col.format || col.render) return col;
+  const kind = col.format;
+  return extend({}, col, {
+    align: col.align || (kind === "number" ? "end" : void 0),
+    render: /* @__PURE__ */ __name(function(row) {
+      const value = row[col.key];
+      if (value == null || value === "") return "";
+      if (kind === "number") return typeof value === "number" ? default2.fmt.number(value) : String(value);
+      const when = new Date(typeof value === "string" ? value.replace(" ", "T") : value);
+      if (isNaN(when.getTime())) return String(value);
+      return default2.fmt.date(when, kind === "datetime" ? DATETIME : DATE_ONLY);
+    }, "render")
+  });
+}
+__name(formatted, "formatted");
 
 // layer2/src/_internal/dev.js
 var DEV = false ? true : true;
@@ -156,7 +176,7 @@ var ALIGN = { start: "left", center: "center", end: "right" };
 function columnDefs(columns) {
   const out = [];
   for (let i = 0; i < (columns || []).length; i++) {
-    const c = columns[i];
+    const c = formatted(columns[i]);
     out.push({
       title: default2.esc(textOf(c.label)),
       // Tabulator puts the title in as HTML: escaped here
@@ -182,6 +202,8 @@ function vfGridTabulator(props) {
   let lastSort = "";
   let loading = null;
   let silent = false;
+  let quiet = 0;
+  let shown = 1;
   const state = stateOf(p, "grid-tabulator", {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -196,6 +218,24 @@ function vfGridTabulator(props) {
     return void 0;
   }
   __name(whenBuilt, "whenBuilt");
+  function quietly(fn) {
+    quiet += 1;
+    let done;
+    try {
+      done = fn();
+    } catch (err) {
+      quiet -= 1;
+      throw err;
+    }
+    const end = /* @__PURE__ */ __name(function() {
+      quiet = Math.max(0, quiet - 1);
+      if (table && built) shown = table.getPage();
+    }, "end");
+    if (done && done.then) done.then(end, end);
+    else end();
+    return done;
+  }
+  __name(quietly, "quietly");
   function selectKeys(t, keys) {
     if (state.selectable === "none") return;
     const list = state.selectable === "single" ? keys.slice(0, 1) : keys;
@@ -221,7 +261,9 @@ function vfGridTabulator(props) {
         this.state.data = (data || []).slice();
         const rows = this.state.data;
         return whenBuilt(function(t) {
-          const done = t.setData(rows);
+          const done = quietly(function() {
+            return t.setData(rows);
+          });
           if (done && done.then) {
             loading = done;
             const settled = /* @__PURE__ */ __name(function() {
@@ -239,7 +281,9 @@ function vfGridTabulator(props) {
         this.state.columns = (columns || []).slice();
         const defs = columnDefs(this.state.columns);
         return whenBuilt(function(t) {
-          return t.setColumns(defs);
+          return quietly(function() {
+            return t.setColumns(defs);
+          });
         });
       }, "setColumns"),
       getSelection: /* @__PURE__ */ __name(function() {
@@ -256,7 +300,9 @@ function vfGridTabulator(props) {
       setPage: /* @__PURE__ */ __name(function(page) {
         const n = Math.max(1, Math.floor(Number(page) || 1));
         return whenBuilt(function(t) {
-          return t.setPage(n);
+          return quietly(function() {
+            return t.setPage(n);
+          });
         });
       }, "setPage"),
       setValue: /* @__PURE__ */ __name(function(keys) {
@@ -306,6 +352,12 @@ function vfGridTabulator(props) {
         for (let i = 0; i < data.length; i++) keys.push(rowKeyOf(data[i], s.rowKey));
         emit(p.onSelect, self, null, { keys, rows: data });
       });
+      table.on("pageLoaded", function(page) {
+        const changed = page !== shown;
+        shown = page;
+        if (!built || quiet || !changed) return;
+        emit(p.onPage, self, null, { page });
+      });
       table.on("dataSorted", function(sorters) {
         const first = sorters && sorters[0];
         const now = first ? first.field + " " + first.dir : "";
@@ -316,6 +368,7 @@ function vfGridTabulator(props) {
       unsubscribe = default2.i18n.subscribe(function() {
         whenBuilt(function(t) {
           if (t.options) t.options.placeholder = default2.t("emptyState.title");
+          t.redraw(true);
         });
       });
     }, "onMount"),
@@ -326,6 +379,8 @@ function vfGridTabulator(props) {
       built = false;
       pending = [];
       loading = null;
+      quiet = 0;
+      shown = 1;
       unsubscribe = null;
       self.state.instance = null;
     }, "onDestroy")

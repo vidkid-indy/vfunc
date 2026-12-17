@@ -1099,8 +1099,8 @@
       "kind": "template",
       "category": "template",
       "summary": {
-        "en": "A master-detail screen: the master in the body, the detail in a second body; masterSelected(item) tells it which item is chosen.",
-        "ko": "마스터-디테일 화면: 본문에 마스터, 두 번째 본문에 디테일; masterSelected(item)으로 선택을 알립니다."
+        "en": "A master-detail screen: the master in the body, the detail in a second body; call masterSelected(item) when one is chosen and load the detail in onMasterSelect(item).",
+        "ko": "마스터-디테일 화면: 본문에 마스터, 두 번째 본문에 디테일; 항목을 고르면 masterSelected(item)을 부르고 onMasterSelect(item)에서 디테일을 읽습니다."
       },
       "meta": {
         "name": "VMultiBodyForm",
@@ -5503,8 +5503,8 @@
       "category": "template",
       "file": "data",
       "summary": {
-        "en": "A master grid and a detail grid under a search bar; choosing a master row loads the detail grid.",
-        "ko": "검색줄 아래 마스터 그리드와 디테일 그리드; 마스터 행을 고르면 디테일 그리드를 읽습니다."
+        "en": "A master grid and a detail grid under a search bar; load the detail in onMasterRowClick(row) with refreshDetailGrid().",
+        "ko": "검색줄 아래 마스터 그리드와 디테일 그리드; 디테일은 onMasterRowClick(row)에서 refreshDetailGrid()로 읽습니다."
       },
       "meta": {
         "name": "VSearchGridGridForm",
@@ -5708,8 +5708,8 @@
       "category": "template",
       "file": "data",
       "summary": {
-        "en": "A master grid and a detail chart under a search bar; choosing a master row draws the chart.",
-        "ko": "검색줄 아래 마스터 그리드와 디테일 차트; 마스터 행을 고르면 차트를 그립니다."
+        "en": "A master grid and a detail chart under a search bar; load the detail in onMasterRowClick(row) with refreshDetailChart().",
+        "ko": "검색줄 아래 마스터 그리드와 디테일 차트; 디테일은 onMasterRowClick(row)에서 refreshDetailChart()로 읽습니다."
       },
       "meta": {
         "name": "VSearchGridChartForm",
@@ -5906,8 +5906,8 @@
       "category": "template",
       "file": "data",
       "summary": {
-        "en": "A master chart and a detail grid under a search bar; choosing a bar or point loads the grid.",
-        "ko": "검색줄 아래 마스터 차트와 디테일 그리드; 막대나 점을 고르면 그리드를 읽습니다."
+        "en": "A master chart and a detail grid under a search bar; load the detail in onMasterChartClick(point) with refreshDetailGrid().",
+        "ko": "검색줄 아래 마스터 차트와 디테일 그리드; 디테일은 onMasterChartClick(point)에서 refreshDetailGrid()로 읽습니다."
       },
       "meta": {
         "name": "VSearchChartGridForm",
@@ -6104,8 +6104,8 @@
       "category": "template",
       "file": "data",
       "summary": {
-        "en": "A master chart and a detail chart under a search bar; choosing a bar or point draws the detail chart.",
-        "ko": "검색줄 아래 마스터 차트와 디테일 차트; 막대나 점을 고르면 디테일 차트를 그립니다."
+        "en": "A master chart and a detail chart under a search bar; load the detail in onMasterChartClick(point) with refreshDetailChart().",
+        "ko": "검색줄 아래 마스터 차트와 디테일 차트; 디테일은 onMasterChartClick(point)에서 refreshDetailChart()로 읽습니다."
       },
       "meta": {
         "name": "VSearchChartChartForm",

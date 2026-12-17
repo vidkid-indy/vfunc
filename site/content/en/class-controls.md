@@ -16,7 +16,9 @@ date.setValue('2026-12-01');                           // fires no event; select
 - `VFrame` and the boxes (`VBox`, `VVBox`, `VHBox`), which are not controls, also take `getProp` / `setProp` / `setProps`. Your own class (`VClass`) uses `setState`.
 - **Choosing files:** `VFileInput` (the one control with no layer 2 function behind it) opens the file dialog with a button and also takes files dropped on the area around it. `accept` (`".xlsx,image/*"`), `maxSize` (bytes), `maxFiles` and `multiple` filter what is taken; a refused file is told by the `reject` event and an error text. `getValue()` is an array of `File`s; reading or sending them is the app's job: `file.on('change', (e) => upload(e.data.files))`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
+- `setProps` and `setValue` draw on the next tick. To read the value right after, use `getValue()`, not the DOM.
 - A prop or event the class does not list is reported by development builds.
+- Events are not given as props: `new vf.VGrid({ onRowClick })`, as in layer 2, is ignored, and the development file warns about it. Use `grid.on('rowClick', fn)`.
 - Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.
 - To put a class of your own in a dialog, `VModal.open(YourClass, props, { title, size })`. The class closes it by calling the `finish(value)` it gets in its props, and the promise ends with that value (`undefined` when the dialog was just closed). For a short message, `VToast.notify('Saved', 'success')` uses one message region for the whole app (plain text).
 - To wrap a layer 2 style function of your own the same way, use `vf.VControl.define({ meta, tier })`.

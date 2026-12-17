@@ -47,8 +47,8 @@ function show(next) {
   page.mount(layout.ids.view); // mount() → the page's onMount runs (data loading)
 }
 
-// 3) Header: mounted directly (not as a `childs` entry) so that its onMount subscribes to the store.
-// 헤더는 childs가 아니라 직접 mount합니다. 그래야 onMount에서 store를 구독합니다.
+// 3) Header: it needs the router, so it is made after it and mounted directly. Its onMount subscribes to the store.
+// 헤더는 라우터가 필요해 그 뒤에 만들어 직접 mount합니다. onMount에서 store를 구독합니다.
 const header = createHeader(router);
 header.mount(layout.ids.top);
 

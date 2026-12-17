@@ -20,6 +20,7 @@ gridContract({
   vf, test, assert, window,
   visibleKeys: (inst) => Array.from(inst.$node.querySelectorAll('tbody tr[data-value]')).map((tr) => tr.getAttribute('data-value')),
   localeProbe: (inst) => inst.$node.querySelector('.vf-grid__range').textContent,
+  refreshOnLocale: true,
   actions: {
     sort: (inst, key) => click(inst.$node.querySelector('[data-action="sort"][data-value="' + key + '"]')),
     selectRow: (inst, key) => {
@@ -27,8 +28,10 @@ gridContract({
       box.checked = true;
       box.dispatchEvent(new window.Event('change', { bubbles: true }));
     },
-    clickRow: (inst, key) => click(inst.$node.querySelector('tr[data-value="' + key + '"] td:last-child'))
-  }
+    clickRow: (inst, key) => click(inst.$node.querySelector('tr[data-value="' + key + '"] td:last-child')),
+    page: (inst, n) => click(inst.$node.querySelector('[data-action="page"][data-page="' + n + '"]'))
+  },
+  cellText: (inst, key, field, index) => inst.$node.querySelector('tbody tr[data-value="' + key + '"]').querySelectorAll('td')[index].textContent
 });
 
 chartContract({

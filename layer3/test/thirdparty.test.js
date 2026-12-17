@@ -67,6 +67,25 @@ test('VGridAg: the library goes in as `lib`, props and callbacks reach AG Grid, 
   assert.equal(made[0].destroyed, true);
 });
 
+test('VGridAg and VChartEcharts: toJSON().props follows setData / setColumns / setType', async () => {
+  const lib = {
+    createGrid(host, options) {
+      return { setGridOption() {}, getSelectedRows() { return []; }, deselectAll() {}, paginationGoToPage() {}, getColumnState() { return []; }, destroy() {}, options };
+    }
+  };
+  const grid = await mounted(new VGridAg({ columns: COLUMNS, data: ROWS, lib }));
+  grid.setData([{ id: 'z', name: 'Zed' }]);
+  grid.setColumns([{ key: 'id', label: 'Id' }]);
+  assert.deepEqual(grid.toJSON().props.data, [{ id: 'z', name: 'Zed' }]);
+  assert.deepEqual(grid.toJSON().props.columns, [{ key: 'id', label: 'Id' }]);
+  grid.destroy();
+  const echarts = { init() { return { setOption() {}, on() {}, resize() {}, dispose() {} }; } };
+  const chart = await mounted(new VChartEcharts({ type: 'bar', data: CHART, lib: echarts }));
+  chart.setType('line');
+  assert.equal(chart.toJSON().props.type, 'line');
+  chart.destroy();
+});
+
 test('VGridTabulator: the same grid contract on Tabulator', async () => {
   const tables = [];
   class MockTabulator {

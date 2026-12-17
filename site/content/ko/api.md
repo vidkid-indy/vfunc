@@ -10,7 +10,7 @@
 | 옵션 | 설명 |
 |---|---|
 | `tag` | 루트 태그, 기본 `'div'`. 표의 행을 그리면 `'table'` |
-| `opts` | 루트 요소 속성. `innerHTML`·`outerHTML`·`srcdoc`과 문자열 `on*`은 거부, URL은 `safeUrl` |
+| `opts` | 루트 요소의 DOM 프로퍼티(`class`가 아니라 `className`, `data-*` 이름은 효과 없음). `innerHTML`·`outerHTML`·`srcdoc`과 문자열 `on*`은 거부, URL은 `safeUrl` |
 | `innerHTML` | `render`가 없을 때의 고정 마크업(그대로 신뢰) |
 | `render(state)` | 현재 상태의 마크업. `vf.html`로 작성, `this`는 인스턴스 |
 | `replaceRoot` | `false`(기본): 루트는 `tag` 요소(`vf.attach`는 대상 요소 자체)이고 마크업은 그 안쪽, `true`: 마크업의 첫 요소가 루트 |
@@ -86,7 +86,7 @@
 ## 다국어
 
 ### `vf.i18n`
-`setup({ locale, fallback, locales, messages, load, persist })` → `Promise<locale>`, `set(locale)`, `locale()`, `add(locale, messages, { defaults }?)`, `subscribe(fn)`, `apply(root?)`. `set`은 메시지를 불러온 뒤 구독자를 부르고 로케일로 resolve합니다. `add(…, { defaults: true })`는 컴포넌트의 내장 기본 메시지를 넣습니다. 넣는 순서와 관계없이 앱 메시지가 이기고, 그 로케일을 "불러옴"으로 세지 않아 `load`가 그대로 호출됩니다.
+`setup({ locale, fallback, locales, messages, load, persist })` → `Promise<locale>`, `set(locale)`, `locale()`, `add(locale, messages, { defaults }?)`, `subscribe(fn)`, `apply(root?)`. `set`은 메시지를 불러온 뒤 구독자를 부르고 로케일로 resolve합니다. `add(…, { defaults: true })`는 컴포넌트의 내장 기본 메시지를 넣습니다. 넣는 순서와 관계없이 앱 메시지가 이기고, 그 로케일을 "불러옴"으로 세지 않아 `load`가 그대로 호출됩니다. 반대로 `messages`나 `defaults` 없는 `add`로 준 로케일은 불러온 것으로 봅니다. `set()`으로 바꿔도 `load`를 부르지 않으므로, 일부 키만 먼저 줄 때는 `{ defaults: true }`를 쓰세요.
 
 ### `vf.t(key, params?)`
 메시지를 평문으로. `{name}` 치환, `params.count`로 복수형 선택. `vf.t('nav.home')`은 `{ "nav": { "home": "…" } }`와 `{ "nav.home": "…" }`를 모두 찾습니다.

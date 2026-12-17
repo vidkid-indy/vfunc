@@ -62,6 +62,21 @@ test('VControl: on warns about an event that is not in meta.events; setProps abo
   assert.match(captureWarnings(() => c.setProps({ b: 1 }))[0], /"b" is not in meta\.props/);
 });
 
+test('VControl: a callback prop named after an event (onGo) is reported when the control is made, and nothing else is', () => {
+  const C = VControl.extend({}, { meta: { name: 'VCtlEv', props: { onKeep: { type: 'function' } }, events: [{ name: 'go' }, { name: 'rowClick' }, { name: 'keep' }] } });
+  const warned = captureWarnings(() => new C({ onRowClick: () => {} }));
+  assert.equal(warned.length, 1);
+  assert.match(warned[0], /VCtlEv: "onRowClick" is not a prop.*on\('rowClick', fn\)/);
+  assert.equal(captureWarnings(() => new C({ onGo: () => {}, onRowClick: () => {} })).length, 2);
+  // a prop of the class itself, a callback that is no event, a value that is no function, no props
+  for (const props of [{ onKeep: () => {} }, { onSaved: () => {} }, { onGo: true }, undefined]) assert.deepEqual(captureWarnings(() => new C(props)), []);
+  // a class of the app that takes such a prop itself has no metadata of its own: not our business
+  const Own = C.extend({});
+  assert.deepEqual(captureWarnings(() => new Own({ onGo: () => {} })), []);
+  class Es extends C {}
+  assert.deepEqual(captureWarnings(() => new Es({ onGo: () => {} })), [], 'class … extends inherits the static meta');
+});
+
 test('VControl: getProp, setProp, setProps, disabled and readonly', async () => {
   const C = VControl.extend({}, { meta: { name: 'VCtlC', props: { a: { type: 'string' }, disabled: { type: 'boolean' }, readonly: { type: 'boolean' } } } });
   const c = new C({ a: '1' });
