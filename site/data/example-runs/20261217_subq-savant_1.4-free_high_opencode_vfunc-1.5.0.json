@@ -1,0 +1,98 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261217_subq-savant_1.4-free_high_opencode_vfunc-1.5.0",
+  "llm": { "name": "SubQ Savant 1.4 Free", "version": "subq-savant-1.4-free", "reasoningEffort": "high" },
+  "agent": { "name": "OpenCode", "version": "v2.5.1", "provider": "opencode-go" },
+  "target": { "vfunc": "1.5.0", "vfuncClass": "0.9.0" },
+  "environment": {
+    "os": "Windows 11 Pro (NT 10.0.26200.0); WebKit은 performance.now()가 1ms 단위로 잘려 0ms가 나올 수 있음",
+    "node": "v24.19.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "firefox": "153.0",
+    "webkit": "26.5"
+  },
+  "run": {
+    "startedAt": "2026-12-17T11:26:55+09:00",
+    "finishedAt": "2026-12-17T11:42:38+09:00",
+    "promptLanguage": "ko",
+    "scope": "partial",
+    "fullRuns": 1,
+    "subagents": "없음",
+    "interventions": [
+      "다시 실행을 지시하며 3절 31개 중 layer2/dashboard와 layer3/admin-app만 하도록 범위를 정했습니다."
+    ]
+  },
+  "results": [
+    { "example": "layer1/01-hello", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/02-counter", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/03-todo", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/04-methods-refs", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/05-composition", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/06-attach-published-html", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/07-form", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/08-fetch-list", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/09-spa-hash-router", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/10-spa-app", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/11-css-tokens-theme", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/12-with-bootstrap", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/13-with-tailwind", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/14-before-after-conversion", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/15-with-chartjs", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/16-legacy-ie", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/17-i18n", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/18-extend-plugin", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/19-design-apply", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/20-merge-published", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer1/21-cache-update", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/custom-component", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/dashboard", "rules": "pass", "chromium": "pass", "firefox": "pass", "webkit": "pass", "note": "" },
+    { "example": "layer2/gallery", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/landing", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/legacy-ie", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/settings-form", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer2/third-party-custom", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer3/admin-app", "rules": "pass", "chromium": "pass", "firefox": "pass", "webkit": "pass", "note": "" },
+    { "example": "layer3/gallery", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" },
+    { "example": "layer3/playground", "rules": "skipped", "chromium": "skipped", "firefox": "skipped", "webkit": "skipped", "note": "사용자가 이번 실행 범위를 layer2/dashboard와 layer3/admin-app으로 한정함" }
+  ],
+  "allowedConsole": [],
+  "changedLimits": [],
+  "measurements": [
+    { "example": "layer2/dashboard", "action": "chromium: 정렬 클릭 1회 → 그리드 다시 그리기 (노드 수는 정렬 25회 전후)", "medianMs": 2.4, "p95Ms": 3.4, "samples": 25, "nodesBefore": 180, "nodesAfter": 180 },
+    { "example": "layer2/dashboard", "action": "firefox: 정렬 클릭 1회 → 그리드 다시 그리기 (노드 수는 정렬 25회 전후)", "medianMs": 3, "p95Ms": 4, "samples": 25, "nodesBefore": 180, "nodesAfter": 180 },
+    { "example": "layer2/dashboard", "action": "webkit: 정렬 클릭 1회 → 그리드 다시 그리기 (노드 수는 정렬 25회 전후)", "medianMs": 3, "p95Ms": 4, "samples": 25, "nodesBefore": 180, "nodesAfter": 180 },
+    { "example": "layer3/admin-app", "action": "chromium: 고객 검색 1회 → 표 다시 그리기 (노드 수는 라우트 이동 15회 뒤 대시보드 전후)", "medianMs": 1, "p95Ms": 1.6, "samples": 25, "nodesBefore": 85, "nodesAfter": 85 },
+    { "example": "layer3/admin-app", "action": "firefox: 고객 검색 1회 → 표 다시 그리기 (노드 수는 라우트 이동 15회 뒤 대시보드 전후)", "medianMs": 2, "p95Ms": 2, "samples": 25, "nodesBefore": 85, "nodesAfter": 85 },
+    { "example": "layer3/admin-app", "action": "webkit: 고객 검색 1회 → 표 다시 그리기 (노드 수는 라우트 이동 15회 뒤 대시보드 전후)", "medianMs": 1, "p95Ms": 2, "samples": 25, "nodesBefore": 85, "nodesAfter": 85 }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "layer3",
+      "where": "VSearchBodyForm.getSearchFields()",
+      "documented": "types/vfunc-class.d.ts는 VLayoutChild(인스턴스·DOM 노드 하나)를 돌려준다고 선언하고, layer2 예제 README는 'the fields in getSearchFields()'라고 복수로 적습니다.",
+      "actual": "필드 인스턴스 배열을 돌려주면 makeLayout에서 'add(child): expected an instance with a $node or a DOM node.' 오류가 나고 화면이 열리지 않습니다. VHBox 같은 컨테이너 하나에 담아야 합니다.",
+      "code": "class Customers extends vf.VSearchBodyForm {\n  getSearchFields() {\n    return [new vf.VInput({ name: 'name', label: '이름' }), new vf.VSelect({ name: 'city', label: '도시', options: ['전체', '서울'] })];\n  }\n}",
+      "browsers": ["chromium"],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "README를 '필드들을 담은 컨테이너 하나'로 고치거나, getSearchFields()가 배열도 받아 컨테이너로 감싸게 합니다."
+    },
+    {
+      "id": "I2",
+      "severity": "info",
+      "area": "layer3",
+      "where": "VGrid props의 onRowClick",
+      "documented": "layer2 vfGrid는 onRowClick prop을 받습니다. layer3 VGrid 문서는 이벤트를 rowClick으로 따로 적고 props 목록에는 넣지 않습니다.",
+      "actual": "props로 넘긴 onRowClick은 오류 없이 조용히 무시되고 이벤트도 나지 않습니다. grid.on('rowClick', …)으로 걸어야 동작합니다.",
+      "code": "const grid = new vf.VGrid({ columns, data: CUSTOMERS, onRowClick: (e) => this.masterSelected(e.data.row) });",
+      "browsers": ["chromium"],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "props의 on* 이벤트도 연결하거나, 문서에 '이벤트는 props가 아니라 on()으로 건다'를 분명히 적습니다."
+    }
+  ],
+  "unconfirmed": ["IE11", "Edge IE 모드"]
+}

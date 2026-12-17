@@ -45,10 +45,13 @@ An LLM can fail, and its result differs from run to run. Do not expect to finish
 
 This is a different trial from the 14 tasks above. The model built each of the 31 [examples](examples.md) in a new folder from the public documentation and the AI kit alone, and ran checks written by the same model with a local server and Playwright. The numbers of the two trials cannot be compared. To run the same trial, use the [prompt that tests every example](examples.md#test-every-example-with-your-ai).
 
-| Date | Model | Agent | vfunc / vfunc-class | Rule check | Chromium | Firefox | WebKit |
-|---|---|---|---|---|---|---|---|
-| 2026-12-16 | DeepSeek V4.1 Flash (1214, high) | OpenCode Go 2.5.1 | 1.4.0 / 0.8.1 | 31/31 | 31/31 | 25/25 | 25/25 |
-| 2026-12-17 | DeepSeek V4.1 Flash (1214, high) | OpenCode Go 2.5.1 | 1.5.0 / 0.9.0 | 31/31 | 31/31 | 26/26 | 26/26 |
+The collected results are in the tables below. Use the filters to pick the LLM, agent, reasoning effort, vfunc version, where the model runs and the scope, and compare runs. In each run the model writes its own checks (it grades itself), so the same "pass" may mean different checks. The numbers are passed/checked; a browser that was left out is not counted. The two DeepSeek runs made before the report format had only their result for each example and browser carried over.
+
+{{example-runs}}
+
+To add a result, send the `.json` report of your test as a [GitHub issue](https://github.com/vidkid-indy/vfunc/issues); it goes into these tables once checked.
+
+What follows is about the two DeepSeek runs (2026-12-16 and 12-17).
 
 - The five that use a CDN (layer 1's 12, 13 and 15, layer 2's dashboard and third-party-custom) were checked in Chromium only. 25 became 26 because example 14 was now checked in all three engines, not because anything got better.
 - No console errors or warnings, except the one render error example 08 makes on purpose.

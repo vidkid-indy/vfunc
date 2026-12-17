@@ -224,6 +224,25 @@ function showTab(root, tab) {
   const holder = vf.$('[data-src]', document.getElementById(tab.getAttribute('aria-controls')));
   if (holder) makeFrame(holder);
 }
+// Results of the prompt that tests every example: the filters hide the runs (rows, matrix columns, issues)
+// that do not match; the severity filter applies to the issues only.
+// / 예제 전체 시험 결과: 필터에 맞지 않는 실행(행, 표의 열, 문제)을 숨김. 심각도는 문제 표에만
+for (const root of vf.$$('[data-runs]')) {
+  const apply = () => {
+    const chosen = {};
+    for (const field of vf.$$('select', root)) if (field.value) chosen[field.name] = field.value;
+    const matches = (el) => Object.keys(chosen).every((name) => name === 'severity' || el.getAttribute('data-' + name) === chosen[name]);
+    const runs = vf.$$('tr[data-run][data-llm]:not([data-severity])', root);
+    const shown = new Set(runs.filter(matches).map((el) => el.getAttribute('data-run')));
+    for (const el of vf.$$('[data-run]', root)) {
+      const severityOk = !el.hasAttribute('data-severity') || !chosen.severity || el.getAttribute('data-severity') === chosen.severity;
+      el.hidden = !shown.has(el.getAttribute('data-run')) || !severityOk;
+    }
+    const count = vf.$('[data-ref="count"]', root);
+    if (count) count.textContent = count.getAttribute('data-template').replace('{shown}', shown.size).replace('{total}', runs.length);
+  };
+  vf.attach(root, { delegates: [{ selector: '[data-action="filter"]', eventType: 'change', onEvent: apply }] });
+}
 // A page of ours shown only when the reader asks (the button): the gallery on the vfunc-ui page.
 for (const root of vf.$$('[data-embed]')) {
   vf.attach(root, {

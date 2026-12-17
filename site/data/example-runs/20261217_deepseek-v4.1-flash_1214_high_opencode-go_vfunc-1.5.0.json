@@ -1,0 +1,297 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261217_deepseek-v4.1-flash_1214_high_opencode-go_vfunc-1.5.0",
+  "converted": "From the functional.json of a run made before this format. Only the result of each example and browser was carried over; the notes the model wrote were in another form and are not issues here.",
+  "llm": {
+    "name": "DeepSeek V4.1 Flash",
+    "version": "1214",
+    "reasoningEffort": "high",
+    "hosting": "cloud",
+    "runtime": ""
+  },
+  "agent": {
+    "name": "OpenCode Go",
+    "version": "2.5.1",
+    "provider": "unconfirmed"
+  },
+  "target": {
+    "vfunc": "1.5.0",
+    "vfuncClass": "0.9.0"
+  },
+  "environment": {
+    "os": "Windows",
+    "hardware": "",
+    "node": "unconfirmed",
+    "playwright": "unconfirmed",
+    "chromium": "unconfirmed",
+    "firefox": "unconfirmed",
+    "webkit": "unconfirmed",
+    "notes": ""
+  },
+  "run": {
+    "startedAt": "2026-12-17T00:35:50+09:00",
+    "finishedAt": "2026-12-17T00:44:48+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "unconfirmed",
+    "interventions": []
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/02-counter",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/03-todo",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/05-composition",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/07-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "Chromium only (converted: no result for firefox, webkit)"
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "Chromium only (converted: no result for firefox, webkit)"
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "Chromium only (converted: no result for firefox, webkit)"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/17-i18n",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/custom-component",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/dashboard",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "Chromium only (converted: no result for firefox, webkit)"
+    },
+    {
+      "example": "layer2/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/landing",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/settings-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "Chromium only (converted: no result for firefox, webkit)"
+    },
+    {
+      "example": "layer3/admin-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/playground",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    }
+  ],
+  "allowedConsole": [],
+  "changedLimits": [],
+  "measurements": [],
+  "issues": [],
+  "unconfirmed": [
+    "IE11"
+  ]
+}
