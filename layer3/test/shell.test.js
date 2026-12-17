@@ -107,6 +107,23 @@ test('VNavTree: the current item has aria-current and its groups are open; setti
   tree.destroy(); other.destroy();
 });
 
+test('VNavTree: setValue(id) sets the current item (its groups open) without a select event; getValue gives it back', async () => {
+  const tree = await makeTree();
+  const log = [];
+  tree.on('select', (e) => log.push(e.data));
+  tree.setValue('admins');
+  await flush();
+  assert.equal(tree.getValue(), 'admins');
+  assert.equal(tree.state.current, 'admins');
+  assert.equal(tree.state.value, undefined, 'no stray value prop');
+  assert.equal(at(tree, 'admins').getAttribute('aria-current'), 'page');
+  assert.equal(at(tree, 'people').getAttribute('aria-expanded'), 'true');
+  assert.equal(at(tree, 'groups').getAttribute('aria-expanded'), 'true');
+  assert.equal(tree.toJSON().props.current, 'admins');
+  assert.deepEqual(log, [], 'setValue is not an event');
+  tree.destroy();
+});
+
 test('VNavTree: clicking a group opens and closes it; expand, collapse and toggle do the same', async () => {
   const tree = await makeTree();
   click(at(tree, 'people'));

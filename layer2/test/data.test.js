@@ -119,6 +119,43 @@ test('vfGrid column format: a number and a date are shown for the locale; render
   grid.destroy();
 });
 
+test('vfChart: a size change is measured on the next frame, once, and not after destroy (no ResizeObserver loop)', async () => {
+  const original = window.ResizeObserver;
+  const observers = [];
+  window.ResizeObserver = class { constructor(fn) { this.fn = fn; observers.push(this); } observe() {} disconnect() {} };
+  try {
+    const chart = vfChart({ type: 'bar', data: SALES });
+    await chart.mount(document.body);
+    Object.defineProperty(chart.$node, 'clientWidth', { value: 300, configurable: true });
+    const callback = observers[0].fn;
+    callback();
+    callback();
+    callback();
+    assert.equal(chart.state.width, 0, 'nothing is measured inside the observer callback');
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.equal(chart.state.width, 300, 'measured on the frame after');
+    Object.defineProperty(chart.$node, 'clientWidth', { value: 500, configurable: true });
+    callback();
+    chart.destroy();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.equal(chart.state.width, 300, 'a pending measure is cancelled by destroy');
+    // Without requestAnimationFrame a timer does the same.
+    const raf = window.requestAnimationFrame;
+    window.requestAnimationFrame = undefined;
+    const plain = vfChart({ type: 'bar', data: SALES });
+    await plain.mount(document.body);
+    Object.defineProperty(plain.$node, 'clientWidth', { value: 400, configurable: true });
+    observers[observers.length - 1].fn();
+    assert.equal(plain.state.width, 0);
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.equal(plain.state.width, 400);
+    window.requestAnimationFrame = raf;
+    plain.destroy();
+  } finally {
+    window.ResizeObserver = original;
+  }
+});
+
 test('vfGrid: pages the client data, sorts by a header, reports sort and page', async () => {
   const onSort = recorder();
   const onPage = recorder();

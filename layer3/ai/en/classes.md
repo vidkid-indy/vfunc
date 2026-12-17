@@ -8,6 +8,7 @@ Layer 3 of vfunc.js: PascalCase classes on top of the engine and layer 2. `VClas
 - **Subclass:** `class Orders extends vf.VSearchBodyForm { … }`, or `vf.VSearchBodyForm.extend({ … }, { meta })` without the class keyword. Hooks run in order: `onInit` → first draw (`template`) → `makeControls` → `makeLayout` → `refreshControls` → `ready`. A hook may return a promise (not the place hooks of a template).
 - **Children:** `this.add(child, place)` owns the child (destroyed with the parent); `this.add(child, place, { keep: true })` borrows it (only taken out of the page). `this.slot('name')` in `template()` makes a place.
 - **Events and props:** controls have `on(event, fn)` (the handler gets `{ sender, event, data }`), `setProps`, `getProp`, `getValue` / `setValue` (`setValue` fires no event). Delegates: `delegates() { return { 'click save': 'onSave' }; }` matches `[data-action="save"]`.
+- **Hooks** (listed per class) are methods you override. One marked `(event)` is not a name for `on()`: it gets the plain arguments of its signature. A hook of a place `(render)` returns one child. Static helpers: `VModal.open(Class, props, { title })`, `VToast.notify(text, variant)`.
 - **Registry:** `vf.VClass.register(Class)` (a name is never replaced), `get(name)`, `list({ category })`, `create(name, props)`; `instance.toJSON()` gives `{ name, props, regions }`. `layer3/dist/vfunc-class.meta.json` has all of this page as JSON.
 - **Rules:** build markup with `vf.html`; hooks on `data-action` / `data-ref` / `id`; CSS with `--vf-*` tokens; a shell stores no login (`canEnter` is a convenience, authorize on the server).
 
@@ -19,7 +20,7 @@ The base of layer 3: a thin class on vf.vfunc with lifecycle hooks, a `ready` pr
 
 - Extends: none
 - Methods: `add(child, ref?, options?: { keep?: boolean }): child`, `remove(child): boolean`, `children(): child[]`, `setState(patch): void`, `refresh(): void`, `listen(target, type, fn, options?): () => void`, `mount(parent): Promise<this>`, `destroy(): void`, `toJSON(): { name, props, regions }`
-- Hooks: `onInit` (lifecycle), `template` (render), `delegates` (data), `rootTag` (render), `rootAttrs` (render), `place` (render), `makeControls` (lifecycle), `makeLayout` (lifecycle), `refreshControls` (data), `onMount` (lifecycle), `onUpdate` (lifecycle), `onDestroy` (lifecycle), `onError` (lifecycle)
+- Hooks: `onInit(props: Record<string, any>): void | Partial<S> | Promise<Partial<S>>` (lifecycle), `template` (render), `delegates(): { [key: string]: string | ((e: VDelegateEvent<this>) => void) }` (data), `rootTag` (render), `rootAttrs` (render), `place` (render), `makeControls(): void | Promise<void>` (lifecycle), `makeLayout(): void | Promise<void>` (lifecycle), `refreshControls(): void | Promise<void>` (data), `onMount(): void` (lifecycle), `onUpdate(): void` (lifecycle), `onDestroy(): void` (lifecycle), `onError(err: unknown): void` (lifecycle)
 
 ### `VControl`
 
@@ -28,7 +29,7 @@ A VClass with props you can read and change, events (on/off) and the disabled an
 - Extends: `VClass`
 - Props: `disabled` (boolean, default `false`), `readonly` (boolean, default `false`)
 - Methods: `getProp(name): any`, `setProp(name, value): void`, `setProps(patch): void`, `on(event, fn): this`, `off(event, fn?): this`, `isDisabled(): boolean`, `setDisabled(disabled): void`, `isReadonly(): boolean`, `setReadonly(readonly): void`
-- Hooks: `applyProps` (lifecycle)
+- Hooks: `applyProps(patch: Partial<S>): void` (lifecycle)
 
 ### `VExcelSheetjs`
 
@@ -95,7 +96,7 @@ A row of buttons with start, center and end places: a toolbar, or the buttons un
 - Extends: `VClass`
 - Props: `label` (string), `items` (array)
 - Methods: `button(key: string): VButton | null`, `setDisabled(key: string, disabled?: boolean): void`, `setHidden(key: string, hidden?: boolean): void`
-- Hooks: `onAction` (event)
+- Hooks: `onAction(key: string, file?: File): unknown` (event)
 - Places: `start`, `center`, `end`
 
 ## Tabs
@@ -137,7 +138,7 @@ A tab bar above one panel per tab. The places are the ids of the tabs; hidden pa
 - Extends: `VVBox`
 - Props: `tabs` (array), `active` (string), `label` (string), `gap` ('none' | 'sm' | 'md' | 'lg', default `"md"`), `align` ('stretch' | 'start' | 'center' | 'end', default `"stretch"`), `justify` ('start' | 'center' | 'end' | 'between', default `"start"`), `wrap` (boolean, default `false`), `fill` (boolean, default `false`)
 - Methods: `select(id: string): void`, `getValue(): string | null`
-- Hooks: `onSelect` (event), `place` (render)
+- Hooks: `onSelect(id: string, index: number): void` (event), `place` (render)
 - Places: plus one per item of `tabs` (its `id`)
 
 ### `VSideTab`
@@ -147,7 +148,7 @@ VTab with the tab bar at the side.
 - Extends: `VTab`
 - Props: `tabs` (array), `active` (string), `label` (string), `gap` ('none' | 'sm' | 'md' | 'lg', default `"md"`), `align` ('stretch' | 'start' | 'center' | 'end', default `"stretch"`), `justify` ('start' | 'center' | 'end' | 'between', default `"start"`), `wrap` (boolean, default `false`), `fill` (boolean, default `false`)
 - Methods: `select(id: string): void`, `getValue(): string | null`
-- Hooks: `onSelect` (event), `place` (render)
+- Hooks: `onSelect(id: string, index: number): void` (event), `place` (render)
 - Places: plus one per item of `tabs` (its `id`)
 
 ## Layout templates
@@ -177,17 +178,17 @@ A single-body form with a search bar (your fields, Search and Reset); Search or 
 - Extends: `VSingleBodyForm`
 - Props: `title` (string)
 - Methods: `search(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `globalButtons`, `footer`
 
 ### `VMultiBodyForm`
 
-A master-detail screen: the master in the body, the detail in a second body; masterSelected(item) tells it which item is chosen.
+A master-detail screen: the master in the body, the detail in a second body; call masterSelected(item) when one is chosen and load the detail in onMasterSelect(item).
 
 - Extends: `VSearchBodyForm`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VDashboardForm`
@@ -197,7 +198,7 @@ A title and a grid of cards (1 to 4 columns).
 - Extends: `VLayoutForm`
 - Props: `title` (string), `columns` (1 | 2 | 3 | 4, default `3`)
 - Methods: `refreshDashboard(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getKpiCards` (data), `getWidgets` (data), `getCardsLayout` (render), `getFooterLayout` (render)
+- Hooks: `getTitleLayout` (render), `getKpiCards(): object[] | Promise<object[]>` (data), `getWidgets(): VWidget[] | Promise<VWidget[]>` (data), `getCardsLayout` (render), `getFooterLayout` (render)
 - Places: `title`, `kpi`, `cards`, `footer`
 
 ### `VTabFrameForm`
@@ -207,7 +208,7 @@ A title and tabs, each tab with its own panel; the places are the tab ids.
 - Extends: `VLayoutForm`
 - Props: `title` (string), `tabs` (array), `active` (string), `label` (string)
 - Methods: `select(id: string): void`, `refreshTab(id?: string): void`
-- Hooks: `getTitleLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getTabPanels` (data), `getTabContent` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onTabSelect` (event)
+- Hooks: `getTitleLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getTabPanels(): VTabItem[]` (data), `getTabContent` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onTabSelect(id: string, index: number): void` (event)
 - Places: `title`, `bodyInfo`, `bodyInfoButtons`, `tabs`, `globalButtons`, `footer`, plus one per item of `tabs` (its `id`)
 
 ### `VSectionForm`
@@ -217,7 +218,7 @@ A title and any number of sections one under the other (heading, buttons, body),
 - Extends: `VLayoutForm`
 - Props: `title` (string)
 - Methods: `reload(id?: string): Promise<void>`, `section(id: string): any`, `addSection(spec: VSectionSpec): void`, `removeSection(id: string): boolean`, `showSection(id: string, visible?: boolean): void`, `scrollToSection(id: string): void`
-- Hooks: `getTitleLayout` (render), `getSections` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError` (event)
+- Hooks: `getTitleLayout` (render), `getSections(): VSectionSpec[]` (data), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `onSectionError(id: string, err: unknown): void` (event)
 - Places: `title`, `sections`, `globalButtons`, `footer`
 
 ### `VRecordForm`
@@ -227,7 +228,7 @@ A form that adds or changes one record, made from a list of fields; checks, save
 - Extends: `VClass`
 - Props: `fields` (array), `values` (object), `columns` (1 | 2, default `1`), `saveLabel` (string), `cancelLabel` (string), `cancelable` (boolean, default `true`)
 - Methods: `submit(): Promise<boolean>`, `getValues(): Record<string, unknown>`, `setValues(values: Record<string, unknown>): void`, `field(key: string): any`, `showErrors(fields?: Record<string, string>, message?: string): void`
-- Hooks: `getFields` (data), `save` (data), `onSaved` (event), `onSaveError` (event), `errorMessage` (data), `onCancel` (event)
+- Hooks: `getFields(): VRecordField[]` (data), `save(values: Record<string, any>): unknown` (data), `onSaved(result: unknown, values: Record<string, any>): void` (event), `onSaveError(err: unknown): void` (event), `errorMessage(err: unknown): string` (data), `onCancel(): void` (event)
 - Places: `fields`, `actions`
 
 ### `VErrorForm`
@@ -236,7 +237,7 @@ What is shown when a screen cannot be shown: not allowed, not found, server or n
 
 - Extends: `VClass`
 - Props: `status` (number), `title` (string), `message` (string), `reference` (string), `className` (string), `retry` (function), `home` (function), `back` (function), `signIn` (function)
-- Hooks: `textFor` (data)
+- Hooks: `textFor(status?: number): [string, string]` (data)
 
 ### `VLoginForm`
 
@@ -245,7 +246,7 @@ The sign-in screen: user ID and password, an optional code step, other ways to s
 - Extends: `VClass` · File: `vfunc-class-auth.js`
 - Props: `title` (string), `lead` (string), `userIdLabel` (string), `auth` (object), `onSignedIn` (function)
 - Methods: `submit(): Promise<boolean>`, `reset(): void`
-- Hooks: `getAuth` (data), `onSignedIn` (event), `onFailed` (event)
+- Hooks: `getAuth(): VAuth` (data), `onSignedIn(user: unknown): void` (event), `onFailed(err: unknown): void` (event)
 - Places: `extra`
 
 ### `VSearchGridForm`
@@ -255,7 +256,7 @@ A search form whose body is a data grid: getGridColumns() and getGridData() fill
 - Extends: `VSearchBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `pageSize` (number, default `10`), `selectable` ('none' | 'single' | 'multiple'), `bodyTitle` (string)
 - Methods: `search(): Promise<void>`, `refreshGrid(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `getGridColumns` (data), `getGridData` (data), `onGridRowClick` (event), `onGridSelect` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `getGridColumns(): unknown[]` (data), `getGridData(): unknown[] | Promise<unknown[]>` (data), `onGridRowClick(row: unknown, index: number, event: Event | null): void` (event), `onGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `globalButtons`, `footer`
 
 ### `VSearchChartForm`
@@ -265,7 +266,7 @@ A search form whose body is a chart: getChartData() fills it.
 - Extends: `VSearchBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `bodyTitle` (string)
 - Methods: `search(): Promise<void>`, `refreshChart(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `getChartData` (data), `onChartClick` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `getChartData(): VChartRows | Promise<VChartRows>` (data), `onChartClick(point: VChartPoint, event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `globalButtons`, `footer`
 
 ### `VSearchFrameForm`
@@ -275,47 +276,47 @@ A search form whose body is a frame for anything: getFrameLayout() returns what 
 - Extends: `VSearchBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `frameTitle` (string), `bodyTitle` (string)
 - Methods: `search(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `getFrameLayout` (render)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `getFrameLayout` (render)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `globalButtons`, `footer`
 
 ### `VSearchGridGridForm`
 
-A master grid and a detail grid under a search bar; choosing a master row loads the detail grid.
+A master grid and a detail grid under a search bar; load the detail in onMasterRowClick(row) with refreshDetailGrid().
 
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `pageSize` (number, default `10`), `selectable` ('none' | 'single' | 'multiple'), `detailSelectable` ('none' | 'single' | 'multiple'), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailGrid(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailGridColumns` (data), `getDetailGridData` (data), `onMasterRowClick` (event), `onMasterGridSelect` (event), `onDetailRowClick` (event), `onDetailGridSelect` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterGridColumns(): unknown[]` (data), `getMasterGridData(): unknown[] | Promise<unknown[]>` (data), `getDetailGridColumns(): unknown[]` (data), `getDetailGridData(): unknown[] | Promise<unknown[]>` (data), `onMasterRowClick(row: unknown, index: number, event: Event | null): void` (event), `onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event), `onDetailRowClick(row: unknown, index: number, event: Event | null): void` (event), `onDetailGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VSearchGridChartForm`
 
-A master grid and a detail chart under a search bar; choosing a master row draws the chart.
+A master grid and a detail chart under a search bar; load the detail in onMasterRowClick(row) with refreshDetailChart().
 
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `pageSize` (number, default `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `selectable` ('none' | 'single' | 'multiple'), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailChart(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailChartData` (data), `onMasterRowClick` (event), `onMasterGridSelect` (event), `onDetailChartClick` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterGridColumns(): unknown[]` (data), `getMasterGridData(): unknown[] | Promise<unknown[]>` (data), `getDetailChartData(): VChartRows | Promise<VChartRows>` (data), `onMasterRowClick(row: unknown, index: number, event: Event | null): void` (event), `onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event), `onDetailChartClick(point: VChartPoint, event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VSearchChartGridForm`
 
-A master chart and a detail grid under a search bar; choosing a bar or point loads the grid.
+A master chart and a detail grid under a search bar; load the detail in onMasterChartClick(point) with refreshDetailGrid().
 
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `pageSize` (number, default `10`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `detailSelectable` ('none' | 'single' | 'multiple'), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterChart(): Promise<void>`, `refreshDetailGrid(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterChartData` (data), `getDetailGridColumns` (data), `getDetailGridData` (data), `onMasterChartClick` (event), `onDetailRowClick` (event), `onDetailGridSelect` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterChartData(): VChartRows | Promise<VChartRows>` (data), `getDetailGridColumns(): unknown[]` (data), `getDetailGridData(): unknown[] | Promise<unknown[]>` (data), `onMasterChartClick(point: VChartPoint, event: Event | null): void` (event), `onDetailRowClick(row: unknown, index: number, event: Event | null): void` (event), `onDetailGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VSearchChartChartForm`
 
-A master chart and a detail chart under a search bar; choosing a bar or point draws the detail chart.
+A master chart and a detail chart under a search bar; load the detail in onMasterChartClick(point) with refreshDetailChart().
 
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `detailChartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterChart(): Promise<void>`, `refreshDetailChart(): Promise<void>`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterChartData` (data), `getDetailChartData` (data), `onMasterChartClick` (event), `onDetailChartClick` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterChartData(): VChartRows | Promise<VChartRows>` (data), `getDetailChartData(): VChartRows | Promise<VChartRows>` (data), `onMasterChartClick(point: VChartPoint, event: Event | null): void` (event), `onDetailChartClick(point: VChartPoint, event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VSearchGridFrameForm`
@@ -325,7 +326,7 @@ A master grid and a detail frame under a search bar; getDetailFrameLayout() retu
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `pageSize` (number, default `10`), `detailTitle` (string), `selectable` ('none' | 'single' | 'multiple'), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterGrid(): Promise<void>`, `refreshDetailFrame(): void`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterGridColumns` (data), `getMasterGridData` (data), `getDetailFrameLayout` (render), `onMasterRowClick` (event), `onMasterGridSelect` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterGridColumns(): unknown[]` (data), `getMasterGridData(): unknown[] | Promise<unknown[]>` (data), `getDetailFrameLayout` (render), `onMasterRowClick(row: unknown, index: number, event: Event | null): void` (event), `onMasterGridSelect(rows: unknown[], keys: string[], event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VSearchChartFrameForm`
@@ -335,7 +336,7 @@ A master chart and a detail frame under a search bar; getDetailFrameLayout() ret
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `chartType` ('bar' | 'line' | 'area' | 'pie' | 'donut' | 'sparkline', default `"bar"`), `detailTitle` (string), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshMasterChart(): Promise<void>`, `refreshDetailFrame(): void`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getMasterChartData` (data), `getDetailFrameLayout` (render), `onMasterChartClick` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getMasterChartData(): VChartRows | Promise<VChartRows>` (data), `getDetailFrameLayout` (render), `onMasterChartClick(point: VChartPoint, event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ### `VTreeMasterForm`
@@ -345,7 +346,7 @@ A tree on one side and its detail on the other: getTreeData() fills the tree, ge
 - Extends: `VMultiBodyForm` · File: `vfunc-class-data.js`
 - Props: `title` (string), `split` ('horizontal' | 'vertical', default `"horizontal"`), `expanded` (array), `bodyTitle` (string), `body2Title` (string)
 - Methods: `search(): Promise<void>`, `masterSelected(item: unknown): unknown`, `refreshTree(): Promise<void>`, `refreshDetail(): void`
-- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch` (event), `onReset` (event), `onMasterSelect` (event), `getTreeData` (data), `getDetailLayout` (render), `onTreeNodeClick` (event)
+- Hooks: `getTitleLayout` (render), `getSearchLayout` (render), `getBodyInfoLayout` (render), `getBodyInfoButtonsLayout` (render), `getBodyLayout` (render), `getBodyButtonsLayout` (render), `getBody2InfoLayout` (render), `getBody2InfoButtonsLayout` (render), `getBody2Layout` (render), `getBody2ButtonsLayout` (render), `getGlobalButtonsLayout` (render), `getFooterLayout` (render), `getSearchFields` (render), `onSearch(): void | Promise<unknown>` (event), `onReset(): void` (event), `onMasterSelect(item: unknown): void | Promise<unknown>` (event), `getTreeData(): unknown[] | Promise<unknown[]>` (data), `getDetailLayout` (render), `onTreeNodeClick(node: unknown, event: Event | null): void` (event)
 - Places: `title`, `search`, `bodyInfo`, `bodyInfoButtons`, `body`, `bodyButtons`, `body2Info`, `body2InfoButtons`, `body2`, `body2Buttons`, `globalButtons`, `footer`
 
 ## Shell
@@ -367,7 +368,7 @@ The shell of an app: header, menu, main area with a router, footer. canEnter(ctx
 - Extends: `VClass`
 - Props: `title` (string), `menu` (array), `routes` (object), `notFound` (string), `mode` ('hash' | 'history', default `"hash"`), `base` (string), `deniedRoute` (string), `collapsed` (boolean, default `false`), `mark` (boolean, default `false`)
 - Methods: `go(path: string): void`, `toggleMenu(collapsed?: boolean): void`, `current(): object`, `showError(err?: unknown, options?: VErrorFormProps): VErrorForm`
-- Hooks: `canEnter` (data), `onDenied` (event), `onLoadError` (event), `onRoute` (event), `onUnauthorized` (event)
+- Hooks: `canEnter(ctx: RouteContext): boolean | string | void | Promise<boolean | string | void>` (data), `onDenied(ctx: RouteContext): void` (event), `onLoadError(err: unknown, ctx: RouteContext, target: unknown): void | Promise<unknown>` (event), `onRoute(ctx: RouteContext, form: VClass): void | Promise<unknown>` (event), `onUnauthorized(ctx: RouteContext, err: unknown): boolean` (event)
 - Places: `header`, `sidebar`, `main`, `footer`
 
 ## Controls: input

@@ -13,6 +13,7 @@ import { attrs } from '../_internal/attrs.js';
 import { msg } from '../_internal/messages.js';
 import { cls, present, extend, hasValue, emit } from '../_internal/common.js';
 import { stateOf, instance } from '../_internal/instance.js';
+import { formatted } from '../_internal/format.js';
 
 const html = vf.html;
 
@@ -66,26 +67,6 @@ function view(s) {
   const page = Math.max(1, Math.min(pagesOf(total, size), Math.floor(Number(s.page) || 1)));
   const rows = s.mode === 'server' ? all : all.slice((page - 1) * size, page * size);
   return { rows: rows, total: total, page: page, size: size };
-}
-
-const DATETIME = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
-const DATE_ONLY = { year: 'numeric', month: '2-digit', day: '2-digit' };
-
-/** A column with `format` gets a render that formats the value for the locale (an empty value stays empty, text that is no date stays as it is). */
-function formatted(col) {
-  if (!col.format || col.render) return col;
-  const kind = col.format;
-  return extend({}, col, {
-    align: col.align || (kind === 'number' ? 'end' : undefined),
-    render: function (row) {
-      const value = row[col.key];
-      if (value == null || value === '') return '';
-      if (kind === 'number') return typeof value === 'number' ? vf.fmt.number(value) : String(value);
-      const when = new Date(typeof value === 'string' ? value.replace(' ', 'T') : value);
-      if (isNaN(when.getTime())) return String(value);
-      return vf.fmt.date(when, kind === 'datetime' ? DATETIME : DATE_ONLY);
-    }
-  });
 }
 
 function render(s) {

@@ -1,4 +1,4 @@
-/*! vfunc-ui (vfunc.js layer 2) v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-ui (vfunc.js layer 2) v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -77,6 +77,26 @@
     });
   }
   __name(instance, "instance");
+
+  // layer2/src/_internal/format.js
+  var DATETIME = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" };
+  var DATE_ONLY = { year: "numeric", month: "2-digit", day: "2-digit" };
+  function formatted(col) {
+    if (!col.format || col.render) return col;
+    const kind = col.format;
+    return extend({}, col, {
+      align: col.align || (kind === "number" ? "end" : void 0),
+      render: /* @__PURE__ */ __name(function(row) {
+        const value = row[col.key];
+        if (value == null || value === "") return "";
+        if (kind === "number") return typeof value === "number" ? vf_default.fmt.number(value) : String(value);
+        const when = new Date(typeof value === "string" ? value.replace(" ", "T") : value);
+        if (isNaN(when.getTime())) return String(value);
+        return vf_default.fmt.date(when, kind === "datetime" ? DATETIME : DATE_ONLY);
+      }, "render")
+    });
+  }
+  __name(formatted, "formatted");
 
   // layer2/src/_internal/dev.js
   var DEV = false ? true : true;
@@ -176,7 +196,7 @@
   function columnDefs(columns) {
     const out = [];
     for (let i = 0; i < (columns || []).length; i++) {
-      const c = columns[i];
+      const c = formatted(columns[i]);
       out.push({
         field: c.key,
         colId: c.key,
@@ -198,6 +218,8 @@
     let api = null;
     let unsubscribe = null;
     let wanted = null;
+    let shown = 0;
+    let expected = -1;
     const state = stateOf(p, "grid-ag", {
       columns: (p.columns || []).slice(),
       data: (p.data || []).slice(),
@@ -245,7 +267,11 @@
           emit(p.onSelect, this, null, { keys: [], rows: [] });
         }, "clearSelection"),
         setPage: /* @__PURE__ */ __name(function(page) {
-          if (api) api.paginationGoToPage(Math.max(1, Math.floor(Number(page) || 1)) - 1);
+          if (!api) return;
+          const last = Math.max(0, api.paginationGetTotalPages() - 1);
+          const index = Math.min(last, Math.max(1, Math.floor(Number(page) || 1)) - 1);
+          expected = index === api.paginationGetCurrentPage() ? -1 : index;
+          api.paginationGoToPage(index);
         }, "setPage"),
         setValue: /* @__PURE__ */ __name(function(keys) {
           const list = (keys || []).map(String);
@@ -288,6 +314,18 @@
             for (let i = 0; i < rows.length; i++) keys.push(rowKeyOf(rows[i], s.rowKey));
             emit(p.onSelect, self, null, { keys, rows });
           }, "onSelectionChanged"),
+          onPaginationChanged: /* @__PURE__ */ __name(function(e) {
+            const now = e.api.paginationGetCurrentPage();
+            const moved = now !== shown;
+            shown = now;
+            if (!e.newPage || !moved) return;
+            if (expected === now) {
+              expected = -1;
+              return;
+            }
+            expected = -1;
+            emit(p.onPage, self, null, { page: now + 1 });
+          }, "onPaginationChanged"),
           onSortChanged: /* @__PURE__ */ __name(function(e) {
             const cols = e.api.getColumnState();
             for (let i = 0; i < cols.length; i++) {
@@ -300,13 +338,17 @@
         if (wanted) selectKeys(wanted);
         wanted = null;
         unsubscribe = vf_default.i18n.subscribe(function() {
-          if (api) api.setGridOption("overlayNoRowsTemplate", noRows());
+          if (!api) return;
+          api.setGridOption("overlayNoRowsTemplate", noRows());
+          api.refreshCells({ force: true });
         });
       }, "onMount"),
       onDestroy: /* @__PURE__ */ __name(function(self) {
         if (unsubscribe) unsubscribe();
         if (api) api.destroy();
         api = null;
+        shown = 0;
+        expected = -1;
         unsubscribe = null;
         self.state.instance = null;
       }, "onDestroy")

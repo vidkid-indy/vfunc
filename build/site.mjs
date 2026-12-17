@@ -185,6 +185,52 @@ export function tutorialBlocks(lang, version, t) {
 }
 
 /** The examples of layer 1 (numbered folders) and layer 2 (every folder with a README), one table each. */
+/** The examples of each layer, in the order of the page: [{ base, names }]. */
+function exampleFolders() {
+  return [1, 2, 3].map((layer) => {
+    const base = 'layer' + layer + '/examples';
+    const dir = join(ROOT, base);
+    return { base: base, names: !existsSync(dir) ? [] : readdirSync(dir).filter((name) => (layer === 1 ? /^\d\d-/.test(name) : existsSync(join(dir, name, 'README.md')))).sort() };
+  });
+}
+
+/** The public address of the site, for texts that are read outside it (a prompt pasted into an AI tool). */
+const SITE_URL = 'https://vidkid-indy.github.io/vfunc';
+
+/**
+ * The prompt that tests every example at once (site/prompts/test-examples.<lang>.md), with the versions, the
+ * list of examples and the CDN tags of their pages filled in, so that they never drift from the repository.
+ */
+export function testPrompt(lang, version) {
+  const repo = 'https://raw.githubusercontent.com/vidkid-indy/vfunc/v' + version;
+  const folders = exampleFolders();
+  const list = folders.map(({ base, names }) => '**' + base.split('/')[0] + ' (' + names.length + ')**\n\n' +
+    names.map((name) => '- `' + name + '`: ' + repo + '/' + base + '/' + name + '/README.md').join('\n')).join('\n\n');
+  const tags = [];
+  for (const { base, names } of folders) {
+    for (const name of names) {
+      const page = join(ROOT, base, name, 'index.html');
+      if (!existsSync(page)) continue;
+      for (const tag of readFileSync(page, 'utf8').match(/<link\b[^>]*href="https:\/\/[^>]*>|<script\b[^>]*src="https:\/\/[^>]*><\/script>/g) || []) {
+        const line = tag.replace(/\s+/g, ' ');
+        if (!/integrity="sha384-/.test(line)) throw new Error('site: ' + base + '/' + name + ' loads a CDN file without SRI');
+        if (tags.indexOf(line) < 0) tags.push(line);
+      }
+    }
+  }
+  return read('site/prompts/test-examples.' + lang + '.md').replace(/\r\n/g, '\n')
+    .replace(/@EXAMPLES@/g, () => list).replace(/@CDN_TAGS@/g, () => tags.join('\n'))
+    .replace(/@SITE@/g, SITE_URL).replace(/@REPO@/g, repo)
+    .replace(/@CLASS_VERSION@/g, CLASS_VERSION).replace(/@VERSION@/g, version);
+}
+
+/** {{examples-test}}: that prompt with a copy button, and a link to the file an AI tool can open by itself. */
+function testPromptBlock(lang, version, t) {
+  return '<div class="prompt"><p><a href="../ai/' + lang + '/prompt-test-examples.md">' + (lang === 'ko' ? '프롬프트 파일 열기' : 'Open the prompt file') + '</a> <span class="muted">prompt-test-examples.md</span></p>' +
+    '<div class="code" data-copy-root><button class="code__copy" type="button" data-action="copy">' + esc(t.copy) +
+    '</button><pre data-lang="md"><code>' + esc(testPrompt(lang, version).trim()) + '</code></pre></div></div>';
+}
+
 function examplesBlock(lang) {
   const table = (base, names) => {
     const dir = join(ROOT, base);
@@ -213,12 +259,7 @@ function examplesBlock(lang) {
     return '<div class="table"><table><thead><tr><th>' + esc(base) + '</th><th>' + (lang === 'ko' ? '보여 주는 것' : 'What it shows') +
       '</th><th></th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
   };
-  const l1 = readdirSync(join(ROOT, 'layer1/examples')).filter((name) => /^\d\d-/.test(name)).sort();
-  const l2dir = join(ROOT, 'layer2/examples');
-  const l2 = readdirSync(l2dir).filter((name) => existsSync(join(l2dir, name, 'README.md'))).sort();
-  const l3dir = join(ROOT, 'layer3/examples');
-  const l3 = existsSync(l3dir) ? readdirSync(l3dir).filter((name) => existsSync(join(l3dir, name, 'README.md'))).sort() : [];
-  return table('layer1/examples', l1) + '\n' + table('layer2/examples', l2) + (l3.length ? '\n' + table('layer3/examples', l3) : '');
+  return exampleFolders().filter((x) => x.names.length).map((x) => table(x.base, x.names)).join('\n');
 }
 
 function promptsBlock(lang, t) {
@@ -1282,6 +1323,7 @@ export function buildSite(outDir) {
       install: installBlock(lang, version, t),
       'class-install': classInstallBlock(lang, t),
       examples: examplesBlock(lang),
+      'examples-test': testPromptBlock(lang, version, t),
       prompts: promptsBlock(lang, t),
       licenses: licensesBlock(lang),
       eval: evalBlock(lang),
@@ -1407,6 +1449,7 @@ export function buildSite(outDir) {
   // The layer 2 kit joins the same language folders, as in the npm package (D-034 9).
   copyDir(join(ROOT, 'layer2/ai'), join(out, 'ai'));
   copyDir(join(ROOT, 'layer3/ai'), join(out, 'ai'));
+  for (const lang of config.languages) writeFileSync(join(out, 'ai', lang, 'prompt-test-examples.md'), testPrompt(lang, version));
   for (const file of ['llms.txt', 'llms.ko.txt', 'llms-full.txt']) copyFileSync(join(ROOT, 'layer1/ai', file), join(out, file));
   for (const file of ['llms-class.txt', 'llms-class.ko.txt', 'llms-class-full.txt']) copyFileSync(join(ROOT, 'layer3/ai', file), join(out, file));
   writeFileSync(join(out, '.nojekyll'), '');

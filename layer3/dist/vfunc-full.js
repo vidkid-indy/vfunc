@@ -1,10 +1,10 @@
-/*! vfunc-class (vfunc.js layer 3) v0.9.0, with vfunc v1.5.0 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.9.1, with vfunc v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.5.0";
+  var VERSION = false ? "0.0.0-dev" : "1.5.1";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {
@@ -5455,6 +5455,18 @@
     warn4(nameOf(owner) + ': "' + name + '" is not in meta.events.');
   }
   __name(unknownEvent, "unknownEvent");
+  function eventProps(owner, props) {
+    const own = Object.prototype.hasOwnProperty;
+    const meta = own.call(owner.constructor, "meta") && owner.constructor.meta;
+    const events = meta && meta.events || [];
+    for (let i = 0; i < events.length; i++) {
+      const name = events[i].name;
+      const key = "on" + name.charAt(0).toUpperCase() + name.slice(1);
+      if (!props || !own.call(props, key) || typeof props[key] !== "function" || meta.props && own.call(meta.props, key)) continue;
+      warn4(nameOf(owner) + ': "' + key + `" is not a prop and is ignored; use on('` + name + "', fn).");
+    }
+  }
+  __name(eventProps, "eventProps");
   function badValue(owner, name, value, allowed) {
     warn4(nameOf(owner) + ": " + name + ' "' + value + '" is not one of ' + allowed.join(", ") + ".");
   }
@@ -6059,6 +6071,7 @@
   var hasOwn6 = Object.prototype.hasOwnProperty;
   function VControl(props) {
     VClass.call(this, props);
+    eventProps(this, props);
   }
   __name(VControl, "VControl");
   inherit(VControl, VClass);
@@ -6240,9 +6253,13 @@
       const alias = spec.alias || {};
       (meta.methods || []).forEach(function(method) {
         const target2 = hasOwn7.call(alias, method.name) ? alias[method.name] : method.name;
+        const setter = /^set([A-Z]\w*)$/.exec(method.name);
+        const key = setter ? setter[1].charAt(0).toLowerCase() + setter[1].slice(1) : null;
+        const mirrors = !!key && hasOwn7.call(meta.props, key);
         proto18[method.name] = function() {
           const args = arguments;
           const self2 = this;
+          if (mirrors && args.length) this.state[key] = args[0];
           if (!this._inner) return this.ready.then(function() {
             return self2._inner[target2].apply(self2._inner, args);
           });
@@ -8028,6 +8045,9 @@
   proto16.getValue = function() {
     return this.state.current;
   };
+  proto16.setValue = function(id) {
+    return this.setProps({ current: id });
+  };
   VNavTree.meta = metaOf("VNavTree");
   registry.register(VNavTree);
 
@@ -8208,7 +8228,7 @@
   // layer3/src/index.js
   ui_default.i18n.add("en", en_default2, { defaults: true });
   Object.defineProperty(VClass, "version", {
-    value: true ? "0.9.0" : "0.0.0-dev",
+    value: true ? "0.9.1" : "0.0.0-dev",
     enumerable: false,
     writable: true,
     configurable: true

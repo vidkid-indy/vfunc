@@ -6,7 +6,7 @@ For vfunc.js 1.x. The full reference is llms-full.txt (this file + the website g
 
 ## Load
 
-- Script tag: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.0/dist/vfunc.min.js" integrity="sha384-fVMeb67vacR8VYB9t9stGHvruyf6+DHNJ/7Jq9mn0kiOc568GLAh3+2Hfx3utG2m" crossorigin="anonymous"></script>` → global `vf`. Pin the exact version and add SRI in production; the integrity value differs per version and file (this one is for the vfunc.min.js of the version in this URL). `dist/vfunc.js` is the development build with warnings.
+- Script tag: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.1/dist/vfunc.min.js" integrity="sha384-sg/aKBHMaPNugVf85oeDajN/vTk4xWvD/IXuh3aeX0FBEmPJO/Unq2vJ1A7mT6N5" crossorigin="anonymous"></script>` → global `vf`. Pin the exact version and add SRI in production; the integrity value differs per version and file (this one is for the vfunc.min.js of the version in this URL). `dist/vfunc.js` is the development build with warnings.
 - ES module: `import vf from 'vfunc'` or `import { vfunc, html, router } from 'vfunc'`; a copied file works the same (`import vf from './lib/vfunc.esm.min.js'`). The ES modules never touch `window.vf`.
 - IE11 / Edge IE mode: `dist/vfunc.legacy.min.js` (same API; includes only a Promise polyfill). The app code must be ES5: no arrow functions, const/let, template literals or classes; use `vf.tpl('<b>{name}</b>', data)` instead of vf.html template literals. Polyfill anything else the app needs (Object.assign, fetch, …) yourself. Load pattern: `<script type="module" src="app.js">` + `<script nomodule src="vfunc.legacy.min.js">` + `<script nomodule src="app.es5.js">`.
 
@@ -22,7 +22,7 @@ For vfunc.js 1.x. The full reference is llms-full.txt (this file + the website g
 
 ## vf.vfunc(options) — a component (with or without `new`)
 
-Options: `tag` ('div'), `opts` (root properties; innerHTML/outerHTML/srcdoc and string on* refused), `innerHTML` (trusted initial markup), `render(state)` → vf.html result (`this` is the instance), `replaceRoot` (default false: the root is a `tag` element — for vf.attach the target itself — and the markup is its inside; true: the first element of the markup is the root), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]` (`id` of an element inside the root; without `id` the listener is on the root itself), `delegates: [{ selector, eventType, onEvent? }]` (`blur` and `focus` work here too), `childs: [instance | node | { targetId, component }]`, `onEvent`, `onError`, `onMount(inst)`, `onUpdate(inst)` (after each render; without `render`, after each state change — write the state to the adopted markup there), `onDestroy(inst)` — the hooks get the instance, not the state.
+Options: `tag` ('div'), `opts` (DOM properties of the root, so `className`, not `class`; a `data-*` name does nothing here: write it in the markup and use `replaceRoot`; innerHTML/outerHTML/srcdoc and string on* refused), `innerHTML` (trusted initial markup), `render(state)` → vf.html result (`this` is the instance), `replaceRoot` (default false: the root is a `tag` element — for vf.attach the target itself — and the markup is its inside; true: the first element of the markup is the root), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]` (`id` of an element inside the root; without `id` the listener is on the root itself), `delegates: [{ selector, eventType, onEvent? }]` (`blur` and `focus` work here too), `childs: [instance | node | { targetId, component }]`, `onEvent`, `onError`, `onMount(inst)`, `onUpdate(inst)` (after each render; without `render`, after each state change — write the state to the adopted markup there), `onDestroy(inst)` — the hooks get the instance, not the state.
 
 Event object `e`: `sender` (instance), `event`, `eventType`, `target` (bound or matched element), `id`, `data`.
 
@@ -90,6 +90,7 @@ vf.i18n.set('ko');                               // Promise<locale>; loads messa
 vf.i18n.apply();                                 // data-i18n, data-i18n-attr
 // persist: true stores the choice in localStorage ('vf.locale') and setup() reads it next time — do not write it yourself (the resolved initial locale is stored too)
 // vf.i18n.add(locale, messages, { defaults: true }): built-in component defaults, below the app's messages
+// A locale given in `messages` (or by add without defaults) counts as loaded: load() is never called for it, not even by set(). Give every key there, or use { defaults: true } for a first few
 vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3, 'day');
 ```
 
@@ -121,7 +122,7 @@ Optional components without classes. Load `vfunc.js` → `dist/vfunc-ui.js` (+ `
 - Navigation: vsBreadcrumb, vsPagination/vfPagination, vsTabs/vfTabs, vsAccordion/vfAccordion, vsStepper/vfStepper, vsSplitButton/vfSplitButton.
 - Overlay: vfModal, vfDrawer, vfConfirm (`const c = vf.vfConfirm({ title }); const ok = await c.open(); c.destroy();` — or create one and reuse it), vfToast (create one region, then `toast.show({ message, variant })`), vfDropdown, vfPopover. They add themselves to document.body, trap focus and return it on close.
 - Data: vsTable, vsSparkline (core file); vfGrid (sorting, paging, selection, `mode: 'server'` with `total`, onSort, onPage), vsChart/vfChart (bar, line, area, pie, donut, sparkline; colors from `--vf-chart-*`), vsTree/vfTree (WAI-ARIA tree: select, open and close, arrow keys) and vsTransfer/vfTransfer (two lists of checkboxes, the second one is the value) in vfunc-ui-data.js.
-- Adapters (vendor not bundled; load the vendor, then `dist/vfunc-<kind>-<vendor>.js`): vfGridAg (AG Grid), vfGridTabulator, vfChartChartjs, vfChartEcharts — the same props and methods as vfGrid / vfChart plus `lib` and `options`; `.instance` is the vendor object — and vfEditorSun (SunEditor: an HTML editor with `value`, `onChange`, `setValue`, `focus`, `setReadonly`; the value is HTML typed by the user, clean it on the server). Your own wrapper for another library: ai/en/prompt-integrate-third-party.md.
+- Adapters (vendor not bundled; load the vendor, then `dist/vfunc-<kind>-<vendor>.js`): vfGridAg (AG Grid), vfGridTabulator, vfChartChartjs, vfChartEcharts — the same props and methods as vfGrid / vfChart plus `lib` and `options`; `.instance` is the vendor object; vfGrid selects with its check boxes, vfGridTabulator with a click on the row, and both call `onSelect` — and vfEditorSun (SunEditor: an HTML editor with `value`, `onChange`, `setValue`, `focus`, `setReadonly`; the value is HTML typed by the user, clean it on the server). Your own wrapper for another library: ai/en/prompt-integrate-third-party.md.
 - Text comes from message keys (`emptyState.title`, `confirm.ok`, …): override with props or `vf.i18n.add(locale, { … })`. No IE11 for the adapters; the core and data files have `.legacy.min.js` builds.
 
 ## Classes (a separate package: vfunc-class)
@@ -131,6 +132,7 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 ## Common mistakes
 
 - A component renders when created: create components that use vf.t after `vf.i18n.setup()` resolves.
+- Loading `vfunc-ui.locale.ko.js` does not switch the built-in texts to Korean (nor does `<html lang="ko">`): call `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` first, then create the components.
 - Re-rendering right after `vf.i18n.set(...)` (the messages may still be loading): re-render in `vf.i18n.subscribe`.
 - Refreshing only the header on a locale change: in `vf.i18n.subscribe`, refresh every instance on the screen — the header and the current page.
 - A `data-vf-keep` element keeps its old attributes; update changing attributes in `onUpdate`.
@@ -156,6 +158,9 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - `vfGrid` with `onRowClick`: each row is a tab stop and Enter or Space on it calls `onRowClick` (without it rows are not focusable). In your own DOM listener `event.target` may be the icon inside a sort header: use `event.target.closest('[data-action="sort"]')` (a delegate already gives the button as `e.target`). `vfGrid`, `vfGridAg` and `vfGridTabulator` all have `setValue(keys)` (select rows by key, no `onSelect`).
 - `vfTree` keeps the focus on its item when it opens or closes (a focused item that gets hidden gives the focus to its parent). `set…` methods are quiet; a method that does what the user can do (`select`, `open`, `close`, `toggle`, `expand`, `collapse`, `next`, `prev`, `goTo`, `add`, `remove`, `clear`, `clearSelection`, `moveAll`) calls the same callback as the user's action, with `event: null`, when something changes (`expandAll`, `collapseAll`, `checkAll`, `uncheckAll` and `vfToast` methods call nothing). Do not call such a method from its own callback with a different value. `vfCarousel` sets `aria-live="off"` while autoplay runs and `polite` when paused.
 - `vfChipsInput` snapshots `label`/`hint`/`placeholder` in its state at creation: on a locale change call `setState` with the new texts (or recreate it).
+- An official `vf*` component makes a new root element when it draws **itself** again (its own state changed), so do not keep `inst.$node` or a listener on it; a render of the parent only moves it.
+- The `aria` prop of `vsButton` takes `aria-*` names only (`{ label: "Close" }`); for a hook use `action`, `ref` or `id`.
+- A brand color set only in `:root` is lost in the dark theme: set its dark value too, in `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }` and in `:root[data-theme="dark"] { … }`.
 - A message key built at run time (`vf.t('status.' + value)`) needs a message for **every** value in **every** locale, the filter options included: list the values once and check each key, or build the options and the labels from one map. A missing key shows the key and warns.
 
 ## Examples, starter and prompt kit

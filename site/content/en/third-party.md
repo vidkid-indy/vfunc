@@ -14,7 +14,7 @@ A Leaflet sample with the three levels side by side is in `layer2/examples/third
 
 ## Official adapters
 
-They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. All three grids have `setValue(keys)` (select rows by key, without `onSelect`). The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
+They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so switching is a change of name. All three grids have `setValue(keys)` (select rows by key, without `onSelect`). Choosing rows differs: the built-in grid has check boxes or radios, and Tabulator selects the row you click and calls `onSelect` with `event: null`. The vendor library is not bundled: the app loads it first (pass it as `lib` or use its global).
 
 | Adapter | File | Vendor (checked version) | License | IE11 |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ They keep the same contracts as the built-in `vf.vfGrid` and `vf.vfChart`, so sw
 The numbers match the `TODO(n)` comments of the adapter template `layer2/adapters/_template/vfunc-kind-vendor.js`.
 
 1. **License:** MIT, Apache-2.0, BSD and ISC can be used as they are. The GPL family affects how the app may ship. Revenue-based or commercial-only licenses are out. Add it to the app's NOTICE.
-2. **Version and loading:** from a CDN, an exact version with `integrity` (SRI) and `crossorigin`. The library from the `lib` prop, else its global. Wait for asynchronous loading.
+2. **Version and loading:** from a CDN, an exact version with `integrity` (SRI) and `crossorigin`. The library from the `lib` prop, else its global. `lib` may be an empty object, so check that the function you need is there. Wait for asynchronous loading.
 3. **Host element:** mark the element the vendor draws in with `data-vf-keep`. Never mix vendor DOM into `render` output.
 4. **Create** in `onMount`, from props turned into vendor options.
 5. **Update:** methods such as `setData` call the vendor's update API; do not create it again.
@@ -55,7 +55,7 @@ The numbers match the `TODO(n)` comments of the adapter template `layer2/adapter
 7. **Destroy** in `onDestroy`: the vendor's destroy, and every listener, observer, subscription and timer you added.
 8. **Size:** `ResizeObserver` (else window resize) calls the vendor's resize.
 9. **Theme:** read the `--vf-*` tokens and pass them as the vendor's colors and fonts; no color values in JS.
-10. **Locale:** `vf.i18n.subscribe` changes the vendor's locale.
+10. **Locale:** `vf.i18n.subscribe` changes the vendor's locale. When the vendor has no locale API (Leaflet, for example), set only the visible texts again.
 11. **XSS:** where the vendor takes HTML strings, give it `vf.esc` text or nodes built with `vf.html`.
 12. **`.instance`:** expose the vendor object; say its features are outside the contract.
 13. **Browsers:** state the vendor's support as it is.

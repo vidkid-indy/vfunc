@@ -29,6 +29,8 @@ Buttons under a grid or a tree go in a `VToolbar` (items with `preset` or `key`,
 - **Use only classes, props, hooks, methods and events that are in `classes.md`** (and `components.md` for layer 2). If the screen needs something that is not there, say so instead of inventing it.
 - **Never override `makeLayout()`.** The template seals the layout; put the controls in `makeControls()` and return them from the hook of the place.
 - **The hooks of the places return at once**, never a promise. Asynchronous preparation goes in `makeControls()` or `refreshControls()`. Data hooks (`getGridData()`, `getTreeData()`, the `load` of a section) may return a promise.
+- **The hook of a place returns one child.** Wrap several search fields in a `VHBox`; an array throws.
+- **Connect the master and the detail yourself:** `onMasterRowClick(row)` calls `masterSelected(row)`, and `onMasterSelect()` calls `refreshDetailGrid()` (or the refresh of that form). `onReset()` is empty too: clear the fields and call `search()`.
 - **Do not name your own methods like the engine:** `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs` make the class fail with a `TypeError` when it is made. Use `addPost`, `removeRows` and the like.
 - **Markup only through `vf.html`**; hooks on `data-action` / `data-ref` / `id`, never on CSS classes; no `innerHTML`, no inline `style`, no inline scripts; colors and spacing only as `--vf-*` tokens in CSS.
 - **No login, token or role in `localStorage`.** `canEnter` and hidden buttons are only convenience; the server decides. A failed `save` stays in the form and shows the error; the server checks the values again.

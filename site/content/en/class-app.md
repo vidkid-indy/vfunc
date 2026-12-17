@@ -22,6 +22,9 @@ new Admin({
 - To let the app use the whole screen with only the main area scrolling, give `html, body, #app { block-size: 100%; }`. Without it the layouts are drawn at the height of their content.
 - Do not define methods named `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag` or `rootAttrs` in a class. The engine calls them, so making the class fails at once with a `TypeError` (in the development and the production file). Use other names such as `addPost`, `removeRow`.
 - The router is `vf.router`, in hash mode by default. Keep one shell on a page.
+- The shell has no hooks for its places as the templates do (`getHeaderLayout` is ignored). Put what goes in the header and footer there in `makeControls()`: `this.add(child, 'header')`, `this.add(child, 'footer')`.
+- When you override `onDenied(ctx)`, call `super.onDenied(ctx)` too; without it the shell does not go to `deniedRoute`. On a screen that is not in the menu (`/denied`) the last chosen menu item stays the current one.
+- Some props are read once, when the instance is made: `menu`, `routes`, `notFound`, `mode` and `base` of `VApplication`, `items` of `VToolbar`, `fields` and `values` of `VRecordForm`, `auth` of `VLoginForm`, the button functions of `VErrorForm`. Changing them later with `setState` does nothing: make a new instance or use a method (`setValues()`, `setDisabled()`).
 - `canEnter(ctx)` is asked before a form is loaded (`true`, `false`, a path to go to, or a promise of one). **A client-side check is not access control.** Authorize on the server and keep the login in an HttpOnly cookie. The shell stores no login.
 - `VNavTree` is a native list of links and buttons. One item is in the tab order and the arrow keys move between items.
 - `mark: true` adds the vfunc mark (`vf.vsMark('class')` of layer 2) after the title, so the app says it is built on layer 3. The title is escaped as before. It is off by default; the app decides whether to show it.
@@ -38,6 +41,7 @@ input.toJSON();                                    // { name: 'VInput', props: {
 
 - The registry has `register(Class)` (a name is never replaced), `get`, `list` and `create`. Your own class needs a `static meta` to be registered (prefix its name with `ext.`).
 - `dist/vfunc-class.meta.json` has every class with summaries in Korean and English. `examples/gallery` draws its property panel and log from this data alone.
+- Not in the metadata: static functions such as `VModal.open`, `VToast.notify` and `VClass.register`, and `getProp` / `setProp` / `setProps` of the boxes (`VBox`, `VVBox`, `VHBox`). `VExcelSheetjs` is in the registry but is a tool with nothing on the screen, so it has no `mount` or `toJSON`.
 
 ## Moving from the pilot
 

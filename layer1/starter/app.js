@@ -57,7 +57,7 @@ function start() {
     page.mount(layout.ids.view);
   }
 
-  // Mounted directly (not through `childs`) so that its onMount subscribes to the store.
+  // Made after the router it needs, so it is mounted directly. Its onMount subscribes to the store.
   const header = createHeader(router);
   header.mount(layout.ids.top);
 

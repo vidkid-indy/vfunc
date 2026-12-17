@@ -18,6 +18,13 @@
     --vf-color-primary-soft: #2e1065;
   }
 }
+/* The same dark values, forced with data-theme="dark". / 강제 다크 테마 */
+:root[data-theme="dark"] {
+  --vf-color-primary: #a78bfa;
+  --vf-color-primary-hover: #c4b5fd;
+  --vf-color-primary-active: #ddd6fe;
+  --vf-color-primary-soft: #2e1065;
+}
 
 .toast-stack {
   position: fixed;

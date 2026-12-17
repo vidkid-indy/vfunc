@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { window } from '../../layer1/test/setup-dom.js';
 import vf from '../../layer1/src/vfunc.js';
 import '../src/index.js';
+import '../src/locale.ko.js';
 import { vfGridAg } from '../adapters/grid-ag/index.js';
 import { vfGridTabulator } from '../adapters/grid-tabulator/index.js';
 import { vfChartChartjs } from '../adapters/chart-chartjs/index.js';
@@ -19,16 +20,30 @@ import { chartContract } from '../adapters/_contract/chart.contract.js';
 
 const document = window.document;
 
-/** Draws the page of rows as <div data-key> so the tests can read the order. */
-function drawRows(host, rows, keyOf, page, size) {
+await vf.i18n.setup({ locale: 'en', locales: ['en', 'ko'] });
+
+/** Draws the page of rows as <div data-key> (with one <span data-col> per cell from cells(row, i)) so the tests can read the order and the text. */
+function drawRows(host, rows, keyOf, page, size, cells) {
   while (host.firstChild) host.removeChild(host.firstChild);
   const shown = rows.slice(page * size, (page + 1) * size);
-  for (const row of shown) {
+  shown.forEach((row, index) => {
     const div = document.createElement('div');
     div.setAttribute('data-key', keyOf(row));
+    for (const [field, content] of cells ? cells(row, index) : []) {
+      const cell = document.createElement('span');
+      cell.setAttribute('data-col', field);
+      cell.appendChild(typeof content === 'string' ? document.createTextNode(content) : content);
+      div.appendChild(cell);
+    }
     host.appendChild(div);
-  }
+  });
 }
+
+const cellText = (inst, key, field) => {
+  const row = Array.from(inst.$node.querySelectorAll('[data-key]')).find((d) => d.getAttribute('data-key') === key);
+  const cell = row && row.querySelector('[data-col="' + field + '"]');
+  return cell ? cell.textContent : '';
+};
 
 function sortRows(rows, sort) {
   if (!sort) return rows.slice();
@@ -37,11 +52,19 @@ function sortRows(rows, sort) {
 
 // --- mock AG Grid -----------------------------------------------------------------------------
 
+const paginationChanged = (o, api, newPage) => { if (o.onPaginationChanged) o.onPaginationChanged({ api, newPage }); };
+
 const mockAgGrid = {
   createGrid(host, o) {
     const api = {
       o, rows: o.rowData.slice(), selected: [], page: 0, sort: null,
-      draw() { drawRows(host, sortRows(this.rows, this.sort), (r) => o.getRowId({ data: r }), this.page, o.paginationPageSize); },
+      draw() {
+        drawRows(host, sortRows(this.rows, this.sort), (r) => o.getRowId({ data: r }), this.page, o.paginationPageSize,
+          (row, index) => o.columnDefs.map((c) => [c.field, c.cellRenderer ? c.cellRenderer({ data: row, node: { rowIndex: index } }) : String(row[c.field])]));
+      },
+      refreshCells() { this.draw(); },
+      paginationGetCurrentPage() { return this.page; },
+      paginationGetTotalPages() { return Math.max(1, Math.ceil(this.rows.length / o.paginationPageSize)); },
       setGridOption(key, value) {
         if (key === 'rowData') this.rows = value.slice();
         if (key === 'columnDefs') o.columnDefs = value;
@@ -49,7 +72,12 @@ const mockAgGrid = {
       },
       getSelectedRows() { return this.selected.slice(); },
       deselectAll() { this.selected = []; o.onSelectionChanged({ source: 'api', api: this }); },
-      paginationGoToPage(n) { this.page = n; this.draw(); },
+      // The real one reports the change a moment later (newPage: true).
+      paginationGoToPage(n) {
+        this.page = Math.max(0, Math.min(n, this.paginationGetTotalPages() - 1));
+        this.draw();
+        Promise.resolve().then(() => paginationChanged(o, this, true));
+      },
       forEachNode(fn) {
         const self = this;
         this.rows.forEach((row) => fn({
@@ -72,11 +100,13 @@ const mockAgGrid = {
 
 gridContract({
   name: 'vfGridAg (mock AG Grid)',
+  cellText,
   factory: (props) => vfGridAg(Object.assign({}, props, { lib: mockAgGrid })),
   vf, test, assert, window,
   visibleKeys: (inst) => Array.from(inst.$node.querySelectorAll('[data-key]')).map((d) => d.getAttribute('data-key')),
   actions: {
-    sort: (inst, key) => { const api = inst.instance; api.sort = { key, dir: 'asc' }; api.draw(); api.o.onSortChanged({ api }); },
+    sort: (inst, key) => { const api = inst.instance; api.sort = { key, dir: 'asc' }; api.draw(); api.o.onSortChanged({ api }); paginationChanged(api.o, api, false); },
+    page: (inst, n) => { const api = inst.instance; api.page = n - 1; api.draw(); paginationChanged(api.o, api, true); },
     selectRow: (inst, key) => {
       const api = inst.instance;
       api.selected = api.rows.filter((r) => r.id === key);
@@ -101,8 +131,13 @@ class MockTabulator {
   }
   on(name, fn) { (this.handlers[name] = this.handlers[name] || []).push(fn); }
   fire(name, ...args) { for (const fn of this.handlers[name] || []) fn(...args); }
-  draw() { drawRows(this.host, sortRows(this.rows, this.sort), (r) => String(r[this.o.index]), this.page - 1, this.o.paginationSize); }
-  setData(rows) { this.rows = rows.slice(); this.draw(); return Promise.resolve(); }
+  draw() {
+    drawRows(this.host, sortRows(this.rows, this.sort), (r) => String(r[this.o.index]), this.page - 1, this.o.paginationSize,
+      (row, index) => this.o.columns.map((c) => [c.field, c.formatter ? c.formatter({ getData: () => row, getRow: () => ({ getPosition: () => index + 1 }) }) : String(row[c.field])]));
+  }
+  redraw() { this.draw(); }
+  getPage() { return this.page; }
+  setData(rows) { this.rows = rows.slice(); this.page = 1; this.draw(); return Promise.resolve(); } // the page goes back to 1 without a pageLoaded, like the real one
   setColumns(columns) { this.o.columns = columns; this.draw(); }
   getSelectedData() { return this.selected.slice(); }
   getRows() {
@@ -115,7 +150,7 @@ class MockTabulator {
     }));
   }
   deselectRow() { this.selected = []; this.fire('rowSelectionChanged', []); }
-  setPage(n) { this.page = n; this.draw(); return Promise.resolve(); }
+  setPage(n) { this.page = n; this.draw(); this.fire('pageLoaded', n); return Promise.resolve(); }
   destroy() { if (this.timer) clearTimeout(this.timer); while (this.host.firstChild) this.host.removeChild(this.host.firstChild); }
 }
 
@@ -144,12 +179,14 @@ test('props from JSON: a __proto__ key never becomes the prototype of the state 
 
 gridContract({
   name: 'vfGridTabulator (mock Tabulator)',
+  cellText,
   factory: (props) => vfGridTabulator(Object.assign({}, props, { lib: MockTabulator })),
   vf, test, assert, window,
   wait: 5,
   visibleKeys: (inst) => Array.from(inst.$node.querySelectorAll('[data-key]')).map((d) => d.getAttribute('data-key')),
   actions: {
     sort: (inst, key) => { const t = inst.instance; t.sort = { key, dir: 'asc' }; t.draw(); t.fire('dataSorted', [{ field: key, dir: 'asc' }]); },
+    page: (inst, n) => { const t = inst.instance; t.page = n; t.draw(); t.fire('pageLoaded', n); },
     selectRow: (inst, key) => { const t = inst.instance; t.selected = t.rows.filter((r) => r.id === key); t.fire('rowSelectionChanged', t.selected); },
     clickRow: (inst, key) => {
       const t = inst.instance;

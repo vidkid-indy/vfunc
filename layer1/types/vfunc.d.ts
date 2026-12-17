@@ -95,7 +95,7 @@ export interface VfDelegateBinding<I> {
 export interface VfuncOptions<S extends object = Record<string, any>, M extends object = Record<string, any>> {
   /** Tag of the root element. Default `'div'`. */
   tag?: string;
-  /** Properties assigned to the root element. innerHTML/outerHTML/srcdoc and string `on*` values are refused. */
+  /** DOM properties assigned to the root element (`className`, not `class`; `data-*` names do nothing). innerHTML/outerHTML/srcdoc and string `on*` values are refused. */
   opts?: Record<string, unknown>;
   /** Initial markup when there is no render function. Trusted as-is: never put outside data here. */
   innerHTML?: string | SafeHtml;

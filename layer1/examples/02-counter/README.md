@@ -8,4 +8,4 @@ state, render and setState: changes in one tick render once, and data-state lets
 - Changes made in the same tick are rendered **once**: "+10" changes the state ten times and renders one time. / 같은 tick의 변경은 **한 번만** 렌더합니다.
 - The value's state is written to `data-state`, and CSS colors it. JS has no colors. / 상태는 `data-state`로, 색은 CSS가 정합니다.
 
-Production: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.0/dist/vfunc.min.js" integrity="sha384-fVMeb67vacR8VYB9t9stGHvruyf6+DHNJ/7Jq9mn0kiOc568GLAh3+2Hfx3utG2m" crossorigin="anonymous"></script>` · ESM: `import vf from 'vfunc'`
+Production: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.1/dist/vfunc.min.js" integrity="sha384-sg/aKBHMaPNugVf85oeDajN/vTk4xWvD/IXuh3aeX0FBEmPJO/Unq2vJ1A7mT6N5" crossorigin="anonymous"></script>` · ESM: `import vf from 'vfunc'`

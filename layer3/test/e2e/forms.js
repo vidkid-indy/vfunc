@@ -37,8 +37,19 @@
   }
   var multi = new Multi({ title: 'Customers', split: 'horizontal' });
 
+  // A dashboard of charts: each chart measures itself when its box changes size (the columns change).
+  class Dash extends vf.VDashboardForm {
+    getWidgets() {
+      return [1, 2, 3].map(function (i) {
+        return { title: 'Chart ' + i, body: new vf.VChart({ type: 'bar', label: 'Chart ' + i, data: { labels: ['a', 'b'], series: [{ name: 's', data: [1, 2] }] } }) };
+      });
+    }
+  }
+  var dash = new Dash({ columns: 3 });
+
   side.mount('#side');
   frame.mount('#frame');
   multi.mount('#multi');
-  window.demo = { side: side, frame: frame, multi: multi };
+  dash.mount('#dash');
+  window.demo = { side: side, frame: frame, multi: multi, dash: dash };
 })();

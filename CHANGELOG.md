@@ -5,7 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-17
+
+### Fixed
+- `vfGridAg` and `vfGridTabulator` call `onPage` when the user changes the page, as `vfGrid` and the types already said (`event` is `null`). `setPage()`, `setData()`, a sort and the first draw stay quiet. An app that already passed `onPage` to an adapter now gets the calls.
+- `vfGridAg` and `vfGridTabulator` show a column with `format: 'number' | 'date' | 'datetime'` for the locale, as `vfGrid` does, and follow a locale change.
+- `vfChart` measures a size change on the next frame. In WebKit a dashboard whose columns changed reported "ResizeObserver loop completed with undelivered notifications".
+
+### Changed
+- Documentation, after the 30 notes of an independent build of the 31 examples with 1.5.0 (DeepSeek V4.1 Flash 1214, 2026-12-17), each compared with the source and in three engines: a locale given in `messages` counts as loaded (`load` is not called for it), `opts` are DOM properties, brand colors need their dark values, an official component makes a new root when it draws itself again, how the grids differ in choosing rows, `lib` may be an empty object. The READMEs of examples 05 and 10 said that `childs` are not destroyed and get no `onMount`; they are and they do.
+- Documentation: the Korean locale files only add texts; `vf.i18n.setup` with `locale: 'ko'` switches to them.
+- Example 18: `brand.css` has its dark values for `data-theme="dark"` too.
+
 ### Added
+- Website: the examples page starts with a prompt that tests all 31 examples with an AI (versions, links, example list and CDN tags filled in by the build) and a guide to what to write down for a test: LLM name and version, reasoning effort, agent name and version. The prompt fixes the names (date, model, effort, agent, vfunc version) and the format of the two reports, so that the results of several tests can be collected. The same text is at `ai/<lang>/prompt-test-examples.md` of the site.
+- Website: the evaluation history has the results of the independent builds with 1.4.0 and 1.5.0, apart from the 14-task evaluation.
 - Website: the Vani Prompt Builder (`projects/PromptBuilder`), a page that assembles a prompt for an AI coding tool from the chosen app, platform, architecture and layout, in Korean and English. It is in the top navigation, on the vani family page, on the AI page and in the AI section of the home page.
 
 ## [1.5.0] - 2026-12-16

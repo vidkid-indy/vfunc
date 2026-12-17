@@ -29,7 +29,7 @@ You are wrapping a third-party browser library (a map, an editor, a date picker,
 7. **Destroy** in `onDestroy`: the vendor's destroy call, and every listener, observer, subscription and timer you added.
 8. **Size.** `ResizeObserver` on the host, else `window` resize, calling the vendor's resize.
 9. **Theme.** Give the vendor colors and fonts from the `--vf-*` tokens (`getComputedStyle(document.documentElement).getPropertyValue(...)`). No color literals in JS, not even as a fallback for a missing token.
-10. **Locale.** `vf.i18n.subscribe` → the vendor's locale or texts; visible text comes from message keys.
+10. **Locale.** `vf.i18n.subscribe` → the vendor's locale or texts (when the vendor has no locale API, only the texts); visible text comes from message keys.
 11. **XSS.** Where the vendor takes HTML strings (cells, tooltips, popups, labels), pass `vf.esc(text)` or a DOM node built from `vf.html` markup, never raw data. Do not assume the vendor escapes: Leaflet's `bindTooltip` and `bindPopup` read a string as HTML, so write `marker.bindTooltip(vf.esc(name))`. If the documentation does not say that a string is shown as text, treat it as HTML.
 12. **`.instance`.** Expose the vendor object (`state.instance`), and say that its features are outside the contract.
 13. **Browsers.** State the vendor's browser support; most current libraries do not support IE11 (point IE users to the built-in `vf.vfGrid` / `vf.vfChart`).
@@ -37,7 +37,7 @@ You are wrapping a third-party browser library (a map, an editor, a date picker,
 
 ## Contracts (L2)
 - **Base (every kind):** `.instance`, `refresh()`, `destroy()` (twice is safe), `lib` injection, callbacks with `{ sender, event, data }`, nothing left after destroy, survives a parent refresh.
-- **Grid:** props `columns [{ key, label, align, sortable, render(row) }]`, `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `options`, `lib`; methods `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `getValue`, `setValue(keys)`, `setPage`, `refresh`, `destroy`.
+- **Grid:** props `columns [{ key, label, align, sortable, format, render(row) }]` (`format`: `number`, `date` or `datetime` for the locale; `render` wins), `data`, `pageSize`, `selectable`, `height`, `onRowClick`, `onSelect`, `onSort`, `onPage` (only when the user changes the page), `options`, `lib`; methods `setData`, `getData`, `setColumns`, `getSelection`, `clearSelection`, `getValue`, `setValue(keys)`, `setPage`, `refresh`, `destroy`.
 - **Chart:** props `type ('bar' | 'line' | 'area' | 'pie' | 'donut')`, `data { labels, series: [{ name, data }] }`, `height`, `onClick`, `options`, `lib`; methods `setData`, `setType`, `resize`, `destroy`. Colors from `--vf-chart-1 … 8`.
 - **Editor:** `getValue`, `setValue`, `setReadOnly`, `focus`, `onChange`.
 

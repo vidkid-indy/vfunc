@@ -10,7 +10,7 @@ Creates a component (`new` optional). Options:
 | Option | Meaning |
 |---|---|
 | `tag` | root tag, default `'div'`; `'table'` when rendering table rows |
-| `opts` | root element properties; `innerHTML` · `outerHTML` · `srcdoc` and string `on*` refused, URLs through `safeUrl` |
+| `opts` | DOM properties of the root (`className`, not `class`; `data-*` names do nothing); `innerHTML` · `outerHTML` · `srcdoc` and string `on*` refused, URLs through `safeUrl` |
 | `innerHTML` | fixed markup when there is no `render` (trusted as is) |
 | `render(state)` | markup for the current state, written with `vf.html`; `this` is the instance |
 | `replaceRoot` | `false` (default): the root is a `tag` element (for `vf.attach`, the target itself) and the markup is its inside; `true`: the first element of the markup is the root |
@@ -86,7 +86,7 @@ A DocumentFragment with every top-level node.
 ## i18n
 
 ### `vf.i18n`
-`setup({ locale, fallback, locales, messages, load, persist })` → `Promise<locale>`, `set(locale)`, `locale()`, `add(locale, messages, { defaults }?)`, `subscribe(fn)`, `apply(root?)`. `set` loads the messages, then calls the subscribers, and resolves with the locale. `add(…, { defaults: true })` adds built-in component defaults: the app's messages win whatever the order, and the locale does not count as loaded, so `load` still runs.
+`setup({ locale, fallback, locales, messages, load, persist })` → `Promise<locale>`, `set(locale)`, `locale()`, `add(locale, messages, { defaults }?)`, `subscribe(fn)`, `apply(root?)`. `set` loads the messages, then calls the subscribers, and resolves with the locale. `add(…, { defaults: true })` adds built-in component defaults: the app's messages win whatever the order, and the locale does not count as loaded, so `load` still runs. A locale given in `messages`, or by `add` without `defaults`, does count: `load` is not called for it, not even by `set()`, so use `{ defaults: true }` when you give only a few keys first.
 
 ### `vf.t(key, params?)`
 A message as plain text: `{name}` placeholders, plural forms chosen by `params.count`. `vf.t('nav.home')` finds `{ "nav": { "home": "…" } }` and `{ "nav.home": "…" }` alike.

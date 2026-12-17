@@ -2,13 +2,13 @@
 // The site builder (build/site.mjs, build/markdown.mjs, D-020): safe Markdown, complete content.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { markdown, safeHref, slug, esc } from './markdown.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
-import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase } from './site.mjs';
+import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase, testPrompt } from './site.mjs';
 import { readTokens, checkContrast } from '../layer1/starter/tools/design-check.mjs';
 import { createHash } from 'node:crypto';
 import { VERSION, CLASS_VERSION } from './versions.mjs';
@@ -629,4 +629,35 @@ test('404.html gets a <base> at the site root, because Pages shows it at the mis
     if (before === undefined) delete process.env.SITE_BASE_PATH; else process.env.SITE_BASE_PATH = before;
     rmSync(out, { recursive: true, force: true });
   }
+});
+
+test('the prompt that tests every example has the versions, every example, the CDN tags and the required run information', () => {
+  const prompts = ['ko', 'en'].map((lang) => testPrompt(lang, VERSION));
+  const folders = ['layer1', 'layer2', 'layer3'].flatMap((l) => readdirSync(ROOT + l + '/examples').filter((n) => existsSync(ROOT + l + '/examples/' + n + '/README.md')).map((n) => l + '/examples/' + n));
+  for (const text of prompts) {
+    assert.doesNotMatch(text, /@[A-Z_]{3,}@/, 'no placeholder is left');
+    assert.ok(text.includes(String(folders.length)), 'the number of examples in the text');
+    for (const folder of folders) assert.ok(text.includes('/v' + VERSION + '/' + folder + '/README.md'), folder);
+    for (const lib of ['bootstrap@', '@tailwindcss/browser@', 'chart.js@', 'tabulator-tables@', 'leaflet@']) assert.ok(text.includes('cdn.jsdelivr.net/npm/' + lib), lib);
+    // the report format: valid JSON with the required run information, and a fixed outline for the Markdown file
+    const report = JSON.parse(/```json\n([\s\S]*?)\n```/.exec(text)[1]);
+    assert.equal(report.format, 'vfunc-examples-report/1');
+    assert.deepEqual(Object.keys(report.llm).concat(Object.keys(report.agent)), ['name', 'version', 'reasoningEffort', 'name', 'version', 'provider']);
+    assert.deepEqual(report.target, { vfunc: VERSION, vfuncClass: CLASS_VERSION });
+    assert.deepEqual(Object.keys(report.results[0]), ['example', 'rules', 'chromium', 'firefox', 'webkit', 'note']);
+    for (const key of ['severity', 'area', 'state', 'browsers', 'code', 'alsoIn']) assert.ok(key in report.issues[0], key);
+    const outline = [...text.matchAll(/```text\n([\s\S]*?)\n```/g)].map((m) => m[1]).find((block) => block.startsWith('# '));
+    assert.equal((outline.match(/^## \d\. /gm) || []).length, 8);
+    assert.equal(report.id, '');
+    assert.equal(report.run.scope, 'all');
+    assert.match(text, /`vfunc\.js`/, 'the test uses the development file: the minified one has no warnings');
+    const example = /\d{8}_[a-z0-9.-]+_[a-z0-9.-]+_[a-z0-9.-]+_[a-z0-9.-]+_vfunc-[\d.]+/.exec(text);
+    assert.ok(example && example[0].endsWith('_vfunc-' + VERSION), 'an example of a report ID that keeps its own rule');
+    assert.doesNotMatch(text, /run-info\.json|issues\.md|final-report\.md|\breport\.json/);
+    // links into this repository point to files that exist
+    for (const m of text.matchAll(/raw\.githubusercontent\.com\/vidkid-indy\/vfunc\/v[\d.]+\/([\w./-]+)/g)) assert.ok(existsSync(ROOT + m[1]), m[1]);
+    for (const m of text.matchAll(/github\.io\/vfunc\/(ko|en)\/([\w-]+)\.html/g)) assert.ok(config.pages.some((p) => p.slug === m[2]), m[2]);
+  }
+  const shape = (text) => text.split('\n').filter((l) => /^## |^\| /.test(l)).length;
+  assert.equal(shape(prompts[0]), shape(prompts[1]), 'both languages have the same sections and table rows');
 });

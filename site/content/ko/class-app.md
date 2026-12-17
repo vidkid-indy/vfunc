@@ -22,6 +22,9 @@ new Admin({
 - 앱이 화면 전체를 쓰고 본문만 스크롤되게 하려면 `html, body, #app { block-size: 100%; }`를 주세요. 주지 않아도 레이아웃은 내용 높이로 그려집니다.
 - 클래스에 `add`, `remove`, `slot`, `area`, `children`, `place`, `listen`, `mount`, `destroy`, `setState`, `refresh`, `search`, `rootTag`, `rootAttrs`라는 이름의 메서드를 정의하지 마세요. 엔진이 부르는 이름이라 클래스를 만들 때 `TypeError`로 바로 실패합니다(개발용과 운영용 파일 모두). `addPost`, `removeRow`처럼 다른 이름을 쓰세요.
 - 라우터는 `vf.router`이고 기본은 해시 모드입니다. 한 페이지에 쉘은 하나만 둡니다.
+- 쉘에는 템플릿 같은 자리 훅(`getHeaderLayout` 등)이 없습니다. 헤더와 푸터에 넣을 것은 `makeControls()`에서 `this.add(child, 'header')`, `this.add(child, 'footer')`로 붙입니다.
+- `onDenied(ctx)`를 덮을 때는 `super.onDenied(ctx)`도 부릅니다. 부르지 않으면 `deniedRoute`로 가지 않습니다. 메뉴에 없는 화면(`/denied`)에서는 마지막으로 고른 메뉴 항목이 현재 항목으로 남습니다.
+- 만들 때 한 번만 읽는 props가 있습니다: `VApplication`의 `menu`·`routes`·`notFound`·`mode`·`base`, `VToolbar`의 `items`, `VRecordForm`의 `fields`·`values`, `VLoginForm`의 `auth`, `VErrorForm`의 버튼 함수. 나중에 `setState`로 바꿔도 반영되지 않으니 다시 만들거나 메서드(`setValues()`, `setDisabled()`)를 씁니다.
 - `canEnter(ctx)`는 폼을 불러오기 전에 묻습니다(`true`, `false`, 이동할 경로, 또는 그것의 Promise). **클라이언트 검사는 접근 통제가 아닙니다.** 권한은 서버에서 확인하고, 로그인은 HttpOnly 쿠키에 둡니다. 쉘은 로그인을 저장하지 않습니다.
 - `VNavTree`는 네이티브 목록·링크·버튼입니다. 탭 정지는 한 곳이고 방향키로 항목 사이를 움직입니다.
 - `mark: true`는 제목 뒤에 vfunc 마크(layer2 `vf.vsMark('class')`)를 붙여 이 앱이 layer3로 만들어졌음을 알립니다. 제목은 그대로 이스케이프됩니다. 기본은 꺼져 있고 보일지는 앱이 정합니다.
@@ -38,6 +41,7 @@ input.toJSON();                                    // { name: 'VInput', props: {
 
 - 등록부는 `register(Class)`(이름은 덮어쓰지 않음), `get`, `list`, `create`입니다. 내 클래스는 `static meta`를 가져야 등록됩니다(이름은 `ext.`로 시작하길 권합니다).
 - `dist/vfunc-class.meta.json`에 모든 클래스와 한국어·영어 설명이 있습니다. `examples/gallery`는 이 데이터만으로 속성 패널과 로그를 그립니다.
+- 메타데이터에 없는 것: `VModal.open`, `VToast.notify`, `VClass.register` 같은 정적 함수와 상자(`VBox`, `VVBox`, `VHBox`)의 `getProp` / `setProp` / `setProps`. `VExcelSheetjs`는 등록부에 있지만 화면이 없는 도구라 `mount`나 `toJSON`이 없습니다.
 
 ## 파일럿에서 옮기기
 

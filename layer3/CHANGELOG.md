@@ -4,6 +4,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-17
+
+### Added
+- Development files warn when a control gets a callback prop named after one of its events, such as `new vf.VGrid({ onRowClick })`: it is ignored, and the message names the `on('rowClick', fn)` to use. The minified files do not change.
+
+### Fixed
+- `VNavTree.setValue(id)` makes the item current and opens its groups, without an event. It did nothing but warn.
+- `toJSON()` follows the setters of a control that are named after a prop: `setData` and `setColumns` of the grids, `setItems` of `VTree`, `VTransfer` and `VListView`, `setType` of the charts and the like. It returned the first values.
+- With `vfunc` 1.5.1: `VGridAg` and `VGridTabulator` fire `page` and show a column `format`, and `VDashboardForm` with charts no longer reports a ResizeObserver error in WebKit when its columns change.
+
+### Changed
+- `dist/vfunc-full.*` holds `vfunc` 1.5.1 (it held 1.5.0). It still runs on `vfunc` 1.5.0 or newer.
+- Documented (types, AI kit, site): the hook of a place returns one child, the detail of a master-detail form is loaded by your `onMasterRowClick` / `onMasterSelect`, `onReset()` is empty, hooks get plain arguments (`classes.md` now has their signatures), props that are read only once, the places of `VApplication`. Events are not props of a control (`grid.on('rowClick', fn)`, not `onRowClick`), and Korean texts need `vf.i18n.setup`. The summaries of the master-detail forms said the detail loads by itself.
+
 ## [0.9.0] - 2026-12-16
 
 ### Changed

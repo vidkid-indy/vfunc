@@ -16,6 +16,7 @@
 import vf from '../../src/_internal/vf.js';
 import { extend, emit } from '../../src/_internal/common.js';
 import { stateOf, instance } from '../../src/_internal/instance.js';
+import { formatted } from '../../src/_internal/format.js';
 import { vendorLib, hostMarkup, hostOf, textOf, cellNode, rowKeyOf, register, token } from '../../src/_internal/adapter.js';
 
 /** The Quartz theme with the vfunc tokens (G-2 step 9). */
@@ -35,7 +36,7 @@ function theme(lib) {
 function columnDefs(columns) {
   const out = [];
   for (let i = 0; i < (columns || []).length; i++) {
-    const c = columns[i];
+    const c = formatted(columns[i]);
     out.push({
       field: c.key,
       colId: c.key,
@@ -56,6 +57,8 @@ export function vfGridAg(props) {
   let api = null;
   let unsubscribe = null;
   let wanted = null; // keys given to setValue before the grid exists
+  let shown = 0; // the page index the grid shows now
+  let expected = -1; // the page index of a setPage() whose change event has not come yet (AG Grid reports it later)
   const state = stateOf(p, 'grid-ag', {
     columns: (p.columns || []).slice(),
     data: (p.data || []).slice(),
@@ -97,7 +100,14 @@ export function vfGridAg(props) {
         selectKeys([]); // not deselectAll(): its event has another source and would report twice
         emit(p.onSelect, this, null, { keys: [], rows: [] });
       },
-      setPage: function (page) { if (api) api.paginationGoToPage(Math.max(1, Math.floor(Number(page) || 1)) - 1); },
+      setPage: function (page) {
+        if (!api) return;
+        const last = Math.max(0, api.paginationGetTotalPages() - 1);
+        const index = Math.min(last, Math.max(1, Math.floor(Number(page) || 1)) - 1);
+        // A move to the page that is shown reports nothing: do not wait for it.
+        expected = index === api.paginationGetCurrentPage() ? -1 : index;
+        api.paginationGoToPage(index);
+      },
       setValue: function (keys) {
         const list = (keys || []).map(String);
         if (api) selectKeys(list);
@@ -137,6 +147,15 @@ export function vfGridAg(props) {
           for (let i = 0; i < rows.length; i++) keys.push(rowKeyOf(rows[i], s.rowKey));
           emit(p.onSelect, self, null, { keys: keys, rows: rows });
         },
+        onPaginationChanged: function (e) {
+          const now = e.api.paginationGetCurrentPage();
+          const moved = now !== shown;
+          shown = now;
+          if (!e.newPage || !moved) return; // a sort, new rows or the first draw: the page is not a choice
+          if (expected === now) { expected = -1; return; } // the answer to setPage()
+          expected = -1;
+          emit(p.onPage, self, null, { page: now + 1 });
+        },
         onSortChanged: function (e) {
           const cols = e.api.getColumnState();
           for (let i = 0; i < cols.length; i++) {
@@ -149,13 +168,17 @@ export function vfGridAg(props) {
       if (wanted) selectKeys(wanted);
       wanted = null;
       unsubscribe = vf.i18n.subscribe(function () {
-        if (api) api.setGridOption('overlayNoRowsTemplate', noRows());
+        if (!api) return;
+        api.setGridOption('overlayNoRowsTemplate', noRows());
+        api.refreshCells({ force: true }); // cells with a format are shown again for the new locale
       });
     },
     onDestroy: function (self) {
       if (unsubscribe) unsubscribe();
       if (api) api.destroy();
       api = null;
+      shown = 0;
+      expected = -1;
       unsubscribe = null;
       self.state.instance = null;
     }

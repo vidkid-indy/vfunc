@@ -91,6 +91,18 @@ test('the master-detail form: a search bar with Search and Reset, the bodies sid
   assert.equal(await page.textContent('#multi h2'), 'Customers');
 });
 
+test('a dashboard of charts: changing the columns again and again gives no page error (ResizeObserver loop, WebKit)', async () => {
+  await page.waitForSelector('#dash svg');
+  assert.equal(await page.locator('#dash svg').count() >= 3, true, 'the charts are drawn');
+  for (const columns of [1, 2, 3, 1, 4, 2]) {
+    await page.evaluate((n) => window.demo.dash.setState({ columns: n }), columns);
+    await page.waitForTimeout(150);
+  }
+  const widths = await page.evaluate(() => Array.from(document.querySelectorAll('#dash svg')).map((svg) => svg.getBoundingClientRect().width));
+  assert.ok(widths.every((w) => w > 0), 'the charts still have a width: ' + widths.join(', '));
+  assert.deepEqual(problems, []);
+});
+
 test('the master-detail form: Search and Enter in the field call onSearch', async () => {
   await page.click('#multi button:has-text("Search")');
   await waitLog('search');

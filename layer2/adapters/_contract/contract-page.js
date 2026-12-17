@@ -6,6 +6,7 @@
 
 import vf from '../../../layer1/dist/vfunc.esm.js';
 import '../../dist/vfunc-ui.esm.js';
+import '../../dist/vfunc-ui.locale.ko.esm.js';
 import { vfGrid, vfChart } from '../../dist/vfunc-ui-data.esm.js';
 import { vfGridTabulator } from '../../dist/vfunc-grid-tabulator.esm.js';
 import { vfChartChartjs } from '../../dist/vfunc-chart-chartjs.esm.js';
@@ -14,6 +15,8 @@ import { gridContract, SAMPLE_ROWS } from './grid.contract.js';
 import { chartContract } from './chart.contract.js';
 import { agGridSuite } from './ag-grid.suite.js';
 import { test, assert, run } from './runner.js';
+
+await vf.i18n.setup({ locale: 'en', locales: ['en', 'ko'] }); // the grid contract changes the locale
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const click = (el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
@@ -39,12 +42,15 @@ const nameToKey = (inst, name) => {
 gridContract(Object.assign({}, common, {
   name: 'vfGrid',
   factory: vfGrid,
+  refreshOnLocale: true,
   visibleKeys: (inst) => Array.from(inst.$node.querySelectorAll('tbody tr[data-value]')).map((tr) => tr.getAttribute('data-value')),
   actions: {
     sort: (inst, key) => click(inst.$node.querySelector('[data-action="sort"][data-value="' + key + '"]')),
     selectRow: (inst, key) => click(inst.$node.querySelector('[data-action="select-row"][data-value="' + key + '"]')),
-    clickRow: (inst, key) => click(inst.$node.querySelector('tr[data-value="' + key + '"] td:last-child'))
-  }
+    clickRow: (inst, key) => click(inst.$node.querySelector('tr[data-value="' + key + '"] td:last-child')),
+    page: (inst, n) => click(inst.$node.querySelector('[data-action="page"][data-page="' + n + '"]'))
+  },
+  cellText: (inst, key, field, index) => inst.$node.querySelector('tbody tr[data-value="' + key + '"]').querySelectorAll('td')[index].textContent
 }));
 
 chartContract(Object.assign({}, common, {
@@ -72,8 +78,10 @@ gridContract(Object.assign({}, common, {
   actions: {
     sort: async (inst, key) => { click(inst.$node.querySelector('.tabulator-col[tabulator-field="' + key + '"] .tabulator-col-title')); await pause(80); },
     selectRow: async (inst, key) => { click(tabRow(inst, key).querySelector('.tabulator-cell')); await pause(80); },
-    clickRow: async (inst, key) => { click(tabRow(inst, key).querySelector('.tabulator-cell')); await pause(80); }
-  }
+    clickRow: async (inst, key) => { click(tabRow(inst, key).querySelector('.tabulator-cell')); await pause(80); },
+    page: async (inst, n) => { click(inst.$node.querySelector('.tabulator-page[data-page="' + n + '"]')); await pause(80); }
+  },
+  cellText: (inst, key, field) => tabRow(inst, key).querySelector('[tabulator-field="' + field + '"]').textContent
 }));
 
 // --- Chart.js ----------------------------------------------------------------------------------
