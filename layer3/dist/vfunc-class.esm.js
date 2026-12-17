@@ -48,18 +48,25 @@ function unknownEvent(owner, name) {
   warn(nameOf(owner) + ': "' + name + '" is not in meta.events.');
 }
 __name(unknownEvent, "unknownEvent");
-function eventProps(owner, props) {
+function constructorProps(owner, props) {
   const own = Object.prototype.hasOwnProperty;
   const meta = own.call(owner.constructor, "meta") && owner.constructor.meta;
-  const events = meta && meta.events || [];
-  for (let i = 0; i < events.length; i++) {
-    const name = events[i].name;
-    const key = "on" + name.charAt(0).toUpperCase() + name.slice(1);
-    if (!props || !own.call(props, key) || typeof props[key] !== "function" || meta.props && own.call(meta.props, key)) continue;
-    warn(nameOf(owner) + ': "' + key + `" is not a prop and is ignored; use on('` + name + "', fn).");
+  if (!meta || !props) return;
+  const known = meta.props || {};
+  const events = meta.events || [];
+  for (const key in props) {
+    if (!own.call(props, key) || own.call(known, key)) continue;
+    if (key === "lib" && owner.constructor._takesLib) continue;
+    let event = null;
+    for (let i = 0; i < events.length; i++) {
+      const name = events[i].name;
+      if ("on" + name.charAt(0).toUpperCase() + name.slice(1) === key) event = name;
+    }
+    if (event && typeof props[key] === "function") warn(nameOf(owner) + ': "' + key + `" is not a prop and is ignored; use on('` + event + "', fn).");
+    else if (meta.props) unknownProp(owner, key);
   }
 }
-__name(eventProps, "eventProps");
+__name(constructorProps, "constructorProps");
 function badValue(owner, name, value, allowed) {
   warn(nameOf(owner) + ": " + name + ' "' + value + '" is not one of ' + allowed.join(", ") + ".");
 }
@@ -667,7 +674,7 @@ registry.register(VClass);
 var hasOwn3 = Object.prototype.hasOwnProperty;
 function VControl(props) {
   VClass.call(this, props);
-  eventProps(this, props);
+  constructorProps(this, props);
 }
 __name(VControl, "VControl");
 inherit(VControl, VClass);
@@ -884,6 +891,7 @@ function defineControl(spec) {
     }
   }
   Control.meta = meta;
+  if (spec.lib) Object.defineProperty(Control, "_takesLib", { value: true });
   registry.register(Control);
   return Control;
 }

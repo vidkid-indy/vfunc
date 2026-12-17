@@ -34,7 +34,7 @@ Optional classes on top of the engine and layer 2. Load `vfunc.js` → `dist/vfu
   - Events are not props: `new vf.VGrid({ onRowClick })` is ignored (the development file warns). Use `grid.on('rowClick', (e) => …)`.
   - Korean texts need both locale files (`vfunc-ui.locale.ko.js`, `vfunc-class.locale.ko.js`) and `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` before the app is made; with the files alone the buttons say Search and Reset.
   - `VApplication` has no place hooks: `this.add(child, 'header' | 'footer')` in `makeControls()`. An `onDenied` of your own calls `super.onDenied(ctx)`, or `deniedRoute` is not used.
-  - `VTable` takes its rows as `data`, as VGrid does, not as `rows` like `vsTable`: `new vf.VTable({ rows })` draws an empty table without a warning (development files warn about an unknown prop only in `setProp` / `setProps`).
+  - `VTable` takes its rows as `data`, as VGrid does, not as `rows` like `vsTable`: `new vf.VTable({ rows })` draws an empty table, and the development file warns that `rows` is not in `meta.props`.
   - Read once when made: `menu`, `routes`, `notFound`, `mode`, `base` of VApplication, `items` of VToolbar, `fields` and `values` of VRecordForm, `auth` of VLoginForm.
   - `VExcelSheetjs` is a tool, not a control: no `mount`, no `toJSON`.
 - Prompts: ai/en/prompt-build-app.md (a whole app), ai/en/prompt-build-screen.md (one screen on a template), ai/en/prompt-port-screen.md (move an old screen).
@@ -55,7 +55,7 @@ Layer 3 (`vfunc-class`) is a set of classes on top of the engine and layer 2. Yo
 <script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.1/dist/vfunc-ui.min.js"
         integrity="sha384-tk/DrBc5+Z9B1Y+RJ87HLw7oSASnPutTKRKvo/P4/Np/1pMQsHMQOFwcx8/AAVY6" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/vfunc-class@0.9.1/dist/vfunc-class.min.js"
-        integrity="sha384-06vknyIslD+6F2WbjIpHEzNiqB6qzVbhQPNQS+guY++nJS33D21VtNaiQciEJ3nB" crossorigin="anonymous"></script>
+        integrity="sha384-jTrKSs5hCOZWkIj5ufho21XBfFzcsa5VTfsnntzJBSE6l/O+mpKv5aAOJFkdXoKc" crossorigin="anonymous"></script>
 ```
 
 All the files and their order are below. `vfunc-ui*` and `vfunc-editor-sun*` are in the package `vfunc`, `vfunc-class*` in the package `vfunc-class`.
@@ -140,8 +140,8 @@ date.setValue('2026-12-01');                           // fires no event; select
 - **Choosing files:** `VFileInput` (the one control with no layer 2 function behind it) opens the file dialog with a button and also takes files dropped on the area around it. `accept` (`".xlsx,image/*"`), `maxSize` (bytes), `maxFiles` and `multiple` filter what is taken; a refused file is told by the `reject` event and an error text. `getValue()` is an array of `File`s; reading or sending them is the app's job: `file.on('change', (e) => upload(e.data.files))`.
 - `getProp` / `setProp` / `setProps`, `on` / `off`, `getValue` / `setValue`, and the methods of the component (`open()`, `next()` …).
 - `setProps` and `setValue` draw on the next tick. To read the value right after, use `getValue()`, not the DOM.
-- Development builds report a prop the class does not list when it is given to `setProp` / `setProps`, and an unknown event given to `on`. An unknown prop given to the constructor is ignored without a warning.
-- A prop may be named differently from the layer 2 function it wraps. `VTable` takes its rows as `data`, as `VGrid` does, not as the `rows` of `vsTable`: `new vf.VTable({ columns, data })`. Given `rows`, it draws an empty table without a warning. The exact names are in `ai/en/classes.md`.
+- Development builds report a prop the class does not list when it is given to the constructor or to `setProp` / `setProps`, and an unknown event given to `on`. The constructor of a subclass of your app (one without a `meta` of its own) is not checked.
+- A prop may be named differently from the layer 2 function it wraps. `VTable` takes its rows as `data`, as `VGrid` does, not as the `rows` of `vsTable`: `new vf.VTable({ columns, data })`. Given `rows`, it draws an empty table and the development file warns. The exact names are in `ai/en/classes.md`.
 - Events are not given as props: `new vf.VGrid({ onRowClick })`, as in layer 2, is ignored, and the development file warns about it. Use `grid.on('rowClick', fn)`.
 - Overlays (`VModal`, `VDrawer`, `VConfirm`, `VToast`) put themselves in `document.body` when they open. A call before `ready` returns a promise.
 - To put a class of your own in a dialog, `VModal.open(YourClass, props, { title, size })`. The class closes it by calling the `finish(value)` it gets in its props, and the promise ends with that value (`undefined` when the dialog was just closed). For a short message, `VToast.notify('Saved', 'success')` uses one message region for the whole app (plain text).

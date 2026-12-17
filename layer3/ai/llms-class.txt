@@ -26,7 +26,7 @@ Optional classes on top of the engine and layer 2. Load `vfunc.js` → `dist/vfu
   - Events are not props: `new vf.VGrid({ onRowClick })` is ignored (the development file warns). Use `grid.on('rowClick', (e) => …)`.
   - Korean texts need both locale files (`vfunc-ui.locale.ko.js`, `vfunc-class.locale.ko.js`) and `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` before the app is made; with the files alone the buttons say Search and Reset.
   - `VApplication` has no place hooks: `this.add(child, 'header' | 'footer')` in `makeControls()`. An `onDenied` of your own calls `super.onDenied(ctx)`, or `deniedRoute` is not used.
-  - `VTable` takes its rows as `data`, as VGrid does, not as `rows` like `vsTable`: `new vf.VTable({ rows })` draws an empty table without a warning (development files warn about an unknown prop only in `setProp` / `setProps`).
+  - `VTable` takes its rows as `data`, as VGrid does, not as `rows` like `vsTable`: `new vf.VTable({ rows })` draws an empty table, and the development file warns that `rows` is not in `meta.props`.
   - Read once when made: `menu`, `routes`, `notFound`, `mode`, `base` of VApplication, `items` of VToolbar, `fields` and `values` of VRecordForm, `auth` of VLoginForm.
   - `VExcelSheetjs` is a tool, not a control: no `mount`, no `toJSON`.
 - Prompts: ai/en/prompt-build-app.md (a whole app), ai/en/prompt-build-screen.md (one screen on a template), ai/en/prompt-port-screen.md (move an old screen).

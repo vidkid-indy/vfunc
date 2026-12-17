@@ -26,7 +26,7 @@
   - 이벤트는 prop이 아닙니다. `new vf.VGrid({ onRowClick })`은 무시됩니다(개발용 파일이 경고). `grid.on('rowClick', (e) => …)`을 씁니다.
   - 한국어 문구에는 로케일 파일 두 개(`vfunc-ui.locale.ko.js`, `vfunc-class.locale.ko.js`)와, 앱을 만들기 전의 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`이 필요합니다. 파일만 불러오면 버튼이 Search, Reset으로 나옵니다.
   - `VApplication`에는 자리 훅이 없습니다. `makeControls()`에서 `this.add(child, 'header' | 'footer')`. `onDenied`를 덮으면 `super.onDenied(ctx)`도 불러야 `deniedRoute`로 갑니다.
-  - `VTable`은 행을 `vsTable`처럼 `rows`가 아니라 VGrid처럼 `data`로 받습니다. `new vf.VTable({ rows })`는 경고 없이 빈 표를 그립니다(개발용 파일은 모르는 prop을 `setProp` / `setProps`에서만 경고합니다).
+  - `VTable`은 행을 `vsTable`처럼 `rows`가 아니라 VGrid처럼 `data`로 받습니다. `new vf.VTable({ rows })`는 빈 표를 그리고, 개발용 파일이 `rows`가 `meta.props`에 없다고 경고합니다.
   - 만들 때 한 번만 읽음: VApplication의 `menu`·`routes`·`notFound`·`mode`·`base`, VToolbar의 `items`, VRecordForm의 `fields`·`values`, VLoginForm의 `auth`.
   - `VExcelSheetjs`는 컨트롤이 아니라 도구입니다. `mount`도 `toJSON`도 없습니다.
 - 프롬프트: ai/ko/prompt-build-app.md(앱 전체), ai/ko/prompt-build-screen.md(템플릿으로 화면 하나), ai/ko/prompt-port-screen.md(옛 화면 옮기기).

@@ -57,19 +57,26 @@ export function unknownEvent(owner, name) {
 }
 
 /**
- * A control got `onRowClick` in its props, as in layer 2, but its events are listened to with on(). Only
- * names that match an event of the class are reported, and only for a class with metadata of its own:
- * a subclass of the app may take such a prop itself.
+ * The props given to the constructor of a control, checked as setProps checks its patch. A function named
+ * after an event (`onRowClick`, as in layer 2) gets its own message: events are listened to with on().
+ * Only a class with metadata of its own is checked: a subclass of the app may take props of its own.
  */
-export function eventProps(owner, props) {
+export function constructorProps(owner, props) {
   const own = Object.prototype.hasOwnProperty;
   const meta = own.call(owner.constructor, 'meta') && owner.constructor.meta;
-  const events = (meta && meta.events) || [];
-  for (let i = 0; i < events.length; i++) {
-    const name = events[i].name;
-    const key = 'on' + name.charAt(0).toUpperCase() + name.slice(1);
-    if (!props || !own.call(props, key) || typeof props[key] !== 'function' || (meta.props && own.call(meta.props, key))) continue;
-    warn(nameOf(owner) + ': "' + key + '" is not a prop and is ignored; use on(\'' + name + '\', fn).');
+  if (!meta || !props) return;
+  const known = meta.props || {};
+  const events = meta.events || [];
+  for (const key in props) {
+    if (!own.call(props, key) || own.call(known, key)) continue;
+    if (key === 'lib' && owner.constructor._takesLib) continue; // the vendor library of a third-party wrapper
+    let event = null;
+    for (let i = 0; i < events.length; i++) {
+      const name = events[i].name;
+      if ('on' + name.charAt(0).toUpperCase() + name.slice(1) === key) event = name;
+    }
+    if (event && typeof props[key] === 'function') warn(nameOf(owner) + ': "' + key + '" is not a prop and is ignored; use on(\'' + event + '\', fn).');
+    else if (meta.props) unknownProp(owner, key);
   }
 }
 

@@ -164,6 +164,9 @@ export function defineControl(spec) {
   }
 
   Control.meta = meta;
+  // `lib` (a vendor library) is a prop of a third-party wrapper that is not in its metadata: it is code,
+  // not data. The development check of the constructor reads this mark (_internal/dev.js).
+  if (spec.lib) Object.defineProperty(Control, '_takesLib', { value: true });
   registry.register(Control);
   return Control;
 }
