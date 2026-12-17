@@ -27,6 +27,7 @@ new Admin({
 - Some props are read once, when the instance is made: `menu`, `routes`, `notFound`, `mode` and `base` of `VApplication`, `items` of `VToolbar`, `fields` and `values` of `VRecordForm`, `auth` of `VLoginForm`, the button functions of `VErrorForm`. Changing them later with `setState` does nothing: make a new instance or use a method (`setValues()`, `setDisabled()`).
 - `canEnter(ctx)` is asked before a form is loaded (`true`, `false`, a path to go to, or a promise of one). **A client-side check is not access control.** Authorize on the server and keep the login in an HttpOnly cookie. The shell stores no login.
 - `VNavTree` is a native list of links and buttons. One item is in the tab order and the arrow keys move between items.
+- A `menu` item is `{ id, label, route?, disabled?, children? }`. `route` is a path of `routes`; the shell makes it a link (`router.href(route)`) for its `VNavTree`. It is not the `href` of a `VNavTree` you use yourself: a shell menu item with only `href` becomes a button, not a link.
 - `mark: true` adds the vfunc mark (`vf.vsMark('class')` of layer 2) after the title, so the app says it is built on layer 3. The title is escaped as before. It is off by default; the app decides whether to show it.
 
 ## Metadata for editors
@@ -39,6 +40,7 @@ const input = vf.VClass.create('VInput', { label: 'Name' });
 input.toJSON();                                    // { name: 'VInput', props: { label: 'Name' }, regions: {} }
 ```
 
+- In `vf.VClass.get('VButton').meta`, `props` is an object `{ propName: spec }`, while `methods`, `events`, `hooks` and `regions` are arrays (absent when a class has none). A property panel goes through `Object.keys(meta.props)` (`for…of` over it throws a `TypeError`).
 - The registry has `register(Class)` (a name is never replaced), `get`, `list` and `create`. Your own class needs a `static meta` to be registered (prefix its name with `ext.`).
 - `dist/vfunc-class.meta.json` has every class with summaries in Korean and English. `examples/gallery` draws its property panel and log from this data alone.
 - Not in the metadata: static functions such as `VModal.open`, `VToast.notify` and `VClass.register`, and `getProp` / `setProp` / `setProps` of the boxes (`VBox`, `VVBox`, `VHBox`). `VExcelSheetjs` is in the registry but is a tool with nothing on the screen, so it has no `mount` or `toJSON`.

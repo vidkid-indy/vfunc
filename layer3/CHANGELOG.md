@@ -4,6 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Documented (AI kit, site), after an independent build of the examples with 1.5.1 (Gemini 4 Hydrogen): the items of the `VApplication` menu take `route` (a path of `routes`), not `href`, which makes a button; `meta.props` is an object while `methods`, `events`, `hooks` and `regions` are arrays; `VTable` takes `data`, not the `rows` of `vsTable`; development files warn about an unknown prop in `setProp` / `setProps` only, not in the constructor (the controls page said otherwise).
+
 ## [0.9.1] - 2026-12-17
 
 ### Added

@@ -27,6 +27,7 @@ new Admin({
 - 만들 때 한 번만 읽는 props가 있습니다: `VApplication`의 `menu`·`routes`·`notFound`·`mode`·`base`, `VToolbar`의 `items`, `VRecordForm`의 `fields`·`values`, `VLoginForm`의 `auth`, `VErrorForm`의 버튼 함수. 나중에 `setState`로 바꿔도 반영되지 않으니 다시 만들거나 메서드(`setValues()`, `setDisabled()`)를 씁니다.
 - `canEnter(ctx)`는 폼을 불러오기 전에 묻습니다(`true`, `false`, 이동할 경로, 또는 그것의 Promise). **클라이언트 검사는 접근 통제가 아닙니다.** 권한은 서버에서 확인하고, 로그인은 HttpOnly 쿠키에 둡니다. 쉘은 로그인을 저장하지 않습니다.
 - `VNavTree`는 네이티브 목록·링크·버튼입니다. 탭 정지는 한 곳이고 방향키로 항목 사이를 움직입니다.
+- `menu` 항목은 `{ id, label, route?, disabled?, children? }`입니다. `route`는 `routes`의 경로이고, 쉘이 이것을 링크(`router.href(route)`)로 바꿔 `VNavTree`에 줍니다. `VNavTree`를 직접 쓸 때의 `href`와 다르니, 쉘의 메뉴에 `href`만 주면 링크가 아니라 버튼이 됩니다.
 - `mark: true`는 제목 뒤에 vfunc 마크(layer2 `vf.vsMark('class')`)를 붙여 이 앱이 layer3로 만들어졌음을 알립니다. 제목은 그대로 이스케이프됩니다. 기본은 꺼져 있고 보일지는 앱이 정합니다.
 
 ## 편집기를 위한 메타데이터
@@ -39,6 +40,7 @@ const input = vf.VClass.create('VInput', { label: 'Name' });
 input.toJSON();                                    // { name: 'VInput', props: { label: 'Name' }, regions: {} }
 ```
 
+- `vf.VClass.get('VButton').meta`에서 `props`는 `{ prop이름: 정보 }` 객체이고 `methods`, `events`, `hooks`, `regions`는 배열입니다(없는 클래스에는 키가 없음). 속성 패널은 `Object.keys(meta.props)`로 돕니다(`for…of`로 돌면 `TypeError`).
 - 등록부는 `register(Class)`(이름은 덮어쓰지 않음), `get`, `list`, `create`입니다. 내 클래스는 `static meta`를 가져야 등록됩니다(이름은 `ext.`로 시작하길 권합니다).
 - `dist/vfunc-class.meta.json`에 모든 클래스와 한국어·영어 설명이 있습니다. `examples/gallery`는 이 데이터만으로 속성 패널과 로그를 그립니다.
 - 메타데이터에 없는 것: `VModal.open`, `VToast.notify`, `VClass.register` 같은 정적 함수와 상자(`VBox`, `VVBox`, `VHBox`)의 `getProp` / `setProp` / `setProps`. `VExcelSheetjs`는 등록부에 있지만 화면이 없는 도구라 `mount`나 `toJSON`이 없습니다.
