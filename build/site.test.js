@@ -8,7 +8,7 @@ import { markdown, safeHref, slug, esc } from './markdown.mjs';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
-import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase, testPrompt } from './site.mjs';
+import { tutorialBlocks, SECTION_TYPES, renderKit, buildSite, exampleFiles, compareLines, starterPromptFor, snippetFor, docCode, kitPrompt, promptCommon, promptCompare, siteBase, testPrompt, exampleRuns } from './site.mjs';
 import { readTokens, checkContrast } from '../layer1/starter/tools/design-check.mjs';
 import { createHash } from 'node:crypto';
 import { VERSION, CLASS_VERSION } from './versions.mjs';
@@ -629,6 +629,20 @@ test('404.html gets a <base> at the site root, because Pages shows it at the mis
     if (before === undefined) delete process.env.SITE_BASE_PATH; else process.env.SITE_BASE_PATH = before;
     rmSync(out, { recursive: true, force: true });
   }
+});
+
+test('the collected example test reports (site/data/example-runs) are valid, newest first, with no personal data, and both history pages show them', () => {
+  const runs = exampleRuns();
+  assert.ok(runs.length >= 1);
+  const dates = runs.map((r) => r.run.startedAt);
+  assert.deepEqual(dates, [...dates].sort().reverse(), 'newest first');
+  for (const r of runs) {
+    const text = read('site/data/example-runs/' + r.id + '.json');
+    assert.doesNotMatch(text, /[A-Za-z]:\\\\|\/Users\/|\/home\/|@[\w.-]+\.\w{2,}/, r.id + ': no local paths or e-mail addresses');
+    assert.match(r.id, /^\d{8}_[a-z0-9.-]+_[a-z0-9.-]+_[a-z0-9.-]+_[a-z0-9.-]+_vfunc-[\d.]+(_r\d+)?$/, r.id + ': the report ID rule of the prompt');
+    assert.equal(new Set(r.results.map((x) => x.example)).size, r.results.length, r.id + ': one row per example');
+  }
+  for (const lang of ['ko', 'en']) assert.ok(read('site/content/' + lang + '/eval-history.md').includes('{{example-runs}}'), lang);
 });
 
 test('the prompt that tests every example has the versions, every example, the CDN tags and the required run information', () => {

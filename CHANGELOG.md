@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+- Website: the evaluation history collects the reports of the prompt that tests every example (`site/data/example-runs/`) and compares them in three tables (by run, by example, issues found), with filters for the LLM, agent, reasoning effort, vfunc version, where the model runs, scope and issue severity. The build checks each report. The two earlier DeepSeek runs were converted from their per-example results.
+
 ### Changed
 - Website: the prompt that tests all examples has the AI fill in the run information it can find out (agent version, model in the settings, operating system), with where it found each value, and ask the user once to check it. New optional items: where the model runs (cloud or local, runtime and quantization), operating system and hardware; the report has `llm.hosting`, `llm.runtime` and `environment.hardware`. The prompt also says that every text file is UTF-8 without a BOM with LF line endings, and how to read and write it so (Windows PowerShell 5.1 does not by default).
 

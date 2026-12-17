@@ -35,7 +35,7 @@ The same model gives other results with another version, reasoning effort or age
 - The name of a report has the date, the LLM name and version, the reasoning effort, the agent and the vfunc version, such as `20261217_deepseek-v4.1-flash_1214_high_opencode_vfunc-@VERSION@.json`. The date comes first, so sorting by name sorts by date. Give the working folder the same name to find it easily.
 - The model that builds the examples also writes the checks, so it **grades itself**. Say so, with the number of runs, when you share a result.
 - To compare several tests, collect the `.json` report of each. The run information, the result of every example, the measurements and the problems found have the same keys in all of them.
-- Report a problem you find in the documentation or the API as a [GitHub issue](https://github.com/vidkid-indy/vfunc/issues). With your `.json` report we can check it faster. Before you post it, look for personal data in it, such as the account name in a local path.
+- Report a problem you find in the documentation or the API as a [GitHub issue](https://github.com/vidkid-indy/vfunc/issues). With your `.json` report we can check it faster. Before you post it, look for personal data in it, such as the account name in a local path. Reports you send go into the comparison tables of the [evaluation history](eval-history.md#independent-build-of-the-31-examples) once checked.
 
 The results so far are in the [evaluation history](eval-history.md#independent-build-of-the-31-examples). The [evaluation set](ai.md#evaluation-set), which grades 14 tasks, is a different trial.
 

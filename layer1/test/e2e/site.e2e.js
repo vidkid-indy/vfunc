@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { launchBrowser } from './browser.mjs';
 import { startServer } from './serve.mjs';
-import { buildSite, kitPrompt } from '../../../build/site.mjs';
+import { buildSite, kitPrompt, exampleRuns } from '../../../build/site.mjs';
 import { CLASS_VERSION } from '../../../build/versions.mjs';
 
 const config = JSON.parse(readFileSync(fileURLToPath(new URL('../../../site/pages.json', import.meta.url)), 'utf8'));
@@ -52,6 +52,38 @@ async function open(path, contextOptions, initScript) {
   await page.goto(server.origin + path);
   return { page, context, problems };
 }
+
+test('example test results: the filters hide the other runs in every table, the severity only the issues', async () => {
+  const runs = exampleRuns();
+  for (const lang of ['ko', 'en']) {
+    const { page, context, problems } = await open('/' + lang + '/eval-history.html');
+    const root = page.locator('[data-runs]');
+    const visible = (selector) => root.locator(selector).evaluateAll((els) => els.filter((e) => !e.closest('[hidden]') && !e.hidden).length);
+    const runRows = 'tr[data-run][data-llm]:not([data-severity])';
+    assert.equal(await visible(runRows), runs.length);
+    // one LLM: its runs only, in the runs table, the columns of the examples table and the issues
+    const one = runs.find((r) => r.issues.length);
+    const mine = runs.filter((r) => r.llm.name === one.llm.name);
+    await root.locator('select[name="llm"]').selectOption(one.llm.name);
+    assert.equal(await visible(runRows), mine.length);
+    assert.equal(await visible('.runs__matrix thead th[data-run]'), mine.length);
+    assert.equal(await visible('tr[data-severity]'), mine.reduce((n, r) => n + r.issues.length, 0));
+    assert.match(await root.locator('[data-ref="count"]').innerText(), new RegExp('\\b' + mine.length + '\\b'));
+    // a severity no issue of that run has: the issues go, the runs stay
+    const absent = ['major', 'minor', 'info'].find((s) => !mine.some((r) => r.issues.some((i) => i.severity === s)));
+    const option = await root.locator('select[name="severity"] option').nth(1 + ['major', 'minor', 'info'].indexOf(absent)).getAttribute('value');
+    await root.locator('select[name="severity"]').selectOption(option);
+    assert.equal(await visible('tr[data-severity]'), 0);
+    assert.equal(await visible(runRows), mine.length);
+    // back to all
+    await root.locator('select[name="llm"]').selectOption('');
+    await root.locator('select[name="severity"]').selectOption('');
+    assert.equal(await visible(runRows), runs.length);
+    assert.equal(await visible('.runs__matrix tbody td'), await root.locator('.runs__matrix tbody td').count());
+    assert.deepEqual(problems, []);
+    await context.close();
+  }
+});
 
 test('every page opens cleanly, has a CSP, and every internal link and anchor resolves', async () => {
   const ids = {};       // absolute URL without hash -> Set of ids

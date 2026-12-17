@@ -1,0 +1,387 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261217_gemini-4-hydrogen_1.0_medium_antigravity-cli_vfunc-1.5.1",
+  "llm": {
+    "name": "Gemini 4 Hydrogen",
+    "version": "1.0",
+    "reasoningEffort": "medium"
+  },
+  "agent": {
+    "name": "Antigravity CLI",
+    "version": "1.5.32",
+    "provider": "unconfirmed"
+  },
+  "target": {
+    "vfunc": "1.5.1",
+    "vfuncClass": "0.9.1"
+  },
+  "environment": {
+    "os": "Windows 11 (10.0.26200.0)",
+    "node": "24.19.0",
+    "playwright": "1.62.1",
+    "chromium": "160.0.8195.19",
+    "firefox": "162.0",
+    "webkit": "27.2",
+    "notes": "브라우저 타이머 해상도(1ms 단위 등)로 인해 빠른 동작의 측정값이 0으로 기록될 수 있음"
+  },
+  "run": {
+    "startedAt": "2026-12-17T22:28:25+09:00",
+    "finishedAt": "2026-12-17T22:59:18+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "none",
+    "interventions": [
+      "실행 정보 확인 시 LLM 버전(1.0)을 제공함"
+    ]
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/02-counter",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/03-todo",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/05-composition",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/07-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "CDN 사용 예제로 Chromium만 실행"
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "CDN 사용 예제로 Chromium만 실행"
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "CDN 사용 예제로 Chromium만 실행"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/17-i18n",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/custom-component",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/dashboard",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "CDN 사용 예제로 Chromium만 실행"
+    },
+    {
+      "example": "layer2/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/landing",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/settings-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "CDN 사용 예제로 Chromium만 실행"
+    },
+    {
+      "example": "layer3/admin-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/playground",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    }
+  ],
+  "allowedConsole": [
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error: Error",
+      "reason": "README의 Crash render 동작 검증을 위해 render()에서 의도적으로 예외를 발생시킴"
+    }
+  ],
+  "changedLimits": [],
+  "measurements": [
+    {
+      "example": "layer1/01-hello",
+      "action": "rename-input",
+      "medianMs": 26.55,
+      "p95Ms": 89.2,
+      "samples": 20,
+      "nodesBefore": 20,
+      "nodesAfter": 20
+    },
+    {
+      "example": "layer1/02-counter",
+      "action": "increment",
+      "medianMs": 107.05,
+      "p95Ms": 214.1,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/03-todo",
+      "action": "add-and-remove",
+      "medianMs": 28.95,
+      "p95Ms": 119.1,
+      "samples": 20,
+      "nodesBefore": 35,
+      "nodesAfter": 35
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms-class.ko.txt / VApplication.menu",
+      "documented": "VApplication의 menu(array) 항목 스키마가 명시되지 않았으며 VNavTree는 href를 사용함",
+      "actual": "VApplication은 menu 항목에서 item.route를 읽어 router.href(item.route)로 변환하며, item.href를 주면 링크가 아닌 button으로 렌더됨",
+      "code": "new vf.VApplication({ menu: [{ id: 'c', label: '고객', href: '#/customers' }], routes: { '/customers': Form } })",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "VNavTree"
+      ],
+      "suggestion": "llms-class 및 classes.md의 VApplication.menu 설명에 { id, label, route, children?, disabled? } 스키마를 명시"
+    },
+    {
+      "id": "I2",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms-class.ko.txt / VClass.get(name).meta.props",
+      "documented": "meta.props로 속성 패널을 그린다고만 안내되어 있고 자료형(객체 vs 배열)이 명시되지 않음",
+      "actual": "meta.methods·events·hooks·regions는 배열이지만 meta.props는 { propName: PropMeta } 형태의 객체여서 배열 순회 시 TypeError 발생",
+      "code": "for (const p of vf.VClass.get('VButton').meta.props) {}",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "vfunc-class.meta.json"
+      ],
+      "suggestion": "meta.props가 키-값 객체(Record<string, PropMeta>)임을 레퍼런스에 명시"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "area": "layer3",
+      "where": "VTable props (data vs rows)",
+      "documented": "layer2 vsTable은 rows prop을 사용함",
+      "actual": "layer3 VTable은 rows 대신 data prop을 사용하며, rows를 넘기면 [vfunc-class] VTable: \"rows\" is not in meta.props 경고가 발생함",
+      "code": "new vf.VTable({ columns: [{ key: 'id', label: 'ID' }], rows: [{ id: 1 }] })",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "vsTable"
+      ],
+      "suggestion": "classes.md 또는 마이그레이션 노트에 vsTable(rows)과 VTable(data)의 prop 이름 차이를 안내"
+    }
+  ],
+  "unconfirmed": [
+    "IE11"
+  ]
+}

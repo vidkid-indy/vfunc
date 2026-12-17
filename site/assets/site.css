@@ -161,6 +161,17 @@ a { color: var(--vf-color-primary); }
 .table table { border-collapse: collapse; width: 100%; font-size: var(--vf-font-size-md); }
 .table th, .table td { padding: var(--vf-space-2) var(--vf-space-3); border-bottom: 1px solid var(--vf-color-border); text-align: left; vertical-align: top; }
 .table th { color: var(--vf-color-text-muted); font-weight: var(--vf-font-weight-strong); }
+.table caption { caption-side: top; padding-block-end: var(--vf-space-2); text-align: start; color: var(--vf-color-text-muted); font-size: var(--vf-font-size-sm); }
+/* Results of the example tests: filters, then runs, examples × runs, issues. */
+.runs__filter { display: flex; flex-wrap: wrap; gap: var(--vf-space-3); margin: 0 0 var(--vf-space-2); }
+.runs__field { display: flex; flex-direction: column; gap: var(--vf-space-1); font-size: var(--vf-font-size-sm); color: var(--vf-color-text-muted); }
+.runs__field select { padding: var(--vf-space-1) var(--vf-space-2); border: 1px solid var(--vf-color-border-strong); border-radius: var(--vf-radius-md); font: inherit; background: var(--vf-color-bg); color: var(--vf-color-text); }
+.runs__matrix td { text-align: center; white-space: nowrap; }
+.runs__matrix th[scope="row"] { white-space: nowrap; }
+.runs__matrix td[data-state="pass"] { color: var(--vf-color-success-text); }
+.runs__matrix td[data-state="partial"] { color: var(--vf-color-text-muted); }
+.runs__matrix td[data-state="fail"] { color: var(--vf-color-danger-text); background: var(--vf-color-danger-soft); font-weight: var(--vf-font-weight-strong); }
+.runs__matrix td[data-state="none"] { color: var(--vf-color-text-muted); }
 .landing__section--compare .table th:nth-child(3),
 .landing__section--compare .table td:nth-child(3) {
   background: var(--site-table-highlight);

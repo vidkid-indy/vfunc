@@ -321,6 +321,107 @@ function evalBlock(lang) {
     rows.join('') + '</tbody></table></div>';
 }
 
+const RUN_VALUES = ['pass', 'fail', 'skipped', 'not-run'];
+const RUN_CHECKS = ['rules', 'chromium', 'firefox', 'webkit'];
+const RUN_SEVERITIES = ['major', 'minor', 'info'];
+
+/**
+ * The reports of the prompt that tests every example (site/data/example-runs/<id>.json, format
+ * vfunc-examples-report/1), newest first. Checked here so that a wrong report fails the build.
+ */
+export function exampleRuns() {
+  const dir = join(ROOT, 'site/data/example-runs');
+  const files = existsSync(dir) ? readdirSync(dir).filter((name) => name.endsWith('.json')).sort() : [];
+  const runs = files.map((name) => {
+    const r = json('site/data/example-runs/' + name);
+    const fail = (why) => { throw new Error('site: site/data/example-runs/' + name + ': ' + why); };
+    if (r.format !== 'vfunc-examples-report/1') fail('format is not vfunc-examples-report/1');
+    if (r.id + '.json' !== name) fail('the id is not the file name');
+    for (const key of ['llm', 'agent', 'target', 'environment', 'run']) if (!r[key] || typeof r[key] !== 'object') fail('no ' + key);
+    if (!['all', 'partial'].includes(r.run.scope)) fail('run.scope is not "all" or "partial"');
+    if (!Array.isArray(r.results) || !r.results.length) fail('no results');
+    for (const row of r.results) for (const check of RUN_CHECKS) if (!RUN_VALUES.includes(row[check])) fail(row.example + ': ' + check + ' is "' + row[check] + '"');
+    for (const issue of r.issues || []) if (!RUN_SEVERITIES.includes(issue.severity)) fail(issue.id + ': severity "' + issue.severity + '"');
+    return r;
+  });
+  return runs.sort((a, b) => String(b.run.startedAt).localeCompare(String(a.run.startedAt)));
+}
+
+/** {{example-runs}}: every report of that prompt, with filters (site.js) over three tables: runs, examples, issues. */
+function exampleRunsBlock(lang) {
+  const ko = lang === 'ko';
+  const runs = exampleRuns();
+  if (!runs.length) return '<p class="muted">' + (ko ? '아직 모은 결과가 없습니다.' : 'No results collected yet.') + '</p>';
+  const severity = ko ? { major: '주요', minor: '작음', info: '참고' } : { major: 'major', minor: 'minor', info: 'info' };
+  const value = ko ? { pass: '통과', fail: '실패', skipped: '제외', 'not-run': '실행 못 함' } : { pass: 'pass', fail: 'fail', skipped: 'skipped', 'not-run': 'not run' };
+  const checkName = { rules: ko ? '규칙' : 'Rules', chromium: 'Chromium', firefox: 'Firefox', webkit: 'WebKit' };
+  const unknown = (v) => !v || v === 'unconfirmed';
+  const hosting = (r) => (r.llm.hosting === 'local' ? (ko ? '로컬' : 'local') : r.llm.hosting === 'cloud' ? (ko ? '클라우드' : 'cloud') : (ko ? '미확인' : 'unconfirmed'));
+  const fields = {
+    llm: (r) => r.llm.name,
+    agent: (r) => r.agent.name,
+    effort: (r) => r.llm.reasoningEffort || 'unconfirmed',
+    vfunc: (r) => r.target.vfunc,
+    hosting,
+    scope: (r) => (r.run.scope === 'all' ? (ko ? '전체' : 'all') : (ko ? '일부' : 'partial'))
+  };
+  const labels = ko
+    ? { llm: 'LLM', agent: '에이전트', effort: '추론 강도', vfunc: 'vfunc 버전', hosting: '실행 위치', scope: '범위', severity: '문제 심각도', all: '전체' }
+    : { llm: 'LLM', agent: 'Agent', effort: 'Reasoning effort', vfunc: 'vfunc version', hosting: 'Where it runs', scope: 'Scope', severity: 'Issue severity', all: 'All' };
+  const attrs = (r) => ' data-run="' + esc(r.id) + '"' + Object.keys(fields).map((k) => ' data-' + k + '="' + esc(fields[k](r)) + '"').join('');
+  const select = (name, values) => '<label class="runs__field">' + esc(labels[name]) + '<select name="' + name + '" data-action="filter"><option value="">' +
+    esc(labels.all) + '</option>' + values.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('') + '</select></label>';
+  const distinct = (fn) => [...new Set(runs.map(fn))].sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
+  const filter = '<form class="runs__filter" data-ref="filter">' + Object.keys(fields).map((k) => select(k, distinct(fields[k]))).join('') +
+    select('severity', RUN_SEVERITIES.map((s) => severity[s])) + '</form>' +
+    '<p class="muted" data-ref="count" data-template="' + esc(ko ? '실행 {shown}개 / {total}개' : '{shown} of {total} runs') + '">' +
+    esc(ko ? '실행 ' + runs.length + '개 / ' + runs.length + '개' : runs.length + ' of ' + runs.length + ' runs') + '</p>';
+  const date = (r) => String(r.run.startedAt).slice(0, 10);
+  // The version is often the model ID, which may repeat the name (subq-savant-1.4-free for SubQ Savant 1.4 Free).
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9.]+/g, '-');
+  const who = (r) => r.llm.name + (unknown(r.llm.version) || norm(r.llm.version) === norm(r.llm.name) ? '' : ' ' + r.llm.version);
+  const count = (r, check) => {
+    const ran = r.results.filter((x) => x[check] !== 'skipped');
+    return ran.filter((x) => x[check] === 'pass').length + '/' + ran.length;
+  };
+  const issueCount = (r) => RUN_SEVERITIES.map((s) => (r.issues || []).filter((i) => i.severity === s).length).join(' / ');
+  const head = (cells) => '<thead><tr>' + cells.map((h) => '<th>' + esc(h) + '</th>').join('') + '</tr></thead>';
+  const runRows = runs.map((r) => '<tr' + attrs(r) + '><td>' + esc(date(r)) + (r.converted ? '<br><span class="muted">' + esc(ko ? '이전 형식에서 옮김' : 'converted') + '</span>' : '') +
+    '</td><td>' + esc(who(r)) + '</td><td>' + esc(fields.effort(r)) + '</td><td>' + esc(r.agent.name + (unknown(r.agent.version) ? '' : ' ' + r.agent.version)) +
+    '</td><td>' + esc(hosting(r) + (r.llm.runtime ? ', ' + r.llm.runtime : '')) + '</td><td>' + esc(r.target.vfunc + ' / ' + r.target.vfuncClass) + '</td><td>' + esc(fields.scope(r)) +
+    '</td>' + RUN_CHECKS.map((c) => '<td>' + count(r, c) + '</td>').join('') + '<td>' + issueCount(r) +
+    '</td><td><a href="https://github.com/vidkid-indy/vfunc/blob/main/site/data/example-runs/' + esc(r.id) + '.json" rel="noopener">JSON</a></td></tr>');
+  const runsTable = '<div class="table"><table><caption>' + esc(ko ? '실행별 결과 (통과/검사한 수)' : 'Results by run (passed/checked)') + '</caption>' +
+    head(ko ? ['날짜', 'LLM', '추론 강도', '에이전트', '실행 위치', 'vfunc / vfunc-class', '범위', '규칙', 'Chromium', 'Firefox', 'WebKit', '문제 (주요/작음/참고)', '보고서']
+      : ['Date', 'LLM', 'Reasoning effort', 'Agent', 'Where it runs', 'vfunc / vfunc-class', 'Scope', 'Rules', 'Chromium', 'Firefox', 'WebKit', 'Issues (major/minor/info)', 'Report']) +
+    '<tbody>' + runRows.join('') + '</tbody></table></div>';
+  // Examples × runs: the current examples first, then any a run had that is gone now.
+  const examples = exampleFolders().flatMap((x) => x.names.map((n) => x.base.split('/')[0] + '/' + n));
+  for (const r of runs) for (const row of r.results) if (!examples.includes(row.example)) examples.push(row.example);
+  const cell = (r, example) => {
+    const row = r.results.find((x) => x.example === example);
+    if (!row) return '<td' + ' data-run="' + esc(r.id) + '" data-state="none">—</td>';
+    const ran = RUN_CHECKS.filter((c) => row[c] !== 'skipped');
+    const passed = ran.filter((c) => row[c] === 'pass').length;
+    const state = ran.some((c) => row[c] === 'fail' || row[c] === 'not-run') ? 'fail' : !ran.length ? 'none' : ran.length < RUN_CHECKS.length ? 'partial' : 'pass';
+    const title = RUN_CHECKS.map((c) => checkName[c] + ' ' + value[row[c]]).join(', ') + (row.note ? ' (' + row.note + ')' : '');
+    return '<td data-run="' + esc(r.id) + '" data-state="' + state + '" title="' + esc(title) + '">' + (ran.length ? passed + '/' + ran.length : '—') + '</td>';
+  };
+  const matrix = '<div class="table runs__matrix"><table><caption>' + esc(ko ? '예제별 결과 (규칙과 브라우저 세 개 중 통과/검사한 수, 칸에 마우스를 올리면 자세히)' : 'Results by example (passed/checked of the rules and three browsers; hover a cell for details)') +
+    '</caption><thead><tr><th>' + esc(ko ? '예제' : 'Example') + '</th>' + runs.map((r) => '<th data-run="' + esc(r.id) + '">' + esc(date(r)) + '<br>' + esc(who(r)) + '<br>' +
+      esc('vfunc ' + r.target.vfunc) + '</th>').join('') + '</tr></thead><tbody>' +
+    examples.map((ex) => '<tr><th scope="row">' + esc(ex) + '</th>' + runs.map((r) => cell(r, ex)).join('') + '</tr>').join('') + '</tbody></table></div>';
+  const issues = runs.flatMap((r) => (r.issues || []).map((i) => ({ r, i })));
+  const issuesTable = issues.length
+    ? '<div class="table"><table><caption>' + esc(ko ? '찾은 문제' : 'Issues found') + '</caption>' +
+      head(ko ? ['실행', '번호', '심각도', '영역', '위치', '실제 동작', '제안', '상태'] : ['Run', 'ID', 'Severity', 'Area', 'Where', 'What happens', 'Suggestion', 'State']) + '<tbody>' +
+      issues.map(({ r, i }) => '<tr' + attrs(r) + ' data-severity="' + esc(severity[i.severity]) + '"><td>' + esc(date(r) + ' ' + who(r) + ' · vfunc ' + r.target.vfunc) + '</td><td>' + esc(i.id) +
+        '</td><td>' + esc(severity[i.severity]) + '</td><td>' + esc(i.area) + '</td><td>' + esc(i.where) + '</td><td>' + esc(i.actual) + '</td><td>' + esc(i.suggestion) +
+        '</td><td>' + esc(i.state) + '</td></tr>').join('') + '</tbody></table></div>'
+    : '';
+  return '<div class="runs" data-runs>' + filter + runsTable + matrix + issuesTable + '</div>';
+}
+
 /** The latest performance benchmark (layer1/bench/results/<run>/, plan N2), Chromium as the representative engine. */
 function benchBlock(lang) {
   const dir = join(ROOT, 'layer1/bench/results');
@@ -1327,6 +1428,7 @@ export function buildSite(outDir) {
       prompts: promptsBlock(lang, t),
       licenses: licensesBlock(lang),
       eval: evalBlock(lang),
+      'example-runs': exampleRunsBlock(lang),
       bench: benchBlock(lang),
       components: componentsBlock(lang),
       classes: classesBlock(lang),
