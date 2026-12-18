@@ -102,7 +102,7 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 
 ## update 플러그인 (dist/plugins/update.min.js → 전역 vfUpdate, ESM은 `import vfUpdate from 'vfunc/plugins/update'`)
 
-`const update = vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-navigation' | 'prompt' | 'immediate', interval: 10, onAvailable: (info, apply) => {} })` → `vf.ext.update`(`check(force)`, `status()`, `navigated()`, `apply()`, `stop()`). version.json은 `{ "version": "1.0.3" }`이고 index.html과 함께 no-cache로 서빙합니다. 플러그인은 UI를 그리지 않고, 안내는 앱이 그립니다.
+`const update = vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-navigation' | 'prompt' | 'immediate', interval: 10, onAvailable: (info, apply) => {} })`(`info`는 `{ current, latest, policy }`, 새 버전은 `info.latest`) → `vf.ext.update`(`check(force)`, `status()`, `navigated()`, `apply()`, `stop()`). version.json은 `{ "version": "1.0.3" }`이고 index.html과 함께 no-cache로 서빙합니다. 플러그인은 UI를 그리지 않고, 안내는 앱이 그립니다.
 
 ## shortcut 플러그인 (dist/plugins/shortcut.min.js → 전역 vfShortcut, ESM은 `import vfShortcut from 'vfunc/plugins/shortcut'`)
 
@@ -116,7 +116,7 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 
 클래스 없는 선택형 컴포넌트입니다. `vfunc.js` → `dist/vfunc-ui.js`(+ 그리드·차트는 `dist/vfunc-ui-data.js`, 한국어는 `dist/vfunc-ui.locale.ko.js`)를 불러오고, CSS는 토큰 다음에 `css/vfunc-ui.css`. ESM은 `import 'vfunc/ui'` / `import 'vfunc/ui/data'`가 `vf`에 멤버를 더합니다. 모든 이름·props·메서드는 ai/ko/components.md(catalog와 d.ts에서 생성)에 있습니다. 수고를 덜어 주는 곳에만 쓰고, 나머지는 HTML 그대로 써도 됩니다.
 
-- `vf.vs*(props)`는 SafeHtml 마크업: `vf.html`·`render`에 그대로 넣습니다. `vf.vf*(props)`는 인스턴스: `.mount(el)` 또는 부모의 `childs`. 콜백은 `{ sender, event, data }`(`e.data`를 읽음), `getValue()` / `setValue(v)`(setValue는 onChange를 부르지 않음).
+- `vf.vs*(props)`는 SafeHtml 마크업: `vf.html`·`render`에 그대로 넣습니다. `vf.vf*(props)`는 인스턴스: `.mount(el)` 또는 부모의 `childs`. 콜백은 `{ sender, event, data }`(`e.data`를 읽음), `getValue()` / `setValue(v)`(setValue는 onChange를 부르지 않음). `data`는 값 자체가 아니라 항상 객체입니다: 입력은 `{ value }`(`vfDateRangePicker`는 `{ start, end }`), `vfGrid`의 `onRowClick`은 `{ row, key, index }`, `onSelect`는 `{ keys, rows }`.
 - 슬롯: `vs*`의 슬롯(vsCard body 등)은 마크업만 받습니다. 인스턴스를 넣으면 동작 없는 정적 사본이 됩니다. 살아 있는 컴포넌트는 `<div id="x"></div>`를 두고 내 컴포넌트의 `childs`에 `{ targetId: 'x', component }`를 넣습니다. vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal, vfDrawer의 content 슬롯은 인스턴스도 받아 살려 둡니다.
 - 공통 props: `id`, `ref`(data-ref), `action`(data-action), `className`, `describedBy`. 폼 컨트롤은 `name`, `value`, `disabled`, `readonly`, `required`에 `label` / `hint` / `error`를 주면 연결된 필드로 감쌉니다. 문자열 props는 이스케이프되니 마크업은 `vf.html`로 넘깁니다. 위임은 `data-action`에 걸고 `vf-*` 클래스에 걸지 않습니다.
 - 입력: vsField, vsInput, vsTextarea, vsSelect, vsCheckbox, vsRadioGroup, vsSwitch, vsSlider, vsProgress, vsNumberInput/vfNumberInput, vsSearchInput/vfSearchInput, vsPasswordInput/vfPasswordInput, vsChipsInput/vfChipsInput, vsRating/vfRating, vsSelectButton/vfSelectButton, vsMaskedInput/vfMaskedInput, vsDatePicker/vfDatePicker, vsTimePicker/vfTimePicker, vfDateRangePicker.

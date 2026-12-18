@@ -55,7 +55,7 @@ vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-na
 | 정책 | 동작 |
 |---|---|
 | `next-navigation`(기본) | 다음 화면 이동 때 교체. 작업 중인 내용을 잃지 않습니다 |
-| `prompt` | `onAvailable(info, apply)`로 앱이 안내를 그리고, 사용자가 누르면 교체 |
+| `prompt` | `onAvailable(info, apply)`로 앱이 안내를 그리고(`info`는 `{ current, latest, policy }`), 사용자가 누르면 교체 |
 | `immediate` | 즉시 교체(보안 패치) |
 
 자세한 배포 방법은 [배포와 캐시](deploy.md)에 있습니다.

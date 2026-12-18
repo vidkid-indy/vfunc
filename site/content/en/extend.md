@@ -55,7 +55,7 @@ vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-na
 | Policy | Behaviour |
 |---|---|
 | `next-navigation` (default) | replace on the next screen change; nothing in progress is lost |
-| `prompt` | `onAvailable(info, apply)` lets the app show its own notice; replace when the user agrees |
+| `prompt` | `onAvailable(info, apply)` lets the app show its own notice (`info` is `{ current, latest, policy }`); replace when the user agrees |
 | `immediate` | replace at once (security fixes) |
 
 See [Deployment and cache](deploy.md) for the rest.

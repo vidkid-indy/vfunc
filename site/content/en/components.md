@@ -22,7 +22,7 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 ## How to use them
 
 - `vf.vs*(props)` returns markup (SafeHtml). Put it in `vf.html` or `render` as is; it is not escaped twice.
-- `vf.vf*(props)` returns an instance. Attach it with `.mount(el)` or put it in a parent component's `childs`. Callbacks receive `{ sender, event, data }`.
+- `vf.vf*(props)` returns an instance. Attach it with `.mount(el)` or put it in a parent component's `childs`. Callbacks receive `{ sender, event, data }`. `data` is always an object, never the bare value: `{ value }` for the inputs (`vfDateRangePicker` `{ start, end }`), `{ row, key, index }` for `onRowClick` and `{ keys, rows }` for `onSelect` of `vfGrid`.
 - Every `vs*` takes `id`, `ref` (`data-ref`), `action` (`data-action`), `className` and `describedBy`. Give a form control `label`, `hint` or `error` and it is wrapped in a linked field.
 - Every string prop is escaped. Pass markup with `vf.html`.
 - The slots of `vs*` (vsCard `body` and the like) take markup only. For a working component inside one, leave an empty element with an `id` and add `{ targetId, component }` to your component's `childs`. The content of vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal and vfDrawer takes an instance as is and keeps it alive across re-renders.

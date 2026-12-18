@@ -102,7 +102,7 @@ The global files of the plugins exist only as `.min.js`; they work with the deve
 
 ## Update plugin (dist/plugins/update.min.js → global vfUpdate; ESM `import vfUpdate from 'vfunc/plugins/update'`)
 
-`const update = vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-navigation' | 'prompt' | 'immediate', interval: 10, onAvailable: (info, apply) => {} })` → `vf.ext.update` with `check(force)`, `status()`, `navigated()`, `apply()`, `stop()`. version.json is `{ "version": "1.0.3" }`; serve it and index.html with `Cache-Control: no-cache`. The plugin draws no UI; the app shows the prompt.
+`const update = vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-navigation' | 'prompt' | 'immediate', interval: 10, onAvailable: (info, apply) => {} })` (`info` is `{ current, latest, policy }`; the new version is `info.latest`) → `vf.ext.update` with `check(force)`, `status()`, `navigated()`, `apply()`, `stop()`. version.json is `{ "version": "1.0.3" }`; serve it and index.html with `Cache-Control: no-cache`. The plugin draws no UI; the app shows the prompt.
 
 ## Shortcut plugin (dist/plugins/shortcut.min.js → global vfShortcut; ESM `import vfShortcut from 'vfunc/plugins/shortcut'`)
 
@@ -116,7 +116,7 @@ For long lists where a few rows change often (update, swap, remove): a render re
 
 Optional components without classes. Load `vfunc.js` → `dist/vfunc-ui.js` (+ `dist/vfunc-ui-data.js` for the grid and charts, + `dist/vfunc-ui.locale.ko.js` for Korean) and `css/vfunc-ui.css` after the tokens; ESM `import 'vfunc/ui'` / `import 'vfunc/ui/data'` add the members to `vf`. Every name, prop and method: ai/en/components.md (generated from the catalog and d.ts). Use a component where it saves work; plain HTML stays fine.
 
-- `vf.vs*(props)` returns SafeHtml markup: put it in `vf.html` / `render` as is. `vf.vf*(props)` returns an instance: `.mount(el)` or a parent's `childs`; callbacks get `{ sender, event, data }` (read `e.data`); `getValue()` / `setValue(v)` (setValue never calls onChange).
+- `vf.vs*(props)` returns SafeHtml markup: put it in `vf.html` / `render` as is. `vf.vf*(props)` returns an instance: `.mount(el)` or a parent's `childs`; callbacks get `{ sender, event, data }` (read `e.data`); `getValue()` / `setValue(v)` (setValue never calls onChange). `data` is always an object, never the bare value: `{ value }` for the inputs (`vfDateRangePicker` `{ start, end }`), `{ row, key, index }` for `onRowClick` and `{ keys, rows }` for `onSelect` of `vfGrid`.
 - Slots: a `vs*` slot (vsCard body, …) takes markup only — an instance there becomes a static copy; for a live one leave `<div id="x"></div>` and add `{ targetId: 'x', component }` to your `childs`. The content slots of vfTabs, vfAccordion, vfCarousel, vfPopover, vfModal and vfDrawer also take an instance and keep it alive.
 - Common props: `id`, `ref` (data-ref), `action` (data-action), `className`, `describedBy`; form controls add `name`, `value`, `disabled`, `readonly`, `required`, and `label` / `hint` / `error` wrap them in a linked field. String props are escaped; pass markup with `vf.html`. Delegate on `data-action`, never on the `vf-*` classes.
 - Input: vsField, vsInput, vsTextarea, vsSelect, vsCheckbox, vsRadioGroup, vsSwitch, vsSlider, vsProgress, vsNumberInput/vfNumberInput, vsSearchInput/vfSearchInput, vsPasswordInput/vfPasswordInput, vsChipsInput/vfChipsInput, vsRating/vfRating, vsSelectButton/vfSelectButton, vsMaskedInput/vfMaskedInput, vsDatePicker/vfDatePicker, vsTimePicker/vfTimePicker, vfDateRangePicker.

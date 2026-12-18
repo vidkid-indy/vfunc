@@ -22,7 +22,7 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 ## 쓰는 법
 
 - `vf.vs*(props)`는 마크업(SafeHtml)을 돌려줍니다. `vf.html`이나 `render`에 그대로 넣으면 되고 두 번 이스케이프되지 않습니다.
-- `vf.vf*(props)`는 인스턴스를 돌려줍니다. `.mount(el)`로 붙이거나 부모 컴포넌트의 `childs`에 넣습니다. 콜백은 `{ sender, event, data }`를 받습니다.
+- `vf.vf*(props)`는 인스턴스를 돌려줍니다. `.mount(el)`로 붙이거나 부모 컴포넌트의 `childs`에 넣습니다. 콜백은 `{ sender, event, data }`를 받습니다. `data`는 값 자체가 아니라 항상 객체입니다: 입력은 `{ value }`(`vfDateRangePicker`는 `{ start, end }`), `vfGrid`의 `onRowClick`은 `{ row, key, index }`, `onSelect`는 `{ keys, rows }`.
 - 모든 `vs*`는 `id`, `ref`(`data-ref`), `action`(`data-action`), `className`, `describedBy`를 받습니다. 폼 컨트롤에 `label`·`hint`·`error`를 주면 연결된 필드로 감쌉니다.
 - 문자열 props는 모두 이스케이프합니다. 마크업은 `vf.html`로 넘깁니다.
 - `vs*`의 슬롯(vsCard `body` 등)은 마크업만 받습니다. 그 안에 동작하는 컴포넌트가 필요하면 `id`를 가진 빈 요소를 두고 내 컴포넌트의 `childs`에 `{ targetId, component }`로 넣습니다. vfTabs·vfAccordion·vfCarousel·vfPopover·vfModal·vfDrawer의 content는 인스턴스를 그대로 받아 다시 그려도 살려 둡니다.
