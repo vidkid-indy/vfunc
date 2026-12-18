@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Documented (AI kit, site), after an independent build of the examples with 1.5.2 (Hy4 Flash): texts passed to a `vf*` input stay as they were at creation when the locale changes (only `vfChipsInput` was named); a refresh drops attributes set from outside on drawn elements; the one-file builds hold no Korean texts; the global plugin files are `.min.js` only and work with the development `vfunc.js`. After a build with Gemini 4 Hydrogen: `data` of a component callback is always an object, with its keys for the inputs and `vfGrid`; `info` of the update plugin's `onAvailable` is `{ current, latest, policy }`.
+- Website: the prompt that tests all examples records the browser of each measurement, and asks which model ran when the settings file and the system prompt differ. The evaluation history has the Iceman Contributor Free, Hy4 Flash and Gemini 4 Hydrogen runs with 1.5.2.
+
 ## [1.5.2] - 2026-12-18
 
 ### Fixed

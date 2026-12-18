@@ -4,6 +4,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+- Documented (types, AI kit, site): the values of `toJSON()` are those of the state, so functions in them (the classes in `routes`) are dropped by `JSON.stringify`.
+
 ## [0.9.2] - 2026-12-18
 
 ### Added

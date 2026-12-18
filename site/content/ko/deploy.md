@@ -7,7 +7,7 @@
 | `vfunc.js` / `vfunc.min.js` | `<script>`용 개발 / 운영(전역 `vf`) |
 | `vfunc.esm.js` / `vfunc.esm.min.js` | ES 모듈 개발 / 운영 |
 | `vfunc.legacy.min.js` | IE11·Edge IE 모드 |
-| `plugins/{update,shortcut,list}.min.js`, `….esm.js` | 공식 플러그인 |
+| `plugins/{update,shortcut,list}.min.js`, `….esm.js` | 공식 플러그인(전역 파일은 `.min.js`만 있고 개발용 `vfunc.js`와도 함께 씀) |
 | `vfunc-ui.js`·`vfunc-ui-data.js`(+ `.min`, `.esm`, `.legacy.min`) | 컴포넌트(선택) |
 | `css/vfunc.tokens.css`, `css/vfunc-ui.css` | 선택형 토큰, 컴포넌트 스타일 |
 

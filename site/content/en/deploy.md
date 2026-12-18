@@ -7,7 +7,7 @@
 | `vfunc.js` / `vfunc.min.js` | `<script>` development / production (global `vf`) |
 | `vfunc.esm.js` / `vfunc.esm.min.js` | ES module development / production |
 | `vfunc.legacy.min.js` | IE11 / Edge IE mode |
-| `plugins/{update,shortcut,list}.min.js`, `….esm.js` | official plugins |
+| `plugins/{update,shortcut,list}.min.js`, `….esm.js` | official plugins (the global files are `.min.js` only and work with the development `vfunc.js` too) |
 | `vfunc-ui.js`, `vfunc-ui-data.js` (+ `.min`, `.esm`, `.legacy.min`) | components (optional) |
 | `css/vfunc.tokens.css`, `css/vfunc-ui.css` | optional tokens, component styles |
 

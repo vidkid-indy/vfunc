@@ -1,0 +1,620 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261218_gemini-4-hydrogen_unconfirmed_medium_antigravity-cli_vfunc-1.5.2",
+  "llm": {
+    "name": "Gemini 4 Hydrogen",
+    "version": "unconfirmed",
+    "reasoningEffort": "medium",
+    "hosting": "unconfirmed",
+    "runtime": "unconfirmed"
+  },
+  "agent": {
+    "name": "Antigravity CLI",
+    "version": "1.6.0",
+    "provider": "unconfirmed"
+  },
+  "target": {
+    "vfunc": "1.5.2",
+    "vfuncClass": "0.9.2"
+  },
+  "environment": {
+    "os": "Windows 11 Pro 25H2 x64",
+    "hardware": "unconfirmed",
+    "node": "24.19.0",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4",
+    "firefox": "162.0.1",
+    "webkit": "27.2",
+    "notes": ""
+  },
+  "run": {
+    "startedAt": "2026-12-18T20:36:30+09:00",
+    "finishedAt": "2026-12-18T21:11:03+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "none",
+    "interventions": []
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/02-counter",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/03-todo",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/05-composition",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/07-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/17-i18n",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/custom-component",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/dashboard",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/landing",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/settings-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/admin-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/playground",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    }
+  ],
+  "allowedConsole": [
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error: Error: Crash test in render\n    at vfunc.render (http://127.0.0.1:1701/app.js:26:15)\n    at proto._renderMarkup (http://127.0.0.1:1701/vendor/vfunc.js:672:36)\n    at proto.refresh (http://127.0.0.1:1701/vendor/vfunc.js:799:29)\n    at http://127.0.0.1:1701/vendor/vfunc.js:831:13",
+      "reason": "README에 명시된 의도적 render 예외(Crash render) 테스트"
+    }
+  ],
+  "changedLimits": [],
+  "measurements": [
+    {
+      "example": "layer1/01-hello",
+      "action": "name-update",
+      "medianMs": 17.3,
+      "p95Ms": 27.2,
+      "samples": 25,
+      "nodesBefore": 20,
+      "nodesAfter": 20
+    },
+    {
+      "example": "layer1/02-counter",
+      "action": "increment",
+      "medianMs": 47.9,
+      "p95Ms": 49.7,
+      "samples": 25,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/03-todo",
+      "action": "add-and-remove",
+      "medianMs": 6.2,
+      "p95Ms": 9,
+      "samples": 25,
+      "nodesBefore": 35,
+      "nodesAfter": 35
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "action": "add-both-and-clear",
+      "medianMs": 82.7,
+      "p95Ms": 98.4,
+      "samples": 25,
+      "nodesBefore": 45,
+      "nodesAfter": 70
+    },
+    {
+      "example": "layer1/05-composition",
+      "action": "rename-layout",
+      "medianMs": 48.6,
+      "p95Ms": 51.1,
+      "samples": 25,
+      "nodesBefore": 34,
+      "nodesAfter": 34
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "action": "filter-search",
+      "medianMs": 16.9,
+      "p95Ms": 27.4,
+      "samples": 25,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/07-form",
+      "action": "validate-and-reset",
+      "medianMs": 82.5,
+      "p95Ms": 84.9,
+      "samples": 25,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "action": "fetch-users",
+      "medianMs": 62.3,
+      "p95Ms": 79.5,
+      "samples": 25,
+      "nodesBefore": 34,
+      "nodesAfter": 34
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "action": "route-switch",
+      "medianMs": 133.8,
+      "p95Ms": 194.9,
+      "samples": 25,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "action": "navigate-home-products",
+      "medianMs": 133.8,
+      "p95Ms": 143.3,
+      "samples": 25,
+      "nodesBefore": 39,
+      "nodesAfter": 39
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "action": "toggle-theme",
+      "medianMs": 83.2,
+      "p95Ms": 116.3,
+      "samples": 25,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "action": "filter-toggle",
+      "medianMs": 96.6,
+      "p95Ms": 107.3,
+      "samples": 25,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "action": "filter-switch",
+      "medianMs": 82,
+      "p95Ms": 97,
+      "samples": 25,
+      "nodesBefore": 29,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "action": "tab-and-filter",
+      "medianMs": 63.8,
+      "p95Ms": 66.3,
+      "samples": 25,
+      "nodesBefore": 65,
+      "nodesAfter": 65
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "action": "switch-quarter",
+      "medianMs": 97.9,
+      "p95Ms": 108.7,
+      "samples": 25,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "action": "route-toggle",
+      "medianMs": 136.1,
+      "p95Ms": 143.9,
+      "samples": 25,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/17-i18n",
+      "action": "switch-locale",
+      "medianMs": 106.2,
+      "p95Ms": 137,
+      "samples": 25,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "action": "toast-show",
+      "medianMs": 34.4,
+      "p95Ms": 49.5,
+      "samples": 25,
+      "nodesBefore": 26,
+      "nodesAfter": 26
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "action": "plan-switch",
+      "medianMs": 83,
+      "p95Ms": 99.1,
+      "samples": 25,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "action": "inc-qty",
+      "medianMs": 48.4,
+      "p95Ms": 51.3,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "action": "route-switch",
+      "medianMs": 180.5,
+      "p95Ms": 183.8,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer2/custom-component",
+      "action": "inc-qty",
+      "medianMs": 48.9,
+      "p95Ms": 60.5,
+      "samples": 25,
+      "nodesBefore": 41,
+      "nodesAfter": 41
+    },
+    {
+      "example": "layer2/dashboard",
+      "action": "engine-swap",
+      "medianMs": 115.5,
+      "p95Ms": 133.4,
+      "samples": 25,
+      "nodesBefore": 143,
+      "nodesAfter": 143
+    },
+    {
+      "example": "layer2/gallery",
+      "action": "tab-switch",
+      "medianMs": 81.6,
+      "p95Ms": 97.5,
+      "samples": 25,
+      "nodesBefore": 228,
+      "nodesAfter": 228
+    },
+    {
+      "example": "layer2/landing",
+      "action": "accordion-toggle",
+      "medianMs": 46.3,
+      "p95Ms": 71.6,
+      "samples": 25,
+      "nodesBefore": 110,
+      "nodesAfter": 110
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "action": "lang-switch",
+      "medianMs": 82.5,
+      "p95Ms": 99,
+      "samples": 25,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer2/settings-form",
+      "action": "lang-switch",
+      "medianMs": 98.6,
+      "p95Ms": 101.8,
+      "samples": 25,
+      "nodesBefore": 72,
+      "nodesAfter": 72
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "action": "l2-set-data",
+      "medianMs": 3.5,
+      "p95Ms": 4.2,
+      "samples": 25,
+      "nodesBefore": 103,
+      "nodesAfter": 103
+    },
+    {
+      "example": "layer3/admin-app",
+      "action": "route-switch",
+      "medianMs": 136.3,
+      "p95Ms": 149.5,
+      "samples": 25,
+      "nodesBefore": 113,
+      "nodesAfter": 113
+    },
+    {
+      "example": "layer3/gallery",
+      "action": "switch-control",
+      "medianMs": 82.3,
+      "p95Ms": 97.8,
+      "samples": 25,
+      "nodesBefore": 92,
+      "nodesAfter": 92
+    },
+    {
+      "example": "layer3/playground",
+      "action": "switch-class",
+      "medianMs": 96,
+      "p95Ms": 101.2,
+      "samples": 25,
+      "nodesBefore": 244,
+      "nodesAfter": 244
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "docs",
+      "where": "vf.use(vfUpdate, { onAvailable(info, apply) })",
+      "documented": "llms.ko.txt와 21-cache-update/README.md에 onAvailable: (info, apply) => ...로만 적혀 있고 info 필드가 명시되지 않음",
+      "actual": "info 객체는 { current, latest }이며 info.version은 undefined임",
+      "code": "vf.use(vfUpdate, { url: './version.json', current: '1.0.0', policy: 'prompt', onAvailable: (info) => console.log(info.version, info.latest) })",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "llms.ko.txt와 21-cache-update/README.md에 info.latest / info.current 필드를 명시"
+    },
+    {
+      "id": "I2",
+      "severity": "minor",
+      "area": "docs",
+      "where": "vfSelectButton / vfNumberInput / vfGrid 콜백 e.data",
+      "documented": "llms.ko.txt에 콜백이 { sender, event, data }를 받는다고만 요약되어 있어 원시값인지 객체인지 구분이 모호함",
+      "actual": "vfSelectButton·vfNumberInput의 onChange는 e.data가 { value }이고, vfGrid의 onRowClick은 { row, index }, onSelect는 { keys, rows } 객체임",
+      "code": "vf.vfSelectButton({ options: [{ value: \"ko\", label: \"한국어\" }], onChange: (e) => vf.i18n.set(e.data) })",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "vfNumberInput",
+        "vfGrid"
+      ],
+      "suggestion": "llms.ko.txt와 components.md의 콜백 요약에 주요 컴포넌트의 e.data 구조를 함께 기재"
+    }
+  ],
+  "unconfirmed": [
+    "IE11"
+  ]
+}

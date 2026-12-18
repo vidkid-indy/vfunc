@@ -22,7 +22,7 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 ## 쓰는 법
 
 - `vf.vs*(props)`는 마크업(SafeHtml)을 돌려줍니다. `vf.html`이나 `render`에 그대로 넣으면 되고 두 번 이스케이프되지 않습니다.
-- `vf.vf*(props)`는 인스턴스를 돌려줍니다. `.mount(el)`로 붙이거나 부모 컴포넌트의 `childs`에 넣습니다. 콜백은 `{ sender, event, data }`를 받습니다.
+- `vf.vf*(props)`는 인스턴스를 돌려줍니다. `.mount(el)`로 붙이거나 부모 컴포넌트의 `childs`에 넣습니다. 콜백은 `{ sender, event, data }`를 받습니다. `data`는 값 자체가 아니라 항상 객체입니다: 입력은 `{ value }`(`vfDateRangePicker`는 `{ start, end }`), `vfGrid`의 `onRowClick`은 `{ row, key, index }`, `onSelect`는 `{ keys, rows }`.
 - 모든 `vs*`는 `id`, `ref`(`data-ref`), `action`(`data-action`), `className`, `describedBy`를 받습니다. 폼 컨트롤에 `label`·`hint`·`error`를 주면 연결된 필드로 감쌉니다.
 - 문자열 props는 모두 이스케이프합니다. 마크업은 `vf.html`로 넘깁니다.
 - `vs*`의 슬롯(vsCard `body` 등)은 마크업만 받습니다. 그 안에 동작하는 컴포넌트가 필요하면 `id`를 가진 빈 요소를 두고 내 컴포넌트의 `childs`에 `{ targetId, component }`로 넣습니다. vfTabs·vfAccordion·vfCarousel·vfPopover·vfModal·vfDrawer의 content는 인스턴스를 그대로 받아 다시 그려도 살려 둡니다.
@@ -32,7 +32,8 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 - 다시 그리기: 부모가 다시 그리면 `childs`의 인스턴스는 옮겨지기만 하고 상태와 요소가 남습니다. 컴포넌트 **자신이** 다시 그리면(값이나 props가 바뀜) 루트 요소가 새것이 됩니다. `inst.$node`를 변수에 보관하지 말고 필요할 때 읽으세요.
 - `vsButton`의 `aria`는 `aria-*` 이름만 받습니다. 훅은 `action`, `ref`, `id`로 답니다.
 - 기본 문구는 메시지 키입니다. props나 `vf.i18n.add`로 바꿉니다.
-- 한국어 문구: `locale.ko` 파일은 문구를 더할 뿐이고 언어를 바꾸지 않습니다. 컴포넌트를 만들기 전에 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`를 부르세요. `<html lang="ko">`만으로는 영어로 나옵니다.
+- 한국어 문구: `locale.ko` 파일은 문구를 더할 뿐이고 언어를 바꾸지 않습니다. 컴포넌트를 만들기 전에 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`를 부르세요. `<html lang="ko">`만으로는 영어로 나옵니다. 한 파일 묶음(`vfunc-all.min.js`, `vfunc-all.legacy.min.js`)에도 한국어 문구는 없으니 그 뒤에 `vfunc-ui.locale.ko.js`를 불러오세요.
+- 내가 넘긴 문구: `vf*` 입력의 `label`, `hint`, `placeholder`, 선택지 라벨은 만들 때의 문자열로 남고 `refresh()`로는 번역되지 않습니다. 로케일이 바뀌면 `vf.i18n.subscribe` 등에서 새 문구로 `setState`하세요.
 - `vf.vsMark('core' | 'ui' | 'class')`는 앱이 쓰는 가장 높은 layer(1, 2, 3)를 알리는 vfunc 마크입니다. 제목 옆에 두는 선택 사항이며, 글자는 제품 이름이라 번역하지 않고 툴팁만 메시지 `mark.builtWith`입니다. 두 번째 인자 `{ href, title, className }`로 바꿀 수 있습니다.
 
 ```js

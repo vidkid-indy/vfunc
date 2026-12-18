@@ -66,7 +66,7 @@ const results = vf.attach('#results', { state: { items: [] }, render: (s) => vf.
 | Hook | When | Do |
 |---|---|---|
 | `onMount` | right after `mount()` / `vf.attach()` put it in the page (instances in `childs`: once, before their parent) | create charts and editors, load data, subscribe |
-| `onUpdate` | after every render (without `render`, after every state change) | push the new state into widgets or adopted markup |
+| `onUpdate` | after every render (without `render`, after every state change) | push the new state into widgets or adopted markup; set attributes again that you put on drawn elements from outside (such as `aria-current`) |
 | `onDestroy` | in `destroy()`, after the instances in `childs` are destroyed | release widgets, timers, subscriptions |
 
 Mark elements that must survive renders (a chart canvas) with `data-vf-keep="chart"`: the element is moved, not rebuilt. See [example 15](examples.md).

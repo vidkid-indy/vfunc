@@ -43,6 +43,7 @@ input.toJSON();                                    // { name: 'VInput', props: {
 - `vf.VClass.get('VButton').meta`에서 `props`는 `{ prop이름: 정보 }` 객체이고 `methods`, `events`, `hooks`, `regions`는 배열입니다(없는 클래스에는 키가 없음). 속성 패널은 `Object.keys(meta.props)`로 돕니다(`for…of`로 돌면 `TypeError`).
 - 등록부는 `register(Class)`(이름은 덮어쓰지 않음), `get`, `list`, `create`입니다. 내 클래스는 `static meta`를 가져야 등록됩니다(이름은 `ext.`로 시작하길 권합니다).
 - `dist/vfunc-class.meta.json`에 모든 클래스와 한국어·영어 설명이 있습니다. `examples/gallery`는 이 데이터만으로 속성 패널과 로그를 그립니다.
+- `toJSON()`의 값은 state의 값 그대로입니다. 그 안의 함수(`VApplication`의 `routes`에 넣은 클래스 등)는 `JSON.stringify`를 거치면 빠집니다(`routes`가 `{}`가 됨). 화면을 저장할 때는 이름을 따로 보관하세요.
 - 메타데이터에 없는 것: `VModal.open`, `VToast.notify`, `VClass.register` 같은 정적 함수와 상자(`VBox`, `VVBox`, `VHBox`)의 `getProp` / `setProp` / `setProps`. `VExcelSheetjs`는 등록부에 있지만 화면이 없는 도구라 `mount`나 `toJSON`이 없습니다.
 
 ## 파일럿에서 옮기기
