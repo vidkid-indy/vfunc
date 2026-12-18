@@ -65,6 +65,7 @@ The other layers are optional files that load after it:
 | `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | Layer 2: the components |
 | `dist/vfunc-ui-data.min.js` | Layer 2: grid, chart, tree and transfer list |
 | `dist/vfunc-all.min.js` | Layers 1 and 2 in one file |
+| `dist/vfunc-ui.esm.min.js`, `dist/vfunc-ui-data.esm.min.js` | Layer 2 as ES modules (development builds without `.min` too). They import `vfunc.esm.js` (`vfunc.esm.min.js` for the min files) from the same folder, so keep them next to the engine |
 
 Layer 3 is a package of its own with its own version (`npm install vfunc vfunc-class`); its files load after those of `vfunc` ([details](layer3/README.md)):
 
