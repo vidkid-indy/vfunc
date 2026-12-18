@@ -13,7 +13,7 @@ Before you start the work, fill in the table below and show it to the user.
    - What the agent tells you: the model ID, the agent name and the working folder named in your system prompt or environment information
    - What a command shows: the agent's `--version`, the model and reasoning effort in the agent's settings file, the name, version and architecture of the operating system
    - When a model runs locally (for example `ollama ps`, the local server of LM Studio): the name and version of that runtime, and the quantization
-2. **Write next to each value where you found it** (such as `opencode --version`, the system prompt, the path of a settings file). Do not fill in from memory or by guessing. Above all, what you believe your own model name and version are may be wrong: without a source, leave them empty.
+2. **Write next to each value where you found it** (such as `opencode --version`, the system prompt, the path of a settings file). Do not fill in from memory or by guessing. The model in a settings file is only the default, and the session may run another one: when it differs from the system prompt, show both and ask which one ran. Above all, what you believe your own model name and version are may be wrong: without a source, leave them empty.
 3. **Show the filled table and ask once:** "Please check these values and tell me only the empty and wrong ones." Start when the user answers. Ask for this check even when every required item is filled.
 4. Write `unconfirmed` for a value the user does not know either. Do not ask separately for an empty optional item; write it down when the user gives it.
 
@@ -140,7 +140,7 @@ Results of several tests are collected and compared, so **do not change the rule
     { "example": "", "limit": "", "from": "", "to": "", "reason": "" }
   ],
   "measurements": [
-    { "example": "", "action": "", "medianMs": 0, "p95Ms": 0, "samples": 0, "nodesBefore": 0, "nodesAfter": 0 }
+    { "example": "", "browser": "chromium", "action": "", "medianMs": 0, "p95Ms": 0, "samples": 0, "nodesBefore": 0, "nodesAfter": 0 }
   ],
   "issues": [
     { "id": "I1", "severity": "major", "area": "layer2", "where": "", "documented": "", "actual": "", "code": "", "browsers": ["chromium"], "state": "reproduced", "alsoIn": [], "suggestion": "" }
@@ -157,6 +157,7 @@ Results of several tests are collected and compared, so **do not change the rule
 - `scope` is `"all"` for all 31 examples and `"partial"` when the user asked for some of them. Examples outside the scope stay in `results` as `skipped`.
 - A result has one of four values: `pass`, `fail`, `skipped` (left out on purpose), `not-run` (could not be run). When any of the four columns is not `pass`, give the reason in `note`. Never write `pass` for a browser you did not check.
 - `severity` is `major` (a wrong description or something that does not work), `minor` (a description is missing) or `info`. `area` is `layer1`, `layer2`, `layer3`, `docs`, `types` or `kit`.
+- `measurements` has one entry per browser, with `browser` as `chromium`, `firefox` or `webkit`.
 - `fullRuns` is how many times you ran everything from start to end. `interventions` has one entry for each time the user helped.
 - Write times with their zone, such as `2026-12-17T09:30:00+09:00`.
 - A list with nothing in it is an empty array `[]`, and a value you could not confirm is `"unconfirmed"`. Do not remove a key or guess a value.
@@ -185,7 +186,7 @@ The same content as `<ID>.json`, with exactly these headings and tables. Write "
 | Example | What | Reason |
 
 ## 5. Measurements
-| Example | Action | Median ms | p95 ms | Nodes before → after |
+| Example | Browser | Action | Median ms | p95 ms | Nodes before → after |
 
 ## 6. Problems found
 | No. | Severity | Area | Place | One-line summary | State | Browsers |

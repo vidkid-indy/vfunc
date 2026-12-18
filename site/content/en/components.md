@@ -32,7 +32,8 @@ Layer 2 (`vfunc-ui`) is a set of components without classes, built on the engine
 - Drawing again: when the parent draws again, the instances in its `childs` are only moved and keep their state and elements. When a component draws **itself** again (its value or props changed), its root element is a new one, so read `inst.$node` when you need it instead of keeping it.
 - The `aria` prop of `vsButton` takes `aria-*` names only. Add hooks with `action`, `ref` or `id`.
 - Built-in texts are message keys. Change them with props or `vf.i18n.add`.
-- Korean texts: the `locale.ko` file only adds them and does not switch the language. Call `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` before you make the components. With `<html lang="ko">` alone they stay English.
+- Korean texts: the `locale.ko` file only adds them and does not switch the language. Call `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })` before you make the components. With `<html lang="ko">` alone they stay English. The one-file builds (`vfunc-all.min.js`, `vfunc-all.legacy.min.js`) do not hold the Korean texts either: load `vfunc-ui.locale.ko.js` after them.
+- Your own texts: a `label`, `hint`, `placeholder` or option label passed to a `vf*` input stays the string it was at creation, and `refresh()` does not translate it. On a locale change call `setState` with the new texts, for example in `vf.i18n.subscribe`.
 - `vf.vsMark('core' | 'ui' | 'class')` is the vfunc mark: it names the highest layer (1, 2, 3) an app uses. It is optional, for beside the title. The label is a product name and is not translated; only the tooltip is the message `mark.builtWith`. The second argument `{ href, title, className }` changes it.
 
 ```js

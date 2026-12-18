@@ -181,7 +181,10 @@ export declare class VClass<S extends object = Record<string, any>> {
   mount(parent: Element | string): Promise<this>;
   /** Destroys the owned children, calls onDestroy, releases the listeners and removes the root. Safe to call twice. */
   destroy(): void;
-  /** The instance as data: `{ name, props, regions }`. */
+  /**
+   * The instance as data: `{ name, props, regions }`. The values are those of the state, not copies:
+   * functions in them (the classes in `routes`) are still there, and JSON.stringify drops them.
+   */
   toJSON(): { name: string; props: Record<string, unknown>; regions: { [region: string]: unknown[] } };
 }
 

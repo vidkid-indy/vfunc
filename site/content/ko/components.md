@@ -32,7 +32,8 @@ layer 2(`vfunc-ui`)는 엔진 위에 만든 클래스 없는 컴포넌트입니�
 - 다시 그리기: 부모가 다시 그리면 `childs`의 인스턴스는 옮겨지기만 하고 상태와 요소가 남습니다. 컴포넌트 **자신이** 다시 그리면(값이나 props가 바뀜) 루트 요소가 새것이 됩니다. `inst.$node`를 변수에 보관하지 말고 필요할 때 읽으세요.
 - `vsButton`의 `aria`는 `aria-*` 이름만 받습니다. 훅은 `action`, `ref`, `id`로 답니다.
 - 기본 문구는 메시지 키입니다. props나 `vf.i18n.add`로 바꿉니다.
-- 한국어 문구: `locale.ko` 파일은 문구를 더할 뿐이고 언어를 바꾸지 않습니다. 컴포넌트를 만들기 전에 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`를 부르세요. `<html lang="ko">`만으로는 영어로 나옵니다.
+- 한국어 문구: `locale.ko` 파일은 문구를 더할 뿐이고 언어를 바꾸지 않습니다. 컴포넌트를 만들기 전에 `await vf.i18n.setup({ locales: ['ko', 'en'], locale: 'ko', fallback: 'en' })`를 부르세요. `<html lang="ko">`만으로는 영어로 나옵니다. 한 파일 묶음(`vfunc-all.min.js`, `vfunc-all.legacy.min.js`)에도 한국어 문구는 없으니 그 뒤에 `vfunc-ui.locale.ko.js`를 불러오세요.
+- 내가 넘긴 문구: `vf*` 입력의 `label`, `hint`, `placeholder`, 선택지 라벨은 만들 때의 문자열로 남고 `refresh()`로는 번역되지 않습니다. 로케일이 바뀌면 `vf.i18n.subscribe` 등에서 새 문구로 `setState`하세요.
 - `vf.vsMark('core' | 'ui' | 'class')`는 앱이 쓰는 가장 높은 layer(1, 2, 3)를 알리는 vfunc 마크입니다. 제목 옆에 두는 선택 사항이며, 글자는 제품 이름이라 번역하지 않고 툴팁만 메시지 `mark.builtWith`입니다. 두 번째 인자 `{ href, title, className }`로 바꿀 수 있습니다.
 
 ```js

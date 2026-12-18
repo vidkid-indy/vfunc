@@ -1,0 +1,1257 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261218_hy4-flash_unconfirmed_unconfirmed_opencode_vfunc-1.5.2",
+  "llm": {
+    "name": "Hy4 Flash",
+    "version": "opencode-go/hy4-flash",
+    "reasoningEffort": "unconfirmed",
+    "hosting": "unconfirmed",
+    "runtime": "unconfirmed"
+  },
+  "agent": {
+    "name": "OpenCode",
+    "version": "2.6.3",
+    "provider": "opencode-go"
+  },
+  "target": {
+    "vfunc": "1.5.2",
+    "vfuncClass": "0.9.2"
+  },
+  "environment": {
+    "os": "Windows 11 Pro 25H2 26200.9974 x64",
+    "hardware": "unconfirmed",
+    "node": "v24.19.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "firefox": "153.0",
+    "webkit": "26.5",
+    "notes": "개발용(비-min) 배포 파일로 시험했습니다. performance.now() 기반 측정에서 Firefox·WebKit은 시계가 1ms 단위로 잘려 0ms가 나올 수 있습니다. IE11·Edge IE 모드는 실제로 열어 보지 않았습니다. (받은 뒤 고침: 보고서에는 LLM이 설정 파일의 기본 모델 deepseek-v4-flash로 적혀 있었으나, 시스템 프롬프트의 모델은 Hy4 flash(opencode-go/hy4-flash)였고 사용자가 Hy4 flash로 확인했습니다. 그래서 LLM 이름·버전, id, 파일 이름을 고쳤습니다. 측정값은 예제마다 Chromium, Firefox, WebKit의 값이 따로 있으나 어느 브라우저인지는 적혀 있지 않습니다.)"
+  },
+  "run": {
+    "startedAt": "2026-12-18T18:35:51+09:00",
+    "finishedAt": "2026-12-18T19:47:46+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "general 서브에이전트 6개(기본 모델, 예제 폴더 비겹침)",
+    "interventions": []
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/02-counter",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/03-todo",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/05-composition",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/07-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN 의존으로 제외 / webkit: CDN 의존으로 제외"
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN 의존으로 제외 / webkit: CDN 의존으로 제외"
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN 의존으로 제외 / webkit: CDN 의존으로 제외"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/17-i18n",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/custom-component",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/dashboard",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN 의존으로 제외 / webkit: CDN 의존으로 제외"
+    },
+    {
+      "example": "layer2/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/landing",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/settings-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN 의존으로 제외 / webkit: CDN 의존으로 제외"
+    },
+    {
+      "example": "layer3/admin-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/playground",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    }
+  ],
+  "allowedConsole": [
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error:",
+      "reason": "README의 'Crash render'가 render에서 의도적으로 throw한 개발용 오류입니다. onError가 crashed 플래그를 되돌려 다음 틱에 화면이 복구되는 것을 검사로 확인했습니다."
+    }
+  ],
+  "changedLimits": [],
+  "measurements": [
+    {
+      "example": "layer1/01-hello",
+      "action": "초기화 버튼 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.2,
+      "samples": 25,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/01-hello",
+      "action": "초기화 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/01-hello",
+      "action": "초기화 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/02-counter",
+      "action": "+10 클릭 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/02-counter",
+      "action": "+10 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/02-counter",
+      "action": "+10 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/03-todo",
+      "action": "첫 행 체크박스 토글 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.4,
+      "samples": 25,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/03-todo",
+      "action": "첫 행 체크박스 토글 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/03-todo",
+      "action": "첫 행 체크박스 토글 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "action": "도구 모음 비우기 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.2,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "action": "도구 모음 비우기 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "action": "도구 모음 비우기 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/05-composition",
+      "action": "첫 자식 +1 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.2,
+      "samples": 25,
+      "nodesBefore": 45,
+      "nodesAfter": 45
+    },
+    {
+      "example": "layer1/05-composition",
+      "action": "첫 자식 +1 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 45,
+      "nodesAfter": 45
+    },
+    {
+      "example": "layer1/05-composition",
+      "action": "첫 자식 +1 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 45,
+      "nodesAfter": 45
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "action": "찾기 버튼 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.5,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "action": "찾기 버튼 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "action": "찾기 버튼 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/07-form",
+      "action": "값 보기 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/07-form",
+      "action": "값 보기 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/07-form",
+      "action": "값 보기 25회",
+      "medianMs": 1,
+      "p95Ms": 3,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "action": "load 버튼 클릭 25회",
+      "medianMs": 0.7,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 38,
+      "nodesAfter": 38
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "action": "load 버튼 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 38,
+      "nodesAfter": 38
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "action": "load 버튼 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 38,
+      "nodesAfter": 38
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "action": "해시 이동 25회",
+      "medianMs": 1,
+      "p95Ms": 1.2,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "action": "해시 이동 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "action": "해시 이동 25회",
+      "medianMs": 2,
+      "p95Ms": 3,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "action": "라우트 이동 25회",
+      "medianMs": 0.9,
+      "p95Ms": 1.2,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "action": "라우트 이동 25회",
+      "medianMs": 2,
+      "p95Ms": 3,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "action": "라우트 이동 25회",
+      "medianMs": 2,
+      "p95Ms": 4,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.4,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "action": "전송 버튼 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "action": "완료 토글 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.2,
+      "samples": 25,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "action": "필터 전체/진행 중 왕복 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.4,
+      "samples": 25,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "action": "필터 전체/진행 중 왕복 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "action": "필터 전체/진행 중 왕복 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "action": "데이터 A 갱신 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.4,
+      "samples": 25,
+      "nodesBefore": 29,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "action": "체크박스 토글 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "action": "체크박스 토글 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "action": "체크박스 토글 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/17-i18n",
+      "action": "복수형 수량 변경 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/17-i18n",
+      "action": "복수형 수량 변경 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/17-i18n",
+      "action": "복수형 수량 변경 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "action": "테마 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "action": "증가 버튼 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 31,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "action": "증가 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 31,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "action": "증가 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 31,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "action": "수량 증가 버튼 클릭 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "action": "수량 증가 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "action": "수량 증가 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "action": "Check now 클릭 25회",
+      "medianMs": 0.8,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "action": "Check now 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "action": "Check now 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer2/custom-component",
+      "action": "수량 증가 클릭 25회",
+      "medianMs": 0.3,
+      "p95Ms": 0.5,
+      "samples": 25,
+      "nodesBefore": 84,
+      "nodesAfter": 84
+    },
+    {
+      "example": "layer2/custom-component",
+      "action": "수량 증가 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 84,
+      "nodesAfter": 84
+    },
+    {
+      "example": "layer2/custom-component",
+      "action": "수량 증가 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 84,
+      "nodesAfter": 84
+    },
+    {
+      "example": "layer2/dashboard",
+      "action": "엔진 스위치 25회",
+      "medianMs": 14.4,
+      "p95Ms": 22.2,
+      "samples": 25,
+      "nodesBefore": 153,
+      "nodesAfter": 153
+    },
+    {
+      "example": "layer2/gallery",
+      "action": "코어 표 정렬 클릭 25회",
+      "medianMs": 0.3,
+      "p95Ms": 0.5,
+      "samples": 25,
+      "nodesBefore": 726,
+      "nodesAfter": 726
+    },
+    {
+      "example": "layer2/gallery",
+      "action": "코어 표 정렬 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 726,
+      "nodesAfter": 726
+    },
+    {
+      "example": "layer2/gallery",
+      "action": "코어 표 정렬 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 726,
+      "nodesAfter": 726
+    },
+    {
+      "example": "layer2/landing",
+      "action": "캐러셀 다음 클릭 25회",
+      "medianMs": 0.1,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/landing",
+      "action": "캐러셀 다음 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/landing",
+      "action": "캐러셀 다음 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "action": "그리드·차트 새로고침 25회",
+      "medianMs": 5.7,
+      "p95Ms": 6.8,
+      "samples": 25,
+      "nodesBefore": 121,
+      "nodesAfter": 121
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "action": "그리드·차트 새로고침 25회",
+      "medianMs": 5,
+      "p95Ms": 7,
+      "samples": 25,
+      "nodesBefore": 121,
+      "nodesAfter": 121
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "action": "그리드·차트 새로고침 25회",
+      "medianMs": 12,
+      "p95Ms": 42,
+      "samples": 25,
+      "nodesBefore": 121,
+      "nodesAfter": 121
+    },
+    {
+      "example": "layer2/settings-form",
+      "action": "저장 클릭 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.4,
+      "samples": 25,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/settings-form",
+      "action": "저장 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/settings-form",
+      "action": "저장 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "action": "L2 setData 25회",
+      "medianMs": 1.1,
+      "p95Ms": 1.6,
+      "samples": 25,
+      "nodesBefore": 120,
+      "nodesAfter": 120
+    },
+    {
+      "example": "layer3/admin-app",
+      "action": "검색 버튼 클릭 25회",
+      "medianMs": 0.2,
+      "p95Ms": 0.3,
+      "samples": 25,
+      "nodesBefore": 73,
+      "nodesAfter": 73
+    },
+    {
+      "example": "layer3/admin-app",
+      "action": "검색 버튼 클릭 25회",
+      "medianMs": 0,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 73,
+      "nodesAfter": 73
+    },
+    {
+      "example": "layer3/admin-app",
+      "action": "검색 버튼 클릭 25회",
+      "medianMs": 1,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 73,
+      "nodesAfter": 73
+    },
+    {
+      "example": "layer3/gallery",
+      "action": "컨트롤 선택 25회",
+      "medianMs": 0.7,
+      "p95Ms": 0.8,
+      "samples": 25,
+      "nodesBefore": 178,
+      "nodesAfter": 178
+    },
+    {
+      "example": "layer3/gallery",
+      "action": "컨트롤 선택 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 178,
+      "nodesAfter": 178
+    },
+    {
+      "example": "layer3/gallery",
+      "action": "컨트롤 선택 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 178,
+      "nodesAfter": 178
+    },
+    {
+      "example": "layer3/playground",
+      "action": "클래스 선택 25회",
+      "medianMs": 0.8,
+      "p95Ms": 1,
+      "samples": 25,
+      "nodesBefore": 287,
+      "nodesAfter": 287
+    },
+    {
+      "example": "layer3/playground",
+      "action": "클래스 선택 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 287,
+      "nodesAfter": 287
+    },
+    {
+      "example": "layer3/playground",
+      "action": "클래스 선택 25회",
+      "medianMs": 1,
+      "p95Ms": 2,
+      "samples": 25,
+      "nodesBefore": 287,
+      "nodesAfter": 287
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms.ko.txt 25행(onUpdate) / layer1/14-before-after-conversion",
+      "documented": "render가 없으면 상태가 바뀔 때마다 onUpdate가 채택한 마크업에 상태를 반영한다고 적혀 있음",
+      "actual": "모듈 변수만 바꾸고 인스턴스 setState/상태 대입을 하지 않으면 onUpdate가 오지 않음. 트리거가 인스턴스 상태 변경이라는 점이 없음",
+      "code": "const inst = vf.attach('#tabs', { onUpdate() { /* 속성 갱신 */ } }); state.tab = 'recent'; // 갱신 없음. inst.setState({ tick: 1 }); // 갱신됨",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "render 없는 모든 vf.attach 인스턴스"
+      ],
+      "suggestion": "onUpdate 문단에 '인스턴스의 setState/상태 대입이 트리거'라고 명시"
+    },
+    {
+      "id": "I2",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms.ko.txt 146-147행 / layer1/10-spa-app",
+      "documented": "onUpdate는 refresh 뒤마다 불리고, mount() resolve 전에는 자식 요소가 없다고 적혀 있음",
+      "actual": "라우터 onChange가 넣은 aria-current가 헤더의 setState→refresh 후 사라짐. onMount/onUpdate에서 router.current()를 다시 읽어 재적용해야 함",
+      "code": "router onChange: link.setAttribute('aria-current','page'); header.count++ → refresh → aria-current 제거됨",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "루트 속성이나 aria-*를 외부에서 바꾸는 모든 refresh 가능 컴포넌트"
+      ],
+      "suggestion": "외부에서 설정한 루트 속성은 refresh에서 유지되지 않으므로 onUpdate에서 재적용한다는 문장 추가"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms.ko.txt 25행(onError) / layer1/08-fetch-list",
+      "documented": "onError에서 this.setState로 복구할 수 있다고 적혀 있음",
+      "actual": "render에서 throw한 직후 onError의 setState가 반영되기 전 한 틱 동안 컴포넌트 루트 안쪽이 비어 셀렉터가 사라짐",
+      "code": "setState({ crash: true }) → render throw → onError의 setState({ crashed: false }) 전까지 내부 DOM 없음",
+      "browsers": [
+        "firefox"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "onError에서 상태를 되돌리는 모든 컴포넌트"
+      ],
+      "suggestion": "오류 복구 중 한 틱의 빈 DOM 구간을 언급하고 검사 시 명시적 대기를 권고"
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "area": "kit",
+      "where": "llms.ko.txt 101-109행 / _vendor/dist/plugins/ / layer1/21-cache-update",
+      "documented": "dist/plugins/update.min.js → 전역 vfUpdate, ESM은 import vfUpdate from 'vfunc/plugins/update'라고 안내",
+      "actual": "배포 패키지에 개발용 전역 파일(update.js/shortcut.js/list.js)이 없어 개발용 vfunc.js와 전역 플러그인을 함께 쓸 수 없음. .min.js만 존재",
+      "code": "<script defer src=\".../vendor/dist/plugins/update.js\"></script> → 404, vfUpdate undefined, vf.use(undefined, ...) 후 check() TypeError",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "read",
+      "alsoIn": [
+        "vfShortcut",
+        "vfList"
+      ],
+      "suggestion": "개발용 전역 플러그인 파일을 제공하거나, 개발 중에는 ESM 플러그인을 쓰라고 명시"
+    },
+    {
+      "id": "I5",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms.ko.txt 29행 / layer3/gallery",
+      "documented": "예약어는 바로 접근할 수 없다고만 적혀 있음",
+      "actual": "예약어를 state 키로 쓰면 개발용이 경고하고 바로 접근이 가려짐. gallery에서 methods 키를 methodList로 바꿈",
+      "code": "vf.vfunc({ state: { methods: [] }, render: () => vf.html`<p>x</p>` }).mount('#app'); // [vfunc] state key \"methods\" is a reserved name",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "state",
+        "ids",
+        "refs",
+        "isvfunc",
+        "setState",
+        "refresh",
+        "scheduleRefresh",
+        "mount",
+        "destroy",
+        "toString",
+        "valueOf",
+        "_로 시작하는 이름"
+      ],
+      "suggestion": "예약어 목록에 'state 키로도 쓰지 말 것'을 추가"
+    },
+    {
+      "id": "I6",
+      "severity": "minor",
+      "area": "types",
+      "where": "types/vfunc-class.d.ts toJSON() / layer3/playground",
+      "documented": "toJSON()이 { name, props, regions }를 돌려준다고 적혀 있음",
+      "actual": "함수 값 prop이 props에서 빠짐. VApplication의 routes가 {}로 표시됨",
+      "code": "new vf.VApplication({ routes: { '/': Form } }).toJSON().props.routes // {}",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "read",
+      "alsoIn": [
+        "VToolbar.items의 콜백",
+        "VRecordForm.fields의 validate",
+        "VLoginForm.auth",
+        "VField.control"
+      ],
+      "suggestion": "함수 prop의 직렬화 방식(생략 표기)을 문서화"
+    },
+    {
+      "id": "I7",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms.ko.txt 160행 / layer2/gallery, settings-form",
+      "documented": "vfChipsInput만 생성 시 label/hint/placeholder를 캡처한다고 적혀 있음",
+      "actual": "stateOf를 쓰는 모든 vf* 인스턴스가 label 등 문구를 생성 시 캡처해 i18n.set 뒤 refresh해도 번역되지 않음",
+      "code": "const inp = vf.vfNumberInput({ label: vf.t('n') }); await vf.i18n.set('en'); inp.refresh(); // 이전 라벨 유지",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "vfNumberInput",
+        "vfGrid.columns",
+        "vfChart.label",
+        "vfSearchInput.placeholder",
+        "vfSelectButton.options"
+      ],
+      "suggestion": "해당 컴포넌트 목록을 넓히거나 공통 규칙으로 설명"
+    },
+    {
+      "id": "I8",
+      "severity": "minor",
+      "area": "docs",
+      "where": "layer2/legacy-ie README / _vendor/dist/vfunc-all.legacy.min.js",
+      "documented": "한 파일에 엔진·컴포넌트·그리드·차트가 들어 있다고 적혀 있음",
+      "actual": "한국어 컴포넌트 기본 문구는 들어 있지 않아 vf.i18n.add('ko', {...}, { defaults: true })를 직접 등록해야 함",
+      "code": "legacy 번들만 로드 + vf.i18n.setup({ locale: 'ko' }) 후 vf.vfGrid(...) → 'Select All'/'Previous Page'가 영어로 남음",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "vfPagination",
+        "vsStatCard",
+        "vfModal 등 내장 메시지를 쓰는 컴포넌트 전반"
+      ],
+      "suggestion": "legacy 번들에 한국어 문구가 없음을 README에 명시"
+    },
+    {
+      "id": "I9",
+      "severity": "minor",
+      "area": "docs",
+      "where": "_docs/adapter-template.js TODO(3) / layer2/third-party-custom",
+      "documented": "어댑터 템플릿의 onMount에서 data-vf-keep host 요소를 찾아 위젯을 만듦",
+      "actual": "replaceRoot: true와 조합하면 self.$node가 host 자체라 querySelector('[data-vf-keep=host]')가 null이 됨",
+      "code": "vf.vfunc({ replaceRoot: true, render: () => vf.html`<div data-vf-keep=\"host\"></div>`, onMount(self) { self.$node.querySelector('[data-vf-keep=\"host\"]'); /* null */ } })",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "템플릿을 따라 만드는 모든 커스텀 어댑터"
+      ],
+      "suggestion": "replaceRoot 사용 시 $node가 첫 요소 자체임을 템플릿 주석에 추가"
+    },
+    {
+      "id": "I10",
+      "severity": "info",
+      "area": "docs",
+      "where": "layer2/dashboard / vsSwitch",
+      "documented": "동작 훅은 id/data-ref/data-action만 쓴다고 안내",
+      "actual": "vsSwitch의 input이 track에 가려져 자동화 클릭이 'intercepts pointer events'로 실패함. 라벨 클릭/dispath가 필요",
+      "code": "await page.click('input[type=checkbox]') → 실패; page.evaluate(() => input.click()) → 성공",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [
+        "커스텀 checkbox/track 위젯"
+      ],
+      "suggestion": "스위치는 라벨 클릭으로 조작한다는 테스트 팁 추가"
+    }
+  ],
+  "unconfirmed": [
+    "IE11",
+    "Edge IE 모드",
+    "추론 강도",
+    "LLM 버전(모델 ID만 확인)",
+    "모델 실행 위치",
+    "하드웨어"
+  ]
+}

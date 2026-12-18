@@ -98,6 +98,8 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 
 토큰 이름은 공개 API입니다: `--vf-color-primary|-hover|-active|-soft`, `--vf-color-on-primary`, `--vf-color-{success,warning,danger,info}`(+ `-soft`, `-text`), `--vf-color-bg|surface|surface-muted|overlay`, `--vf-color-text|text-muted|text-disabled|text-inverse`, `--vf-color-border|border-strong|focus`, `--vf-focus-ring`, `--vf-chart-1..8`, `--vf-shadow-1..3`, `--vf-radius-sm|md|lg|full`, `--vf-space-1..7`, `--vf-font-body|mono`, `--vf-font-size-xs|sm|md|lg|xl|2xl`, `--vf-font-weight-normal|strong`, `--vf-line-height`, `--vf-duration-fast|base`, `--vf-easing`, `--vf-z-dropdown|popover|drawer|modal|toast`. 이 목록에 없는 이름은 없습니다. 다크 테마는 OS를 따르고 `<html data-theme="light|dark">`로 강제합니다. 덮어쓸 때는 vfunc.tokens.css **다음에** 자기 CSS에서 선언합니다. 상태는 `aria-*`/`data-state`로 쓰고 CSS가 꾸밉니다. 라이브러리에 색이 필요할 때만 JS에서 getComputedStyle로 토큰을 읽습니다.
 
+플러그인의 전역 파일은 `.min.js`만 있으며, 개발용 `vfunc.js`와도 함께 쓸 수 있습니다.
+
 ## update 플러그인 (dist/plugins/update.min.js → 전역 vfUpdate, ESM은 `import vfUpdate from 'vfunc/plugins/update'`)
 
 `const update = vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-navigation' | 'prompt' | 'immediate', interval: 10, onAvailable: (info, apply) => {} })` → `vf.ext.update`(`check(force)`, `status()`, `navigated()`, `apply()`, `stop()`). version.json은 `{ "version": "1.0.3" }`이고 index.html과 함께 no-cache로 서빙합니다. 플러그인은 UI를 그리지 않고, 안내는 앱이 그립니다.
@@ -143,7 +145,7 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 - 표의 행은 table 안에서 파싱해야 합니다. `<tbody>`/`<tr>`을 렌더하는 `vf.vfunc`는 `tag: 'table'`(또는 `'tbody'`). `<tbody>`에 붙인 `vf.attach`는 따로 줄 것이 없습니다. `vf.node`/`vf.frag`는 `<div>`에서 파싱하므로 행에는 쓰지 않습니다.
 - 데이터·로케일 주소는 모듈 기준(`new URL('./data/x.json', import.meta.url)`)으로 만들어야 버전 폴더 안에서도 맞습니다.
 - `vf.attach` 인스턴스는 이미 페이지에 있습니다. `mount()`를 부르지 않습니다(경고만 나옴). `mount()`는 `vf.vfunc` 인스턴스에만 씁니다.
-- `onUpdate`는 첫 렌더 뒤가 아니라 **refresh 뒤마다** 불립니다. 마운트 직후부터 보여야 하는 값(렌더 횟수, 루트 속성 등)은 `onMount`에서도 맞추세요.
+- `onUpdate`는 첫 렌더 뒤가 아니라 **refresh 뒤마다** 불립니다. 마운트 직후부터 보여야 하는 값(렌더 횟수, 루트 속성 등)은 `onMount`에서도 맞추세요. refresh는 `render`의 마크업을 다시 그리므로, 안쪽 요소에 밖에서 넣은 속성(라우터 `onChange`에서 넣은 `aria-current` 등)은 사라집니다. `replaceRoot: true`면 루트에 넣은 속성도 사라집니다. state로 `render`에서 쓰거나 `onUpdate`에서 다시 넣으세요.
 - `mount()`는 Promise를 돌려줍니다. `childs`가 그린 요소는 resolve 전에는 페이지에 없습니다. `router.start()`나 초기 `aria-current` 설정이 그 요소를 찾는다면 `mount()`가 resolve된 뒤에 실행하세요.
 - 첫 `render` 안에서 `this.save()`처럼 인스턴스 메서드를 호출하지 마세요. vfunc 1.4.0에서는 첫 렌더 시점에 메서드가 아직 붙지 않아 `undefined`이고, 이후 refresh부터 함수가 됩니다. `render`에서는 순수 함수를 쓰세요.
 - `focus`를 준 `vf.router`는 이후 이동(hashchange/popstate/go)에서 포커스를 옮기고, `start()`가 처리하는 첫 경로에서는 옮기지 않습니다.
@@ -157,7 +159,7 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 - `vfModal` / `vfDrawer`: 열린 동안 `setState()`/`refresh()`를 불러도 오버레이는 그 자리에서 다시 그려집니다. 다만 `$node`와 안의 요소가 모두 새것이므로 요소 참조를 보관하지 말고, 입력한 값은 state나 `content`로 넘긴 인스턴스에 둡니다. `vfConfirm`은 title/message가 생성 시 고정되므로 열 때마다 만들고 `open()`이 끝나면 destroy하며, 초기 포커스를 취소에 두려면 `variant: 'danger'`가 필요합니다. `vfToast`는 로케일 전환 뒤 `refresh()`를 불러 영역·닫기 라벨을 갱신하세요.
 - `vfGrid`에 `onRowClick`을 주면 각 행이 탭 정지가 되고, 행에서 Enter나 Space를 누르면 `onRowClick`이 불립니다(주지 않으면 행은 포커스를 받지 않습니다). 직접 건 DOM 리스너의 `event.target`은 정렬 헤더 안쪽 아이콘일 수 있으니 `event.target.closest('[data-action="sort"]')`를 씁니다(delegate의 `e.target`은 이미 버튼입니다). `vfGrid`, `vfGridAg`, `vfGridTabulator` 모두 `setValue(keys)`(키로 행 선택, `onSelect` 없음)가 있습니다.
 - `vfTree`는 펼치거나 접어도 포커스가 항목에 남습니다(포커스한 항목이 가려지면 부모가 받습니다). `set…` 메서드는 조용합니다. 사용자도 할 수 있는 동작을 하는 메서드(`select`, `open`, `close`, `toggle`, `expand`, `collapse`, `next`, `prev`, `goTo`, `add`, `remove`, `clear`, `clearSelection`, `moveAll`)는 무언가 바뀌면 사용자 조작과 같은 콜백을 `event: null`로 부릅니다(`expandAll`, `collapseAll`, `checkAll`, `uncheckAll`, `vfToast`의 메서드는 부르지 않음). 그 콜백 안에서 같은 메서드를 다른 값으로 다시 부르지 마세요. `vfCarousel`은 자동 넘김 중 `aria-live="off"`, 멈추면 `polite`입니다.
-- `vfChipsInput`은 생성 시 state에 `label`/`hint`/`placeholder`를 캡처합니다. 로케일이 바뀌면 새 문구로 `setState`하거나 다시 만드세요.
+- `vf*` 입력에 넘긴 문구(`label`, `hint`, `placeholder`, `options`의 라벨)는 만들 때의 문자열 그대로 state에 남습니다. `vfNumberInput`, `vfSearchInput`, `vfPasswordInput`, `vfChipsInput`, `vfSelectButton`이 모두 같고, `refresh()`로는 번역되지 않습니다. 로케일이 바뀌면 새 문구로 `setState`하거나 다시 만드세요.
 - 공식 `vf*` 컴포넌트는 **자신이** 다시 그릴 때(자기 state가 바뀔 때) 루트 요소가 새것이 됩니다. `inst.$node`나 거기에 건 리스너를 보관하지 마세요. 부모가 다시 그릴 때는 옮겨지기만 합니다.
 - `vsButton`의 `aria` prop은 `aria-*` 이름만 받습니다(`{ label: "닫기" }`). 훅은 `action`, `ref`, `id`를 씁니다.
 - `:root`에만 쓴 브랜드 색은 다크 테마에서 사라집니다. 다크 값을 `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { … } }`와 `:root[data-theme="dark"] { … }`에도 쓰세요.

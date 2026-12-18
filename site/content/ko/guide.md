@@ -66,7 +66,7 @@ const results = vf.attach('#results', { state: { items: [] }, render: (s) => vf.
 | 훅 | 시점 | 할 일 |
 |---|---|---|
 | `onMount` | `mount()`·`vf.attach()`로 페이지에 들어간 직후(`childs`의 인스턴스는 부모보다 먼저 한 번) | 차트·에디터 만들기, 데이터 불러오기, 구독 |
-| `onUpdate` | 다시 그릴 때마다(`render`가 없으면 상태가 바뀔 때마다) | 위젯이나 채택한 마크업에 새 상태 반영 |
+| `onUpdate` | 다시 그릴 때마다(`render`가 없으면 상태가 바뀔 때마다) | 위젯이나 채택한 마크업에 새 상태 반영, 그려진 요소에 밖에서 넣은 속성(`aria-current` 등) 다시 넣기 |
 | `onDestroy` | `destroy()` 때, `childs`의 인스턴스를 정리한 뒤 | 위젯·타이머·구독 정리 |
 
 다시 그려도 사라지면 안 되는 요소(차트 캔버스 등)는 `data-vf-keep="chart"`로 표시합니다. 새로 만들지 않고 그 요소를 옮깁니다. 자세한 예는 [예제 15](examples.md)입니다.

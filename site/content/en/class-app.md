@@ -43,6 +43,7 @@ input.toJSON();                                    // { name: 'VInput', props: {
 - In `vf.VClass.get('VButton').meta`, `props` is an object `{ propName: spec }`, while `methods`, `events`, `hooks` and `regions` are arrays (absent when a class has none). A property panel goes through `Object.keys(meta.props)` (`for…of` over it throws a `TypeError`).
 - The registry has `register(Class)` (a name is never replaced), `get`, `list` and `create`. Your own class needs a `static meta` to be registered (prefix its name with `ext.`).
 - `dist/vfunc-class.meta.json` has every class with summaries in Korean and English. `examples/gallery` draws its property panel and log from this data alone.
+- The values of `toJSON()` are those of the state. Functions in them, such as the classes in the `routes` of `VApplication`, are dropped by `JSON.stringify` (`routes` becomes `{}`): keep their names yourself when you save a screen.
 - Not in the metadata: static functions such as `VModal.open`, `VToast.notify` and `VClass.register`, and `getProp` / `setProp` / `setProps` of the boxes (`VBox`, `VVBox`, `VHBox`). `VExcelSheetjs` is in the registry but is a tool with nothing on the screen, so it has no `mount` or `toJSON`.
 
 ## Moving from the pilot
