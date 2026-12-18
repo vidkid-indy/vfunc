@@ -1,10 +1,10 @@
-/*! vfunc.js v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc.js v1.5.2 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.5.1";
+  var VERSION = false ? "0.0.0-dev" : "1.5.2";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {
@@ -27,17 +27,11 @@
     report("warn", message);
   }
   __name(warn, "warn");
-  function safeCall(fn, self2, arg, onError) {
+  function safeCall(fn, self2, arg) {
     try {
       return fn.call(self2, arg);
     } catch (err) {
       if (typeof console !== "undefined" && console.error) console.error("[vfunc] error:", err);
-      if (onError) {
-        try {
-          onError(err);
-        } catch (inner) {
-        }
-      }
       return void 0;
     }
   }
@@ -689,14 +683,19 @@
     if (typeof console !== "undefined" && console.error) console.error("[vfunc] error:", err);
     if (this._cfg.onError) {
       try {
-        this._cfg.onError(err);
+        this._cfg.onError.call(this, err);
       } catch (inner) {
       }
     }
   };
   proto._hook = function(name) {
     const fn = this._cfg[name];
-    if (fn) safeCall(fn, this, this, this._cfg.onError);
+    if (!fn) return;
+    try {
+      fn.call(this, this);
+    } catch (err) {
+      this._handleError(err);
+    }
   };
   proto._mapNodes = function() {
     this.ids = idMap(this.$node);
@@ -1087,7 +1086,7 @@
     function notify() {
       pending = false;
       const snapshot = listeners.slice();
-      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state, null);
+      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state);
     }
     __name(notify, "notify");
     return {
@@ -1205,8 +1204,8 @@
         }
       }
       current = ctx;
-      if (handler) safeCall(handler, null, ctx, null);
-      if (o.onChange) safeCall(o.onChange, null, ctx, null);
+      if (handler) safeCall(handler, null, ctx);
+      if (o.onChange) safeCall(o.onChange, null, ctx);
       if (focusAfter && o.focus) {
         const target = document.querySelector(o.focus);
         if (target) {
@@ -1355,7 +1354,7 @@
       if (typeof document !== "undefined" && document.documentElement) document.documentElement.lang = chosen;
       writePersisted(chosen);
       const snapshot = i18nState.listeners.slice();
-      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen, null);
+      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen);
       return chosen;
     });
   }
