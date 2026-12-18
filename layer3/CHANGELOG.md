@@ -4,8 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-18
+
 ### Added
-- Development files warn about a prop given to the constructor of a control that is not in its `meta.props`, as `setProp` / `setProps` already did, such as `new vf.VTable({ rows })` (it takes `data`). As with the warning about `onRowClick`, only a class with metadata of its own is checked; a subclass of your app is not. The vendor library `lib` of the third-party wrappers is accepted. The minified files do not change.
+- Development files warn about a prop given to the constructor of a control that is not in its `meta.props`, as `setProp` / `setProps` already did, such as `new vf.VTable({ rows })` (it takes `data`). As with the warning about `onRowClick`, only a class with metadata of its own is checked; a subclass of your app is not. The vendor library `lib` of the third-party wrappers is accepted. The minified files carry no new message.
 
 ### Changed
 - Documented (AI kit, site), after an independent build of the examples with 1.5.1 (Gemini 4 Hydrogen): the items of the `VApplication` menu take `route` (a path of `routes`), not `href`, which makes a button; `meta.props` is an object while `methods`, `events`, `hooks` and `regions` are arrays; `VTable` takes `data`, not the `rows` of `vsTable`.
