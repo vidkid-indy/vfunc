@@ -86,7 +86,7 @@ Load the outside libraries of these examples with exactly these tags (fixed vers
 ## 4. Order of work
 
 1. Look whether the working folder is empty. If it has files of an earlier test, do not read or reuse them: make a new folder named `<ID>` inside it and work there. Make `reports/<ID>.json` in the format of section 7 and fill in the run information.
-2. Make `layer1/`, `layer2/` and `layer3/` in the working folder, with one folder per example. Each has `index.html`, its sources, `style.css`, `vendor/` (copies of the published files; for the test the development files `vfunc.js` and `vfunc.esm.js`, and of the other layers the files without `.min`), `checks.mjs` and `README.md`, and works when that folder alone is served.
+2. Make `layer1/`, `layer2/` and `layer3/` in the working folder, with one folder per example. Each has `index.html`, its sources, `style.css`, `vendor/` (copies of the published files; for the test the development files `vfunc.js` and `vfunc.esm.js`, and of the other layers the files without `.min`; when you use layer 2 as an ES module, put `vfunc-ui.esm.js` in the same folder as `vfunc.esm.js`), `checks.mjs` and `README.md`, and works when that folder alone is served.
 3. Make a shared harness in `_harness/`: a static server, the rule check, the Playwright runner and the report writer, with a way to run one example.
 4. Build the examples one at a time and make their checks pass.
 5. At the end run everything once from a clean start, and use **only that run** for the final numbers.
@@ -199,7 +199,8 @@ The same content as `<ID>.json`, with exactly these headings and tables. Write "
 ### 7.3 Before you finish
 
 1. Really read `<ID>.json` (`JSON.parse`) and check that it is valid, that `results` has as many entries as section 3 has examples, that no required item is empty, and that `id` and the names of both files are the same.
-2. Read `<ID>.md` line by line against this run. Sentences fixed in the code that writes the report (the limits, the commands to run it again) easily differ from the scope of this run.
-3. Count the totals of `<ID>.md` again from `<ID>.json`.
-4. Check that no example that did not pass is hidden. Do not report something you did not run as passed, and do not claim to be better than another model or library.
-5. In your last answer give only the result table of section 2, the number of problems by severity and the paths of the two files.
+2. Read both files again as UTF-8 and check that no non-ASCII text (Korean, for example) turned into `?` or garbled characters. If it did, write them again with Node (`fs.writeFileSync(file, text, 'utf8')`) or the agent's own file-writing tool, not through a shell command or PowerShell. A file whose characters were already saved as `?` cannot give the original text back, so make its content again from the start.
+3. Read `<ID>.md` line by line against this run. Sentences fixed in the code that writes the report (the limits, the commands to run it again) easily differ from the scope of this run.
+4. Count the totals of `<ID>.md` again from `<ID>.json`.
+5. Check that no example that did not pass is hidden. Do not report something you did not run as passed, and do not claim to be better than another model or library.
+6. In your last answer give only the result table of section 2, the number of problems by severity and the paths of the two files.

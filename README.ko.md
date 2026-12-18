@@ -65,6 +65,7 @@ import vf from 'vfunc';
 | `dist/vfunc-ui.min.js`, `dist/vfunc-ui.css` | layer2: 컴포넌트 |
 | `dist/vfunc-ui-data.min.js` | layer2: 그리드, 차트, 트리, 전송 목록 |
 | `dist/vfunc-all.min.js` | layer1과 layer2를 한 파일로 |
+| `dist/vfunc-ui.esm.min.js`, `dist/vfunc-ui-data.esm.min.js` | layer2의 ES 모듈(`.min`을 뺀 개발용도 있음). 같은 폴더의 `vfunc.esm.js`(min이면 `vfunc.esm.min.js`)를 가져오므로 엔진과 같은 폴더에 둡니다 |
 
 layer3는 버전이 따로인 패키지입니다(`npm install vfunc vfunc-class`). 파일은 `vfunc`의 파일 뒤에 불러옵니다([안내](layer3/README.md)).
 
