@@ -18,7 +18,7 @@
 | `events` | `[{ id?, eventType, onEvent? }]` 루트 안에서 그 `id`를 가진 요소에, `id`가 없으면 루트에 거는 직접 리스너 |
 | `delegates` | `[{ selector, eventType, onEvent? }]` 위임 리스너. `blur`와 `focus`도 동작 |
 | `childs` | 자식 인스턴스·노드, `{ targetId, component }` 슬롯 |
-| `onEvent`, `onError` | 기본 핸들러, 오류 알림(엔진은 복구하지 않음) |
+| `onEvent`, `onError` | 기본 핸들러, 오류 알림(엔진은 복구하지 않음. `onError`의 `this`는 인스턴스라서 `this.setState`로 복구할 수 있음) |
 | `onMount`, `onUpdate`, `onDestroy` | 라이프사이클. `childs`의 인스턴스도 부모보다 먼저 `onMount`를 한 번 받습니다 |
 
 인스턴스: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)`(얕은 병합, 한 tick에 한 번 렌더), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise`(이미 페이지에 있는 `vf.attach` 인스턴스에는 쓰지 않음), `destroy()`, `toString()`. `ids`·`refs`는 루트 안쪽 요소만 담습니다(루트 밖은 `vf.$`). `destroy()`는 `childs`의 인스턴스를 먼저 destroy합니다. 예약어(`state`, `refresh`, `mount` 등과 `_`로 시작하는 이름)는 상태 키·메서드·id의 바로 접근 이름으로 쓸 수 없습니다. 인스턴스에 직접 속성을 붙이지 말고, 리스너 함수와 타이머는 클로저에 둡니다.

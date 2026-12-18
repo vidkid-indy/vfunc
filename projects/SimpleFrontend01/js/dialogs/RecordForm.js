@@ -12,7 +12,7 @@ import { openDialog } from './openDialog.js';
 function toField(field, value) {
   switch (field.type) {
     case 'editor': // the HTML editor on SunEditor (layer 3 VEditorSun); the server cleans what it gives
-      return Object.assign({}, field, { type: undefined, control: new vf.VEditorSun({ label: field.label, name: field.key, value: value || '', height: field.height || '14rem', lib: window.SUNEDITOR }) });
+      return Object.assign({}, field, { type: undefined, control: new vf.VEditorSun({ label: field.label, value: value || '', height: field.height || '14rem', lib: window.SUNEDITOR }) });
     case 'tree': // the value is the checked ids
       return Object.assign({}, field, { type: undefined, control: new vf.VTree({ label: field.label, items: field.items, expanded: field.expanded, checkable: true, checked: value || [] }) });
     case 'transfer':

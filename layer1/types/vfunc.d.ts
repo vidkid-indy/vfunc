@@ -113,7 +113,7 @@ export interface VfuncOptions<S extends object = Record<string, any>, M extends 
   childs?: Array<VfChild | { targetId: string; component: VfChild }>;
   /** Fallback handler for events and delegates without their own onEvent. */
   onEvent?: (e: VfEvent<VfuncInstance<S, M>>) => void;
-  /** Called when render, a handler or a lifecycle hook throws. The engine does not recover. */
+  /** Called when render, a handler or a lifecycle hook throws; `this` is the instance. The engine does not recover. */
   onError?: (error: unknown) => void;
   /**
    * After mount() or vf.attach() put the element in the page. Instances in `childs` get it too,

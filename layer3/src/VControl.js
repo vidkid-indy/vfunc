@@ -8,7 +8,7 @@
 import { VClass } from './VClass.js';
 import { registry } from './_internal/registry.js';
 import { metaOf } from './_internal/catalog.js';
-import { unknownProp, unknownEvent, eventProps } from './_internal/dev.js';
+import { unknownProp, unknownEvent, constructorProps } from './_internal/dev.js';
 import { inherit } from './_internal/subclass.js';
 
 const hasOwn = Object.prototype.hasOwnProperty;
@@ -16,7 +16,7 @@ const hasOwn = Object.prototype.hasOwnProperty;
 /** @constructor */
 export function VControl(props) {
   VClass.call(this, props);
-  eventProps(this, props);
+  constructorProps(this, props);
 }
 
 inherit(VControl, VClass);

@@ -6,7 +6,7 @@ vfunc.js 1.x용입니다. 전체 레퍼런스는 llms-full.txt(이 파일의 영
 
 ## 불러오기
 
-- 스크립트 태그: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.1/dist/vfunc.min.js" integrity="sha384-sg/aKBHMaPNugVf85oeDajN/vTk4xWvD/IXuh3aeX0FBEmPJO/Unq2vJ1A7mT6N5" crossorigin="anonymous"></script>` → 전역 `vf`. 운영에서는 정확한 버전과 SRI를 붙입니다. integrity 값은 버전·파일마다 다릅니다(이 값은 위 주소에 적힌 버전의 vfunc.min.js). `dist/vfunc.js`는 경고가 나오는 개발용입니다.
+- 스크립트 태그: `<script src="https://cdn.jsdelivr.net/npm/vfunc@1.5.2/dist/vfunc.min.js" integrity="sha384-b3iMUU7rtH8xIxsqDvDPPPNm2M7sW5+ZrZmGhGjoqwDoNS1GMOIwZfyFUqUsQWS9" crossorigin="anonymous"></script>` → 전역 `vf`. 운영에서는 정확한 버전과 SRI를 붙입니다. integrity 값은 버전·파일마다 다릅니다(이 값은 위 주소에 적힌 버전의 vfunc.min.js). `dist/vfunc.js`는 경고가 나오는 개발용입니다.
 - ES 모듈: `import vf from 'vfunc'` 또는 `import { vfunc, html, router } from 'vfunc'`. 복사한 파일도 같습니다(`import vf from './lib/vfunc.esm.min.js'`). ES 모듈은 `window.vf`를 건드리지 않습니다.
 - IE11·Edge IE 모드: `dist/vfunc.legacy.min.js`(API 동일, Promise 폴리필만 포함). 앱 코드도 ES5여야 합니다. 화살표 함수·const/let·템플릿 리터럴·클래스를 쓰지 말고, vf.html 템플릿 리터럴 대신 `vf.tpl('<b>{name}</b>', data)`을 씁니다. 앱에 필요한 다른 기능(Object.assign, fetch 등)은 앱이 직접 폴리필합니다. 불러오기: `<script type="module" src="app.js">` + `<script nomodule src="vfunc.legacy.min.js">` + `<script nomodule src="app.es5.js">`.
 
@@ -22,7 +22,7 @@ vfunc.js 1.x용입니다. 전체 레퍼런스는 llms-full.txt(이 파일의 영
 
 ## vf.vfunc(options) — 컴포넌트 (`new` 있어도 없어도 됨)
 
-옵션: `tag`('div'), `opts`(루트의 DOM 프로퍼티라서 `class`가 아니라 `className`. `data-*` 이름은 효과가 없으니 `replaceRoot` 마크업에 씀. innerHTML/outerHTML/srcdoc와 문자열 on*은 거부), `innerHTML`(신뢰하는 초기 마크업), `render(state)` → vf.html 결과(`this`는 인스턴스), `replaceRoot`(기본 false: 루트는 `tag` 요소 — vf.attach는 대상 요소 자체 — 이고 마크업은 그 안쪽, true: 마크업의 첫 요소가 루트), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]`(`id`는 루트 안 요소의 id. 없으면 루트 자체에 걸림), `delegates: [{ selector, eventType, onEvent? }]`(`blur`와 `focus`도 여기서 동작), `childs: [인스턴스 | 노드 | { targetId, component }]`, `onEvent`, `onError`, `onMount(inst)`, `onUpdate(inst)`(렌더할 때마다 그 뒤. `render`가 없으면 상태가 바뀔 때마다 — 채택한 마크업에 상태를 여기서 반영), `onDestroy(inst)` — 훅은 state가 아니라 인스턴스를 받습니다.
+옵션: `tag`('div'), `opts`(루트의 DOM 프로퍼티라서 `class`가 아니라 `className`. `data-*` 이름은 효과가 없으니 `replaceRoot` 마크업에 씀. innerHTML/outerHTML/srcdoc와 문자열 on*은 거부), `innerHTML`(신뢰하는 초기 마크업), `render(state)` → vf.html 결과(`this`는 인스턴스), `replaceRoot`(기본 false: 루트는 `tag` 요소 — vf.attach는 대상 요소 자체 — 이고 마크업은 그 안쪽, true: 마크업의 첫 요소가 루트), `state`, `methods`, `events: [{ id?, eventType, onEvent? }]`(`id`는 루트 안 요소의 id. 없으면 루트 자체에 걸림), `delegates: [{ selector, eventType, onEvent? }]`(`blur`와 `focus`도 여기서 동작), `childs: [인스턴스 | 노드 | { targetId, component }]`, `onEvent`, `onError(err)`(`this`는 인스턴스라서 `this.setState`로 복구 가능), `onMount(inst)`, `onUpdate(inst)`(렌더할 때마다 그 뒤. `render`가 없으면 상태가 바뀔 때마다 — 채택한 마크업에 상태를 여기서 반영), `onDestroy(inst)` — 훅은 state가 아니라 인스턴스를 받습니다.
 
 이벤트 객체 `e`: `sender`(인스턴스), `event`, `eventType`, `target`(붙은 요소 또는 일치한 요소), `id`, `data`.
 

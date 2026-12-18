@@ -18,7 +18,7 @@ Creates a component (`new` optional). Options:
 | `events` | `[{ id?, eventType, onEvent? }]` direct listeners on the element with that `id` inside the root, or on the root when `id` is omitted |
 | `delegates` | `[{ selector, eventType, onEvent? }]` delegated listeners; `blur` and `focus` work too |
 | `childs` | child instances or nodes, `{ targetId, component }` slots |
-| `onEvent`, `onError` | fallback handler, error report (the engine does not recover) |
+| `onEvent`, `onError` | fallback handler, error report (the engine does not recover; in `onError` `this` is the instance, so `this.setState` can recover) |
 | `onMount`, `onUpdate`, `onDestroy` | lifecycle; instances in `childs` also get `onMount` once, before their parent |
 
 Instance: `$node`, `state`, `methods`, `ids`, `refs`, `setState(patch | (state) => patch)` (shallow merge, one render per tick), `scheduleRefresh()`, `refresh()`, `mount(parent)` → `Promise` (not for `vf.attach` instances, which are already in the page), `destroy()`, `toString()`. `ids` and `refs` hold elements inside the root only (use `vf.$` outside it). `destroy()` destroys the instances in `childs` first. Reserved names (`state`, `refresh`, `mount` … and names starting with `_`) cannot be used as shortcut names for state keys, methods or ids. Do not add your own properties to an instance; keep listener functions and timers in a closure.

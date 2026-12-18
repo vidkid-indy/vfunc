@@ -51,12 +51,11 @@ function report(kind, message) {
 function warn(message) { report('warn', message); }
 
 /** Calls a user callback; errors are reported instead of breaking the caller. */
-function safeCall(fn, self, arg, onError) {
+function safeCall(fn, self, arg) {
   try {
     return fn.call(self, arg);
   } catch (err) {
     if (typeof console !== 'undefined' && console.error) console.error('[vfunc] error:', err);
-    if (onError) { try { onError(err); } catch (inner) { /* ignore */ } }
     return undefined;
   }
 }
@@ -793,7 +792,7 @@ function isReserved(key) {
  * @property {function(Object): (string|SafeHtml)} [render] - Returns markup for the current state. Use vf.html.
  * @property {boolean} [replaceRoot=false] - Use the first element of the markup as the root, instead of a `tag`
  * @property {function(VfEvent)} [onEvent] - Fallback handler for events and delegates without their own onEvent.
- * @property {function(Error)} [onError] - Called when render, a handler or a lifecycle hook throws.
+ * @property {function(Error)} [onError] - Called when render, a handler or a lifecycle hook throws (`this` is the instance).
  *   The engine does not recover.
  * @property {function(vfunc)} [onMount] - After mount() or vf.attach() put the element in the page.
  *   Instances in `childs` get it too, once, before their parent. The place to create third-party widgets.
@@ -911,13 +910,15 @@ proto._renderMarkup = function () {
 proto._handleError = function (err) {
   if (typeof console !== 'undefined' && console.error) console.error('[vfunc] error:', err);
   if (this._cfg.onError) {
-    try { this._cfg.onError(err); } catch (inner) { /* never let onError break the engine */ }
+    // `this` is the instance, as in render, methods and the other hooks.
+    try { this._cfg.onError.call(this, err); } catch (inner) { /* never let onError break the engine */ }
   }
 };
 
 proto._hook = function (name) {
   const fn = this._cfg[name];
-  if (fn) safeCall(fn, this, this, this._cfg.onError);
+  if (!fn) return;
+  try { fn.call(this, this); } catch (err) { this._handleError(err); }
 };
 
 proto._mapNodes = function () {
@@ -1387,7 +1388,7 @@ function store(initial) {
   function notify() {
     pending = false;
     const snapshot = listeners.slice();
-    for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state, null);
+    for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state);
   }
 
   return {
@@ -1523,8 +1524,8 @@ function router(options) {
       }
     }
     current = ctx;
-    if (handler) safeCall(handler, null, ctx, null);
-    if (o.onChange) safeCall(o.onChange, null, ctx, null);
+    if (handler) safeCall(handler, null, ctx);
+    if (o.onChange) safeCall(o.onChange, null, ctx);
     if (focusAfter && o.focus) {
       const target = document.querySelector(o.focus);
       if (target) {
@@ -1666,7 +1667,7 @@ function setLocale(locale) {
     if (typeof document !== 'undefined' && document.documentElement) document.documentElement.lang = chosen;
     writePersisted(chosen);
     const snapshot = i18nState.listeners.slice();
-    for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen, null);
+    for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen);
     return chosen;
   });
 }

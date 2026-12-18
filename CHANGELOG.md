@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-18
+
+### Fixed
+- `onError` is called with the instance as `this`, as `render`, methods and the other hooks are. Before, `this` was the internal options object, so `this.setState(...)` inside `onError` threw, the engine swallowed that error, and a component whose render had thrown stayed empty. Calling the instance by its variable (`app.setState(...)`) worked before and still works.
+
 ### Added
 - Website: the evaluation history collects the reports of the prompt that tests every example (`site/data/example-runs/`) and compares them in three tables (by run, by example, issues found), with filters for the LLM, agent, reasoning effort, vfunc version, where the model runs, scope and issue severity. The build checks each report. The two earlier DeepSeek runs were converted from their per-example results.
 

@@ -232,6 +232,29 @@ test('onError: a throwing render yields empty markup and reports', () => {
   assert.deepEqual(errors, ['boom']);
 });
 
+test('onError: `this` is the instance, so this.setState recovers from a render error', async () => {
+  const seen = [];
+  const originalError = console.error;
+  console.error = () => {};
+  try {
+    const c = vf.vfunc({
+      state: { broken: false },
+      render(s) { if (s.broken) throw new Error('boom'); return vf.html`<p>ok</p>`; },
+      onMount() { throw new Error('m'); },
+      onError() { seen.push(this); this.setState({ broken: false }); }
+    });
+    document.body.appendChild(document.createElement('div')).id = 'onerror-this';
+    c.mount('#onerror-this');
+    c.setState({ broken: true });
+    await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(seen.length >= 2 && seen.every((s) => s === c), 'render and hook errors both call onError with the instance');
+    assert.equal(c.state.broken, false);
+    assert.equal(c.$node.innerHTML, '<p>ok</p>');
+    c.destroy();
+  } finally { console.error = originalError; }
+});
+
 test('onError: a throwing handler does not stop other handlers', () => {
   const errors = [];
   let second = false;

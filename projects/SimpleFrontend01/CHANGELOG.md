@@ -4,6 +4,9 @@ This sample has its own version (not published to npm). It runs against the `dis
 
 ## [Unreleased]
 
+### Fixed
+- The HTML editor of the record forms no longer gets a `name` prop, which `VEditorSun` does not have: it was ignored, and the development file of vfunc-class now warns about it.
+
 ## [0.8.0] - 2026-11-29
 
 The first version. Uses vfunc 1.3.0 and vfunc-class 0.8.0.

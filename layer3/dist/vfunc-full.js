@@ -1,10 +1,10 @@
-/*! vfunc-class (vfunc.js layer 3) v0.9.1, with vfunc v1.5.1 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.9.2, with vfunc v1.5.2 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 (() => {
   var __defProp = Object.defineProperty;
   var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
   // layer1/src/vfunc.js
-  var VERSION = false ? "0.0.0-dev" : "1.5.1";
+  var VERSION = false ? "0.0.0-dev" : "1.5.2";
   var DEV = false ? true : true;
   var hasOwn = Object.prototype.hasOwnProperty;
   function ownValue(obj, key) {
@@ -27,17 +27,11 @@
     report("warn", message);
   }
   __name(warn, "warn");
-  function safeCall(fn, self2, arg, onError) {
+  function safeCall(fn, self2, arg) {
     try {
       return fn.call(self2, arg);
     } catch (err) {
       if (typeof console !== "undefined" && console.error) console.error("[vfunc] error:", err);
-      if (onError) {
-        try {
-          onError(err);
-        } catch (inner) {
-        }
-      }
       return void 0;
     }
   }
@@ -689,14 +683,19 @@
     if (typeof console !== "undefined" && console.error) console.error("[vfunc] error:", err);
     if (this._cfg.onError) {
       try {
-        this._cfg.onError(err);
+        this._cfg.onError.call(this, err);
       } catch (inner) {
       }
     }
   };
   proto._hook = function(name) {
     const fn = this._cfg[name];
-    if (fn) safeCall(fn, this, this, this._cfg.onError);
+    if (!fn) return;
+    try {
+      fn.call(this, this);
+    } catch (err) {
+      this._handleError(err);
+    }
   };
   proto._mapNodes = function() {
     this.ids = idMap(this.$node);
@@ -1087,7 +1086,7 @@
     function notify() {
       pending = false;
       const snapshot = listeners.slice();
-      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state, null);
+      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, state);
     }
     __name(notify, "notify");
     return {
@@ -1205,8 +1204,8 @@
         }
       }
       current = ctx;
-      if (handler) safeCall(handler, null, ctx, null);
-      if (o.onChange) safeCall(o.onChange, null, ctx, null);
+      if (handler) safeCall(handler, null, ctx);
+      if (o.onChange) safeCall(o.onChange, null, ctx);
       if (focusAfter && o.focus) {
         const target2 = document.querySelector(o.focus);
         if (target2) {
@@ -1355,7 +1354,7 @@
       if (typeof document !== "undefined" && document.documentElement) document.documentElement.lang = chosen;
       writePersisted(chosen);
       const snapshot = i18nState.listeners.slice();
-      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen, null);
+      for (let i = 0; i < snapshot.length; i++) safeCall(snapshot[i], null, chosen);
       return chosen;
     });
   }
@@ -5455,18 +5454,25 @@
     warn4(nameOf(owner) + ': "' + name + '" is not in meta.events.');
   }
   __name(unknownEvent, "unknownEvent");
-  function eventProps(owner, props) {
+  function constructorProps(owner, props) {
     const own = Object.prototype.hasOwnProperty;
     const meta = own.call(owner.constructor, "meta") && owner.constructor.meta;
-    const events = meta && meta.events || [];
-    for (let i = 0; i < events.length; i++) {
-      const name = events[i].name;
-      const key = "on" + name.charAt(0).toUpperCase() + name.slice(1);
-      if (!props || !own.call(props, key) || typeof props[key] !== "function" || meta.props && own.call(meta.props, key)) continue;
-      warn4(nameOf(owner) + ': "' + key + `" is not a prop and is ignored; use on('` + name + "', fn).");
+    if (!meta || !props) return;
+    const known = meta.props || {};
+    const events = meta.events || [];
+    for (const key in props) {
+      if (!own.call(props, key) || own.call(known, key)) continue;
+      if (key === "lib" && owner.constructor._takesLib) continue;
+      let event = null;
+      for (let i = 0; i < events.length; i++) {
+        const name = events[i].name;
+        if ("on" + name.charAt(0).toUpperCase() + name.slice(1) === key) event = name;
+      }
+      if (event && typeof props[key] === "function") warn4(nameOf(owner) + ': "' + key + `" is not a prop and is ignored; use on('` + event + "', fn).");
+      else if (meta.props) unknownProp(owner, key);
     }
   }
-  __name(eventProps, "eventProps");
+  __name(constructorProps, "constructorProps");
   function badValue(owner, name, value, allowed) {
     warn4(nameOf(owner) + ": " + name + ' "' + value + '" is not one of ' + allowed.join(", ") + ".");
   }
@@ -6071,7 +6077,7 @@
   var hasOwn6 = Object.prototype.hasOwnProperty;
   function VControl(props) {
     VClass.call(this, props);
-    eventProps(this, props);
+    constructorProps(this, props);
   }
   __name(VControl, "VControl");
   inherit(VControl, VClass);
@@ -6288,6 +6294,7 @@
       }
     }
     Control.meta = meta;
+    if (spec.lib) Object.defineProperty(Control, "_takesLib", { value: true });
     registry.register(Control);
     return Control;
   }
@@ -8228,7 +8235,7 @@
   // layer3/src/index.js
   ui_default.i18n.add("en", en_default2, { defaults: true });
   Object.defineProperty(VClass, "version", {
-    value: true ? "0.9.1" : "0.0.0-dev",
+    value: true ? "0.9.2" : "0.0.0-dev",
     enumerable: false,
     writable: true,
     configurable: true
