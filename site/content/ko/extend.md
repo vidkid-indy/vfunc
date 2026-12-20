@@ -58,6 +58,8 @@ vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-na
 | `prompt` | `onAvailable(info, apply)`로 앱이 안내를 그리고(`info`는 `{ current, latest, policy }`), 사용자가 누르면 교체 |
 | `immediate` | 즉시 교체(보안 패치) |
 
+`onAvailable`은 `prompt`만 부릅니다. `next-navigation`에서 새 버전이 기다리는 것을 보여 주려면 `vf.ext.update.status().pending`을 읽으세요. `check(true)`는 `minGap` 대기를 건너뛰지만, 확인이 진행 중이면 그 확인을 그대로 돌려주고 다시 읽지 않습니다.
+
 자세한 배포 방법은 [배포와 캐시](deploy.md)에 있습니다.
 
 ## 공식 플러그인 — `vf.ext.shortcut`

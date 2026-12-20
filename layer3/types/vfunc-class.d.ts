@@ -912,7 +912,9 @@ export declare class VDateRangePicker extends VControl<VDateRangePickerProps> {
 
 export interface VListViewProps {
   items?: unknown[];
+  /** Markup inside one row. Do not return the `<li>`: it is drawn around your markup. */
   render?: (item: any, index: number) => SafeHtml;
+  /** Default 'id'; an item without it has its index as the key ('0'). "select" gives the key as `value`. */
   itemKey?: string;
   selectable?: 'none' | 'single' | 'multiple';
   selected?: string;

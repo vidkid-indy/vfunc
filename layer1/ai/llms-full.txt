@@ -157,6 +157,7 @@ Class-based screens (layout templates, an app shell) are an optional third layer
 - `mount()` returns a Promise; elements rendered by `childs` are not in the page until it resolves. When `router.start()` or other setup looks up those elements (for example to set `aria-current`), run it after `mount()` resolves.
 - Do not call instance methods through `this` inside `render` on the first render: on vfunc 1.4.0 methods are bound after the first render (`this.save` is undefined there and a function on later refreshes). Call pure helpers from `render` instead.
 - `vf.router` with `focus` moves focus on later navigations (hashchange/popstate/go); the first route resolved by `start()` does not move focus.
+- `vf.ext.update.check(true)` only skips the `minGap` wait: while a check is running (one starts with the plugin) it returns that check and does not read again, so await it and call once more for a version published in between. `onAvailable` is called by the `prompt` policy only; with `next-navigation` read `status().pending`.
 - `vf.ext.update.check()` resolves with `status()` even after `onError` ran. Do not overwrite your error message with an "up to date" status from the resolved value; keep a failure flag or rely on `onError` alone.
 - The target of `vf.attach` and `vf.$` is found like any hook: `'#id'` or `'[data-ref="x"]'`, never a class (`vf.$('.topbar__user')` breaks when the design changes).
 - A list of `vf.html` items goes into the template as is (`${items}`); `.join('')` turns it into a plain string, and putting that in `innerHTML` is string-built markup. Re-render with `render` instead.
@@ -739,6 +740,8 @@ vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-na
 | `next-navigation` (default) | replace on the next screen change; nothing in progress is lost |
 | `prompt` | `onAvailable(info, apply)` lets the app show its own notice (`info` is `{ current, latest, policy }`); replace when the user agrees |
 | `immediate` | replace at once (security fixes) |
+
+Only `prompt` calls `onAvailable`; with `next-navigation` read `vf.ext.update.status().pending` to show that a new version waits. `check(true)` skips the `minGap` wait, but while a check is running it returns that one and does not read again.
 
 See [Deployment and cache](deploy.md) for the rest.
 
@@ -1628,7 +1631,7 @@ export interface UpdateOptions {
   interval?: number;
   /** Seconds; checks closer together are skipped. Default 30. */
   minGap?: number;
-  /** 'prompt' policy: show your own notice and call apply() to reload. */
+  /** 'prompt' policy only: show your own notice and call apply() to reload. With 'next-navigation' read status().pending. */
   onAvailable?: (info: UpdateInfo, apply: () => void) => void;
   onError?: (error: unknown) => void;
   /** Replaces location.reload() (tests, custom handling). */
@@ -1636,7 +1639,10 @@ export interface UpdateOptions {
 }
 
 export interface UpdateApi {
-  /** Reads version.json now; `force` ignores minGap. */
+  /**
+   * Reads version.json now; `force` ignores minGap. While a check is running (one starts with the plugin),
+   * it returns the promise of that check and does not read again.
+   */
   check(force?: boolean): Promise<UpdateStatus>;
   /** Call from the router's onChange in history mode; hashchange and popstate are handled already. */
   navigated(): void;
@@ -2740,7 +2746,7 @@ function vsTooltip(props: VsTooltipProps): SafeHtml;
 
 #### `vsListView` · `vfListView` — P
 
-A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter).
+A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter). `render` returns the inside of a row: the `<li>` is drawn for you. The selected value is the item's `itemKey` (default `id`), else its position as a string (`'0'`).
 
 ```js
 vf.vfListView({ label: 'Users', items: users, selectable: 'single', onSelect: (e) => open(e.data.value) })

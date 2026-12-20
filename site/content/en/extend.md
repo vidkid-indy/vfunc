@@ -58,6 +58,8 @@ vf.use(vfUpdate, { url: './version.json', current: APP_VERSION, policy: 'next-na
 | `prompt` | `onAvailable(info, apply)` lets the app show its own notice (`info` is `{ current, latest, policy }`); replace when the user agrees |
 | `immediate` | replace at once (security fixes) |
 
+Only `prompt` calls `onAvailable`; with `next-navigation` read `vf.ext.update.status().pending` to show that a new version waits. `check(true)` skips the `minGap` wait, but while a check is running it returns that one and does not read again.
+
 See [Deployment and cache](deploy.md) for the rest.
 
 ## Official plugin — `vf.ext.shortcut`

@@ -1,0 +1,1708 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261220_qwen3.8-flash_next-iq3-s_unconfirmed_claude-code_vfunc-1.5.2",
+  "llm": {
+    "name": "Qwen3.8 Flash",
+    "version": "qwen3.8-flash-next-iq3_s",
+    "reasoningEffort": "unconfirmed",
+    "hosting": "local",
+    "runtime": "strata, IQ3_S"
+  },
+  "agent": {
+    "name": "Claude Code",
+    "version": "2.1.353",
+    "provider": "unconfirmed"
+  },
+  "target": {
+    "vfunc": "1.5.2",
+    "vfuncClass": "0.9.2"
+  },
+  "environment": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "hardware": "RAM 64GB, NVIDIA GeForce RTX 3060 12GB (CPU 미확인)",
+    "node": "v26.14.0",
+    "playwright": "1.57.0",
+    "chromium": "143.0.7499.4",
+    "firefox": "144.0.2",
+    "webkit": "26.0",
+    "notes": "측정은 Node의 Date.now(1ms 해상도)로 하고 Playwright CDP 왕복을 포함한다 — 짧은 동작은 1ms 단위로 잘려 중앙값이 0ms로 나올 수 있다. 브라우저 버전은 실행 결과(out)에서 자동 수집했다. (받은 뒤 고침: CDN 예제 5종의 Firefox·WebKit은 일부러 뺀 것이라 not-run을 양식대로 skipped로, LLM 이름 qwen3.8-flash를 표시 이름 Qwen3.8 Flash로 고쳤습니다. 실행 위치, 런타임, 그래픽카드는 사용자가 알려 준 값입니다.)"
+  },
+  "run": {
+    "startedAt": "2026-12-20T18:01:03.526+09:00",
+    "finishedAt": "2026-12-20T18:08:30.657+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "none",
+    "interventions": []
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/02-counter",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/03-todo",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/05-composition",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/07-form",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "note": "firefox: pinned CDN 예제 — Chromium만 실행(5절) ; webkit: pinned CDN 예제 — Chromium만 실행(5절)",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped"
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "note": "firefox: pinned CDN 예제 — Chromium만 실행(5절) ; webkit: pinned CDN 예제 — Chromium만 실행(5절)",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped"
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "note": "firefox: pinned CDN 예제 — Chromium만 실행(5절) ; webkit: pinned CDN 예제 — Chromium만 실행(5절)",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/17-i18n",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/custom-component",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/dashboard",
+      "note": "firefox: pinned CDN 예제 — Chromium만 실행(5절) ; webkit: pinned CDN 예제 — Chromium만 실행(5절)",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped"
+    },
+    {
+      "example": "layer2/gallery",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/landing",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/settings-form",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "note": "firefox: pinned CDN 예제 — Chromium만 실행(5절) ; webkit: pinned CDN 예제 — Chromium만 실행(5절)",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped"
+    },
+    {
+      "example": "layer3/admin-app",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer3/gallery",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    },
+    {
+      "example": "layer3/playground",
+      "note": "",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass"
+    }
+  ],
+  "allowedConsole": [
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "Crash render|render failed|onError|Uncaught|\\[vfunc\\] error: Error$",
+      "reason": "README가 의도한 렌더 크래시 시연(개발 파일이 로깅). Firefox는 console.error(err)를 '[vfunc] error: Error'로 직렬화하므로 이 형태도 같은 사유로 허용"
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "message": "requestfailed: .*\\/version\\.json\\?t=\\d+$",
+      "reason": "진행 중이던 version.json XHR가 페이지 교체(next-navigation의 navigated()/apply(), prompt의 apply)로 중단됨 — Firefox만 abort를 requestfailed로 보고하고 페이지 콘솔 오류는 없다"
+    }
+  ],
+  "changedLimits": [
+    {
+      "example": "layer2/legacy-ie",
+      "limit": "콘솔 오류는 dev(min-아닌) 파일로 시험",
+      "from": "dev 파일",
+      "to": "vfunc-all.legacy.min.js + vfunc-ui.legacy.css",
+      "reason": "레거시 배포물에는 min만 존재(dev 비min 파일 없음 — vfunc@1.5.2 배포물에서 확인). 기준을 낮춘 것이 아니라 그 파일이 없다."
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "limit": "CSS는 --vf-* 토큰만",
+      "from": "토큰만 허용",
+      "to": "고정 값 허용(examples.json cssRaw에 등록)",
+      "reason": "IE11은 CSS 변수를 쓰지 못한다. 값은 vfunc-ui.legacy.css에 심어진 같은 팔레트(#0f172a·#e2e8f0 등)만 썼다(README 8항)."
+    }
+  ],
+  "measurements": [
+    {
+      "example": "layer1/01-hello",
+      "browser": "chromium",
+      "action": "input → 재렌더",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/01-hello",
+      "browser": "firefox",
+      "action": "input → 재렌더",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/01-hello",
+      "browser": "webkit",
+      "action": "input → 재렌더",
+      "medianMs": 31,
+      "p95Ms": 32,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "chromium",
+      "action": "+10 클릭 → 재렌더",
+      "medianMs": 67,
+      "p95Ms": 69,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "firefox",
+      "action": "+10 클릭 → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "webkit",
+      "action": "+10 클릭 → 재렌더",
+      "medianMs": 193.5,
+      "p95Ms": 226,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "chromium",
+      "action": "항목 추가 → 재렌더",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "chromium",
+      "action": "항목 토글 → 재렌더",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 140,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "firefox",
+      "action": "항목 추가 → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "firefox",
+      "action": "항목 토글 → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 140,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "webkit",
+      "action": "항목 추가 → 재렌더",
+      "medianMs": 190.5,
+      "p95Ms": 213,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "webkit",
+      "action": "항목 토글 → 재렌더",
+      "medianMs": 179,
+      "p95Ms": 212,
+      "samples": 20,
+      "nodesBefore": 140,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "chromium",
+      "action": "A 메모 추가 → 재렌더",
+      "medianMs": 66,
+      "p95Ms": 69,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "firefox",
+      "action": "A 메모 추가 → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "webkit",
+      "action": "A 메모 추가 → 재렌더",
+      "medianMs": 176,
+      "p95Ms": 203,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "chromium",
+      "action": "레이아웃 이름 바꾸기(자식 이동 포함) → 재렌더",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "chromium",
+      "action": "자식 +1 클릭 → 재렌더",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "firefox",
+      "action": "레이아웃 이름 바꾸기(자식 이동 포함) → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "firefox",
+      "action": "자식 +1 클릭 → 재렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "webkit",
+      "action": "레이아웃 이름 바꾸기(자식 이동 포함) → 재렌더",
+      "medianMs": 173.5,
+      "p95Ms": 204,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "webkit",
+      "action": "자식 +1 클릭 → 재렌더",
+      "medianMs": 204,
+      "p95Ms": 225,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "chromium",
+      "action": "검색 적용 → 결과 렌더",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 47,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "chromium",
+      "action": "정렬 전환 → 렌더",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "firefox",
+      "action": "검색 적용 → 결과 렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 47,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "firefox",
+      "action": "정렬 전환 → 렌더",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "webkit",
+      "action": "검색 적용 → 결과 렌더",
+      "medianMs": 173,
+      "p95Ms": 217,
+      "samples": 20,
+      "nodesBefore": 47,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "webkit",
+      "action": "정렬 전환 → 렌더",
+      "medianMs": 196,
+      "p95Ms": 242,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "chromium",
+      "action": "제출 → 검증·오류 표시",
+      "medianMs": 66.5,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "chromium",
+      "action": "초기화 → vf.form.reset",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "firefox",
+      "action": "제출 → 검증·오류 표시",
+      "medianMs": 83,
+      "p95Ms": 85,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "firefox",
+      "action": "초기화 → vf.form.reset",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "webkit",
+      "action": "제출 → 검증·오류 표시",
+      "medianMs": 194,
+      "p95Ms": 227,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "webkit",
+      "action": "초기화 → vf.form.reset",
+      "medianMs": 183,
+      "p95Ms": 220,
+      "samples": 20,
+      "nodesBefore": 46,
+      "nodesAfter": 46
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "chromium",
+      "action": "데이터 불러오기 → 목록 렌더(fetch 포함)",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "chromium",
+      "action": "상태 patch → 재렌더",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "firefox",
+      "action": "데이터 불러오기 → 목록 렌더(fetch 포함)",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "firefox",
+      "action": "상태 patch → 재렌더",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "webkit",
+      "action": "데이터 불러오기 → 목록 렌더(fetch 포함)",
+      "medianMs": 196,
+      "p95Ms": 227,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "webkit",
+      "action": "상태 patch → 재렌더",
+      "medianMs": 31,
+      "p95Ms": 31,
+      "samples": 20,
+      "nodesBefore": 43,
+      "nodesAfter": 43
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "chromium",
+      "action": "go(): 해시 이동 → 페이지 교체",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 34
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "chromium",
+      "action": "data-link 클릭 → 라우터 가로채기",
+      "medianMs": 84,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "firefox",
+      "action": "go(): 해시 이동 → 페이지 교체",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 34
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "firefox",
+      "action": "data-link 클릭 → 라우터 가로채기",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "webkit",
+      "action": "go(): 해시 이동 → 페이지 교체",
+      "medianMs": 40,
+      "p95Ms": 47,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 34
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "webkit",
+      "action": "data-link 클릭 → 라우터 가로채기",
+      "medianMs": 249.5,
+      "p95Ms": 281,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 31
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "chromium",
+      "action": "products 페이지 마운트 → store 구독 → 목록 렌더(상품 캐시 후)",
+      "medianMs": 34,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "chromium",
+      "action": "store 변경 → header 배지 다시 그리기",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "firefox",
+      "action": "products 페이지 마운트 → store 구독 → 목록 렌더(상품 캐시 후)",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "firefox",
+      "action": "store 변경 → header 배지 다시 그리기",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "webkit",
+      "action": "products 페이지 마운트 → store 구독 → 목록 렌더(상품 캐시 후)",
+      "medianMs": 114,
+      "p95Ms": 126,
+      "samples": 20,
+      "nodesBefore": 34,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "webkit",
+      "action": "store 변경 → header 배지 다시 그리기",
+      "medianMs": 31,
+      "p95Ms": 32,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "chromium",
+      "action": "테마 전환 클릭: 다크→라이트 강제, primary 스와치 재계산",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "chromium",
+      "action": "피커 클릭 → aria-pressed 갱신",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "firefox",
+      "action": "테마 전환 클릭: 다크→라이트 강제, primary 스와치 재계산",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "firefox",
+      "action": "피커 클릭 → aria-pressed 갱신",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "webkit",
+      "action": "테마 전환 클릭: 다크→라이트 강제, primary 스와치 재계산",
+      "medianMs": 371,
+      "p95Ms": 401,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "webkit",
+      "action": "피커 클릭 → aria-pressed 갱신",
+      "medianMs": 359,
+      "p95Ms": 393,
+      "samples": 20,
+      "nodesBefore": 67,
+      "nodesAfter": 67
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "browser": "chromium",
+      "action": "구독 클릭 → 검증 실패 반영(is-invalid) 후 초기화",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "browser": "chromium",
+      "action": "구독 클릭 → 유효: 발송 시뮬(80ms) 대기 포함 성공 알림",
+      "medianMs": 200,
+      "p95Ms": 201,
+      "samples": 20,
+      "nodesBefore": 30,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "browser": "chromium",
+      "action": "토글 클릭 → data-state done + 취소선 적용, 되돌리기",
+      "medianMs": 100,
+      "p95Ms": 102,
+      "samples": 20,
+      "nodesBefore": 35,
+      "nodesAfter": 35
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "browser": "chromium",
+      "action": "테마 클릭 → 유틸리티 색 재계산 (다크→라이트→시스템)",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 35,
+      "nodesAfter": 35
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "chromium",
+      "action": "탭 전환(오늘↔7일) — KPI+행 재렌더",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "chromium",
+      "action": "검색 입력 → 행 재렌더(1건↔5건)",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "firefox",
+      "action": "탭 전환(오늘↔7일) — KPI+행 재렌더",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "firefox",
+      "action": "검색 입력 → 행 재렌더(1건↔5건)",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "webkit",
+      "action": "탭 전환(오늘↔7일) — KPI+행 재렌더",
+      "medianMs": 358.5,
+      "p95Ms": 437,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "webkit",
+      "action": "검색 입력 → 행 재렌더(1건↔5건)",
+      "medianMs": 45.5,
+      "p95Ms": 77,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "browser": "chromium",
+      "action": "구간 전환(주간↔월간) — keep 캔버스 그대로 두고 전환",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "chromium",
+      "action": "체크 전환(id=2 켜기→끄기, hash 라우터 유지)",
+      "medianMs": 100,
+      "p95Ms": 102,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "firefox",
+      "action": "체크 전환(id=2 켜기→끄기, hash 라우터 유지)",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "webkit",
+      "action": "체크 전환(id=2 켜기→끄기, hash 라우터 유지)",
+      "medianMs": 358.5,
+      "p95Ms": 410,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "chromium",
+      "action": "locale-switch-roundtrip",
+      "medianMs": 100,
+      "p95Ms": 102,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "firefox",
+      "action": "locale-switch-roundtrip",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "webkit",
+      "action": "locale-switch-roundtrip",
+      "medianMs": 354,
+      "p95Ms": 401,
+      "samples": 20,
+      "nodesBefore": 33,
+      "nodesAfter": 33
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "chromium",
+      "action": "toast-show-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 38
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "firefox",
+      "action": "toast-show-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 35
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "webkit",
+      "action": "toast-show-latency",
+      "medianMs": 200.5,
+      "p95Ms": 220,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "chromium",
+      "action": "like-toggle-latency",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "firefox",
+      "action": "like-toggle-latency",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "webkit",
+      "action": "like-toggle-latency",
+      "medianMs": 347.5,
+      "p95Ms": 375,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "chromium",
+      "action": "stepper-inc-latency",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "firefox",
+      "action": "stepper-inc-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "webkit",
+      "action": "stepper-inc-latency",
+      "medianMs": 197.5,
+      "p95Ms": 250,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "chromium",
+      "action": "check-now-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "firefox",
+      "action": "check-now-latency",
+      "medianMs": 83,
+      "p95Ms": 92,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "webkit",
+      "action": "check-now-latency",
+      "medianMs": 193,
+      "p95Ms": 224,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "chromium",
+      "action": "recompute-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 79,
+      "nodesAfter": 79
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "firefox",
+      "action": "recompute-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 79,
+      "nodesAfter": 79
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "webkit",
+      "action": "recompute-latency",
+      "medianMs": 199,
+      "p95Ms": 253,
+      "samples": 20,
+      "nodesBefore": 79,
+      "nodesAfter": 79
+    },
+    {
+      "example": "layer2/dashboard",
+      "browser": "chromium",
+      "action": "grid-engine-swap-latency",
+      "medianMs": 75,
+      "p95Ms": 100,
+      "samples": 20,
+      "nodesBefore": 188,
+      "nodesAfter": 188
+    },
+    {
+      "example": "layer2/dashboard",
+      "browser": "chromium",
+      "action": "chart-type-switch-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 188,
+      "nodesAfter": 188
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "chromium",
+      "action": "table-sort-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "firefox",
+      "action": "table-sort-latency",
+      "medianMs": 83,
+      "p95Ms": 116,
+      "samples": 20,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "webkit",
+      "action": "table-sort-latency",
+      "medianMs": 205,
+      "p95Ms": 251,
+      "samples": 20,
+      "nodesBefore": 162,
+      "nodesAfter": 162
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "chromium",
+      "action": "carousel-next-latency",
+      "medianMs": 66.5,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 155,
+      "nodesAfter": 155
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "firefox",
+      "action": "carousel-next-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 155,
+      "nodesAfter": 155
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "webkit",
+      "action": "carousel-next-latency",
+      "medianMs": 172,
+      "p95Ms": 205,
+      "samples": 20,
+      "nodesBefore": 155,
+      "nodesAfter": 155
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "chromium",
+      "action": "modal-open-close-latency",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "chromium",
+      "action": "chart-bar-click-latency",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "firefox",
+      "action": "modal-open-close-latency",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "firefox",
+      "action": "chart-bar-click-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "webkit",
+      "action": "modal-open-close-latency",
+      "medianMs": 342,
+      "p95Ms": 383,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "webkit",
+      "action": "chart-bar-click-latency",
+      "medianMs": 168.5,
+      "p95Ms": 200,
+      "samples": 20,
+      "nodesBefore": 156,
+      "nodesAfter": 156
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "chromium",
+      "action": "language-switch-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 64,
+      "nodesAfter": 64
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "firefox",
+      "action": "language-switch-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 64,
+      "nodesAfter": 64
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "webkit",
+      "action": "language-switch-latency",
+      "medianMs": 137,
+      "p95Ms": 167,
+      "samples": 20,
+      "nodesBefore": 64,
+      "nodesAfter": 64
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "browser": "chromium",
+      "action": "l2-set-data-latency",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 116,
+      "nodesAfter": 116
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "browser": "chromium",
+      "action": "l2-marker-click-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 116,
+      "nodesAfter": 140
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "chromium",
+      "action": "route-switch-latency",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 88,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "chromium",
+      "action": "search-filter-latency",
+      "medianMs": 67,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 95
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "chromium",
+      "action": "master-detail-latency",
+      "medianMs": 67,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 95,
+      "nodesAfter": 109
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "firefox",
+      "action": "route-switch-latency",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 88,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "firefox",
+      "action": "search-filter-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 95
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "firefox",
+      "action": "master-detail-latency",
+      "medianMs": 83,
+      "p95Ms": 84,
+      "samples": 20,
+      "nodesBefore": 95,
+      "nodesAfter": 109
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "webkit",
+      "action": "route-switch-latency",
+      "medianMs": 71,
+      "p95Ms": 78,
+      "samples": 20,
+      "nodesBefore": 88,
+      "nodesAfter": 81
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "webkit",
+      "action": "search-filter-latency",
+      "medianMs": 152,
+      "p95Ms": 170,
+      "samples": 20,
+      "nodesBefore": 81,
+      "nodesAfter": 95
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "webkit",
+      "action": "master-detail-latency",
+      "medianMs": 205.5,
+      "p95Ms": 241,
+      "samples": 20,
+      "nodesBefore": 95,
+      "nodesAfter": 109
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "chromium",
+      "action": "class-switch-latency",
+      "medianMs": 100,
+      "p95Ms": 102,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "chromium",
+      "action": "list-filter-latency",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "firefox",
+      "action": "class-switch-latency",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "firefox",
+      "action": "list-filter-latency",
+      "medianMs": 33,
+      "p95Ms": 34,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "webkit",
+      "action": "class-switch-latency",
+      "medianMs": 354,
+      "p95Ms": 380,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "webkit",
+      "action": "list-filter-latency",
+      "medianMs": 47,
+      "p95Ms": 61,
+      "samples": 20,
+      "nodesBefore": 307,
+      "nodesAfter": 307
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "chromium",
+      "action": "class-switch-latency",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "chromium",
+      "action": "list-filter-latency",
+      "medianMs": 33,
+      "p95Ms": 35,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "chromium",
+      "action": "args-method-call-latency",
+      "medianMs": 100,
+      "p95Ms": 101,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 330
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "firefox",
+      "action": "class-switch-latency",
+      "medianMs": 133,
+      "p95Ms": 134,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "firefox",
+      "action": "list-filter-latency",
+      "medianMs": 33,
+      "p95Ms": 50,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "firefox",
+      "action": "args-method-call-latency",
+      "medianMs": 167,
+      "p95Ms": 167,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 330
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "webkit",
+      "action": "class-switch-latency",
+      "medianMs": 373,
+      "p95Ms": 420,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "webkit",
+      "action": "list-filter-latency",
+      "medianMs": 46,
+      "p95Ms": 61,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 318
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "webkit",
+      "action": "args-method-call-latency",
+      "medianMs": 254.5,
+      "p95Ms": 279,
+      "samples": 20,
+      "nodesBefore": 318,
+      "nodesAfter": 330
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "layer3",
+      "where": "classes.md VListView ↔ vfunc-class.js(VListView) ↔ vfunc-ui.js 목록 diff",
+      "documented": "classes.md는 Props로 `render` (function)만 적고 반환값 계약을 쓰지 않는다. d.ts는 `render?: (item, index) => SafeHtml`.",
+      "actual": "render가 항목 내용 대신 <li> 껍질까지 주면 항목이 하나도 그려지지 않고 `list: render must give one element, key 0`(key 1도) 경고가 뜬다. 실제로는 요소를 하나 줬는데 경고가 '요소를 하나 주라'고 해서 원인을 가리키지 않는다. <li> 껍질(class vf-list-view__item, role=option, data-value)은 VListView가 채운다는 사실은 어디에도 적혀 있지 않다.",
+      "code": "new vf.VListView({ items: ['a','b'], selectable: 'single', render: function (it) { return vf.html`<li>${it}</li>`; } }).mount(document.body); // 목록 0개 + 경고 2건. render가 vf.html`<span>${it}</span>`를 주면 정상.",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "classes.md·d.ts에 'render는 항목 내용만 돌려주고 <li> 껍질은 VListView가 채운다'를 명시하고, 경고를 'render 결과가 목록 안에서 요소 N개를 만들었다'처럼 실제 개수로 알린다."
+    },
+    {
+      "id": "I2",
+      "severity": "minor",
+      "area": "layer3",
+      "where": "class-app.html 라우팅 설명 ↔ vfunc-class.js의 unknownProp 경고·_enter",
+      "documented": "class-app.html은 '폼은 `{ params, query, path, route }`를 props로 받습니다'라고만 한다. meta.json의 어떤 클래스도 이 4개를 props로 선언하지 않는다.",
+      "actual": "routes 대상이 자체 meta를 선언한 라이브러리 클래스면 라우터가 주는 4개 props마다 `[vfunc-class] VCard: \"params\" is not in meta.props.` 식 경고가 4건 뜨지만 화면은 정상이다. 경고는 자기 meta를 선언한 클래스에만 나는 점, 그래서 자체 meta가 없는 서브클래스로 받으면 안 나는 점은 문서에 없다. routes에 클래스 이름을 문자열로 줘도 같은 경고다.",
+      "code": "new vf.VApplication({ title: 'T', routes: { '/': vf.VCard } }).mount('#app'); // 경고 4건(params/query/path/route)",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "class-app.html에 '라우트 대상은 meta에 params/query/path/route를 선언하거나 자체 meta가 없는 서브클래스를 쓴다'를 한 줄로 적는다."
+    },
+    {
+      "id": "I3",
+      "severity": "info",
+      "area": "layer3",
+      "where": "classes.md VListView 이벤트 ↔ vfunc-ui.js의 keyOf",
+      "documented": "classes.md와 d.ts는 `select` → `{ value: string | string[]; items: unknown[] }` 타입만 적고 value가 무엇인지는 적지 않는다.",
+      "actual": "value는 항목의 itemKey 값(itemKey 기본 \"id\")이고, 그 키가 없는 항목(plain 문자열 등)은 목록 순서 인덱스 문자열로 돌아간다. items ['a','b']에서 'a'를 클릭하면 value로 \"a\"를 기대하기 쉽지만 실제로는 인덱스 문자열 \"0\"이다(실제 항목은 items 배열로 받는다).",
+      "code": "new vf.VListView({ items: ['a','b'], selectable: 'single', render: ... }) // li의 data-value=\"0\", select payload value=\"0\"",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "classes.md에 'value는 itemKey 값이며 키가 없으면 인덱스 문자열' 한 줄을 추가한다."
+    },
+    {
+      "id": "I4",
+      "severity": "minor",
+      "area": "layer1",
+      "where": "docs-cache/api/llms.ko.txt 103–105행(update 플러그인) ↔ dist/plugins/update.esm.js 구현",
+      "documented": "105행은 API 이름을 나열만 한다: `vf.ext.update`(`check(force)`, `status()`, `navigated()`, `apply()`, `stop()`). `force`가 무엇을 하는지, `policy: 'next-navigation'`에서 onAvailable이 언제 불리는지는 쓰지 않는다. 152행은 onError 뒤에도 status()로 resolve되는 함정만 적는다.",
+      "actual": "check(force)는 minGap(기본 30초) 제한만 우회한다 — 이미 확인이 진행 중이면 force와 무관하게 같은 Promise를 돌려주고 다시 fetch하지 않는다. vf.use 설치 시 자동 check(true)가 이미 돌므로, 로드 직후 version.json을 바꿔도 곧바로 check(true)을 부르면 설치 시점 확인(바뀐 뒤에도 오래된 값을 담았을 수 있음)에 합쳐져 latest가 갱신되지 않는다. 그리고 policy 'next-navigation'은 페이지 교체 시 onAvailable를 부르지 않는다(pending만 설정) — 화면에 '새 버전 대기'를 띄우려면 앱이 status()를 스스로 묻거나 check()를 다시 돌려야 한다.",
+      "code": "vf.use(vfUpdate, { url: './version.json', current: '1.0.0', policy: 'next-navigation', interval: 10, onAvailable, onError });\n// version.json을 1.0.1로 바꾼 직후:\nconst st = await vf.ext.update.check(true);\n// st.latest === '1.0.0' — 진행 중이던 설치 시점 확인을 재사용(재fetch 없음). status()도 same.",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "llms.ko.txt 105행에 'check(force)는 minGap만 우회하며 진행 중 확인은 그대로 재사용(force로도 불가). 설치 시 자동 확인이 한 번 돈다. next-navigation은 onAvailable를 부르지 않는다(pending만) — 앱은 status()로 확인'을 덧붙인다."
+    }
+  ],
+  "unconfirmed": [
+    "IE11",
+    "Edge IE 모드",
+    "추론 강도"
+  ]
+}

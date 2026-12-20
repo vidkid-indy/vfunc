@@ -149,6 +149,7 @@ vf.fmt.number(n); vf.fmt.currency(n, 'KRW'); vf.fmt.date(d); vf.fmt.relative(-3,
 - `mount()`는 Promise를 돌려줍니다. `childs`가 그린 요소는 resolve 전에는 페이지에 없습니다. `router.start()`나 초기 `aria-current` 설정이 그 요소를 찾는다면 `mount()`가 resolve된 뒤에 실행하세요.
 - 첫 `render` 안에서 `this.save()`처럼 인스턴스 메서드를 호출하지 마세요. vfunc 1.4.0에서는 첫 렌더 시점에 메서드가 아직 붙지 않아 `undefined`이고, 이후 refresh부터 함수가 됩니다. `render`에서는 순수 함수를 쓰세요.
 - `focus`를 준 `vf.router`는 이후 이동(hashchange/popstate/go)에서 포커스를 옮기고, `start()`가 처리하는 첫 경로에서는 옮기지 않습니다.
+- `vf.ext.update.check(true)`는 `minGap` 대기만 건너뜁니다. 확인이 진행 중이면(플러그인을 설치할 때 한 번 시작함) 그 확인을 그대로 돌려주고 다시 읽지 않으니, 그 사이에 올린 버전은 끝나기를 기다렸다가 한 번 더 불러 확인하세요. `onAvailable`은 `prompt` 정책만 부릅니다. `next-navigation`에서는 `status().pending`을 읽으세요.
 - `vf.ext.update.check()`는 `onError`가 실행된 뒤에도 `status()`로 resolve됩니다. resolve 값으로 "최신 버전" 상태를 덮어쓰지 말고, 실패 플래그를 두거나 `onError`만으로 안내하세요.
 - `vf.attach`와 `vf.$`의 대상도 훅으로 찾습니다: `'#id'`나 `'[data-ref="x"]'`. 클래스로 찾지 않습니다(`vf.$('.topbar__user')`는 디자인이 바뀌면 깨짐).
 - `vf.html` 항목의 배열은 템플릿에 그대로 넣습니다(`${items}`). `.join('')`은 일반 문자열로 바꾸므로, 그것을 `innerHTML`에 넣으면 문자열로 만든 마크업이 됩니다. `render`로 다시 그리세요.

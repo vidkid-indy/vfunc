@@ -982,7 +982,7 @@ function vsTooltip(props: VsTooltipProps): SafeHtml;
 
 ### `vsListView` · `vfListView` — P
 
-항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter).
+항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter). `render`는 행의 안쪽만 돌려줍니다(`<li>`는 컴포넌트가 그림). 선택 값은 항목의 `itemKey`(기본 `id`)이고, 없으면 순서 번호 문자열(`'0'`)입니다.
 
 ```js
 vf.vfListView({ label: 'Users', items: users, selectable: 'single', onSelect: (e) => open(e.data.value) })

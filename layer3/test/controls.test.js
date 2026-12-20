@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { flush, click, captureWarnings } from '../../layer1/test/setup-dom.js';
 import vf from '../../layer1/src/vfunc.js';
-import { VClass, VControl, VButton, VRating, VTable } from '../src/index.js';
+import { VClass, VControl, VButton, VRating, VTable, VCard, VApplication } from '../src/index.js';
 
 function host() {
   const el = document.createElement('div');
@@ -80,6 +80,34 @@ test('VControl: the constructor reports a prop that is not in meta.props, as set
   // the real case: VTable takes data, not the rows of vsTable
   assert.match(captureWarnings(() => new VTable({ columns: [], rows: [] })).join('\n'), /VTable: "rows" is not in meta\.props/);
   assert.deepEqual(captureWarnings(() => new VTable({ columns: [], data: [] })), []);
+});
+
+test('VControl: a control as a route of VApplication takes the props of the router without a warning; others are still reported', async () => {
+  const el = host();
+  let app;
+  let form;
+  const loaded = new Promise((resolve) => {
+    const App = VApplication.extend({ onRoute(ctx, made) { form = made; resolve(); } });
+    app = new App({ title: 'T', routes: { '/': VCard } });
+  });
+  const warnings = [];
+  const warn = console.warn;
+  console.warn = (text) => warnings.push(String(text));
+  try {
+    await app.mount(el);
+    await loaded;
+  } finally {
+    console.warn = warn;
+  }
+  assert.ok(form instanceof VCard);
+  assert.deepEqual(warnings, []);
+  app.destroy();
+  const route = { params: {}, query: {}, path: '/', route: '/' };
+  const said = captureWarnings(() => new VCard(Object.assign({ tone: 'red' }, route)));
+  assert.equal(said.length, 1);
+  assert.match(said[0], /"tone" is not in meta\.props/);
+  // one of the names alone does not come from the router
+  assert.match(captureWarnings(() => new VCard({ path: '/' })).join('\n'), /"path" is not in meta\.props/);
 });
 
 test('VControl: a callback prop named after an event (onGo) is reported when the control is made, and nothing else is', () => {

@@ -609,8 +609,8 @@
       "css": "layer2/css/components/list-view.css",
       "messages": [],
       "summary": {
-        "en": "A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter).",
-        "ko": "항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter)."
+        "en": "A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter). `render` returns the inside of a row: the `<li>` is drawn for you. The selected value is the item's `itemKey` (default `id`), else its position as a string (`'0'`).",
+        "ko": "항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter). `render`는 행의 안쪽만 돌려줍니다(`<li>`는 컴포넌트가 그림). 선택 값은 항목의 `itemKey`(기본 `id`)이고, 없으면 순서 번호 문자열(`'0'`)입니다."
       },
       "example": "vf.vfListView({ label: 'Users', items: users, selectable: 'single', onSelect: (e) => open(e.data.value) })"
     },
