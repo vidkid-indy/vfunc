@@ -9,7 +9,7 @@
     "runtime": ""
   },
   "agent": {
-    "name": "Antigravity",
+    "name": "Antigravity CLI",
     "version": "1.6.1",
     "provider": "unconfirmed"
   },
@@ -25,7 +25,7 @@
     "chromium": "151.0.7922.34",
     "firefox": "153.0",
     "webkit": "26.5",
-    "notes": "총 소요 시간: 2026-12-21T13:31:07+09:00 ~ 2026-12-21T13:51:55+09:00 (20분 48초). 브라우저는 performance.now()를 1ms 단위로 반올림할 수 있음. (받은 뒤 확인: I2는 notFound를 주지 않은 앱에서 재현한 것입니다. notFound가 없으면 routes에 없는 경로는 notFound로 가지 않고 아무것도 불러오지 않아 이전 폼이 남으며, notFound를 주면 그 경로에서도 canEnter가 불립니다. 보고서의 다른 값은 받은 그대로입니다.)"
+    "notes": "총 소요 시간: 2026-12-21T13:31:07+09:00 ~ 2026-12-21T13:51:55+09:00 (20분 48초). 브라우저는 performance.now()를 1ms 단위로 반올림할 수 있음. (받은 뒤 확인: I2는 notFound를 주지 않은 앱에서 재현한 것입니다. notFound가 없으면 routes에 없는 경로는 notFound로 가지 않고 아무것도 불러오지 않아 이전 폼이 남으며, notFound를 주면 그 경로에서도 canEnter가 불립니다. 에이전트 이름 Antigravity는 사용자 확인으로 다른 실행과 같은 Antigravity CLI로 맞췄습니다(ID는 받은 그대로). 보고서의 다른 값은 받은 그대로입니다.)"
   },
   "run": {
     "startedAt": "2026-12-21T13:31:07+09:00",
