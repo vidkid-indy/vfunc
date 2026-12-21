@@ -125,7 +125,7 @@ export declare class VClass<S extends object = Record<string, any>> {
   static register<C extends VClassWithMeta>(Class: C): C;
   /** The class registered under `name`. */
   static get(name: string): VClassWithMeta | undefined;
-  /** Metadata of the registered classes in registration order. */
+  /** Metadata of the registered classes in registration order: objects `{ name, … }`, not names. */
   static list(filter?: { category?: string }): ReadonlyArray<VClassMeta>;
   /** `new Class(props)` for the class registered under `name`. Throws for an unknown name. */
   static create(name: string, props?: object): any;
@@ -1667,7 +1667,11 @@ export declare class VApplication extends VClass<VApplicationProps> {
   readonly router: Router;
   readonly container: VContainer;
   readonly nav: VNavTree;
-  /** Before a form is loaded: true to go on, false to refuse, a path to go to instead. May return a promise. */
+  /**
+   * Before a form is loaded: true to go on, false to refuse, a path to go to instead. May return a promise.
+   * Asked for a path of `routes`, and for any other path only when `notFound` is given: a path in neither
+   * loads nothing and is not asked about, so put a path to refuse in `routes` too.
+   */
   canEnter(ctx: RouteContext): boolean | string | void | Promise<boolean | string | void>;
   /** canEnter refused. The default empties the main area and goes to `deniedRoute`. */
   onDenied(ctx: RouteContext): void;

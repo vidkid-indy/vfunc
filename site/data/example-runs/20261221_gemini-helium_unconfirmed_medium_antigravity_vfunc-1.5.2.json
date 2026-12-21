@@ -1,0 +1,1240 @@
+{
+  "format": "vfunc-examples-report/1",
+  "id": "20261221_gemini-helium_unconfirmed_medium_antigravity_vfunc-1.5.2",
+  "llm": {
+    "name": "Gemini Helium",
+    "version": "unconfirmed",
+    "reasoningEffort": "medium",
+    "hosting": "unconfirmed",
+    "runtime": ""
+  },
+  "agent": {
+    "name": "Antigravity",
+    "version": "1.6.1",
+    "provider": "unconfirmed"
+  },
+  "target": {
+    "vfunc": "1.5.2",
+    "vfuncClass": "0.9.2"
+  },
+  "environment": {
+    "os": "Windows 11 Pro 25H2 x64",
+    "hardware": "unconfirmed",
+    "node": "v24.19.0",
+    "playwright": "1.62.1",
+    "chromium": "151.0.7922.34",
+    "firefox": "153.0",
+    "webkit": "26.5",
+    "notes": "총 소요 시간: 2026-12-21T13:31:07+09:00 ~ 2026-12-21T13:51:55+09:00 (20분 48초). 브라우저는 performance.now()를 1ms 단위로 반올림할 수 있음. (받은 뒤 확인: I2는 notFound를 주지 않은 앱에서 재현한 것입니다. notFound가 없으면 routes에 없는 경로는 notFound로 가지 않고 아무것도 불러오지 않아 이전 폼이 남으며, notFound를 주면 그 경로에서도 canEnter가 불립니다. 보고서의 다른 값은 받은 그대로입니다.)"
+  },
+  "run": {
+    "startedAt": "2026-12-21T13:31:07+09:00",
+    "finishedAt": "2026-12-21T13:51:55+09:00",
+    "promptLanguage": "ko",
+    "scope": "all",
+    "fullRuns": 1,
+    "subagents": "none",
+    "interventions": [
+      "1절 실행 정보 표 확인 후 진행 승인 및 시작~종료 시간 측정 요청"
+    ]
+  },
+  "results": [
+    {
+      "example": "layer1/01-hello",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/02-counter",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/03-todo",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/05-composition",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/07-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN(bootstrap@5.3.8) 사용 예제이므로 지침에 따라 Chromium에서만 검증 / webkit: CDN(bootstrap@5.3.8) 사용 예제이므로 지침에 따라 Chromium에서만 검증"
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN(@tailwindcss/browser@4.3.3) 사용 예제이므로 지침에 따라 Chromium에서만 검증 / webkit: CDN(@tailwindcss/browser@4.3.3) 사용 예제이므로 지침에 따라 Chromium에서만 검증"
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN(chart.js@4.5.1) 사용 예제이므로 지침에 따라 Chromium에서만 검증 / webkit: CDN(chart.js@4.5.1) 사용 예제이므로 지침에 따라 Chromium에서만 검증"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/17-i18n",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/custom-component",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/dashboard",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN(tabulator-tables@6.5.3, chart.js@4.5.1) 사용 예제이므로 Chromium에서만 검증 / webkit: CDN(tabulator-tables@6.5.3, chart.js@4.5.1) 사용 예제이므로 Chromium에서만 검증"
+    },
+    {
+      "example": "layer2/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/landing",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/settings-form",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "skipped",
+      "webkit": "skipped",
+      "note": "firefox: CDN(leaflet@1.9.4) 사용 예제이므로 Chromium에서만 검증 / webkit: CDN(leaflet@1.9.4) 사용 예제이므로 Chromium에서만 검증"
+    },
+    {
+      "example": "layer3/admin-app",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/gallery",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    },
+    {
+      "example": "layer3/playground",
+      "rules": "pass",
+      "chromium": "pass",
+      "firefox": "pass",
+      "webkit": "pass",
+      "note": ""
+    }
+  ],
+  "allowedConsole": [
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error: Error: 의도된 render 오류\n    at vfunc.render (http://127.0.0.1:1321/app.js:27:15)\n    at proto._renderMarkup (http://127.0.0.1:1321/vendor/vfunc.js:672:36)\n    at proto.refresh (http://127.0.0.1:1321/vendor/vfunc.js:799:29)\n    at http://127.0.0.1:1321/vendor/vfunc.js:831:13",
+      "reason": "README가 의도적으로 render 오류와 onError 복구를 확인하도록 명시함"
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error: Error",
+      "reason": "render 오류 발생 시 vfunc 개발 빌드가 남기는 경고/오류 로그"
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "message": "[vfunc] error: Error: 의도된 render 오류",
+      "reason": "README가 의도적으로 render 오류와 onError 복구를 확인하도록 명시함"
+    }
+  ],
+  "changedLimits": [
+    {
+      "example": "layer1/13-with-tailwind",
+      "limit": "CSP style-src 'unsafe-inline'",
+      "from": "style-src 'self'",
+      "to": "style-src 'self' 'unsafe-inline'",
+      "reason": "13-with-tailwind README가 @tailwindcss/browser@4.3.3의 런타임 <style> 주입 때문에 style-src에 unsafe-inline이 필요함을 명시함(script-src는 엄격 유지)"
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "limit": "CSS 토큰 강제 검사 예외",
+      "from": "var(--vf-*) 토큰만 사용",
+      "to": "고정 라이트 값 허용",
+      "reason": "README가 IE11은 CSS 변수를 지원하지 않아 라이트 토큰의 고정값을 사용함을 명시함"
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "limit": "토큰 정의 파일 원시 값 허용",
+      "from": "모든 CSS에서 원시 hex/px 금지",
+      "to": "brand.css 예외 허용",
+      "reason": "brand.css가 브랜드 --vf-* 토큰을 덮어쓰는 토큰 파일임"
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "limit": "토큰 스킨 파일 원시 값 허용",
+      "from": "모든 CSS에서 원시 hex/px 금지",
+      "to": "skins/a.css, skins/b.css 예외 허용",
+      "reason": "README가 두 파일을 DESIGN-a/b.md에서 파생된 토큰 스킨 파일로 명시함"
+    },
+    {
+      "example": "layer2/custom-component",
+      "limit": "토큰 덮어쓰기(:root) 원시 값 허용",
+      "from": "모든 CSS에서 원시 hex/px 금지",
+      "to": "style.css :root 토큰 정의 예외 허용",
+      "reason": "README가 style.css :root에서 --vf-color-primary 브랜드 색을 덮어쓰도록 명시함"
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "limit": "CSS 토큰 강제 검사 예외",
+      "from": "var(--vf-*) 토큰만 사용",
+      "to": "고정 라이트 값 허용",
+      "reason": "README가 IE11은 CSS 변수를 지원하지 않아 라이트 토큰의 고정값을 사용함을 명시함"
+    }
+  ],
+  "measurements": [
+    {
+      "example": "layer1/01-hello",
+      "browser": "chromium",
+      "action": "change-name",
+      "medianMs": 17.05,
+      "p95Ms": 43.2,
+      "samples": 20,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/01-hello",
+      "browser": "firefox",
+      "action": "change-name",
+      "medianMs": 34,
+      "p95Ms": 95,
+      "samples": 20,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/01-hello",
+      "browser": "webkit",
+      "action": "change-name",
+      "medianMs": 41,
+      "p95Ms": 51,
+      "samples": 20,
+      "nodesBefore": 22,
+      "nodesAfter": 22
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "chromium",
+      "action": "inc-batch-10",
+      "medianMs": 45.4,
+      "p95Ms": 47.7,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "firefox",
+      "action": "inc-batch-10",
+      "medianMs": 60,
+      "p95Ms": 80,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/02-counter",
+      "browser": "webkit",
+      "action": "inc-batch-10",
+      "medianMs": 172.5,
+      "p95Ms": 205,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "chromium",
+      "action": "add-and-remove",
+      "medianMs": 44.95,
+      "p95Ms": 59,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "firefox",
+      "action": "add-and-remove",
+      "medianMs": 60,
+      "p95Ms": 62,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/03-todo",
+      "browser": "webkit",
+      "action": "add-and-remove",
+      "medianMs": 57,
+      "p95Ms": 62,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "chromium",
+      "action": "add-clear-a",
+      "medianMs": 29.5,
+      "p95Ms": 41.8,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "firefox",
+      "action": "add-clear-a",
+      "medianMs": 30,
+      "p95Ms": 43,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/04-methods-refs",
+      "browser": "webkit",
+      "action": "add-clear-a",
+      "medianMs": 30,
+      "p95Ms": 43,
+      "samples": 20,
+      "nodesBefore": 37,
+      "nodesAfter": 37
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "chromium",
+      "action": "rename-layout",
+      "medianMs": 45.6,
+      "p95Ms": 60,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "firefox",
+      "action": "rename-layout",
+      "medianMs": 61.5,
+      "p95Ms": 76,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/05-composition",
+      "browser": "webkit",
+      "action": "rename-layout",
+      "medianMs": 175.5,
+      "p95Ms": 228,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "chromium",
+      "action": "filter-search",
+      "medianMs": 75.9,
+      "p95Ms": 88.2,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "firefox",
+      "action": "filter-search",
+      "medianMs": 105,
+      "p95Ms": 121,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/06-attach-published-html",
+      "browser": "webkit",
+      "action": "filter-search",
+      "medianMs": 198.5,
+      "p95Ms": 244,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "chromium",
+      "action": "submit-reset",
+      "medianMs": 81.35,
+      "p95Ms": 100,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "firefox",
+      "action": "submit-reset",
+      "medianMs": 131.5,
+      "p95Ms": 146,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/07-form",
+      "browser": "webkit",
+      "action": "submit-reset",
+      "medianMs": 321.5,
+      "p95Ms": 353,
+      "samples": 20,
+      "nodesBefore": 40,
+      "nodesAfter": 40
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "chromium",
+      "action": "load-users",
+      "medianMs": 62.5,
+      "p95Ms": 82.8,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "firefox",
+      "action": "load-users",
+      "medianMs": 79.5,
+      "p95Ms": 93,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/08-fetch-list",
+      "browser": "webkit",
+      "action": "load-users",
+      "medianMs": 195,
+      "p95Ms": 239,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 30
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "chromium",
+      "action": "route-switch",
+      "medianMs": 71,
+      "p95Ms": 91.4,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "firefox",
+      "action": "route-switch",
+      "medianMs": 82.5,
+      "p95Ms": 92,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/09-spa-hash-router",
+      "browser": "webkit",
+      "action": "route-switch",
+      "medianMs": 184,
+      "p95Ms": 206,
+      "samples": 20,
+      "nodesBefore": 23,
+      "nodesAfter": 23
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "chromium",
+      "action": "spa-nav",
+      "medianMs": 62.05,
+      "p95Ms": 91.8,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "firefox",
+      "action": "spa-nav",
+      "medianMs": 87.5,
+      "p95Ms": 115,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/10-spa-app",
+      "browser": "webkit",
+      "action": "spa-nav",
+      "medianMs": 195.5,
+      "p95Ms": 232,
+      "samples": 20,
+      "nodesBefore": 32,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "chromium",
+      "action": "theme-toggle",
+      "medianMs": 49.1,
+      "p95Ms": 59.9,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "firefox",
+      "action": "theme-toggle",
+      "medianMs": 64.5,
+      "p95Ms": 81,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/11-css-tokens-theme",
+      "browser": "webkit",
+      "action": "theme-toggle",
+      "medianMs": 151.5,
+      "p95Ms": 177,
+      "samples": 20,
+      "nodesBefore": 28,
+      "nodesAfter": 28
+    },
+    {
+      "example": "layer1/12-with-bootstrap",
+      "browser": "chromium",
+      "action": "bs-validate",
+      "medianMs": 48.6,
+      "p95Ms": 51.6,
+      "samples": 20,
+      "nodesBefore": 24,
+      "nodesAfter": 24
+    },
+    {
+      "example": "layer1/13-with-tailwind",
+      "browser": "chromium",
+      "action": "tw-filter",
+      "medianMs": 48.45,
+      "p95Ms": 53.3,
+      "samples": 20,
+      "nodesBefore": 29,
+      "nodesAfter": 29
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "chromium",
+      "action": "tab-filter",
+      "medianMs": 47.4,
+      "p95Ms": 52.4,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 52
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "firefox",
+      "action": "tab-filter",
+      "medianMs": 64,
+      "p95Ms": 68,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 52
+    },
+    {
+      "example": "layer1/14-before-after-conversion",
+      "browser": "webkit",
+      "action": "tab-filter",
+      "medianMs": 169.5,
+      "p95Ms": 196,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 52
+    },
+    {
+      "example": "layer1/15-with-chartjs",
+      "browser": "chromium",
+      "action": "switch-metric",
+      "medianMs": 48,
+      "p95Ms": 50.6,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "chromium",
+      "action": "legacy-nav",
+      "medianMs": 48.1,
+      "p95Ms": 52.7,
+      "samples": 20,
+      "nodesBefore": 20,
+      "nodesAfter": 32
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "firefox",
+      "action": "legacy-nav",
+      "medianMs": 83,
+      "p95Ms": 120,
+      "samples": 20,
+      "nodesBefore": 20,
+      "nodesAfter": 20
+    },
+    {
+      "example": "layer1/16-legacy-ie",
+      "browser": "webkit",
+      "action": "legacy-nav",
+      "medianMs": 160,
+      "p95Ms": 181,
+      "samples": 20,
+      "nodesBefore": 20,
+      "nodesAfter": 20
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "chromium",
+      "action": "locale-switch",
+      "medianMs": 48.15,
+      "p95Ms": 58,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "firefox",
+      "action": "locale-switch",
+      "medianMs": 68,
+      "p95Ms": 102,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/17-i18n",
+      "browser": "webkit",
+      "action": "locale-switch",
+      "medianMs": 165,
+      "p95Ms": 211,
+      "samples": 20,
+      "nodesBefore": 27,
+      "nodesAfter": 27
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "chromium",
+      "action": "toast-show",
+      "medianMs": 47.3,
+      "p95Ms": 49.6,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 65
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "firefox",
+      "action": "toast-show",
+      "medianMs": 64.5,
+      "p95Ms": 67,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer1/18-extend-plugin",
+      "browser": "webkit",
+      "action": "toast-show",
+      "medianMs": 152,
+      "p95Ms": 168,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 41
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "chromium",
+      "action": "filter-toggle",
+      "medianMs": 48.3,
+      "p95Ms": 51,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 26
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "firefox",
+      "action": "filter-toggle",
+      "medianMs": 63,
+      "p95Ms": 72,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 26
+    },
+    {
+      "example": "layer1/19-design-apply",
+      "browser": "webkit",
+      "action": "filter-toggle",
+      "medianMs": 172,
+      "p95Ms": 201,
+      "samples": 20,
+      "nodesBefore": 26,
+      "nodesAfter": 26
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "chromium",
+      "action": "inc-qty",
+      "medianMs": 47.25,
+      "p95Ms": 51.2,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "firefox",
+      "action": "inc-qty",
+      "medianMs": 63.5,
+      "p95Ms": 66,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/20-merge-published",
+      "browser": "webkit",
+      "action": "inc-qty",
+      "medianMs": 179,
+      "p95Ms": 214,
+      "samples": 20,
+      "nodesBefore": 36,
+      "nodesAfter": 36
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "chromium",
+      "action": "check-update",
+      "medianMs": 6.9,
+      "p95Ms": 8.3,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "firefox",
+      "action": "check-update",
+      "medianMs": 13,
+      "p95Ms": 23,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer1/21-cache-update",
+      "browser": "webkit",
+      "action": "check-update",
+      "medianMs": 9.5,
+      "p95Ms": 11,
+      "samples": 20,
+      "nodesBefore": 25,
+      "nodesAfter": 25
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "chromium",
+      "action": "reset-cart",
+      "medianMs": 48.95,
+      "p95Ms": 51.9,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "firefox",
+      "action": "reset-cart",
+      "medianMs": 77.5,
+      "p95Ms": 83,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer2/custom-component",
+      "browser": "webkit",
+      "action": "reset-cart",
+      "medianMs": 154.5,
+      "p95Ms": 172,
+      "samples": 20,
+      "nodesBefore": 63,
+      "nodesAfter": 63
+    },
+    {
+      "example": "layer2/dashboard",
+      "browser": "chromium",
+      "action": "engine-switch",
+      "medianMs": 106.65,
+      "p95Ms": 122.6,
+      "samples": 20,
+      "nodesBefore": 146,
+      "nodesAfter": 146
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "chromium",
+      "action": "tab-switch",
+      "medianMs": 47.8,
+      "p95Ms": 51,
+      "samples": 20,
+      "nodesBefore": 181,
+      "nodesAfter": 181
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "firefox",
+      "action": "tab-switch",
+      "medianMs": 64,
+      "p95Ms": 74,
+      "samples": 20,
+      "nodesBefore": 181,
+      "nodesAfter": 181
+    },
+    {
+      "example": "layer2/gallery",
+      "browser": "webkit",
+      "action": "tab-switch",
+      "medianMs": 150,
+      "p95Ms": 178,
+      "samples": 20,
+      "nodesBefore": 181,
+      "nodesAfter": 181
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "chromium",
+      "action": "faq-toggle",
+      "medianMs": 47.25,
+      "p95Ms": 56.7,
+      "samples": 20,
+      "nodesBefore": 100,
+      "nodesAfter": 100
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "firefox",
+      "action": "faq-toggle",
+      "medianMs": 64,
+      "p95Ms": 69,
+      "samples": 20,
+      "nodesBefore": 100,
+      "nodesAfter": 100
+    },
+    {
+      "example": "layer2/landing",
+      "browser": "webkit",
+      "action": "faq-toggle",
+      "medianMs": 152,
+      "p95Ms": 179,
+      "samples": 20,
+      "nodesBefore": 100,
+      "nodesAfter": 100
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "chromium",
+      "action": "open-close-modal",
+      "medianMs": 48.4,
+      "p95Ms": 76.8,
+      "samples": 20,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "firefox",
+      "action": "open-close-modal",
+      "medianMs": 93,
+      "p95Ms": 105,
+      "samples": 20,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/legacy-ie",
+      "browser": "webkit",
+      "action": "open-close-modal",
+      "medianMs": 178,
+      "p95Ms": 197,
+      "samples": 20,
+      "nodesBefore": 68,
+      "nodesAfter": 68
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "chromium",
+      "action": "save-form",
+      "medianMs": 48.4,
+      "p95Ms": 52,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 54
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "firefox",
+      "action": "save-form",
+      "medianMs": 67,
+      "p95Ms": 81,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 54
+    },
+    {
+      "example": "layer2/settings-form",
+      "browser": "webkit",
+      "action": "save-form",
+      "medianMs": 139,
+      "p95Ms": 168,
+      "samples": 20,
+      "nodesBefore": 52,
+      "nodesAfter": 54
+    },
+    {
+      "example": "layer2/third-party-custom",
+      "browser": "chromium",
+      "action": "l2-setdata",
+      "medianMs": 4.7,
+      "p95Ms": 9.4,
+      "samples": 20,
+      "nodesBefore": 99,
+      "nodesAfter": 99
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "chromium",
+      "action": "admin-nav",
+      "medianMs": 61.65,
+      "p95Ms": 77.5,
+      "samples": 20,
+      "nodesBefore": 70,
+      "nodesAfter": 106
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "firefox",
+      "action": "admin-nav",
+      "medianMs": 106,
+      "p95Ms": 119,
+      "samples": 20,
+      "nodesBefore": 70,
+      "nodesAfter": 106
+    },
+    {
+      "example": "layer3/admin-app",
+      "browser": "webkit",
+      "action": "admin-nav",
+      "medianMs": 202,
+      "p95Ms": 226,
+      "samples": 20,
+      "nodesBefore": 70,
+      "nodesAfter": 101
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "chromium",
+      "action": "switch-control",
+      "medianMs": 48.25,
+      "p95Ms": 55.4,
+      "samples": 20,
+      "nodesBefore": 133,
+      "nodesAfter": 94
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "firefox",
+      "action": "switch-control",
+      "medianMs": 64,
+      "p95Ms": 70,
+      "samples": 20,
+      "nodesBefore": 133,
+      "nodesAfter": 94
+    },
+    {
+      "example": "layer3/gallery",
+      "browser": "webkit",
+      "action": "switch-control",
+      "medianMs": 147.5,
+      "p95Ms": 185,
+      "samples": 20,
+      "nodesBefore": 133,
+      "nodesAfter": 94
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "chromium",
+      "action": "apply-props",
+      "medianMs": 47.95,
+      "p95Ms": 57.4,
+      "samples": 20,
+      "nodesBefore": 134,
+      "nodesAfter": 134
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "firefox",
+      "action": "apply-props",
+      "medianMs": 65,
+      "p95Ms": 90,
+      "samples": 20,
+      "nodesBefore": 134,
+      "nodesAfter": 134
+    },
+    {
+      "example": "layer3/playground",
+      "browser": "webkit",
+      "action": "apply-props",
+      "medianMs": 154,
+      "p95Ms": 192,
+      "samples": 20,
+      "nodesBefore": 134,
+      "nodesAfter": 134
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms-class.ko.txt (VClass.list 반환형)",
+      "documented": "vf.VClass.register / get / list / create 라고만 설명하고 list()의 원소 타입이 적혀 있지 않음",
+      "actual": "vf.VClass.list()는 문자열 배열이 아니라 VClassMeta 객체 배열({ name, ... })을 반환함 (layer3/types/vfunc-class.d.ts에는 ReadonlyArray<VClassMeta>로 명시)",
+      "code": "const names = vf.VClass.list().filter((n) => /^V[A-Z]/.test(n)); // [] 반환\nconst ok = vf.VClass.list().map((m) => m.name);",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "llms-class.ko.txt의 등록부 설명에 list()가 { name, ... } 메타 객체 배열을 반환함을 한 줄 덧붙이면 혼동을 줄일 수 있음"
+    },
+    {
+      "id": "I2",
+      "severity": "minor",
+      "area": "docs",
+      "where": "llms-class.ko.txt (VApplication canEnter 호출 조건)",
+      "documented": "menu와 routes를 받는 VApplication이 폼을 불러오기 전에 canEnter(ctx)를 부른다고 설명",
+      "actual": "menu에만 있고 routes에 등록되지 않은 경로(/admin 등)는 라우터가 matched route로 처리하지 않으므로 canEnter(ctx)가 호출되지 않고 notFound로 처리됨",
+      "code": "new AdminApp({ menu: [{ id: 'admin', label: '관리자', route: '/admin' }], routes: { '/': HomeDashboard }, deniedRoute: '/denied' }); // '/admin'이 routes에 없으면 canEnter 미호출",
+      "browsers": [
+        "chromium",
+        "firefox",
+        "webkit"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "canEnter로 거절할 경로도 routes에 등록해야 함을 llms-class.ko.txt와 admin-app README에 명시"
+    },
+    {
+      "id": "I3",
+      "severity": "minor",
+      "area": "docs",
+      "where": "layer1/examples/13-with-tailwind/README.md",
+      "documented": "@theme으로 색을 --vf-* 토큰에 매핑하고 @tailwindcss/browser@4.3.3을 사용한다고 설명",
+      "actual": "정적 <link rel=\"stylesheet\" href=\"./style.css\"> 안에 @import \"tailwindcss\"; 를 두면 브라우저가 /tailwindcss를 요청해 404 콘솔 오류가 발생함(@tailwindcss/browser는 인라인 <style type=\"text/tailwindcss\"> 기준)",
+      "code": "<link rel=\"stylesheet\" href=\"./style.css\"> /* style.css 내부 @import \"tailwindcss\"; -> GET /tailwindcss 404 */",
+      "browsers": [
+        "chromium"
+      ],
+      "state": "reproduced",
+      "alsoIn": [],
+      "suggestion": "외부 style.css에서는 @import \"tailwindcss\"를 쓰지 말 것 또는 @tailwindcss/browser 사용 시 @theme 작성 위치를 README에 안내"
+    }
+  ],
+  "unconfirmed": [
+    "IE11",
+    "Edge IE 모드",
+    "LLM 모델 ID/빌드 번호(unconfirmed)"
+  ]
+}
