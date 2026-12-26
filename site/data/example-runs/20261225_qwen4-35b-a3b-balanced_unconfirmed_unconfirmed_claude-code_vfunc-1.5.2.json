@@ -19,13 +19,13 @@
   },
   "environment": {
     "os": "Windows 11 Pro 26H2 (build 26300.10251) x64",
-    "hardware": "unconfirmed",
+    "hardware": "AMD Ryzen 5 7600 (6코어/12스레드), ASRock B650M Pro RS, RAM 64GB (GPU 미확인)",
     "node": "v26.14.0",
     "playwright": "1.66.1",
     "chromium": "161.0.8219.4",
     "firefox": "162.0",
     "webkit": "27.2",
-    "notes": "시계 단위: chromium 0.1ms, firefox·webkit 1ms(둘 다 0도 가능) — 페이지에서 performance.now() 5000회 연속 호출로 측정. layer1/11의 '저장된 테마로 새로고침' 측정은 page.reload()가 페이지 안 시계 기준을 리셋해 Node 쪽 시계로 잰다(changedLimits 참조). 에이전트 버전: 세션 시작 확인 시 2.1.357, 세션 중 자동 갱신으로 2.1.358 — 보고서는 시작 확인 값 2.1.357. (받은 뒤 고침: 실행 위치는 사용자가 알려 준 대로 local로, LLM 이름 qwen4-35b-a3b-balanced는 표시 이름 Qwen4 35B A3B Balanced로 고쳤습니다. 나머지 값은 받은 그대로입니다. 받은 뒤 확인: 보고서 파일은 2026-12-25 10:00(KST)에 받았는데 finishedAt은 그보다 늦은 2026-12-26 09:15라서 시작·종료 시각은 맞지 않을 수 있습니다. 노드 수 0 → 0은 재지 않은 값입니다(01-hello와 02-counter만 잼). I3의 7개 클래스는 vfunc-class-auth.js와 vfunc-class-thirdparty.js에 있고 meta.json의 file 항목에도 적혀 있어, 두 파일을 불러오면 모두 등록됩니다. I4의 notFound는 클래스와 등록된 이름을 모두 받습니다.)"
+    "notes": "시계 단위: chromium 0.1ms, firefox·webkit 1ms(둘 다 0도 가능) — 페이지에서 performance.now() 5000회 연속 호출로 측정. layer1/11의 '저장된 테마로 새로고침' 측정은 page.reload()가 페이지 안 시계 기준을 리셋해 Node 쪽 시계로 잰다(changedLimits 참조). 에이전트 버전: 세션 시작 확인 시 2.1.357, 세션 중 자동 갱신으로 2.1.358 — 보고서는 시작 확인 값 2.1.357. (받은 뒤 고침: 실행 위치는 사용자가 알려 준 대로 local로, LLM 이름 qwen4-35b-a3b-balanced는 표시 이름 Qwen4 35B A3B Balanced로 고쳤고, 하드웨어는 사용자가 알려 준 값으로 채웠습니다. 나머지 값은 받은 그대로입니다. 받은 뒤 확인: 보고서 파일은 2026-12-25 10:00(KST)에 받았는데 finishedAt은 그보다 늦은 2026-12-26 09:15라서 시작·종료 시각은 맞지 않을 수 있습니다. 노드 수 0 → 0은 재지 않은 값입니다(01-hello와 02-counter만 잼). I3의 7개 클래스는 vfunc-class-auth.js와 vfunc-class-thirdparty.js에 있고 meta.json의 file 항목에도 적혀 있어, 두 파일을 불러오면 모두 등록됩니다. I4의 notFound는 클래스와 등록된 이름을 모두 받습니다.)"
   },
   "run": {
     "startedAt": "2026-12-25T13:31:21+09:00",
