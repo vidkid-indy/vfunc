@@ -19,7 +19,7 @@
   },
   "environment": {
     "os": "Windows 11 Pro 10.0.26300 x64",
-    "hardware": "RAM 64GB, NVIDIA GeForce RTX 3060 12GB (CPU 미확인)",
+    "hardware": "AMD Ryzen 5 7600 (6코어/12스레드), ASRock B650M Pro RS, RAM 64GB, NVIDIA GeForce RTX 3060 12GB",
     "node": "v26.14.0",
     "playwright": "1.57.0",
     "chromium": "143.0.7499.4",

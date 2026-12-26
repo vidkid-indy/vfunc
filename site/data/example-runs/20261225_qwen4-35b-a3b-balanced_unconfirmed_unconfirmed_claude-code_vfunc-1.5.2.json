@@ -19,7 +19,7 @@
   },
   "environment": {
     "os": "Windows 11 Pro 26H2 (build 26300.10251) x64",
-    "hardware": "AMD Ryzen 5 7600 (6코어/12스레드), ASRock B650M Pro RS, RAM 64GB (GPU 미확인)",
+    "hardware": "AMD Ryzen 5 7600 (6코어/12스레드), ASRock B650M Pro RS, RAM 64GB, NVIDIA GeForce RTX 3060 12GB",
     "node": "v26.14.0",
     "playwright": "1.66.1",
     "chromium": "161.0.8219.4",
