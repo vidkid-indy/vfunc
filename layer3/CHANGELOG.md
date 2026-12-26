@@ -4,7 +4,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-## [0.9.3] - 2026-12-20
+## [0.9.3] - 2026-12-26
 
 ### Fixed
 - Development files no longer warn four times (`"params" is not in meta.props` and the like) when a control such as `VCard` is a route of `VApplication`: these are the props of the router. The warning came with 0.9.2. Other unknown props are still reported; the minified files never had it.
