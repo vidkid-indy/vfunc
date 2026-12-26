@@ -56,10 +56,14 @@ export function unknownEvent(owner, name) {
   warn(nameOf(owner) + ': "' + name + '" is not in meta.events.');
 }
 
+/** What VApplication gives to the form of a route, always all four. */
+const ROUTE_PROPS = ['params', 'query', 'path', 'route'];
+
 /**
  * The props given to the constructor of a control, checked as setProps checks its patch. A function named
  * after an event (`onRowClick`, as in layer 2) gets its own message: events are listened to with on().
  * Only a class with metadata of its own is checked: a subclass of the app may take props of its own.
+ * A control used as a route of VApplication gets the four props of the router, which are no mistake of the app.
  */
 export function constructorProps(owner, props) {
   const own = Object.prototype.hasOwnProperty;
@@ -67,8 +71,10 @@ export function constructorProps(owner, props) {
   if (!meta || !props) return;
   const known = meta.props || {};
   const events = meta.events || [];
+  const routed = ROUTE_PROPS.every(function (name) { return own.call(props, name); });
   for (const key in props) {
     if (!own.call(props, key) || own.call(known, key)) continue;
+    if (routed && ROUTE_PROPS.indexOf(key) >= 0) continue;
     if (key === 'lib' && owner.constructor._takesLib) continue; // the vendor library of a third-party wrapper
     let event = null;
     for (let i = 0; i < events.length; i++) {

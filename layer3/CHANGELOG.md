@@ -4,7 +4,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-26
+
+### Fixed
+- Development files no longer warn four times (`"params" is not in meta.props` and the like) when a control such as `VCard` is a route of `VApplication`: these are the props of the router. The warning came with 0.9.2. Other unknown props are still reported; the minified files never had it.
+
 ### Changed
+- Documented (types, class list), after an independent build of the examples with 0.9.2 (Qwen3.8 Flash): `render` of `VListView` returns the inside of a row, not the `<li>`, and `value` of its `select` event is the key of the item (`itemKey`, else the position as a string).
+- Documented (types, AI kit), after a build with Gemini Helium: `VClass.list()` gives the metadata objects, not names; `canEnter` of `VApplication` is asked for the paths of `routes`, and for other paths only when `notFound` is given (a path in neither loads nothing, so a path to refuse belongs in `routes`).
 - Documented (types, AI kit, site): the values of `toJSON()` are those of the state, so functions in them (the classes in `routes`) are dropped by `JSON.stringify`.
 
 ## [0.9.2] - 2026-12-18

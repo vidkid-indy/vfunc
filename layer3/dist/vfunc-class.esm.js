@@ -1,4 +1,4 @@
-/*! vfunc-class (vfunc.js layer 3) v0.9.2 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
+/*! vfunc-class (vfunc.js layer 3) v0.9.3 | Apache-2.0 | (c) 2026 vidkid | https://github.com/vidkid-indy/vfunc */
 var __defProp = Object.defineProperty;
 var __name = (target2, value) => __defProp(target2, "name", { value, configurable: true });
 
@@ -48,14 +48,19 @@ function unknownEvent(owner, name) {
   warn(nameOf(owner) + ': "' + name + '" is not in meta.events.');
 }
 __name(unknownEvent, "unknownEvent");
+var ROUTE_PROPS = ["params", "query", "path", "route"];
 function constructorProps(owner, props) {
   const own = Object.prototype.hasOwnProperty;
   const meta = own.call(owner.constructor, "meta") && owner.constructor.meta;
   if (!meta || !props) return;
   const known = meta.props || {};
   const events = meta.events || [];
+  const routed = ROUTE_PROPS.every(function(name) {
+    return own.call(props, name);
+  });
   for (const key in props) {
     if (!own.call(props, key) || own.call(known, key)) continue;
+    if (routed && ROUTE_PROPS.indexOf(key) >= 0) continue;
     if (key === "lib" && owner.constructor._takesLib) continue;
     let event = null;
     for (let i = 0; i < events.length; i++) {
@@ -2832,7 +2837,7 @@ registry.register(VApplication);
 // layer3/src/index.js
 default2.i18n.add("en", en_default, { defaults: true });
 Object.defineProperty(VClass, "version", {
-  value: true ? "0.9.2" : "0.0.0-dev",
+  value: true ? "0.9.3" : "0.0.0-dev",
   enumerable: false,
   writable: true,
   configurable: true

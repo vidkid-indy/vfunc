@@ -155,7 +155,7 @@ README에 적힌 동작을 만듭니다. 글과 데이터는 새로 써도 됩�
 - `llm.hosting`은 `cloud`, `local`, `unconfirmed` 중 하나입니다. `llm.runtime`은 로컬일 때 런타임 이름과 버전, 양자화(`ollama 0.13, Q4_K_M`)이고 클라우드면 `""`입니다. 1절 표의 선택 항목은 알 수 없으면 `"unconfirmed"`로 둡니다.
 - 1절 표의 "확인한 곳"은 `<ID>.md`의 1절 아래에 목록으로 남깁니다.
 - `scope`는 31종을 모두 하면 `"all"`, 사용자가 일부만 시켰으면 `"partial"`입니다. 범위 밖의 예제도 `results`에 `skipped`로 남깁니다.
-- 결과 값은 네 가지뿐입니다: `pass`, `fail`, `skipped`(일부러 뺌), `not-run`(실행하지 못함). 네 칸 중 하나라도 `pass`가 아니면 `note`에 이유를 적습니다. 검사하지 않은 브라우저를 `pass`로 쓰지 않습니다.
+- 결과 값은 네 가지뿐입니다: `pass`, `fail`, `skipped`(일부러 뺌), `not-run`(실행하지 못함). 네 칸 중 하나라도 `pass`가 아니면 `note`에 이유를 적습니다. 검사하지 않은 브라우저를 `pass`로 쓰지 않습니다. CDN 예제를 Chromium에서만 했으면(5절) 나머지 브라우저는 `not-run`이 아니라 `skipped`입니다.
 - `severity`는 `major`(틀린 설명이나 동작 안 함), `minor`(설명 부족), `info`. `area`는 `layer1`, `layer2`, `layer3`, `docs`, `types`, `kit`.
 - `measurements`는 브라우저마다 한 건씩 적고, `browser`는 `chromium`, `firefox`, `webkit` 중 하나입니다.
 - `fullRuns`는 전체를 처음부터 끝까지 실행한 횟수입니다. `interventions`에는 사용자가 도와준 내용을 한 건씩 적습니다.

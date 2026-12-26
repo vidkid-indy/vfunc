@@ -681,7 +681,7 @@ hover·focus 때 보이는 짧은 글. aria-describedby로 연결, CSS만 사용
 
 ### `VListView`
 
-항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter).
+항목 목록. selectable이면 로빙 포커스 listbox(화살표, Space, Enter). `render`는 행의 안쪽만 돌려줍니다(`<li>`는 컴포넌트가 그림). 선택 값은 항목의 `itemKey`(기본 `id`)이고, 없으면 순서 번호 문자열(`'0'`)입니다.
 
 - 상속: `VControl` · 감싸는 함수: `vfListView`
 - Props: `items` (array), `render` (function), `itemKey` (string), `selectable` ('none' | 'single' | 'multiple'), `selected` (string), `label` (string), `emptyText` (string)

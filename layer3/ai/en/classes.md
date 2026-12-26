@@ -681,7 +681,7 @@ A short text on hover and focus, linked with aria-describedby; CSS only.
 
 ### `VListView`
 
-A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter).
+A list of items; with selectable, a listbox with roving focus (arrows, Space, Enter). `render` returns the inside of a row: the `<li>` is drawn for you. The selected value is the item's `itemKey` (default `id`), else its position as a string (`'0'`).
 
 - Extends: `VControl` · Wraps: `vfListView`
 - Props: `items` (array), `render` (function), `itemKey` (string), `selectable` ('none' | 'single' | 'multiple'), `selected` (string), `label` (string), `emptyText` (string)

@@ -335,9 +335,9 @@ export declare function vsTooltip(props: VsTooltipProps): SafeHtml;
 export interface VsListViewProps<T = any> {
   /** Strings, or objects with title/label, description, meta. */
   items: T[];
-  /** Markup of one item (vf.html). */
+  /** Markup inside one row (vf.html). Do not return the `<li>`: it is drawn around your markup. */
   render?: (item: T, index: number) => SafeHtml;
-  /** The key of an object item. Default 'id' (else the index). */
+  /** The key of an object item. Default 'id'; an item without it (a string, for example) has its index as the key: '0'. */
   itemKey?: string;
   /** Default 'none'; otherwise a listbox with options (data-action "select", data-value). */
   selectable?: 'none' | 'single' | 'multiple';

@@ -155,7 +155,7 @@ Results of several tests are collected and compared, so **do not change the rule
 - `llm.hosting` is `cloud`, `local` or `unconfirmed`. `llm.runtime` is the name and version of the runtime and the quantization for a local model (`ollama 0.13, Q4_K_M`), `""` for a cloud one. An optional item of the table in section 1 that you cannot find out stays `"unconfirmed"`.
 - Keep "where you found it" from the table in section 1 as a list under section 1 of `<ID>.md`.
 - `scope` is `"all"` for all 31 examples and `"partial"` when the user asked for some of them. Examples outside the scope stay in `results` as `skipped`.
-- A result has one of four values: `pass`, `fail`, `skipped` (left out on purpose), `not-run` (could not be run). When any of the four columns is not `pass`, give the reason in `note`. Never write `pass` for a browser you did not check.
+- A result has one of four values: `pass`, `fail`, `skipped` (left out on purpose), `not-run` (could not be run). When any of the four columns is not `pass`, give the reason in `note`. Never write `pass` for a browser you did not check. A CDN example you ran in Chromium only (section 5) is `skipped` in the others, not `not-run`.
 - `severity` is `major` (a wrong description or something that does not work), `minor` (a description is missing) or `info`. `area` is `layer1`, `layer2`, `layer3`, `docs`, `types` or `kit`.
 - `measurements` has one entry per browser, with `browser` as `chromium`, `firefox` or `webkit`.
 - `fullRuns` is how many times you ran everything from start to end. `interventions` has one entry for each time the user helped.

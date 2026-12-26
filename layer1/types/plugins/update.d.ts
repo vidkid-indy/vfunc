@@ -30,7 +30,7 @@ export interface UpdateOptions {
   interval?: number;
   /** Seconds; checks closer together are skipped. Default 30. */
   minGap?: number;
-  /** 'prompt' policy: show your own notice and call apply() to reload. */
+  /** 'prompt' policy only: show your own notice and call apply() to reload. With 'next-navigation' read status().pending. */
   onAvailable?: (info: UpdateInfo, apply: () => void) => void;
   onError?: (error: unknown) => void;
   /** Replaces location.reload() (tests, custom handling). */
@@ -38,7 +38,10 @@ export interface UpdateOptions {
 }
 
 export interface UpdateApi {
-  /** Reads version.json now; `force` ignores minGap. */
+  /**
+   * Reads version.json now; `force` ignores minGap. While a check is running (one starts with the plugin),
+   * it returns the promise of that check and does not read again.
+   */
   check(force?: boolean): Promise<UpdateStatus>;
   /** Call from the router's onChange in history mode; hashchange and popstate are handled already. */
   navigated(): void;
